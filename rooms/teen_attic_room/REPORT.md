@@ -62,7 +62,25 @@ look and prints hh_metrics, the brightness of every second and the near-still st
 
 ## Measurements
 
-FINAL_METRICS_PLACEHOLDER
+`research/hh_metrics.py` on `out/teen_attic_room_long.mp4` (graded `--grade 2.0,0.04,0.80`), full output in
+`long_metrics.txt`:
+
+| Metric | Final | Hits' target | |
+|---|---|---|---|
+| motion (median change per 0.2 s) | 9.8 | 7.5+ | ok |
+| share of clear changes | 0.48 | 0.39+ | ok |
+| longest near-still stretch | 1.2 s (the mirror lock) | 1.8 s or less | ok |
+| camera movement | 8.53 | 1.8+ | ok |
+| first clear movement | 0.4 s | 0.4 s or less | ok |
+| brightness | 179 | 138-178 | 1 over |
+| saturation | 0.26 | 0.17-0.38 | ok |
+| warmth | 46.8 | 22-57 | ok |
+| length | 46.0 s | 34-46 | ok |
+
+- Every second is at brightness 146 or more (lowest: 21 s, the overhead swing). No second is under 140.
+- Frame scan: 0 frames with black patches, so nothing was re-rendered.
+- `qa.py`: the format is correct and sound sync is exact by construction. The offsets it lists at 35.5-37.0 s are the
+  detector merging the lights cascade's close notes, the known issue in HANDOFF.md.
 
 Preview history (code renderer, graded toward the final look):
 
@@ -100,7 +118,10 @@ was:
 
 ## Render time
 
-RENDER_TIME_PLACEHOLDER
+- **Blender**: 720x1280, 16 samples, adaptive 0.04, bounces 4,2,2, `--nobevel`, shutter 0.3, `persistent=False`. The
+  1,150 frames rendered in one pass with no restarts, at an average of 29.8 s a frame: 9 h 40 min, 08:46-18:26 UTC.
+- **Encode**: about 8 minutes for both versions. Metrics and push: about 3 minutes.
+- **Tail**: `.render/teen_attic_room/autopipe.sh` ran unattended, with one background waiter re-armed every 2 hours.
 
 ## Honest notes
 
@@ -109,8 +130,15 @@ RENDER_TIME_PLACEHOLDER
 - In the code-renderer preview the room is white-heavy. Motion and the share of clear changes stayed below the hits'
   targets in every preview, and the case for the final rests on the Blender calibration above.
 - I cut the plan's skateboard deck: there is no free gable wall for it.
+- Warmth 46.8 is in range, but at this grade the white shell reads slightly warm-beige in places. The 0.04 warm push
+  plus gamma 0.80 warmed the whites. A re-encode at `--grade 2.0,0.02,0.82` would cool it with no re-render, if the
+  owner prefers.
+- Brightness is 179, one point over the band. The room is bright by design.
 
 ## Lessons for next time
+
+- The grade's warm push lands on white walls first. With a white shell, use a warm value of about 0.02 and get warmth
+  from oak and storage; 0.04 measured warmth 46.8 and tinted the walls beige.
 
 - A mostly white room scores about half the motion in the code-renderer preview that it scores in Blender (×1.2-2.1
   measured). Calibrate with two 2-second Blender windows, about 5 minutes each, before spending preview rounds on
