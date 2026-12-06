@@ -109,7 +109,7 @@ def materials():
     mat('egg', col=srgb(244, 240, 232), rough=0.5)
     mat('punnet', col=srgb(244, 244, 242), rough=0.6)
     mat('fig_fr_grey', col=srgb(146, 144, 142), rough=0.6, f0=0.04)
-    mat('fig_fr_berry', col=srgb(204, 128, 136), rough=0.6, f0=0.04)
+    mat('fig_fr_berry', col=srgb(146, 178, 138), rough=0.6, f0=0.04)
     mat('hidden', col=srgb(128, 128, 128))
 
 
@@ -489,6 +489,13 @@ def build_east(rng):
               box(1.892, 1.20, 0.71, 2.288, 1.212, wz0 - 0.001), box(1.892, 1.788, 0.71, 2.288, 1.80, wz0 - 0.001)):
         add('sink', b, 'basin')
     add('tap', tube([(2.34, 1.50, WZ), (2.34, 1.50, 1.20), (2.30, 1.50, 1.25), (2.20, 1.50, 1.24), (2.16, 1.50, 1.17)], 0.012, 10), 'steel')
+    # fruit bowl and a utensil crock (land in S3)
+    bowl('fruitbowl', 2.12, 2.32, WZ, 0.12, 0.07, 'c_white')
+    for k, (dx, dy) in enumerate(((0.0, 0.0), (0.05, 0.04), (-0.05, 0.03), (0.02, -0.05))):
+        add('fruitbowl', ellipsoid((2.12 + dx, 2.32 + dy, WZ + 0.07 + (0.03 if k == 0 else 0)), (0.036, 0.036, 0.034), 10), 'c_lemon')
+    add('crock', lathe(rprof(0.06, WZ, WZ + 0.17, 0.008, 3), 22, (2.26, 2.04)), 'c_sage')
+    for k, (dx, dy) in enumerate(((0.0, 0.02), (0.02, -0.02), (-0.02, -0.01))):
+        add('crock', tube([(2.26 + dx, 2.04 + dy, WZ + 0.10), (2.26 + 2 * dx, 2.04 + 2 * dy, WZ + 0.34)], 0.008, 8), 'oakl_z')
     # white upper (E, y 0-0.90)
     carcass('up_e', 2.07, W, 0.003, 0.897, 1.45, 2.30, '-x')
     add('up_e', box(2.05, 0.004, 1.452, 2.07, 0.896, 2.298), 'white_cab')
@@ -785,20 +792,20 @@ def P(x, y, z, yaw, pitch):
 F1 = P(1.25, 1.05, 1.58, -1.95, -8.70)               # frame-1 pose (S17 ends here exactly)
 ST = dict(
     S1=(F1, P(1.240, 1.350, 1.530, -1.95, -8.70)),
-    S2=(P(1.60, 1.95, 1.45, -119.1, -9.2), P(1.60, 2.70, 1.50, -113.2, 1.9)),
+    S2=(P(1.60, 1.95, 1.45, -119.1, -21.0), P(1.60, 2.70, 1.50, -113.2, 1.9)),
     S3=(P(0.80, 1.20, 1.55, 52.8, -7.8), P(0.85, 1.75, 1.55, 43.9, -7.9)),
     S4=(P(1.60, 1.40, 1.20, -56.3, -9.8), P(1.60, 1.85, 1.25, -53.1, -9.5)),
     S5=(P(1.95, 3.28, 2.30, -125.1, -41.4), P(1.85, 3.10, 2.05, -118.4, -38.9)),
-    S6=(P(0.72, 3.15, 2.15, 164.0, -24.0), P(0.80, 2.92, 2.02, 158.0, -21.0)),
+    S6=(P(1.10, 3.22, 2.05, 178.0, -18.0), P(1.04, 3.10, 1.95, 175.0, -16.0)),
     S7=(P(1.90, 2.62, 1.85, -46.9, -35.1), P(1.89, 2.68, 1.83, -43.7, -35.1)),
-    S8=(P(0.72, 2.00, 1.40, 24.2, -14.6), P(0.80, 2.35, 1.30, 30.1, -15.8)),
+    S8=(P(0.72, 2.00, 1.40, 24.2, -14.6), P(1.15, 2.78, 1.18, 30.0, -8.0)),
     S9=(P(0.85, 2.60, 1.40, 151.6, -17.2), P(0.85, 2.30, 1.35, 145.4, -21.7)),
     S10=(P(0.80, 2.05, 1.45, 17.8, -9.6), P(0.88, 2.35, 1.40, 21.8, -9.6)),
-    S11=(P(0.95, 1.80, 1.85, 7.7, -12.9), P(1.00, 2.10, 1.80, 7.4, -13.3)),
+    S11=(P(1.04, 2.16, 1.62, 6.0, -13.0), P(1.06, 2.46, 1.58, 6.0, -12.0)),
     S12=(P(2.75, 3.60, 4.55, -74.1, -62.9), P(2.53, 3.00, 4.65, -54.3, -62.7)),
     S13=(P(0.95, 2.35, 1.62, 17.7, -6.2), P(1.02, 2.62, 1.75, 17.7, -11.4)),
     S14=(P(2.15, 3.50, 3.70, -43.6, -64.9), P(1.75, 3.50, 3.80, -35.5, -68.0)),
-    S15=(P(1.45, 4.84, 3.05, -171.9, -69.3), P(1.40, 4.70, 2.98, -174.6, -71.2)),
+    S15=(P(2.16, 3.86, 1.50, -82.0, -14.0), P(2.16, 4.16, 1.42, -96.0, -12.0)),
     S16=(P(1.25, 2.05, 1.52, 3.5, -10.8), P(1.25, 1.45, 1.58, 2.8, -9.8)),
     S17=(P(1.263, 0.658, 1.645, -1.95, -8.70), F1),
 )
@@ -812,7 +819,7 @@ def _amp(st, k):
 
 
 # preview pass 1: the quiet stations glide further (motion was 6.5 against 7.5)
-for _n, _k in (('S4', 1.4), ('S5', 1.8), ('S8', 1.6), ('S9', 2.0), ('S13', 1.8), ('S14', 1.6), ('S15', 2.5),
+for _n, _k in (('S4', 1.4), ('S5', 1.8), ('S9', 2.0), ('S13', 1.8), ('S14', 1.6),
                ('S16', 1.4)):
     ST[_n] = _amp(ST[_n], _k)
 ST['S3'] = (ST['S3'][0], P(0.95, 2.05, 1.50, 38.0, -8.0))
@@ -821,9 +828,9 @@ _d = np.array([-0.08, 2.35, -0.36]); _d /= np.linalg.norm(_d)
 _p1 = np.array(F1['pos'])
 ST['S1'] = (F1, P(*(_p1 + _d * 0.22 * 2.80), -1.95, -8.70))
 ST['S17'] = (P(*(_p1 - _d * 0.22 * 3.72), -1.95, -8.70), F1)
-ST_VFOV = dict(S12=64.0, S14=66.0, S15=50.0)
+ST_VFOV = dict(S6=60.0, S12=64.0, S14=66.0)
 HOLDS_T = [(0.00, 2.80, 'S1'), (3.10, 5.96, 'S2'), (5.96, 8.80, 'S3'), (9.10, 11.70, 'S4'), (12.05, 14.64, 'S5'),
-           (14.96, 17.32, 'S6'), (17.32, 18.20, 'S7'), (18.20, 19.92, 'S8'), (19.92, 23.00, 'S9'), (23.00, 27.00, 'S10'),
+           (14.96, 17.32, 'S6'), (17.32, 18.20, 'S7'), (18.20, 19.92, 'S8'), (19.92, 23.00, 'S9'), (23.00, 27.10, 'S10'),
            (27.30, 29.32, 'S11'), (29.32, 30.60, 'S12'), (30.60, 33.20, 'S13'), (33.20, 35.68, 'S14'), (35.68, 38.20, 'S15'),
            (38.20, 40.88, 'S16'), (41.28, 45.00, 'S17')]
 
@@ -862,13 +869,13 @@ LDOOR = (3.0, 2.92, 2.78)
 LSOUTH = (5.0, 4.92, 4.80)
 LTOP = (0.55, 0.55, 0.56)
 LLED = (28.0, 27.0, 25.2)
-LPANEL = (24.0, 23.2, 21.6)
+LPANEL = (24.0, 24.4, 26.0)
 LPFILL = (1.4, 1.38, 1.34)
 LSEAM = (160.0, 155.0, 145.0)
 LFRIDGE = (36.0, 37.0, 40.0)
 LSPOT = (60.0, 58.0, 54.0)
 LDOLL = (1.0, 1.0, 1.0)
-OVERHEAD = [(29.32, 30.60), (33.20, 38.20)]
+OVERHEAD = [(29.32, 30.60), (33.20, 35.68)]
 
 
 def ramp(t, t0, dt=0.15):
@@ -898,12 +905,12 @@ def lstate(t):
     s['garage'] = 1.0 if 7.16 <= t < 8.21 else 0.0
     s['fridge'] = 1.0 if 23.84 <= t < 25.07 else 0.0
     s['oven'] = 1.0 if 10.90 <= t < 13.80 else 0.0
-    s['panel'] = 1.0 if t < 0.28 else smooth((t - 27.52) / 0.40)
-    s['pfill'] = smooth((t - 27.52) / 0.40)
+    s['panel'] = 1.0 if t < 0.28 else smooth((t - 27.52) / 0.28)
+    s['pfill'] = smooth((t - 27.52) / 0.28)
     s['seam'] = 1.0 if col_ang(t) > 0.5 else 0.0
-    s['pled'] = [ramp(t, tt, 0.12) for tt in (27.80, 28.05, 28.30, 28.55)]
-    s['spot'] = ramp(t, 28.85, 0.1)
-    s['eled'] = ramp(t, 28.70, 0.1)
+    s['pled'] = [ramp(t, tt, 0.12) for tt in (27.66, 27.80, 27.94, 28.08)]
+    s['spot'] = ramp(t, 28.36, 0.1)
+    s['eled'] = ramp(t, 28.22, 0.1)
     s['doll'] = 1.0 if any(a <= t < b for a, b in OVERHEAD) else 0.0
     return s
 
@@ -933,7 +940,7 @@ def lights(mats4, vis):
     ev = (Mc[:3, :3] @ np.array([0.44, 0, 0]))
     Ls.append(rect_light(tuple(c0), tuple(eu), tuple(ev), k(LFRIDGE, s['fridge'])))                         # 10 fridge
     Ls.append(rect_light((0.10, 2.80, 1.48), (0, 0.50, 0), (0.40, 0, 0), k((30.0, 28.5, 27.0), s['oven'])))  # 11 oven
-    Ls.append(rect_light((1.00, 3.90, H - 0.012), (0, 0.70, 0), (0.80, 0, 0), k(LPANEL, s['panel'] * (1.8 if t < 0.28 else 1.0))))      # 12 pantry panel
+    Ls.append(rect_light((1.00, 3.90, H - 0.012), (0, 0.70, 0), (0.80, 0, 0), k((30.0, 33.0, 38.0) if t < 0.28 else LPANEL, s['panel'] * (0.9 if t < 0.28 else 1.0))))      # 12 pantry panel
     Ls.append(rect_light((0.2, 3.6, 2.40), (0, 1.4, 0), (2.0, 0, 0), k(LPFILL, s['pfill'])))                # 13 pantry fill
     Ls.append(rect_light((1.468, 3.432, 0.12), (0.03, -0.01, 0), (0, 0, 2.0), k(LSEAM, s['seam'])))         # 14 seam spill (in the crack)
     for i, z in enumerate((0.60, 0.98, 1.34, 2.06)):                                                         # 15-18 pantry shelves
@@ -988,7 +995,7 @@ def col_ang(t):
         return seg(t, 28.92, 29.12, 91.5, 90.0, smooth)
     if t < 42.30:
         return seg(t, 39.62, 40.42, 90, 0, smooth)
-    for t0, a in ((42.30, 10), (43.20, 7), (44.05, 14)):
+    for t0, a in ((42.30, 10), (43.20, 13), (44.05, 20)):
         if t0 <= t < t0 + 0.42:
             u = (t - t0) / 0.40
             return a * math.sin(math.pi * c01(u)) ** 0.7
@@ -1442,7 +1449,7 @@ def story_timeline():
         drop(f'fl{k}', t1, 0.30, 0.35, 'tick' if n % 2 == 0 else 'none', dt=0.12, bounce_=0.04)
         if n % 2:
             tl.events.pop()
-    tl.custom('floor_p', lambda t: (I4, t >= 3.0))
+    tl.custom("floor_p", lambda t: (I4, True))
     # carcasses slide out of the side walls, south to north, both runs together
     W_UNITS = [('w1', ['w1_f']), ('w2', ['w2_f']), ('w3', []), ('w4', []), ('w5', ['w5_f'])]
     E_UNITS = [('e1', ['e1_f']), ('e2', ['e2_f']), ('e3', []), ('e4', ['e4_f']), ('e5', ['e5_f'])]
@@ -1490,6 +1497,7 @@ def story_timeline():
     drop('sink', 6.01, 0.30, 0.6, 'thud'); drop('tap', 6.13, 0.20, 0.4, 'tink')
     drop('snow_sill', 6.26, 0.20, 0.3, 'tick')
     gF = drop('garage', 6.41, 0.30, 0.7, 'thud')
+    drop('fruitbowl', 6.80, 0.28, 0.45, 'clink'); drop('crock', 6.96, 0.28, 0.45, 'clack')
     sES = tl.slide('eshelf', 6.47, 6.59, (0.28, 0, 0), 0.9, 0.5, 'clack')
     kit.appear('eled', 41.69, None, sES)
     kit.hinge('garage_flap', (2.01, 0, 1.52), 'y', lambda t: open_close(t, 7.16, 8.06, 100.0, out=0.25, shut=0.15), base=gF)
@@ -1553,10 +1561,10 @@ def story_timeline():
     par = Actor(PAR, (1.20, -0.40, 0.0))
     CARRY = FR_POSES['fr_carry']
     carry_gait = walk_with({k: v for k, v in CARRY.items() if k.startswith(('sh_', 'elbow_'))})
-    par.walk([(1.20, -0.40), (1.15, 1.40), (0.95, 2.45)], 10.10, 12.30, end_yaw=-45)
+    par.walk([(1.20, -0.40), (1.15, 1.20), (0.95, 2.00)], 10.10, 12.30, end_yaw=-60)
     par.turn(13.90, 14.10, -90).to(14.20, 14.35, CARRY)
     par.turn(15.25, 15.45, 180).fn(15.50, 16.10, fr_shoo).to(16.10, 16.22, CARRY)
-    par.walk([(0.95, 2.45), (1.445, 2.83)], 16.55, 17.25, end_yaw=0, gait=carry_gait)
+    par.walk([(0.95, 2.00), (1.445, 2.83)], 16.45, 17.25, end_yaw=0, gait=carry_gait)
     par.to(17.36, 17.46, dict(CARRY, sh_r=62, sh_r_out=4, elbow_r=8, spine=6, neck=4)).to(17.50, 17.60, CARRY)
     par.walk([(1.445, 2.83), (1.45, 3.02)], 17.95, 18.20, gait=carry_gait, end_yaw=0, turn=0.1)
     par.show(10.10, 18.20)
@@ -1717,28 +1725,28 @@ def story_timeline():
 
     # ================= the pantry (appears unseen at 3.0) and its storage
     for nm in ('north_unit', 'counter', 'pshelf', 'inplate', 'tray_rack', 'cocoa_st', 'pjar0', 'pjar1', 'pjar2', 'pjar3'):
-        kit.appear(nm, 3.0)
+        kit.appear(nm, 0.0)
     for k in range(5):
-        kit.hinge(f'bin{k}', (0, 4.84, 0.10), 'x', lambda t, k=k: bin_ang(k, t), t_appear=3.0)
+        kit.hinge(f'bin{k}', (0, 4.84, 0.10), 'x', lambda t, k=k: bin_ang(k, t), t_appear=0.0)
         ev(33.80 + 0.08 * k, f'bin_o{k}', 0.35, 'tick'); ev(33.80 + 0.08 * k, f'bin_n{k}', 0.4, 'pluck_step', note=9 - k)
         ev(34.98 + 0.08 * (4 - k), f'bin_c{k}', 0.35, 'tick')
-    fA = kit.drawer('cdrawA', 34.12, 35.05, (-0.36, 0, 0), out=0.20, shut=0.15, t_appear=3.0)
-    fB = kit.drawer('cdrawB', 34.26, 34.95, (-0.36, 0, 0), out=0.20, shut=0.15, t_appear=3.0)
-    tl.custom('tins', rides(fA, 3.0)); tl.custom('canisters', rides(fB, 3.0))
+    fA = kit.drawer('cdrawA', 34.12, 35.05, (-0.36, 0, 0), out=0.20, shut=0.15, t_appear=0.0)
+    fB = kit.drawer('cdrawB', 34.26, 34.95, (-0.36, 0, 0), out=0.20, shut=0.15, t_appear=0.0)
+    tl.custom('tins', rides(fA)); tl.custom("canisters", rides(fB))
     ev(34.12, 'cdA', 0.4, 'zip', len=0.15); ev(34.26, 'cdB', 0.4, 'zip', len=0.15)
     ev(35.10, 'cdB_in', 0.4, 'thud'); ev(35.20, 'cdA_in', 0.4, 'thud')
-    tl.custom('treat_shelf', lambda t: (shelf_M(t), t >= 3.0))
+    tl.custom('treat_shelf', lambda t: (shelf_M(t), True))
     for i, dy in enumerate((-0.05, 0.05)):
         pv = (0, TS_PIV[0] + dy, TS_PIV[1])
-        tl.custom(f'tarm{i}', lambda t, pv=pv: (about(pv, R('x', math.radians(shelf_ang(t)))), t >= 3.0))
+        tl.custom(f'tarm{i}', lambda t, pv=pv: (about(pv, R("x", math.radians(shelf_ang(t)))), True))
     ev(35.22, 'shelf_up', 0.4, 'swish'); ev(35.62, 'shelf_up_c', 0.5, 'clunk')
-    kit.appear('pled_bins', 27.80); kit.appear('pled0', 28.05); kit.appear('pled1', 28.30); kit.appear('pled2', 28.42)
-    kit.appear('pled3', 28.55); kit.appear('pshelf_led', 28.70); kit.appear('jar_spot', 28.85)
+    kit.appear('pled_bins', 27.66); kit.appear('pled0', 27.80); kit.appear('pled1', 27.94); kit.appear('pled2', 28.01)
+    kit.appear('pled3', 28.08); kit.appear('pshelf_led', 28.22); kit.appear('jar_spot', 28.36)
     # ================= the wow and the rest of the sounds
     ev(27.52, 'hum_wow', 0.6, 'hum', dur=1.4); ev(28.90, 'roll_wow', 0.6, 'roll')
-    for i, tt in enumerate((27.80, 28.05, 28.30, 28.55)):
+    for i, tt in enumerate((27.66, 27.80, 27.94, 28.08)):
         ev(tt, f'led_n{i}', 0.5, 'pluck_step', note=5 + i)
-    ev(28.70, 'led_n4', 0.5, 'pluck_step', note=9); ev(28.85, 'spot', 0.6, 'chime')
+    ev(28.22, 'led_n4', 0.5, 'pluck_step', note=9); ev(28.36, 'spot', 0.6, 'chime')
     ev(28.92, 'wow_clunk', 0.9, 'clunk'); ev(28.92, 'wow_deep', 0.7, 'deep')
     # bowls drawer and under-sink pull-out (search 1 and 2)
     fBD = kit.drawer('bowl_dr', 20.92, 21.70, (-0.45, 0, 0), base=SL['e2'], out=0.20, shut=0.14)
