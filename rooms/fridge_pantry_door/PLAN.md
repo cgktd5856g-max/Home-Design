@@ -14,6 +14,16 @@ Each change records what the plan said, what we did, and why.
    the S1/S17 line of sight. The `jamb_led` strip still draws the line for cameras west of the slit (S8, S10).
 6. **A fifth shelf level (z 1.70)** in the north unit's non-treat bays: more jars, and the raised treat shelf blends in.
 7. **A pale exterior skin** on the outer wall faces (camera-only, like the studio box), so the overheads never show a shaded wall.
+9. **Preview pass 1** (motion 6.5): S4, S5, S9, S13, S14 and S16 glide 1.4-2x further; S1 and S17 push in at 0.22 m/s on the
+   same line, so the loop seam is still one move.
+10. **Review gate 1** (6/10) fixes: the bribe (S15) is filmed low and side-on from over the pantry counter,
+    P(2.16, 3.86, 1.50, -82, -14) -> P(2.16, 4.16, 1.42, -96, -12), with ceilings on; S11 (wow) moves in to
+    P(1.04, 2.16, 1.62, 6, -13) -> P(1.06, 2.46, 1.58, 6, -12), so the column fills the frame and the kid sits at the edge;
+    S10's closed hold ends at 27.10; the pantry panel ramps over 0.28 s and the shelf LEDs, east shelf and jar spot are on by
+    28.36; S8 ends on a close-up of the lit slit; the last end twitch is 20 degrees (10, 13, 20); the kid is muted sage
+    (146, 178, 138) so the cranberry jar is the only red; the parent waits south of the jar at (0.95, 2.00) so the cookie hop
+    is in view; S2 starts tilted down onto the spice pull-out; a fruit bowl and a utensil crock land in S3 (6.80, 6.96);
+    the pantry is built from frame 1, so the glowing doorway shows it; S6 is P(1.10, 3.22, 2.05, 178, -18) at VFOV 60.
 8. Ceilings sit on the walls (walls stop at 2.60) so the dollhouse overheads see clean wall tops.
 
 <!-- id: L1 | one_line: The Fridge Is the Pantry Door: in a 2.4 × 3.4 m galley kitchen a parent hides the cookie jar behind the fridge, the kid searches drawer, sink and fridge, and the whole dusty-blue fridge column swings 90° on a steel post onto a lit 2.4 × 1.6 m walk-in pantry, filmed head-on from the kitchen (wow 27.52-28.92 s, 61-64%). Long cut 45.0 s (1,125 frames), 17 stations, 12 storage moments, an adult and a child; post Mon 21 Dec (fallback Fri 18 Dec). Revision 2, after the independent critique. -->
