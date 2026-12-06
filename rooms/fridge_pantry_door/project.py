@@ -45,7 +45,7 @@ I4 = np.eye(4)
 
 # ------------------------------------------------------------------------------------------- materials
 def materials():
-    mat('screed', tex=3, col=srgb(172, 172, 170), p=(0.10,))
+    mat('screed', tex=3, col=srgb(201, 204, 207), p=(0.08,))
     mat('floor', tex=1, col=srgb(228, 214, 192), col2=srgb(216, 200, 176), rough=0.4, f0=0.04, glossy=True, p=(0.20, 1.8))
     mat('wall', tex=3, col=srgb(242, 241, 238), p=(0.012,))
     mat('ceiling', col=srgb(246, 246, 244))
