@@ -13,7 +13,8 @@ button), 'boing' (cartoon bounce) and 'hum' (a motor; the event's 'dur' sets its
 notes), 'roll' (a soft castor roll), 'clink' (ceramic plates and cups), 'ratchet' (three quick wooden knocks), 'pluck' (a pitched note:
 event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; event key 'len' = seconds ending at t)
 'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur') and
-'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale).
+'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale), 'fr_latch' (a magnetic latch,
+tk-CLUNK) and 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one).
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out.
 """
 import os
@@ -449,6 +450,19 @@ def build(cfg, sfx_only=False):
         elif k == 'pluck_step':
             add(sfx, pluck(s.get('note', 72), 0.4), t, g)
             add(sfx, whoosh(0.12, up=True), t - 0.12, g * 0.25)
+        elif k == 'fr_latch':                  # the fridge door's magnetic latch: a "tk-CLUNK"
+            add(sfx, tick(1900), t - 0.09, g * 0.6)
+            add(sfx, clack(620), t, g)
+            add(sfx, thud(85), t, g * 0.35)
+        elif k == 'fr_crunch':                 # a cookie bite: three short band-passed noise bursts
+            n = int(0.05 * SR)
+            x = np.zeros(int(0.2 * SR))
+            for dt_, gg in ((0.0, 1.0), (0.055, 0.8), (0.12, 0.6)):
+                i0 = int(dt_ * SR)
+                x[i0:i0 + n] += gg * bp(rng.standard_normal(n), 1800, 6000) * np.exp(-t_arr(n) / 0.012)
+            if s.get('muffle'):
+                x = lp(x, 900) * 2.0
+            add(sfx, x, t, g)
     for h0, h1 in M.get('hush', []):
         i0, i1 = int(h0 * SR), int(h1 * SR)
         drums[i0:i1] *= np.linspace(1, 0, max(i1 - i0, 1)) ** 4
@@ -544,6 +558,10 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='click', gain=0.45 + 0.4 * a)
         elif k == 'creak':
             sfx = dict(kind='creak', gain=0.35 + 0.3 * a, dur=e.get('dur', 1.7))
+        elif k == 'fr_latch':
+            sfx = dict(kind='fr_latch', gain=0.45 + 0.35 * a)
+        elif k == 'fr_crunch':
+            sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
         elif k == 'pluck_step':
             scale = [0, 2, 4, 7, 9]
             nt = int(e.get('note', 0))
