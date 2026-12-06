@@ -561,11 +561,11 @@ def build_timeline(tl, on_pieces, sky_pieces):
         z = 0.0
         if 30.30 <= t < 30.75:
             if t < 30.42:
-                z = 0.25 * eob((t - 30.30) / 0.12, 1.2)
+                z = 0.40 * eob((t - 30.30) / 0.12, 1.2)
             elif t < 30.52:
-                z = 0.25 + 0.02 * math.sin(2 * math.pi * (t - 30.42) / 0.1)
+                z = 0.40 + 0.03 * math.sin(2 * math.pi * (t - 30.42) / 0.1)
             else:
-                z = 0.25 * (1 - smooth((t - 30.52) / 0.18))
+                z = 0.40 * (1 - smooth((t - 30.52) / 0.18))
         sc = 1.0 + 1.4 * z                                   # the coil stretches as it springs
         piv = (1.65, 0.59, 0.437)
         return M_w1(t) @ T(*d2off(t)) @ T(0, 0, z * 0.55) @ about(piv, S(1, 1, sc)), True
