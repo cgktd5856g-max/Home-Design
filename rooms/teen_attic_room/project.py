@@ -373,7 +373,7 @@ def lights(mats4, vis):
 
 SKY_MATS = [f'sky{k}' for k in range(6)] + ['skyline', 'skyp']
 BLENDER = dict(
-    exposure=-0.75,
+    exposure=-0.85,
     shutter=0.3,
     persistent=False,
     look='AgX - Medium High Contrast',
