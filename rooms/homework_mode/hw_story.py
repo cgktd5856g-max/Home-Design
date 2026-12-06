@@ -415,7 +415,7 @@ class Props:
         # book held up (hw_read)
         q = HW['hw_read']; M = teen.root(q, (2.16, 1.90, -90.0), 0.0, 0.467)
         mid, _ = hand_mid(teen, q, M)
-        W = T(mid[0] - 0.01, 1.90, mid[2] + 0.075) @ R('y', math.pi / 2)
+        W = T(mid[0] - 0.01, 1.90, mid[2] + 0.075) @ R('z', math.radians(55)) @ R('y', math.pi / 2)
         self.bk_rel = np.linalg.inv(teen.fk(q, M)['farm_r']) @ W
         self.B0 = T(*G.L(0.48, 0.0), 0.740)
         # headphones on the head

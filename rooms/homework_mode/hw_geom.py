@@ -850,8 +850,8 @@ def build_bed(rng):
     # blind (half down), sill items
     wx0, wx1, wz0, wz1 = WIN
     add('blind', tube([(wx0 - 0.03, D - 0.05, wz1 + 0.07), (wx1 + 0.03, D - 0.05, wz1 + 0.07)], 0.03, 14), 'white_cab')
-    add('blind', box(wx0 - 0.01, D - 0.082, 1.86, wx1 + 0.01, D - 0.076, wz1 + 0.07), 'blind')
-    wood('blind', wx0 - 0.01, D - 0.088, 1.845, wx1 + 0.01, D - 0.07, 1.865, 'oak')
+    add('blind', box(wx0 - 0.01, D - 0.082, 1.32, wx1 + 0.01, D - 0.076, wz1 + 0.07), 'blind')
+    wood('blind', wx0 - 0.01, D - 0.088, 1.305, wx1 + 0.01, D - 0.07, 1.325, 'oak')
     plant('sill_plant', 2.10, 3.72, 0.90, 0.055, 0.09, rng, 10, pot='terra_pot')
     add('sill_jar', lathe([(0, 0.90), (0.035, 0.90), (0.037, 1.00), (0.032, 1.00), (0.030, 0.91), (0, 0.91)], 20, (2.65, 3.72)), 'ceramic')
     for k, m in enumerate(('bk_sky', 'bk_coral', 'bk_sage', 'bk_lilac')):
@@ -929,7 +929,7 @@ def build():
     PARENT = fg.figure('par', 'adult', pose='stand', at=(0.35, -0.45, 90), mat='fig_parent')
     body, sticks, dots = controller(None)
     add_prop('ctrl_teen', [(body, 'ctrl_coral')] + [(s, 'trim') for s in sticks] + [(d, 'trim') for d in dots], T(0.6, -2.0, 0.5))
-    add_prop('ctrl_par', [(body, 'ctrl_sky')] + [(s, 'trim') for s in sticks] + [(d, 'trim') for d in dots], T(1.0, -2.0, 0.5))
+    add_prop('ctrl_par', [(xform(body, S(1.35, 1.35, 1.35)), 'ctrl_sky')] + [(xform(s, S(1.35, 1.35, 1.35)), 'trim') for s in sticks] + [(xform(d, S(1.35, 1.35, 1.35)), 'trim') for d in dots], T(1.0, -2.0, 0.5))
     add_prop('laundry', laundry_parts(), T(1.6, -2.0, 0.5))
 
 
