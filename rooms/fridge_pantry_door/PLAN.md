@@ -7,7 +7,7 @@ Each change records what the plan said, what we did, and why.
 2. **Oven tower slides out of the west wall** (1.10-1.26) instead of dropping: LESSONS, nothing drops under a 2.6 m ceiling.
    Hood and white uppers also slide out of their walls.
 3. **The oven opens twice**: 10.90-11.20 to take the dough tray in (with the oven light), then 12.40 as planned. More motion in S4.
-4. **S6 camera** moved to P(1.45, 3.06, 1.60, 196, -11) -> P(1.40, 2.98, 1.55, 193, -11). From the planned pose the parent was
+4. **S6 camera** moved to P(0.72, 3.15, 2.15, 164, -24) -> P(0.80, 2.92, 2.02, 158, -21): high by the oven, the parent low in frame with the jar, the kid peeking above it; the parent exits frame left on its way to the plate.
    0.6 m from the lens and filled half the frame; now it is an over-the-shoulder foreground with the cranberry jar on its arm,
    and the kid's peek reads in the doorway.
 5. **Seam spill light moved into the crack** (x 1.47-1.50, y 3.43, facing south-south-west). Behind the jamb it was hidden from
