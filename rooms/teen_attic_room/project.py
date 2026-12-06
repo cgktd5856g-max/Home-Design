@@ -49,7 +49,7 @@ class AttTeen(fg.Figure):
 ATT_DEN_SIT = dict(hip_l=140, hip_r=140, knee_l=120, knee_r=120, ankle_l=-20, ankle_r=-20, spine=8, neck=10,
                    spine_side=-18, sh_l=62, sh_r=62, sh_l_out=10, sh_r_out=10, elbow_l=34, elbow_r=34)
 ATT_PEEK = dict(hip_l=12, hip_r=12, knee_l=140, knee_r=140, ankle_l=-45, ankle_r=-45, spine=65, neck=-30,
-                sh_l=60, sh_r=60, sh_l_out=12, sh_r_out=12, elbow_l=30, elbow_r=30)
+                sh_l=115, sh_r=105, sh_l_out=12, sh_r_out=12, elbow_l=70, elbow_r=80)
 ATT = dict(
     att_den_sit=ATT_DEN_SIT,
     att_hide=dict(hip_l=140, hip_r=140, knee_l=120, knee_r=120, ankle_l=-20, ankle_r=-20, spine=4, neck=2,
@@ -248,7 +248,7 @@ HOLDS = [  # (t0, t1, (start, end), (vfov0, vfov1))
     (14.90, 17.50, (P(3.30, 0.90, 1.20, 2, 4), P(3.00, 1.25, 1.30, 352, 6)), (72, 72)),       # S6
     (17.80, 20.25, (P(3.05, 0.16, 1.55, 18, -24), P(3.40, 0.22, 1.45, 6, -20)), (76, 76)),    # S7
     (20.25, 23.00, (P(3.10, 1.70, 2.78, 220, -52), P(2.80, 2.15, 2.55, 200, -54)), (66, 66)), # S8
-    (23.00, 24.70, (P(1.90, -4.35, 1.80, 0, -5), P(1.50, -2.30, 1.05, 2, -2)), (76, 66)),     # S9 section
+    (23.00, 24.70, (P(1.85, -3.40, 1.45, 0, -4), P(1.50, -2.20, 1.00, 2, -2)), (72, 64)),     # S9 section
     (24.70, 27.35, (P(2.50, 2.20, 1.15, 50, -12), P(2.80, 1.98, 1.10, 74, -10)), (70, 70)),   # S10
     (27.65, 29.05, (P(3.00, 2.80, 1.40, 110, -15), P(3.30, 2.55, 1.30, 136, -13)), (70, 70)), # S11
     (29.05, 30.75, (P(1.75, -2.30, 1.05, 358, -2), S12_LOCK), (60, 60)),                      # S12a section
@@ -313,6 +313,7 @@ LLED = (22.0, 22.0, 21.0)
 LCOLL = (18.0, 18.0, 17.0)
 LLAMP = (150.0, 140.0, 124.0)
 LNICHE = (110.0, 103.0, 91.0)
+LEAST = (4.0, 4.0, 4.1)
 T_LED = dict(p=36.50, ridge=36.625, hb=36.75, desk=36.875, niche=37.00)
 ROW_T = [35.50 + 0.125 * k for k in range(8)]
 
@@ -365,6 +366,7 @@ def lights(mats4, vis):
     Ls.append(rect_light((1.82, 4.05, 0.628), (0, 0.22, 0), (1.44, 0, 0), k(LCOLL, r1)))                      # 19 rows 1-4 (-z)
     Ls.append(rect_light((2.42, 4.05, 2.028), (0, 0.22, 0), (0.84, 0, 0), k(LCOLL, r2)))                      # 20 rows 5-8 (-z)
     Ls.append(sphere_light((5.725, 1.46, 1.09), 0.02, k(LNICHE, on(T_LED['niche']))))                         # 21 niche lamp
+    Ls.append(rect_light((4.75, 0.10, 1.70), (0, 1.55, 0), (0.85, 0, 0), LEAST))                              # 22 east eaves fill (-z)
     return Ls
 
 
@@ -375,7 +377,7 @@ BLENDER = dict(
     persistent=False,
     look='AgX - Medium High Contrast',
     separate=SKY_MATS,
-    fill_lights=[8, 9, 10, 11],
+    fill_lights=[8, 9, 10, 11, 22],
     wood_scale=(55.0, 1.6),
 )
 
@@ -393,12 +395,12 @@ def w1_angle(t):
     if t < 1.50:
         return 0.0
     if t < 1.62:
-        return 14.0 * eoc((t - 1.50) / 0.12)
+        return 18.0 * eoc((t - 1.50) / 0.12)
     if t < 1.82:
-        return 14.0 + 0.6 * math.sin(2 * math.pi * (t - 1.62) / 0.2)
+        return 18.0 + 0.8 * math.sin(2 * math.pi * (t - 1.62) / 0.2)
     if t < 1.92:
         u = (t - 1.82) / 0.10
-        return 14.0 * (1 - u * u)
+        return 18.0 * (1 - u * u)
     if t < 20.88:
         return -abs(settle(t - 1.92, 1.2))
     if t < 20.98:

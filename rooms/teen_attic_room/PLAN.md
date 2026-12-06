@@ -31,6 +31,17 @@
   - S14 splits at 35.40: a single crane would tilt off the hatch while he hops down.
   - S17 starts at yaw 198: the gable window stays in frame.
 
+**Build changes (render session, 6 Dec)**. Each one was found by a probe or a numeric check:
+- **Sound logo is `att_latch`**, not `latch2`: the coordinator asked for the `att_` prefix on every new shared name.
+- **E1 wardrobe rail and garments are lower** (rail z 1.14, x 5.69-6.16; garments 0.46-0.62 long, 0.10 apart). The roof-parallel top is at z 1.21 over x 6.10, so a rail at 1.50 would pierce it. The folded stacks sit on a short shelf at the low end (x 6.22-6.53).
+- **The den book ledge moves up** to z 0.70 and 1.02: at 0.45 and 0.80 it ran through the propped pillows.
+- **The skateboard deck is cut**: the north gable above rows 3-4 is behind the shelves, and higher up is the north window.
+- **E2's false bottom is at z 0.70**, so the sweaters sit near the rim and read from the S4 camera.
+- **The hook twitch is 18 degrees** (not 14): at 14 the free edge barely registered in the 1.62 s probe.
+- **S9 opens closer**, P(1.85, -3.40, 1.45, 0, -4) to P(1.50, -2.20, 1.00, 2, -2), vfov 72 to 64: from -4.35 the den was a small figure in a frame that was 40% grey studio and plinth.
+- **The peek's arms reach forward** (sh 105-115, elbows 70-80): with sh 60 and spine 65 her arm hung to the floor.
+- **Light slot 22, an east-eaves fill** (a fill light, 4.0) over E1 and E2: the open wardrobe's cavity read black.
+
 ---
 
 ## 1. Why it should work
