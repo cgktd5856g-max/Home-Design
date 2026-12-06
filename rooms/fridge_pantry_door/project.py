@@ -277,7 +277,7 @@ def build_shell():
     add('bd_dusk', box(4.68, -7.0, -3.0, 4.73, 10.0, 7.0), 'backdrop_dusk')
     # south wall with the doorway x 0.82-1.58 (z 0-2.10) and the hallway
     DX0, DX1 = 0.82, 1.58
-    for b in (box(-0.12, -0.12, -0.012, DX0, 0, H), box(DX1, -0.12, -0.012, W + 0.12, 0, H), box(DX0, -0.12, 2.10, DX1, 0, H)):
+    for b in (box(0.0, -0.12, -0.012, DX0, 0, H), box(DX1, -0.12, -0.012, W, 0, H), box(DX0, -0.12, 2.10, DX1, 0, H)):
         add(r, b, 'wall')
     for b in (box(DX0 - 0.02, 0.0005, 0, DX0, 0.014, 2.12), box(DX1, 0.0005, 0, DX1 + 0.02, 0.014, 2.12),
               box(DX0 - 0.02, 0.0005, 2.10, DX1 + 0.02, 0.014, 2.12)):
@@ -295,7 +295,7 @@ def build_shell():
     add(r, box(0.8002, 3.402, 0.02, 0.8045, 3.42, 2.31), 'seal')
     add(r, box(0.81, 3.402, 2.318, 1.50, 3.42, 2.3298), 'seal')
     # pantry walls (north)
-    add(r, box(-0.12, PY1, -0.012, W + 0.12, PY1 + 0.12, H), 'wall')
+    add(r, box(0.0, PY1, -0.012, W, PY1 + 0.12, H), 'wall')
     # baseboards on free kitchen walls: none needed (runs cover them)
     # ceilings (hidden in the overhead stations)
     add('ceil_k', box(-0.12, -1.72, H, W + 0.12, 3.44, H + 0.10), 'ceiling')
@@ -422,7 +422,6 @@ def build_west(rng):
     for z in (1.08, 1.26):
         for yy in (2.76, 3.34):
             add(ov, box(0.06, yy - 0.005, z, 0.57, yy + 0.005, z + 0.01), 'steel')
-    add(ov, box(0.02, 2.72, 2.30, 0.58, 3.38, 2.318), 'white_in')
     add(ov, box(0.02, 2.72, 1.62, 0.04, 3.38, 2.30), 'white_in')
     add(ov, box(0.30, 2.74, 2.295, 0.56, 3.36, 2.299), 'led_off')
     add('niche_led', box(0.31, 2.75, 2.2935, 0.55, 3.35, 2.2948), 'led')
@@ -555,9 +554,10 @@ def build_column():
     g = 0.0005
     st = 0.053
     # surround: side stiles (full depth), back panel, top header, plinth, middle rail
-    add(c, box(x0, y0, z0, x0 + st, 3.96, z1), 'white_cab')
-    add(c, box(x1 - st, y0, z0, x1, 3.96, z1), 'white_cab')
-    add(c, box(x0, 4.00, z0, x1, y1, z1), 'white_cab')                        # back panel (pantry side)
+    zt = z1 - 0.0125
+    add(c, box(x0, y0, z0, x0 + st, 3.96, zt), 'white_cab')
+    add(c, box(x1 - st, y0, z0, x1, 3.96, zt), 'white_cab')
+    add(c, box(x0, 4.00, z0, x1, y1, zt), 'white_cab')                        # back panel (pantry side)
     add(c, box(x0 + st + g, y0, 2.06, x1 - st - g, 3.96, z1 - 0.012), 'white_cab')   # header
     add(c, box(x0 + st + g, y0 + 0.03, z0, x1 - st - g, 3.96, 0.10), 'vent')    # plinth vent
     for k in range(8):
@@ -570,8 +570,8 @@ def build_column():
     for k in range(14):
         y = y0 + 0.04 + 0.04 * k
         add(c, box(x0 + 0.03, y, z1 - 0.010, x1 - 0.03, y + 0.018, z1), 'grille')
-    add(c, box(x0 + 0.02, 3.96, z0, x0 + st, 4.00, z1), 'white_cab')
-    add(c, box(x1 - st, 3.96, z0, x1 - 0.02, 4.00, z1), 'white_cab')
+    add(c, box(x0 + 0.02, 3.96, z0, x0 + st, 4.00, zt), 'white_cab')
+    add(c, box(x1 - st, 3.96, z0, x1 - 0.02, 4.00, zt), 'white_cab')
     # fridge cavity (cool white liner), glass shelves, the food
     fi = 'fr_in'
     xa, xb = x0 + st + g, x1 - st - g
@@ -658,8 +658,9 @@ def build_pantry(rng):
     yb0, yb1 = 4.84, PY1 - 0.002
     add(nu, box(0.0, 4.86, 0.0, W, PY1 - 0.003, 0.10), 'plinth')
     add(nu, box(0.0, PY1 - 0.022, 0.10, W, yb1, 2.40), 'birch_x')                 # back
-    for x in (0.0, 0.24 - 0.018, 0.86, 1.48 - 0.018, 1.94, W - 0.018):
-        add(nu, box(x, yb0, 0.10, x + 0.018, PY1 - 0.0225, 2.40), 'birch_z')       # uprights
+    for x in (0.0005, 0.24 - 0.018, 0.86, 1.48 - 0.018, 1.94, W - 0.0185):
+        add(nu, box(x, yb0, 0.10, x + 0.018, PY1 - 0.0225, 0.58), 'birch_z')       # uprights (between the boards)
+        add(nu, box(x, yb0, 0.62, x + 0.018, PY1 - 0.0225, 2.382), 'birch_z')
     add(nu, box(0.0, yb0, 2.382, W, PY1 - 0.0225, 2.40), 'birch_x')
     # bottom tier: 5 tilt-out bins (x 0.24-1.94) between plain panels
     add(nu, box(0.018, yb0, 0.10, 0.226, yb0 + 0.02, 0.58), 'oak_z')
