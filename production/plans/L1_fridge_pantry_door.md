@@ -55,8 +55,8 @@
    - The parent, jar on arm, waves it off with a shoo, and the kid ducks back (bwomp).
    - The parent glances back over the shoulder and walks off: sneaky.
 5. **"We see it hidden" (16-19 s)**: the drums drop out (hush).
-   - The parent presses a steel plate beside the fridge, and the column swings 55°.
-   - The parent slips through and puts the jar on a high shelf at the back. The jar stays in frame, centred, through the gap.
+   - The parent presses a steel plate beside the fridge, and the column swings 70° on its post.
+   - The parent slips through, sets the jar on a low shelf at the back and pushes the shelf up out of reach. The jar stays in frame, centred, through the gap, and ends high above the parent's head.
 6. **"The clue" (19.6-22.1 s)**:
    - The parent presses again, and the column swings back but stops 4° short with a weak tick, not the full latch. The light line stays.
    - The doorbell rings, and the parent turns and hurries off.
@@ -67,7 +67,7 @@
    - The breakfast cupboard with mugs, kettle and cocoa: the kid climbs the toe-kick step, shrug.
    - The fridge (berries, grapes, milk): nothing.
    - The light line stays visible in the corner of the frame the whole time.
-8. **"The fridge moves" (28.0-29.0 s)**: the kid slams the fridge door, and the whole column rocks open 9° (creak).
+8. **"The fridge moves" (28.0-29.0 s)**: the kid claps both fridge doors shut, and the whole column rocks open to 9° (creak).
    - The kid jumps (boing), stares, finds the plate and presses it.
 9. **WOW (29.10-30.50 s)**: hard cut to near-overhead.
    - The whole column swings 90° on the post, against the camera's orbit, and parks inside the pantry.
@@ -133,10 +133,11 @@
     - an oak peg rail at z 2.00 with two aprons, cranberry and dusty blue, hanging to z 1.45.
 - **The fridge column** (`frcol`): x 0.805-1.505, y 3.40-4.02, z 0.016-2.316 (14 mm under the lintel, 16 mm over the floor).
   - Oak surround (stiles 0.053), with a white interior liner and shelves.
-  - Muted-aqua doors stand 2 cm proud (front face y 3.38), x 0.858-1.452:
-    - freezer drawer, z 0.10-0.82;
-    - fridge door, z 0.84-2.06, hinged at its west edge (0.858, 3.38). It opens 92° into the kitchen, and its free edge reaches (0.84, 2.79).
-    - Brushed-steel edge pulls at x 1.425-1.445 (y to 3.365): z 0.90-2.00 on the door, z 0.70-0.80 on the drawer.
+  - Muted-aqua fronts stand 2 cm proud (front face y 3.38), x 0.858-1.452:
+    - freezer drawer, z 0.10-0.82, with a horizontal steel bar pull at z 0.74-0.78, x 1.00-1.31;
+    - two French doors, z 0.84-2.06: west x 0.858-1.150 hinged at (0.858, 3.38), east x 1.160-1.452 hinged at (1.452, 3.38). Each is 0.297 wide and opens 92° into the kitchen, so the free edges reach (0.85, 3.08) and (1.46, 3.08). Short doors keep the kid out of their sweep (radius 0.30), which a single 0.6 m door could not.
+    - Slim brushed-steel pulls on the two meeting edges, x 1.120-1.135 and 1.175-1.190, y 3.365-3.38, z 1.10-1.80.
+  - **Seals**: grey brush seals (5 mm) on the east jamb bevel, the west jamb end and the lintel underside, so the closed column shows no light anywhere. The light line appears only when it opens: the slit between the column's east face and the jamb is 5 mm closed (sealed), 16 mm at 4° and 12 mm at 6° at its narrowest, opening to 52-78 mm at the front.
   - **Vents**:
     - plinth z 0.016-0.10 with dinner's slatted grille;
     - the top header z 2.06-2.316 carries a slatted grille over its whole top face (visible from above);
@@ -158,9 +159,10 @@
       - Up: centre (y 4.97, z 1.70), jar lid at z 1.92.
       - At 90°: front edge at y 4.46, its farthest reach.
       - Down (125°): centre (4.642, 1.071), top at z 1.071, jar lid at 1.29.
-    - The treat shelf has an oak front rail and a pull cord with an oak toggle hanging to z 1.20.
+    - It rests down until the parent lifts it at 18.55 (nobody sees it before). It rises on a gas strut once pushed past about 60°, and comes down on a damper when the cord is tugged.
+    - The treat shelf has an oak front rail and a pull cord from the rail with an oak toggle hanging at (1.72, 4.85, 1.15) when the shelf is up. When the shelf is down, the cord retracts so the toggle hangs 0.08 under the rail.
     - A downlight in the bay's top (jar spot).
-    - An inner push plate, Ø0.06 steel, on the unit's east stile at (1.97, 4.835, 1.10).
+    - An inner push plate, Ø0.06 steel, on the stile east of the treat bay at (1.96, 4.835, 1.10).
   - **East counter** x 2.00-2.40, y 3.48-4.84, z 0-0.90 (birch, quartz top).
     - Two deep drawers pull west 0.36 to x 1.64: A at y 3.55-4.00 (four pastel tins) and B at y 4.10-4.55 (white flour and sugar canisters with oak lids, no labels).
     - Cocoa station on top: a white jug, 3 mugs and a cocoa tin.
@@ -172,30 +174,31 @@
 
 | Part | Pivot or rail | Travel | Timing and ease | Swept area and clearances |
 |---|---|---|---|---|
-| Fridge column | post (0.765, 3.515), anticlockwise | 0-91.5° | Hook fly-in 0.04-0.28 (pos = slot + (0, −1.75, +0.10)·(1−u²), no scaling) then rock on the post ±1.5° decaying to 0.55; twitch 0→6° 1.95-2.15 (eob 0.8), tremble ±0.4° at 16 Hz to 2.32, back 2.32-2.47, latch 2.50; hide 0→55° 16.65-17.25 smooth + 1.5° overshoot settling by 17.45; close 55→4° 20.55-21.05 smooth (half latch, ajar 4°); rock 4→9→4° 28.15-28.45 (sine); wind-up 4→1° 28.95-29.05; WOW 1→91.5° 29.10-30.50 smooth (peak about 97°/s), 91.5→90° 30.50-30.70 (eob); close 90→0° 40.30-41.10 smooth, no overshoot, latch 41.20; end twitches 0→1.5→0° 43.00-43.35, 1.0° 44.00-44.35, 2.0° 45.00-45.40 | West jamb 5 mm, east bevel 5 mm, north unit 429 mm, tray rack 143 mm, west wall 260 mm. Lowest y reached 3.365 (the pull, closed): it never enters the kitchen. Parked passage 0.60 m |
-| Fridge door | hinge (0.858, 3.38) | 0-92° into the kitchen | 27.35-27.65 open (eoc), shut 28.00-28.10 | Free edge circle r 0.594. Mini shelf 59 mm at 92°. Kid path (1.46, 2.98)→(1.52, 2.80) keeps at least 70 mm |
-| Treat shelf | parallel arms, pivot y 4.97, z 1.30, L 0.40 | 0-125° | Down 32.55-33.15 (smooth, soft clunk); up 35.90-36.20 | Front edge reaches y 4.46 at most (at z 1.30). The kid stands at y 4.12 while it moves (0.22 m) |
+| Fridge column | post (0.765, 3.515), anticlockwise | 0-91.5° | Hook fly-in 0.04-0.28 (pos = slot + (0, −1.75, +0.10)·(1−u²), no scaling) then rock on the post ±1.5° decaying to 0.55; twitch 0→6° 1.95-2.15 (eob 0.8), tremble ±0.4° at 16 Hz to 2.32, back 2.32-2.47, latch 2.50; hide 0→71.5° 16.45-17.15 smooth (peak 150°/s), 71.5→70° 17.15-17.33 (eob); close 70→4° 20.55-21.05 smooth (half latch, ajar 4°); rock 4→9→4° 28.15-28.45 (sine); wind-up 4→1° 28.95-29.05; WOW 1→91.5° 29.10-30.50 smooth (peak about 97°/s, the slowest and grandest move), 91.5→90° 30.50-30.70 (eob); close 90→0° 40.30-41.10 smooth, no overshoot, latch 41.20; end twitches 0→1.5→0° 43.00-43.35, 1.0° 44.00-44.35, 2.0° 45.00-45.40 | West jamb 5 mm, east bevel 5 mm, north unit 429 mm, tray rack 143 mm, west wall 260 mm. Lowest y reached 3.365 (the drawer bar, closed): it never enters the kitchen. Throat beside the column at 70°: 0.61 m (0.53 m at 55°, too narrow for an adult's shoulders). Parked passage 0.60 m |
+| French doors (2) | hinges (0.858, 3.38) and (1.452, 3.38), riding the column | 0-92° each, into the kitchen | 27.38-27.62 open (eoc, kid pulls them apart), clap shut 27.98-28.08 (eoc), thud 28.08 | Each door's sweep circle r 0.297. Kid at (1.25, 2.93): 0.18 m from the west door's sweep, 0.076 m from the east door's (0.124 m with the column at 4°). Mini shelf 77 mm from the open west door |
+| Treat shelf | parallel arms, pivot y 4.97, z 1.30, L 0.40 | 0-125° (0 = up) | Rests down (125°) until 18.55; up 18.55-18.90 (parent's push, gas strut; soft clunk); down 32.50-33.08 (smooth, damper, soft clunk); up 35.90-36.20 (kid's push) | Front edge reaches y 4.46 at most (at z 1.30); below head height (z < 1.27) only at angles over 95°, when it is at y 4.47 or more. Parent at (1.80, 4.10) pushing it: hands on the rail by design, body 0.16 m clear. Kid stands at y 4.12 or less whenever it moves (0.22 m) |
 | Bulk bins (5) | bottom hinge y 4.84, z 0.10 | 0-22° | Open 34.00-34.40 ripple W→E; shut 35.25-35.65 E→W | To y 4.64 at x 0.24-1.94: 60 mm from the counter, 90 mm from drawer B out |
-| Counter drawers A and B | slide −x | 0.36 to x 1.64 | 34.55 and 34.70 out, 35.45 and 35.60 in | Kid at (1.36, 4.40): 0.16 from drawer B, 0.12 from the bins, 0.06 from the lowered shelf |
-| Garage flap | top hinge (x 2.02, z 1.52) | 0-100° | 6.95-7.20 / 7.85-8.00; 25.35-25.60 / 26.30-26.45 | Edge circle r 0.60 about the hinge: the kid's head (z 1.15 at x ≤ 1.48) stays clear when standing at x 1.38. On the step (x 1.62, head z 1.27) the open flap is 0.32 above |
-| Toe-kick step | slide −x | 0.30 | 25.65-25.80 out, 26.55 in | Kid steps up 25.85, down 26.15 (floor height 0.12 while on it) |
-| Oven door / tray | bottom hinge / rails | 90° to x 1.15 / to x 0.85 | 12.40-12.65 / 12.70; tray in 13.68, door shut 13.80 | Parent at (1.25, 2.50): 0.09 from the open door |
+| Counter drawers A and B | slide −x | 0.36 to x 1.64 | Out 34.55 (A) and 34.70 (B); in 35.40 (B) and 35.50 (A), before the kid walks past drawer B at 35.55 | Kid at (1.36, 4.40): 0.16 from drawer B, 0.12 from the bins, 0.06 from the lowered shelf |
+| Garage flap | top hinge (x 2.02, z 1.52) | 0-100° | 6.95-7.20 / 7.85-8.00; 25.52-25.75 / 26.36-26.50 | Edge circle r 0.60 about the hinge; the edge only reaches x 1.47 at 66°, when it is at z 1.28. The kid taps it from (1.60, 2.74) and steps back to (1.38, 2.74) before it moves (head top 1.15, 0.13 below the edge). On the step (x 1.62, head z 1.27) the open flap is 0.32 above |
+| Toe-kick step | slide −x | 0.30 | 25.78-25.90 out, 26.55 in | Kid steps up 25.92, down 26.22 (floor height 0.12 while on it) |
+| Oven door / tray | bottom hinge / rails | 90° to x 1.15 / to x 0.85 | 12.42-12.65 / 12.70; tray in 13.68, door shut 13.80 | Parent at (1.25, 2.50), facing the oven (yaw −60): 0.09 from the open door |
 | Mixer lift | parallel arms | z 0.35→0.93, 0.15 out | 8.75-9.20 | No figure near |
 | Spice pull-out W3 | slide +x | 0.40 | 3.85-4.05 out, 4.48-4.64 in | No figure near |
-| E2 drawer, under-sink pull-out | slide −x | 0.45 to x 1.35 | 23.00 / 23.60; 23.95 / 24.55 | Kid stands at x 1.18 (0.05 m in front of the open fronts) |
+| E2 middle drawer (z 0.38-0.62), under-sink pull-out | slide −x | 0.45 to x 1.35 | 22.95 / 23.55; 23.92 / 24.50 | Kid leans over the drawer from (1.05, 1.05): only the arms pass its front, above z 0.62. Kid crouches at (0.95, 1.45): knees 0.048 from the open pull-out |
 
-- **Figures against the column's swept area while it moves** (at least 0.30 m required):
+- **Figures against the column's swept area while it moves** (at least 0.30 m required; recomputed with the French doors and the drawer bar):
 
 | Move | Figure positions | Gap |
 |---|---|---|
-| Hide open 0-55° (16.65-17.25) | Parent at (1.50, 2.85) | 0.338 m |
-| Close 55-4° (20.55-21.05) | Parent at (1.50, 2.85) | 0.367 m |
-| Rock (28.15-28.45) | Kid at (1.40, 2.88) | 0.395 m |
-| WOW (29.10-30.70) | Kid at (1.55, 2.88) | 0.387 m |
-| Final close (40.30-41.10) | Parent at (1.68, 4.60), r 1.419 from the post; kid at (1.36, 4.70), r 1.326 | 0.343 m (parent), 0.31 m (kid) |
+| Hide open 0-71.5° (16.45-17.33) | Parent stepped aside east to (1.52, 2.80) | 0.41 m |
+| Close 70-4° (20.55-21.05) | Parent stepped aside west to (1.20, 2.80) | 0.414 m |
+| Rock 4-9° (28.15-28.45) | Kid at (1.25, 2.93), hopping back to (1.27, 2.88) | 0.348 → 0.40 m |
+| Wind-up 4-1° (28.95-29.05) and WOW 1-91.5° (29.10-30.70) | Kid at (1.55, 2.88) | 0.401 m |
+| Final close 90-0° (40.30-41.10) | Parent at (1.68, 4.60), r 1.419 from the post; kid at (1.36, 4.70), r 1.326 | 0.343 m (parent), 0.31 m (kid) |
 
-  - The press points are close to the closed column but only while it is still, and each figure steps back before the move: the parent presses from (1.50, 2.98) and the kid from (1.60, 3.02).
-  - The parent's path through the static 55° gap keeps at least 0.06 m.
+  - The press points are close to the column but used only while it is still, and each figure steps aside before it moves. The parent presses from (1.445, 2.83) facing north (fr_press puts the hand on the plate at (1.64, 3.395, 1.06)); the kid presses from (1.52, 2.98) (fr_press_kid, hand at z 1.02).
+  - Why the parent steps east in S7 and west in S8: each time it steps out of that station's line of sight to the gap or the seam (checked with `cam.py`, figure as a 0.20 m cylinder).
+  - The hide path (column static at 70°, checked with a walking-body rectangle 0.46 × 0.27 m): in (1.52, 2.80) → (1.21, 3.20) → (1.22, 3.50) → (1.48, 3.80) → (1.78, 4.00) → (1.80, 4.10), 1.65 m; back (1.80, 4.10) → (1.78, 4.00) → (1.48, 3.80) → (1.22, 3.50) → (1.21, 3.20) → (1.445, 2.83), 1.60 m. Clearances: east jamb 14 mm, column 49 mm, west jamb 159 mm, counter (hips, below its 0.90 top) 8 mm. It is tight but clear, and the body turns as it walks; keep the arms close (fr_carry) through the throat.
 
 - **Palette** (sRGB)
   - **Shell**: walls (242, 241, 238), ceiling (246, 246, 244), frame-1 screed about (150, 150, 148).
@@ -225,16 +228,16 @@
 **Storage moments** (12)
 1. **West wall jar shelves** (build, 4.70-5.60): three oak shelves slide out of the wall, and 15 jars cascade on south to north (lentils, pasta, rice, pistachio, cranberry, oats, tea).
 2. **Spice pull-out W3** (build, 3.85-4.64): a slim tower glides out, 12 spice jars in rainbow lids hop onto its two tiers, and it glides shut.
-3. **Breakfast cupboard** (build at 6.95-8.00; search 3 at 25.35-26.45): the flap lifts on six coloured mugs, the kettle and the cocoa tin. In the search the kid climbs the toe-kick step to look in.
+3. **Breakfast cupboard** (build at 6.95-8.00; search 3 at 25.52-26.50): the flap lifts on six coloured mugs, the kettle and the cocoa tin. In the search the kid climbs the toe-kick step to look in.
 4. **Mixer lift W4** (build, 8.75-9.40): a platform rises out of the base unit to worktop height, carrying a stand mixer and its bowl.
 5. **Cookie-cutter drawer W5** (build, 9.55-10.35): six steel cutters (star, heart, tree, moon, circle, snowflake) drop in a tidy row.
-6. **E2 bowls drawer** (search 1, 23.00-23.60): four nested pastel bowls. The kid leans in and shrugs.
-7. **Under-sink pull-out E3** (search 2, 23.95-24.55): three bins (sage, grey, white) and a rack of four bright sponges. The kid crouches and shrugs.
-8. **Fridge interior** (search 4, 27.35-28.00): lit shelves of berries, grapes, milk bottles, cheese, greens, clementines and eggs.
+6. **E2 bowls drawer** (search 1, 22.95-23.55): the middle drawer, four nested pastel bowls. The kid leans in and shrugs.
+7. **Under-sink pull-out E3** (search 2, 23.92-24.50): three bins (sage, grey, white) and a rack of four bright sponges. The kid crouches and shrugs.
+8. **Fridge interior** (search 4, 27.38-28.08): both French doors open on lit shelves of berries, grapes, milk bottles, cheese, greens, clementines and eggs.
 9. **The walk-in pantry** (wow, 29.10-30.50): the column swings away from about 48 jars on four LED-lit birch shelves, which cascade on bottom to top.
-10. **The treat shelf** (payoff, 32.55-33.15): a shelf swings down on parallel arms and brings the cookie jar to the kid's height.
+10. **The treat shelf** (set-up 18.55-18.90, payoff 32.50-33.08): the parent sets the jar on it and pushes it up out of reach; later the kid's cord brings it down on parallel arms to the kid's height. Rule of three: up (parent), down (kid), up again (kid, 35.90, hiding the evidence).
 11. **Tilt-out bulk bins** (33.5-36.2 overhead, 34.00-34.40): five bins ripple open (oats, red lentils, pasta shells, rice, dried cranberries).
-12. **Pantry counter drawers** (34.55-35.60): two deep drawers glide out with pastel tins and white canisters. The cocoa station sits on top and the tray rack is on the west wall.
+12. **Pantry counter drawers** (34.55-35.50): two deep drawers glide out with pastel tins and white canisters. The cocoa station sits on top and the tray rack is on the west wall.
 - Supporting fills (not counted):
   - the mini shelf of 3 jars (2.60-2.74);
   - the east open shelf of 4 jars (8.22-8.36);
@@ -270,12 +273,12 @@
 | 6 | East plinth LED | x 1.80-1.84, y 0.05-3.35, z 0.095 | about (28, 26, 23) | 41.85 on |
 | 7 | Mini-shelf LED | under the mini shelf's top, x 0.62-0.78, z 2.03 | LSHELF ×2 (dinner (22, 19, 15) re-balanced to (22, 20.5, 18.5)) | 42.10 on |
 | 8 | Oven-niche LED | top of the niche, z 2.29 | (28, 26, 23) | 42.15 on |
-| 9 | Garage interior | inside the garage, top, facing down | (30, 28, 25) | while the flap is open: 6.95-8.00, 25.35-26.45 |
-| 10 | Fridge interior | inside the fridge top, facing down and out | (36, 37, 40) | 27.38-28.05 |
+| 9 | Garage interior | inside the garage, top, facing down | (30, 28, 25) | while the flap is open: 6.95-8.00, 25.52-26.50 |
+| 10 | Fridge interior | inside the fridge top, facing down and out | (36, 37, 40) | 27.40-28.08 |
 | 11 | Oven interior | oven top, facing down | (30, 27, 22) | 10.50-13.80 |
 | 12 | Pantry ceiling panel | x 1.00-1.80, y 3.90-4.60, z 2.59, facing down | about 2× the kitchen line: start (22, 21, 19) | always=1 |
-| 13 | Pantry fill | invisible rect at z 2.4 over the pantry | tune | 16.60-21.10 and 28.90-41.30 (fill) |
-| 14 | Seam light | vertical rect x 1.53-1.62, y 3.50, z 0.10-2.20, facing south-west, always sampled | (30, 28, 25) | always=1 (the light line) |
+| 13 | Pantry fill | invisible rect at z 2.4 over the pantry | tune | 16.45-21.10 and 28.90-41.30 (fill) |
+| 14 | Seam light | vertical rect x 1.53-1.62, y 3.50, z 0.10-2.20, facing south-west, always sampled | (30, 28, 25) | keyed on the column angle: on whenever it is above 0.5°, off when latched, so the sealed seam stays dark and every opening shows the line |
 | 15-18 | Pantry shelf LEDs | under shelves z 0.98, 1.34, 2.06, and the top of the bin tier (z 0.60) | (28, 26, 23) each | 29.30 / 29.55 / 29.80 / 30.05, bottom first, then stay on |
 | 19 | Jar spot | the treat bay top (1.71, 4.97, 2.04), down, cone 30° | (60, 55, 48) | 30.40 on |
 | 20 | Pantry east-wall shelf LED | under the z 2.12 shelf | (28, 26, 23) | 30.25 on |
@@ -283,7 +286,7 @@
 | 22 | Section fill | rect at y 3.30, x 0.2-2.2, z 0.3-2.3, facing +y | tune | 30.80-33.50 (fill) |
 | 23 | West-shelf LEDs | under the three west wall shelves, x 0.02-0.24 | (28, 26, 23) | 41.95 / 42.00 / 42.05 |
 | 24 | East open-shelf LED | under the shelf, x 2.13-2.39 | (28, 26, 23) | 42.22 |
-| 25 | Under-sink fill | small rect inside E3 at (2.20, 1.50, 0.70), facing −x | (20, 19, 17) | 23.90-24.60 |
+| 25 | Under-sink fill | small rect inside E3 at (2.20, 1.50, 0.70), facing −x | (20, 19, 17) | 23.92-24.55 |
 | 26 | Mixer-cabinet fill | small rect inside W4 at (0.20, 1.80, 0.70), facing +x | (20, 19, 17) | 8.75-9.40 |
 
 - `fill_lights` = [1, 2, 3, 13, 21, 22] (not seen in reflections). Every light is invisible to the camera, as blender_render already sets.
@@ -292,76 +295,83 @@
 - **Parent**: `fig.figure('par', 'adult', mat='fig_fr_denim')`, 1.68 m.
 - **Kid**: `fig.figure('kid', 'child', mat='fig_fr_berry')`, 1.15 m. A child reads better than a teen for "cookie thief" and is half the parent's size from overhead.
 - Register both materials with `rk.mat` (rough 0.6) before building the figures.
-- **New poses** (all new names; nothing existing changes; probe each as a still first):
+- **New poses** (all new names; nothing existing changes). Every reach below was solved with `figure.py`'s own fk (scratchpad check), so the hand lands on its target from the stated stand point. Probe each as a still first.
   - **Parent**:
-    - `fr_carry`: dict(sh_l=38, sh_l_out=10, elbow_l=88, sh_l_rot=−25, sh_r=10, elbow_r=10). The jar rests on the left forearm, and the right hand is free.
+    - `fr_carry`: dict(sh_l=38, sh_l_out=10, elbow_l=88, sh_l_rot=−25, sh_r=10, elbow_r=10). The jar is cradled between the left forearm and the chest (jar centre about 0.10 above the forearm's midpoint; tune on the still), and the right hand is free. It also keeps the arms close through the hide throat.
     - `fr_shoo`: dict(POSES['wave'], plus fr_carry's left arm), with elbow_r driven 105↔75 at 5 Hz.
-    - `fr_press`: dict(sh_r=62, sh_r_out=4, elbow_r=8, spine=6, neck=4). The hand reaches about 1.10 m high, 0.53 forward.
+    - `fr_press`: dict(sh_r=62, sh_r_out=4, elbow_r=8, spine=6, neck=4). From (1.445, 2.83) facing north, the hand lands on the kitchen plate at (1.64, 3.395, 1.06).
+    - `fr_press_low`: dict(sh_r=0, elbow_r=100, spine=4, neck=4). From (1.68, 4.60) at yaw 20, the hand lands on the inner plate at (1.96, 4.84, 1.11).
     - `fr_mix`: dict(sh_l=40, sh_r=40, elbow_l=30, elbow_r=30, spine=10, neck=14).
     - `fr_lean`: dict(spine=28, neck=−12, hip_l=18, hip_r=18, knee_l=8, knee_r=8, sh_l=46, sh_r=56, elbow_l=30, elbow_r=26). Shared with the kid.
-    - `fr_place_high`: dict(sh_l=130, sh_r=130, sh_l_out=4, sh_r_out=4, elbow_l=25, elbow_r=25, spine=−4, neck=−22, ankle_l=−10, ankle_r=−10). Two hands; the jar sits between them.
-    - `fr_hands_hips`: dict(sh_l=−10, sh_r=−10, sh_l_out=40, sh_r_out=40, sh_l_rot=−80, sh_r_rot=−80, elbow_l=100, elbow_r=100, spine=−5, neck=8).
-    - `fr_take`: dict(sh_r=48, elbow_r=20, spine=10, neck=18).
+    - `fr_place_low`: dict(sh_l=55, sh_r=55, sh_l_out=4, sh_r_out=4, elbow_l=50, elbow_r=50, spine=10, neck=10). From (1.80, 4.10) at yaw −8, the hands' midpoint is at about (1.72, 4.68, 1.19), on the jar standing on the lowered shelf at (1.71, 4.64). Narrow the hands to the jar (about 0.19 apart) on the still.
+    - `fr_push_up`: track from dict(sh_l=40, sh_r=40, sh_l_out=4, sh_r_out=4, elbow_l=70, elbow_r=70, spine=10) at 18.50 to dict(sh_l=90, sh_r=90, elbow_l=60, elbow_r=60, spine=4, neck=−10) at 18.66. The hands ride the shelf's front rail from (1.71, 4.53, 1.09) up to the 60° point, then the gas strut takes it while the arms drop to 'stand' by 18.85.
+    - `fr_hands_hips`: dict(sh_l=−30, sh_r=−30, sh_l_out=50, sh_r_out=50, sh_l_rot=−70, sh_r_rot=−70, elbow_l=110, elbow_r=110, spine=−5, neck=8). The hands sit at the waist sides (±0.16, z 1.02) and the elbows stick out (±0.37), which reads as "caught" at phone size. (The first draft's values put the hands inside the torso.)
+    - `fr_take`: dict(sh_r=10, elbow_r=55, spine=8, neck=16). From (1.22, 3.58) at yaw 20, the right hand is at (1.50, 3.82, 0.90).
     - `fr_glance`: the walk pose plus neck_turn=55 and spine_twist=20 (a function of phase, like `fr_sneak`).
   - **Kid**:
     - `fr_peek`: dict(spine_side=−24, spine=4, neck=−4, sh_l=12, sh_l_out=10, elbow_l=20, sh_r=30, sh_r_out=6, elbow_r=60, hip_l_out=8). Leans to its left round the jamb.
     - `fr_sneak(phase)`: walk_pose(phase, 0.6) updated with spine=12, neck=−6, sh_l=30, sh_r=30, elbow_l=70, elbow_r=70, ankle_l=−14, ankle_r=−14. A cartoon tiptoe.
-    - `fr_shrug`: dict(sh_l=28, sh_r=28, sh_l_out=34, sh_r_out=34, sh_l_rot=40, sh_r_rot=40, elbow_l=82, elbow_r=82, neck=10, spine=−2).
+    - `fr_scamper(phase)`: walk_pose(phase, 1.0) updated with spine=14, sh_l=35, sh_r=35, elbow_l=85, elbow_r=85. Used with `walk(keys, kid, stride=0.55)` for the one dash between searches (1.85 m/s), so it reads as a quick scurry, not a sped-up walk.
+    - `fr_shrug`: dict(sh_l=28, sh_r=28, sh_l_out=34, sh_r_out=34, sh_l_rot=40, sh_r_rot=40, elbow_l=82, elbow_r=82, neck=10, spine=−2). The hands come out to the sides, palms up.
     - `fr_startle`: dict(sh_l=60, sh_r=60, sh_l_out=50, sh_r_out=50, sh_l_rot=30, sh_r_rot=30, elbow_l=70, elbow_r=70, spine=−10, neck=−14, hip_l=10, hip_r=10, knee_l=16, knee_r=16), plus a 0.05 m hop: `floor` 0.05 for 28.25-28.40.
-    - `fr_press_kid`: dict(sh_r=105, elbow_r=6, spine=2, neck=−8). The hand reaches about 1.01-1.06 m.
-    - `fr_reach_tiptoe`: dict(sh_r=172, sh_r_out=4, elbow_r=6, sh_l=150, sh_l_out=14, elbow_l=20, spine=−8, neck=−34, ankle_l=−38, ankle_r=−38, hip_l=2, hip_r=2).
-    - `fr_tug`: dict(sh_r=120, elbow_r=10, neck=−20), then sh_r=70 over 0.15 s.
-    - `fr_bite`: dict(sh_r=58, sh_r_out=14, sh_r_rot=−20, elbow_r=132, neck=6, sh_l=10, elbow_l=14). Hand to mouth; the parent uses it too.
-    - `fr_hear`: dict(neck_turn=70, spine_twist=25, sh_l=6, sh_r=6). Head over the shoulder.
-    - `fr_hide_back`: dict(sh_l=−35, sh_l_out=10, sh_l_rot=40, elbow_l=70, sh_r=10, elbow_r=10).
-    - `fr_offer`: dict(sh_l=92, sh_l_out=6, elbow_l=18, spine=4, neck=−14, sh_r=8, elbow_r=12). Left hand up to the parent.
+    - `fr_press_kid`: dict(sh_r=105, elbow_r=6, spine=2, neck=−8). From (1.52, 2.98) facing north, the hand lands on the kitchen plate at (1.64, 3.395, 1.02). From (1.60, 2.74) at yaw 90, it taps the garage flap at (2.015, 2.62, 1.02).
+    - `fr_doors_grab`: dict(sh_l=95, sh_r=95, elbow_l=10, elbow_r=10, spine=4). Both hands on the meeting-edge pulls (x 1.12-1.19, y 3.365, z 1.10) from (1.25, 2.93).
+    - `fr_doors_wide`: dict(sh_l=75, sh_r=80, sh_l_out=62, sh_r_out=40, elbow_l=20, elbow_r=35, spine=2). The hands follow the two open doors' free edges at about (0.87, 3.09, 1.10) and (1.48, 3.12, 1.10); tune on the still. The "clap" is fr_doors_wide → fr_doors_grab over 27.98-28.08 while both doors slam.
+    - `fr_reach_tiptoe`: dict(sh_r=172, sh_r_out=4, elbow_r=6, sh_l=150, sh_l_out=14, elbow_l=20, spine=−8, neck=−34, ankle_l=−38, ankle_r=−38, hip_l=2, hip_r=2). The hand peaks at z 1.38, well short of the jar at 1.72-1.92.
+    - `fr_tug`: dict(sh_r=120, elbow_r=10, neck=−20). From (1.60, 4.50) facing north, the hand is on the toggle at (1.72, 4.85, 1.15); then sh_r goes to 70 over 0.15 s.
+    - `fr_bite`: dict(sh_r=58, sh_r_out=14, sh_r_rot=−20, elbow_r=132, neck=6, sh_l=10, elbow_l=14). The hand is 0.11 in front of the head at mouth height. The parent uses it too.
+    - `fr_hear`: dict(neck_turn=70, spine_twist=25, sh_l=6, sh_r=6). Head over the shoulder; the parent uses it too.
+    - `fr_hide_back`: dict(sh_l=−60, sh_l_out=5, sh_l_rot=−30, elbow_l=70, sh_r=10, elbow_r=10). The left hand (with the cookie) sits behind the lower back, at (−0.04, −0.14, 0.59) body-local.
+    - `fr_offer`: dict(sh_l=80, sh_l_out=6, elbow_l=18, spine=4, neck=−14, sh_r=8, elbow_r=12). From (1.57, 4.27) at yaw 205, the left hand is at (1.50, 3.82, 0.87), meeting the parent's fr_take hand.
   - Existing poses used: 'stand', 'crouch', 'step_up' (with floor 0.12), 'reach_both', and 'wave' (elbow_r oscillating 105↔80 at 6 Hz for the bye).
 - **Hand props**: parented to the hand with dinner's `host_hand(pose, at, side)` (line 927): the hand piece `farm_r`/`farm_l` @ T(0, 0, −fore−0.07).
-  - Cookie jar: on the worktop from 10.95; parent's left hand 14.30-18.40; between both hands 18.40-18.80; on the treat shelf from 18.80, riding its transform.
-  - Lid: lifted by the kid 33.30, set beside the jar, hops back on 35.80.
-  - Cookie `ck_r`: kid's right hand from 33.40; scaled 0.6 at the 33.85 bite and 0 at the 35.05 bite.
-  - Cookie `ck_l`: kid's left hand 33.40-38.70, then the parent's right hand; scaled 0.6 at the 38.85 bite.
-- **Paths** (`walk()` keys: time, (x, y, facing yaw)):
+  - Cookie jar: on the worktop from 10.95; parent's left arm 14.30-18.34; between both hands 18.34-18.46; on the treat shelf from 18.46, riding its transform (up 18.55-18.90, down 32.50-33.08, up 35.90-36.20).
+  - Lid: lifted by the kid at 33.32, set beside the jar, hops back on at 35.80.
+  - Cookie `ck_r`: kid's right hand from 33.42; scaled 0.6 at the 33.85 bite and 0 at the 35.05 bite.
+  - Cookie `ck_l`: kid's left hand 33.42-38.70 (behind the back 37.20-38.45), then the parent's right hand; scaled 0.6 at the 38.85 bite and 0.25 at the parent's second bite (40.60).
+- **Paths** (`walk()` keys: time, (x, y, facing yaw)). Walking speeds are 1.1-1.5 m/s, with one 1.85 m/s scamper:
   - **Parent**:
-    1. Visible from 10.40 at (1.20, −0.60, 0) → (1.12, 0.80, 0) at 11.20 → (1.05, 1.80, −90) at 11.60.
-    2. fr_mix 11.65-11.95; walk to (1.25, 2.50, −90) 12.00-12.35; fr_lean 12.40 (opens the oven) and 13.70-13.85 (shuts it).
-    3. Walk to (0.90, 2.25, −90) 13.85-14.20; fr_lean then fr_carry 14.25-14.40.
+    1. Visible from 9.90 at (1.20, −0.60, 0) → (1.12, 0.80, 0) at 10.80 → (1.05, 1.80, −90) at 11.45. It stays behind the S4 camera and arrives during the S4-S5 swing.
+    2. fr_mix 11.65-11.95; walk to (1.25, 2.50, −60) 11.95-12.40, facing the oven; fr_lean 12.42 (opens the oven) and 13.70-13.85 (shuts it).
+    3. Walk to (0.90, 2.25, −90) 13.85-14.20; fr_lean then fr_carry 14.25-14.40 (lifts the jar).
     4. Turn to 180 by 14.55; fr_shoo 14.65-15.05; turn to 40 at 15.25.
-    5. Walk with fr_carry arms and fr_glance 15.60-15.85: (1.15, 2.55) → (1.50, 2.98, 0) at 16.25.
-    6. fr_press 16.40; step back to (1.50, 2.85) 16.50-16.62.
-    7. Walk 17.35 → (1.30, 3.45) 17.70 → (1.50, 3.80) 17.95 → (1.55, 4.10) 18.15 → (1.40, 4.60, 35) 18.40; fr_place_high 18.45-18.80; turn 18.95.
-    8. Walk 19.20 → (1.55, 4.10) 19.50 → (1.50, 3.80) 19.70 → (1.30, 3.45) 19.95 → (1.50, 2.98, 0) 20.20.
-    9. fr_press 20.30; step back to (1.50, 2.85) 20.40-20.52.
-    10. fr_hear (toward the hall) 21.25; walk 21.35 → (1.10, 2.20) 21.65 → (1.05, 0.50) 22.05 → (1.10, −0.80) 22.50; hidden 22.50-34.00.
+    5. Walk with fr_carry arms (fr_glance 15.60-15.85): 15.35 → (1.15, 2.55) → (1.445, 2.83, 0) at 16.25.
+    6. fr_press 16.30; step aside east to (1.52, 2.80) 16.36-16.44, out of S7's line of sight to the gap.
+    7. Walk in along the hide path 17.18-18.32 to (1.80, 4.10, −8) (1.65 m, 1.45 m/s). fr_place_low 18.34-18.46; fr_push_up 18.50-18.66; 'stand' by 18.85; turn 18.85-18.97.
+    8. Walk back along the hide path 19.00-20.15 to (1.445, 2.83, 0) (1.60 m, 1.39 m/s).
+    9. fr_press 20.22; step aside west to (1.20, 2.80) 20.30-20.45, out of S8's line of sight to the seam.
+    10. fr_hear (toward the hall) 21.25-21.35; walk 21.38 → (1.12, 2.30) 21.72 → (1.10, 1.85) 22.05 (1.4 m/s). It leaves S8's frame on the left at about 21.70, and is hidden (visible False) from 22.08 to 34.00.
     11. Visible from 34.00 at (1.20, −0.60, 0) → (1.20, 0.00) 34.55 → (1.22, 3.30) 37.55 → (1.22, 3.58, 20) 37.85 (1.1 m/s).
-    12. fr_hands_hips 37.95-38.40; fr_take 38.55-38.70; fr_bite 38.85.
-    13. Walk 39.05 → (1.55, 4.05) 39.55 → (1.68, 4.60, 45) 40.05; fr_press 40.15; fr_bite 40.60.
+    12. fr_hands_hips 37.95-38.40; fr_take 38.55-38.70; fr_bite 38.80-38.90.
+    13. Walk 39.05 → (1.55, 4.05) 39.55 → (1.68, 4.60, 20) 40.05; fr_press_low 40.10-40.25 (the inner plate); fr_bite 40.55-40.65.
   - **Kid**:
     1. Visible from 14.25 at (1.72, −0.22, 0), hidden by the south wall; fr_peek 14.30-14.60, so the head shows at the doorway's east jamb (about x 1.50).
     2. Back to stand and step east to (1.90, −0.30) 14.95-15.20; hidden 15.30-22.10.
-    3. fr_sneak 22.10 (1.20, −0.10, 0) → (1.18, 0.85, 90) 22.95.
-    4. At the E2 drawer: fr_lean 23.25; fr_shrug 23.45; push 23.60.
-    5. Step to (1.18, 1.50, 90) 23.70-23.90; crouch 24.20; stand 24.30; fr_shrug 24.40; push 24.55; turn north 24.65.
-    6. Walk to (1.55, 2.95, 90) 24.80-25.15; fr_press_kid on the flap 25.20.
-    7. Step back to (1.38, 2.95) 25.22-25.35; step_up onto the step at (1.62, 2.95) 25.85-26.00 (floor 0.12); fr_shrug 26.05; down to (1.38, 2.95) 26.15-26.30; turn to −20 at 26.75.
-    8. Walk to (1.46, 2.98, −20) 27.00-27.30; pull the fridge door 27.35 while stepping to (1.52, 2.80) by 27.50.
-    9. Step to (1.30, 3.10, 0) 27.55-27.68; fr_lean 27.70; head shake (neck_turn ±20, twice) 27.80-27.95.
-    10. Step to (1.40, 2.88) 27.95; push the door 28.00 (sh_r 80).
-    11. fr_startle 28.25; fr_hear toward the plate 28.50; step to (1.60, 3.02, 10) 28.55-28.62; fr_press_kid 28.65; hop back to (1.55, 2.88, 0) 28.75-28.90.
-    12. Stand, leaning back (spine −6), 29.00-30.55.
-    13. Walk 30.55 → (1.25, 3.44) 31.00 → (1.35, 3.85) 31.35 → (1.71, 4.22, 0) 31.75; neck −30 31.75; fr_reach_tiptoe 31.85-32.00 and 32.05-32.20.
-    14. Step to (1.71, 4.45) 32.25-32.32; fr_tug 32.35; back to (1.71, 4.12) 32.40-32.50.
-    15. Forward to (1.71, 4.36) 33.20; reach (lid) 33.30; cookies 33.40.
-    16. Step to (1.36, 4.40, 150) 33.55-33.80, facing the camera; fr_bite 33.85 and 35.05.
-    17. Walk to (1.71, 4.24, 0) 35.62-35.80; reach_both 35.85.
-    18. fr_hear 37.00; fr_hide_back 37.20; freeze 38.00; step to (1.52, 3.95, 200) 38.20; fr_offer 38.45-38.70.
-    19. Walk to (1.36, 4.70, 180) 38.95-39.75; face the camera (yaw 190) 40.05; wave 40.20-41.00.
-- **Clearances to fixed things** (body circles):
+    3. Visible from the 22.10 cut at (1.20, 0.05, 0); fr_sneak → (1.05, 1.05, 90) 22.90.
+    4. At the E2 middle drawer: pulls it 22.95 (both hands, sh 60); fr_lean 23.15; fr_shrug 23.40; pushes it shut 23.55.
+    5. Step to (0.95, 1.45, 90) 23.58-23.88; crouch 24.10-24.30; stand 24.32; fr_shrug 24.35-24.45; push 24.50.
+    6. fr_scamper to (1.60, 2.74, 90) 24.52-25.30 (1.44 m), through the S9-S10 swing.
+    7. fr_press_kid taps the flap 25.35; step back to (1.38, 2.74) 25.40-25.52; step_up onto the toe-kick step at (1.62, 2.74) 25.92-26.05 (floor 0.12); fr_shrug 26.08-26.20; step down to (1.38, 2.74) 26.22-26.34; turn to 0 26.70-26.90.
+    8. Walk to (1.25, 2.93, 0) 26.95-27.30.
+    9. fr_doors_grab 27.32-27.38; the doors open 27.38-27.62 with fr_doors_wide; fr_lean 27.66-27.80 (head into the fridge); head shake (neck_turn ±20, twice) 27.80-27.92; fr_doors_wide 27.92-27.98; clap 27.98-28.08.
+    10. fr_startle 28.20-28.42, with the hop landing at (1.27, 2.88); fr_hear toward the plate 28.42; walk to (1.52, 2.98, 0) 28.45-28.65; fr_press_kid 28.68; hop back to (1.55, 2.88, 0) 28.72-28.90.
+    11. Stand, leaning back (spine −6), 29.00-30.55.
+    12. Walk 30.55 → (1.25, 3.44) 31.00 → (1.40, 3.90) 31.38 → (1.66, 4.40, 0) 31.80; neck −30 at 31.80; fr_reach_tiptoe 31.84-32.02 and 32.05-32.22.
+    13. Spots the cord (neck 10) 32.22; shuffle to (1.60, 4.50, 0) 32.22-32.34; fr_tug 32.36-32.42; quick backward hop to (1.71, 4.12) 32.44-32.64. The shelf only drops below head height after 32.86.
+    14. Forward to (1.71, 4.36) 33.12-33.28; reach (lid) 33.32; cookies 33.42.
+    15. Step to (1.36, 4.40, 150) 33.62-33.82, facing the camera; fr_bite 33.85 and 35.05.
+    16. Walk to (1.71, 4.24, 0) 35.55-35.80; reach_both 35.85 (pushes the shelf; it rises 35.90-36.20).
+    17. fr_hear 37.00; fr_hide_back 37.20; freeze 37.95-38.30; step to (1.57, 4.27, 205) 38.30-38.45; fr_offer 38.45-38.70.
+    18. Walk to (1.36, 4.70, 180) 38.95-39.75; face the camera (yaw 190) 40.05; wave 40.20-41.00.
+- **Clearances to fixed things** (body circles, or the posed body's extent where stated):
   - the parent at (1.25, 2.50) is 0.09 from the open oven door;
-  - the kid at (1.18, 0.85) is 0.05 in front of the open E2 drawer;
-  - the kid at (1.36, 4.70) is 0.02 from the north unit;
-  - the parent at (1.68, 4.60) is 0.12 from the counter;
-  - the parent in the passage at (1.22, 3.58) is 0.125 from the parked column.
+  - the kid leaning at (1.05, 1.05): body 0.05 behind the open E2 drawer, only the arms over it;
+  - the kid crouched at (0.95, 1.45): knees 0.048 from the open pull-out (at (1.18, 1.50) they would go 0.18 into it);
+  - the kid at (1.60, 2.74): front 0.05 from the worktop edge;
+  - the kid leaning into the fridge from (1.25, 2.93): head to y 3.35, inside the opening; 0.04 from the open east door;
+  - the parent placing at (1.80, 4.10): hips 0.04 from the counter (the shoulders overhang its 0.90 top);
+  - the kid at (1.36, 4.70) is 0.02 from the north unit, and the parent at (1.68, 4.60) is 0.03 (shoulder);
+  - the parent in the passage at (1.22, 3.58): shoulders 0.05 from the parked column's doors (x 0.915), and 0.04 from the east jamb as it passes.
 
 **THE SHOT LIST** (25 fps; frame f shows t = (f−1)/25; 1,150 frames = 46.0 s)
 - Camera poses use camkit's P(x, y, z, yaw, pitch): yaw is degrees east of north, pitch is up.
@@ -378,22 +388,22 @@
 | swing | 8.40-8.70 | 0.90 m, pan 100° right | | | |
 | S4 | 8.70-11.10 · f219-278 | P(1.60, 1.40, 1.20, −56.3, −9.8) → P(1.60, 1.85, 1.25, −53.1, −9.5); look (0.40, 2.20, 0.95) → (0.40, 2.75, 1.00); low slide north 0.45 m | 8.75-9.20 mixer lift rises and clicks level; 9.30 stand mixer; 9.40 bowl; 9.55 W5 top drawer opens; 9.75-10.20 six cutters drop in; 10.35 shut; 10.50 oven light; 10.65 dough tray onto the oven rails; 10.85 rolling pin rolls to a stop; 10.95 the cranberry cookie jar lands at (0.45, 2.25) | hum (dur 0.45) + clunk soft 9.20; clunk 9.30; clink; zip; pluck_step 0-5; thud; bip; zip 0.15; roll; clink + pluck (note 79) 10.95 | Baking station; storage 4-5; the hero prop lands |
 | swing | 11.10-11.45 | 1.81 m crane up and round (pan 75° left, pitch −10 → −40) | | swish 0.3 | |
-| S5 | 11.45-13.90 · f288-348 | P(1.95, 3.28, 2.30, −128.1, −40.4) → P(1.85, 3.10, 2.05, −120.3, −38.4); look (0.70, 2.30, 0.95) → (0.65, 2.40, 0.95); high north-east corner, slow crane down 0.32 m | Parent at the mixer (walked in unseen from 10.40); 11.65-11.95 mixer whirrs; 12.00-12.35 to the oven; 12.40 oven door drops; 12.70 tray glides out; 12.95-13.50 seven star cookies hop one by one into the jar; 13.58 lid; 13.68 tray in; 13.80 oven shut | zip (len 0.3); creak (dur 0.2); zip; pluck_step 0-6; clink; zip 0.15; thud 0.6 | The household; jar = cookies |
+| S5 | 11.45-13.90 · f288-348 | P(1.95, 3.28, 2.30, −128.1, −40.4) → P(1.85, 3.10, 2.05, −120.3, −38.4); look (0.70, 2.30, 0.95) → (0.65, 2.40, 0.95); high north-east corner, slow crane down 0.32 m | Parent at the mixer (walked in unseen from 9.90); 11.65-11.95 mixer whirrs; 11.95-12.40 to the oven; 12.42 oven door drops; 12.70 tray glides out; 12.95-13.50 seven star cookies hop one by one into the jar; 13.58 lid hops on; 13.68 tray in; 13.80 oven shut | zip (len 0.3); creak (dur 0.2) 12.42; zip; pluck_step 0-6; clink; zip 0.15; thud 0.6 | The household; jar = cookies |
 | swing | 13.90-14.20 | 0.84 m, pan 63° left, crane down | | | |
 | S6 | 14.20-16.20 · f356-405 | P(1.15, 3.08, 1.58, 177.0, −11.4) → P(0.98, 2.98, 1.52, 174.5, −11.5); look (1.30, 0.20, 1.00) → (1.25, 0.20, 0.95); truck west 0.21 m (the parent's exit carries the motion) | 14.25 parent lifts the jar onto the left arm; 14.30-14.60 kid's head pokes round the doorway's east jamb; 14.60 parent spots it; 14.65-15.05 shoo; 14.95-15.20 kid ducks away; 15.25 parent turns; 15.35-16.20 walks off frame left, glancing back at 15.60 | pip 14.30; tick 0.2 ×2 (shoo); bwomp 14.95 | Setup: the kid wants them |
-| S7 | 16.20-19.40 · f406-485 (cut in) | P(1.05, 2.05, 1.58, 12.0, −1.9) → P(1.20, 2.45, 1.68, 12.6, −1.6); look (1.55, 4.40, 1.50) → (1.66, 4.50, 1.62); push-in 0.44 m with a slight rise | 16.25 parent at the plate; 16.40 press; 16.50 step back; 16.65-17.25 column swings to 55° and pantry light spills out; 17.35-18.40 parent slips through; 18.45-18.80 sets the jar on the high treat shelf (centred in frame through the gap); 18.95 turn; 19.20 walks back | hush starts 16.20; click; hum (dur 0.6) + creak (dur 0.4); clink 18.80 | We see where it is hidden |
+| S7 | 16.20-19.40 · f406-485 (cut in) | P(1.05, 2.05, 1.58, 12.0, −1.9) → P(1.20, 2.45, 1.68, 12.6, −1.6); look (1.55, 4.40, 1.50) → (1.66, 4.50, 1.62); push-in 0.44 m with a slight rise | 16.25 parent at the plate; 16.30 press; 16.36-16.44 steps aside east; 16.45-17.15 the column swings 70° (settles 17.33) and pantry light spills out; 17.18-18.32 parent walks through the gap; 18.34-18.46 sets the jar on the lowered treat shelf; 18.50-18.66 pushes the shelf, which swings up with the jar out of reach (18.55-18.90); 18.85 turns; 19.00 walks back. The jar is centred in frame through the gap the whole time, and ends high above the parent's head | hush starts 16.20; click 16.30; hum (dur 0.7) + creak (dur 0.4) 16.45; clink 18.46; swish 18.55 + clunk soft 18.90 | We see where it is hidden |
 | swing | 19.40-19.60 | 1.27 m, pan 31° left, drop to 1.08 m | | | |
-| S8 | 19.60-22.10 · f491-553 | P(1.70, 1.45, 1.08, −18.4, +6.1) → P(1.64, 1.85, 0.98, −8.8, +11.5); look (1.05, 3.40, 1.30) → (1.40, 3.40, 1.30); low push-in, panning right onto the seam | 20.20 parent out of the gap; 20.30 press; 20.40 step back; 20.55-21.05 column closes but stops 4° ajar, and the light line stays; 21.25 doorbell; parent turns to the hall; 21.35-22.05 hurries off past the lens on the left | click; hum (dur 0.5); tick (freq 1900, gain 0.3) 21.05 (the half latch); bell 21.25; hush ends 21.20 | The clue (latch: full, half, full) |
-| S9 | 22.10-24.80 · f554-620 (cut in) | P(0.85, 2.60, 1.40, 151.6, −17.2) → P(0.85, 2.30, 1.35, 145.4, −21.7); look (1.85, 0.75, 0.75) → (1.85, 0.85, 0.65); pull back 0.30 m, tilting down | 22.10-22.95 kid tiptoes in; 23.00 E2 drawer: four nested pastel bowls; 23.25 leans in; 23.45 shrug; 23.60 shut; 23.70-23.90 steps; 23.95 under-sink pull-out: bins and sponges; 24.20 crouch; 24.40 shrug; 24.55 shut | pip 22.15; zip; thud 0.6; scrape (len 0.25); thud 0.6 | Searches 1-2: jokes we're in on |
+| S8 | 19.60-22.10 · f491-553 | P(1.70, 1.45, 1.08, −18.4, +6.1) → P(1.64, 1.85, 0.98, −8.8, +11.5); look (1.05, 3.40, 1.30) → (1.40, 3.40, 1.30); low push-in, panning right onto the seam | The parent comes back through the gap; 20.22 press; 20.30-20.45 steps aside west (out of the seam's line); 20.55-21.05 column closes but stops 4° ajar, and the light line stays; 21.25 doorbell; parent turns to the hall; 21.38-21.70 hurries off frame left; 21.70-22.10 the ajar column and its light line alone in frame | click 20.22; hum (dur 0.5) 20.55; tick (freq 1900, gain 0.3) 21.05 (the half latch); bell 21.25; hush ends 21.20 | The clue (latch: full, half, full) |
+| S9 | 22.10-24.80 · f554-620 (cut in) | P(0.85, 2.60, 1.40, 151.6, −17.2) → P(0.85, 2.30, 1.35, 145.4, −21.7); look (1.85, 0.75, 0.75) → (1.85, 0.85, 0.65); pull back 0.30 m, tilting down | 22.10-22.90 kid tiptoes in from the doorway; 22.95 E2 middle drawer: four nested pastel bowls; 23.15 leans in; 23.40 shrug; 23.55 shut; 23.58-23.88 steps; 23.92 under-sink pull-out: bins and sponges; 24.10 crouch; 24.35 shrug; 24.50 shut; 24.52 scampers off north | pip 22.15; zip 22.95; thud 0.6 23.55; scrape (len 0.25) 23.92; thud 0.6 24.50 | Searches 1-2: jokes we're in on |
 | swing | 24.80-25.00 | 0.40 m, pan 100° left | | | |
-| S10 | 25.00-27.10 · f626-678 | P(0.82, 1.95, 1.55, 45.7, −13.6) → P(0.85, 2.25, 1.58, 49.0, −15.8); look (2.00, 3.10, 1.15) → (2.00, 3.25, 1.15); slide north 0.30 m | 25.20 kid taps the flap; 25.35-25.60 flap lifts on mugs, kettle, cocoa; 25.65-25.80 toe-kick step pops out; 25.85 kid steps up; 26.05 shrug; 26.15 steps down; 26.30-26.45 flap shuts; 26.55 step in; 26.75 kid turns to the fridge. The seam's light line stays in frame (upper left) | click; swish; clack; tick; thud 0.5; clack | Search 3; the clue in the corner |
+| S10 | 25.00-27.10 · f626-678 | P(0.82, 1.95, 1.55, 45.7, −13.6) → P(0.85, 2.25, 1.58, 49.0, −15.8); look (2.00, 3.10, 1.15) → (2.00, 3.25, 1.15); slide north 0.30 m | The kid scampers in (arrives 25.30); 25.35 taps the flap; 25.52-25.75 flap lifts on mugs, kettle, cocoa; 25.78-25.90 toe-kick step pops out; 25.92 kid steps up; 26.08 shrug; 26.22 steps down; 26.36-26.50 flap shuts; 26.55 step in; 26.70 kid turns to the fridge. The seam's light line stays in frame (upper left) | click 25.35; swish 25.52; clack 25.78; tick 25.95; thud 0.5 26.50; clack 26.55 | Search 3; the clue in the corner |
 | swing | 27.10-27.30 | 0.50 m, pan 31° left, down to 1.12 m | | | |
-| S11 | 27.30-29.00 · f684-725 | P(0.85, 2.05, 1.12, 18.4, +3.2) → P(0.92, 2.35, 1.08, 23.7, +7.0); look (1.30, 3.40, 1.20) → (1.38, 3.40, 1.22); kid's-eye push-in | 27.35-27.65 fridge door opens 92°, light on (berries, grapes, milk, cheese, greens, clementines, eggs); 27.70 kid leans in; 27.85 head shake; 28.00 door shut; 28.15-28.45 the whole column rocks to 9° and back; 28.25 kid jumps; 28.65 presses the plate; 28.75 hops back; 28.95-29.05 column clicks in to 1° | swish + bip 27.38; thud 0.6 28.05; creak (dur 0.3) 28.15; boing 28.25; click 28.65; tick 1900 29.05 | Search 4 is the punchline: the fridge moves |
+| S11 | 27.30-29.00 · f684-725 | P(0.85, 2.05, 1.12, 18.4, +3.2) → P(0.92, 2.35, 1.08, 23.7, +7.0); look (1.30, 3.40, 1.20) → (1.38, 3.40, 1.22); kid's-eye push-in | 27.38-27.62 the kid pulls both fridge doors open, light on (berries, grapes, milk, cheese, greens, clementines, eggs); 27.66 kid leans in; 27.80 head shake; 27.98-28.08 claps both doors shut; 28.15-28.45 the whole column rocks to 9° and back; 28.25 kid jumps; 28.68 presses the plate; 28.72 hops back; 28.95-29.05 column clicks in to 1° | swish + bip 27.40; thud 0.6 28.08; creak (dur 0.3) 28.15; boing 28.25; click 28.68; tick 1900 29.05 | Search 4 is the punchline: the fridge moves |
 | S12 WOW | 29.00-30.80 · f726-770 (cut in) | P(2.75, 3.60, 4.55, −74.1, −62.9) → P(2.53, 3.00, 4.65, −54.3, −62.7); look fixed at (1.00, 4.10, 1.00); VFOV 64; both ceilings hidden; orbits 20° clockwise and rises 0.10 m, against the column's anticlockwise swing | 29.10-30.50 the column swings 1→91.5° on the post (castor on its track, the hose loop following, top grille and back gap in view), settling to 90 by 30.70; shelf LEDs cascade 29.30, 29.55, 29.80, 30.05; counter-shelf LED 30.25; jar spot 30.40; the kid stands clear at (1.55, 2.88), leaning back; 30.55 kid starts in | hum (dur 1.4) 29.10; roll (ends 30.45); clunk 0.9 + deep 0.7 at 30.50; pluck_step 5-8 rising; pluck_step 9 30.25; chime 30.40; pluck_bars 14-15 | THE wow, 63-66% of the runtime; the swing covers about 50% of the frame width |
-| S13 | 30.80-33.50 · f771-838 (cut in) | P(1.15, 2.30, 1.75, 12.5, −9.8) → P(1.30, 2.60, 1.95, 11.3, −15.7); look (1.65, 4.55, 1.35) → (1.72, 4.70, 1.35); partition and its mounted items hidden (a section view from the kitchen); crane up 0.39 m | 30.85-31.75 kid walks in through the passage; 31.75 looks up at the jar; 31.90 and 32.10 two tiptoe reaches, short; 32.25 spots the cord; 32.35 tug; 32.45 steps back; 32.55-33.15 the treat shelf swings down to the kid's height; 33.30 lid off; 33.40 two cookies | pip 31.95, pip 32.15; click 32.35; swish + clunk soft 33.15; clink 33.30; tick 33.40 | The payoff (rule of three: tiptoe, tiptoe, cord) |
-| S14 | 33.50-36.20 · f839-905 (cut in) | P(2.15, 3.50, 3.70, −43.6, −64.9) → P(1.75, 3.50, 3.80, −35.5, −68.0); look (1.15, 4.55, 0.60) → (1.00, 4.55, 0.60); VFOV 66; ceilings hidden; truck west 0.40 m | 33.85 bite; 34.00-34.40 five bulk bins tilt open in a ripple west to east; 34.55, 34.70 two counter drawers glide out (pastel tins, canisters); 35.05 bite; 35.25-35.65 bins shut east to west; 35.45, 35.60 drawers in; 35.85 kid pushes the shelf; 35.90-36.20 shelf rises; 35.80 lid hops back on | fr_crunch 33.85; pluck_step 9-5 descending; zip ×2; fr_crunch 35.05; tick ×5; thud 0.4 ×2; clink 35.80; swish 35.90 | The pantry's storage, from above |
-| S15 | 36.20-38.90 · f906-973 (cut in) | P(0.35, 1.90, 4.10, 26.6, −58.7) → P(0.50, 2.25, 4.00, 27.9, −60.5); look (1.30, 3.80, 0.60) → (1.40, 3.95, 0.60); VFOV 66; ceilings hidden, partition shown; drifts north 0.39 m | The parent walks up the aisle (in view from about 36.2) to the passage at 37.85; 37.00 kid hears; 37.20 hides the cookie behind its back; 37.95 parent's hands on hips; 38.00 kid freezes; 38.20 steps forward; 38.45 offers the cookie; 38.70 parent takes it; 38.85 bites | hush 37.00-38.85; pip 37.00; bwomp 37.95; pip 38.45; pip 38.70; fr_crunch 38.85 | Caught, and the bribe works |
-| S16 | 38.90-41.40 · f974-1035 (cut in) | P(1.25, 2.15, 1.50, 7.1, −10.5) → P(1.05, 2.40, 1.45, 9.2, −10.4); look (1.55, 4.55, 1.05) → (1.40, 4.55, 1.05); trucks west 0.32 m against the column closing toward the east | 38.95-40.05 both walk to the back, framed by the doorway (kid (1.36, 4.70), parent (1.68, 4.60)); 39.40-39.80 daylight dims to 86%, cooler; 40.15 parent presses the inner plate; 40.20-41.00 kid waves bye at us; 40.30-41.10 the column swings shut in front of them; 41.20 full latch | click 40.15; hum (dur 0.8) 40.30; fr_latch 41.20 | Both shut themselves in |
+| S13 | 30.80-33.60 · f771-840 (cut in) | P(1.15, 2.30, 1.75, 12.5, −9.8) → P(1.30, 2.60, 1.95, 11.3, −15.7); look (1.65, 4.55, 1.35) → (1.72, 4.70, 1.35); partition and its mounted items hidden (a section view from the kitchen); crane up 0.39 m | 30.85-31.80 kid walks in through the passage; 31.80 looks up at the jar; 31.84 and 32.05 two tiptoe reaches, short; 32.22 spots the cord; 32.36 tug; 32.44-32.64 hops back; 32.50-33.08 the treat shelf swings down to the kid's height; 33.32 lid off; 33.42 two cookies | pip 31.93, pip 32.14; click 32.40; swish 32.50 + clunk soft 33.08; clink 33.32; tick 33.42 | The payoff (rule of three: tiptoe, tiptoe, cord) |
+| S14 | 33.60-36.20 · f841-905 (cut in) | P(2.15, 3.50, 3.70, −43.6, −64.9) → P(1.75, 3.50, 3.80, −35.5, −68.0); look (1.15, 4.55, 0.60) → (1.00, 4.55, 0.60); VFOV 66; ceilings hidden; truck west 0.40 m | 33.62-33.82 kid steps aside with the cookies; 33.85 bite; 34.00-34.40 five bulk bins tilt open in a ripple west to east; 34.55, 34.70 two counter drawers glide out (pastel tins, canisters); 35.05 bite; 35.25-35.65 bins shut east to west; 35.40, 35.50 drawers in; 35.80 lid hops back on; 35.85 kid pushes the shelf; 35.90-36.20 shelf rises | fr_crunch 33.85; pluck_step 9-5 descending; zip ×2; fr_crunch 35.05; tick ×5; thud 0.4 ×2; clink 35.80; swish 35.90 | The pantry's storage, from above |
+| S15 | 36.20-38.90 · f906-973 (cut in) | P(0.35, 1.90, 4.10, 26.6, −58.7) → P(0.50, 2.25, 4.00, 27.9, −60.5); look (1.30, 3.80, 0.60) → (1.40, 3.95, 0.60); VFOV 66; ceilings hidden, partition walls shown; drifts north 0.39 m. The lintel is hidden too (from this height it would hide the kid's head at the end). | The parent walks up the aisle (in view from about 36.2) to the passage at 37.85; 37.00 kid hears; 37.20 hides the cookie behind its back; 37.95 parent's hands on hips; 37.95-38.30 kid freezes; 38.30-38.45 steps forward; 38.45 offers the cookie; 38.70 parent takes it; 38.85 bites | hush 37.00-38.85; pip 37.00; bwomp 37.95; pip 38.45; pip 38.70; fr_crunch 38.85 | Caught, and the bribe works |
+| S16 | 38.90-41.40 · f974-1035 (cut in) | P(1.25, 2.15, 1.50, 7.1, −10.5) → P(1.05, 2.40, 1.45, 9.2, −10.4); look (1.55, 4.55, 1.05) → (1.40, 4.55, 1.05); trucks west 0.32 m against the column closing toward the east | 38.95-40.05 both walk to the back, framed by the doorway (kid (1.36, 4.70), parent (1.68, 4.60)); 39.40-39.80 daylight dims to 86%, cooler; 40.10-40.25 parent presses the inner plate; 40.20-41.00 kid waves bye at us; 40.30-41.10 the column swings shut in front of them; 41.20 full latch | click 40.15; hum (dur 0.8) 40.30; fr_latch 41.20 | Both shut themselves in |
 | swing | 41.40-41.80 | final swing, ease-out (final_lift 4): 1.81 m pull back to the S17 start | | swish 0.25 | |
 | S17 | 41.80-46.00 · f1046-1150 | P(1.265, 0.610, 1.647, −1.9, −8.7) → P(1.250, 1.050, 1.580, −1.9, −8.7) = the frame-1 pose exactly; push-in 0.445 m at 0.106 m/s | 41.85 plinth LEDs on both runs; 41.95, 42.00, 42.05 west-shelf strips; 42.10 mini shelf; 42.15 oven niche; 42.22 east shelf; 42.30 ceiling line; 43.00, 44.00, 45.00 column twitches 1.5°, 1.0°, 2.0° with a flash of light; 45.40 soft latch; 46.00 lands on frame 1 | chime 41.85 + pluck_step 0-5 ripple; chime2 42.30; creak (dur 0.3, gain 0.25) + fr_crunch (muffle, gain 0.35) at 43.00, 44.00, 45.00; fr_latch gain 0.3 45.40 | Lights on in the empty kitchen; the joke goes on; loop |
 
