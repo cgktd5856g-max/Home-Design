@@ -73,11 +73,11 @@
    - The whole column swings 90° on the post, against the camera's orbit, and parks inside the pantry.
    - The pantry's shelf LEDs cascade on bottom to top: 48 jars, bulk bins, and the cookie jar under a spotlight.
    - The kid stands well clear.
-10. **"Too high" (30.8-33.5 s)**:
+10. **"Too high" (30.8-33.6 s)**:
     - The kid reaches on tiptoe twice and can't reach, then finds a cord.
     - The shelf swings down on parallel arms to the kid's height, and the kid takes two cookies.
     - Rule of three: tiptoe, tiptoe, cord.
-11. **"Feast" (33.5-36.2 s)**, from overhead:
+11. **"Feast" (33.6-36.2 s)**, from overhead:
     - Crunch. The bulk bins ripple open and the counter drawers glide out: the pantry's storage.
     - Crunch again. Everything shuts, and the kid pushes the shelf back up to cover the evidence.
 12. **"Caught" (36.2-38.9 s)**:
@@ -236,7 +236,7 @@
 8. **Fridge interior** (search 4, 27.38-28.08): both French doors open on lit shelves of berries, grapes, milk bottles, cheese, greens, clementines and eggs.
 9. **The walk-in pantry** (wow, 29.10-30.50): the column swings away from about 48 jars on four LED-lit birch shelves, which cascade on bottom to top.
 10. **The treat shelf** (set-up 18.55-18.90, payoff 32.50-33.08): the parent sets the jar on it and pushes it up out of reach; later the kid's cord brings it down on parallel arms to the kid's height. Rule of three: up (parent), down (kid), up again (kid, 35.90, hiding the evidence).
-11. **Tilt-out bulk bins** (33.5-36.2 overhead, 34.00-34.40): five bins ripple open (oats, red lentils, pasta shells, rice, dried cranberries).
+11. **Tilt-out bulk bins** (S14 overhead, 34.00-34.40): five bins ripple open (oats, red lentils, pasta shells, rice, dried cranberries).
 12. **Pantry counter drawers** (34.55-35.50): two deep drawers glide out with pastel tins and white canisters. The cocoa station sits on top and the tray rack is on the west wall.
 - Supporting fills (not counted):
   - the mini shelf of 3 jars (2.60-2.74);
@@ -280,10 +280,10 @@
 | 13 | Pantry fill | invisible rect at z 2.4 over the pantry | tune | 16.45-21.10 and 28.90-41.30 (fill) |
 | 14 | Seam light | vertical rect x 1.53-1.62, y 3.50, z 0.10-2.20, facing south-west, always sampled | (30, 28, 25) | keyed on the column angle: on whenever it is above 0.5°, off when latched, so the sealed seam stays dark and every opening shows the line |
 | 15-18 | Pantry shelf LEDs | under shelves z 0.98, 1.34, 2.06, and the top of the bin tier (z 0.60) | (28, 26, 23) each | 29.30 / 29.55 / 29.80 / 30.05, bottom first, then stay on |
-| 19 | Jar spot | the treat bay top (1.71, 4.97, 2.04), down, cone 30° | (60, 55, 48) | 30.40 on |
+| 19 | Jar spot | at the front edge of the treat bay top (1.71, 4.86, 2.03), aimed back and down at the jar body (1.71, 4.97, 1.80), cone 40° (not straight down: the lid knob is only 0.1 m below the bay top and would clip) | (60, 55, 48); tune so the lid stays under clipping | 30.40 on |
 | 20 | Pantry east-wall shelf LED | under the z 2.12 shelf | (28, 26, 23) | 30.25 on |
-| 21 | Dollhouse top fill | 3 × 5.5 m rect at z 3.2 over the house, facing down | tune to 155-170 | 29.00-30.80 and 33.50-38.90 (fill) |
-| 22 | Section fill | rect at y 3.30, x 0.2-2.2, z 0.3-2.3, facing +y | tune | 30.80-33.50 (fill) |
+| 21 | Dollhouse top fill | 3 × 5.5 m rect at z 3.2 over the house, facing down | tune to 155-170 | 29.00-30.80 and 33.60-38.90 (fill) |
+| 22 | Section fill | rect at y 3.30, x 0.2-2.2, z 0.3-2.3, facing +y | tune | 30.80-33.60 (fill) |
 | 23 | West-shelf LEDs | under the three west wall shelves, x 0.02-0.24 | (28, 26, 23) | 41.95 / 42.00 / 42.05 |
 | 24 | East open-shelf LED | under the shelf, x 2.13-2.39 | (28, 26, 23) | 42.22 |
 | 25 | Under-sink fill | small rect inside E3 at (2.20, 1.50, 0.70), facing −x | (20, 19, 17) | 23.92-24.55 |
@@ -393,14 +393,14 @@
 | S6 | 14.20-16.20 · f356-405 | P(1.15, 3.08, 1.58, 177.0, −11.4) → P(0.98, 2.98, 1.52, 174.5, −11.5); look (1.30, 0.20, 1.00) → (1.25, 0.20, 0.95); truck west 0.21 m (the parent's exit carries the motion) | 14.25 parent lifts the jar onto the left arm; 14.30-14.60 kid's head pokes round the doorway's east jamb; 14.60 parent spots it; 14.65-15.05 shoo; 14.95-15.20 kid ducks away; 15.25 parent turns; 15.35-16.20 walks off frame left, glancing back at 15.60 | pip 14.30; tick 0.2 ×2 (shoo); bwomp 14.95 | Setup: the kid wants them |
 | S7 | 16.20-19.40 · f406-485 (cut in) | P(1.05, 2.05, 1.58, 12.0, −1.9) → P(1.20, 2.45, 1.68, 12.6, −1.6); look (1.55, 4.40, 1.50) → (1.66, 4.50, 1.62); push-in 0.44 m with a slight rise | 16.25 parent at the plate; 16.30 press; 16.36-16.44 steps aside east; 16.45-17.15 the column swings 70° (settles 17.33) and pantry light spills out; 17.18-18.32 parent walks through the gap; 18.34-18.46 sets the jar on the lowered treat shelf; 18.50-18.66 pushes the shelf, which swings up with the jar out of reach (18.55-18.90); 18.85 turns; 19.00 walks back. The jar is centred in frame through the gap the whole time, and ends high above the parent's head | hush starts 16.20; click 16.30; hum (dur 0.7) + creak (dur 0.4) 16.45; clink 18.46; swish 18.55 + clunk soft 18.90 | We see where it is hidden |
 | swing | 19.40-19.60 | 1.27 m, pan 31° left, drop to 1.08 m | | | |
-| S8 | 19.60-22.10 · f491-553 | P(1.70, 1.45, 1.08, −18.4, +6.1) → P(1.64, 1.85, 0.98, −8.8, +11.5); look (1.05, 3.40, 1.30) → (1.40, 3.40, 1.30); low push-in, panning right onto the seam | The parent comes back through the gap; 20.22 press; 20.30-20.45 steps aside west (out of the seam's line); 20.55-21.05 column closes but stops 4° ajar, and the light line stays; 21.25 doorbell; parent turns to the hall; 21.38-21.70 hurries off frame left; 21.70-22.10 the ajar column and its light line alone in frame | click 20.22; hum (dur 0.5) 20.55; tick (freq 1900, gain 0.3) 21.05 (the half latch); bell 21.25; hush ends 21.20 | The clue (latch: full, half, full) |
+| S8 | 19.60-22.10 · f491-553 | P(1.70, 1.45, 1.08, −18.4, +6.1) → P(1.64, 1.85, 0.98, −8.8, +11.5); look (1.05, 3.40, 1.30) → (1.40, 3.40, 1.30); low push-in, panning right onto the seam | The parent comes back through the gap; 20.22 press; 20.30-20.45 steps aside west (out of the seam's line); 20.55-21.05 column closes but stops 4° ajar, and the light line stays; 21.25 doorbell; parent turns to the hall; 21.38-21.70 hurries off frame left; 21.70-22.10 the ajar column and its light line alone in frame | click 20.22; hum (dur 0.5) 20.55; pip (strength 0.6) 21.05 (the half latch: a lone thin tick, no clunk); bell 21.25; hush ends 21.20 | The clue (latch: full, half, full) |
 | S9 | 22.10-24.80 · f554-620 (cut in) | P(0.85, 2.60, 1.40, 151.6, −17.2) → P(0.85, 2.30, 1.35, 145.4, −21.7); look (1.85, 0.75, 0.75) → (1.85, 0.85, 0.65); pull back 0.30 m, tilting down | 22.10-22.90 kid tiptoes in from the doorway; 22.95 E2 middle drawer: four nested pastel bowls; 23.15 leans in; 23.40 shrug; 23.55 shut; 23.58-23.88 steps; 23.92 under-sink pull-out: bins and sponges; 24.10 crouch; 24.35 shrug; 24.50 shut; 24.52 scampers off north | pip 22.15; zip 22.95; thud 0.6 23.55; scrape (len 0.25) 23.92; thud 0.6 24.50 | Searches 1-2: jokes we're in on |
 | swing | 24.80-25.00 | 0.40 m, pan 100° left | | | |
 | S10 | 25.00-27.10 · f626-678 | P(0.82, 1.95, 1.55, 45.7, −13.6) → P(0.85, 2.25, 1.58, 49.0, −15.8); look (2.00, 3.10, 1.15) → (2.00, 3.25, 1.15); slide north 0.30 m | The kid scampers in (arrives 25.30); 25.35 taps the flap; 25.52-25.75 flap lifts on mugs, kettle, cocoa; 25.78-25.90 toe-kick step pops out; 25.92 kid steps up; 26.08 shrug; 26.22 steps down; 26.36-26.50 flap shuts; 26.55 step in; 26.70 kid turns to the fridge. The seam's light line stays in frame (upper left) | click 25.35; swish 25.52; clack 25.78; tick 25.95; thud 0.5 26.50; clack 26.55 | Search 3; the clue in the corner |
 | swing | 27.10-27.30 | 0.50 m, pan 31° left, down to 1.12 m | | | |
-| S11 | 27.30-29.00 · f684-725 | P(0.85, 2.05, 1.12, 18.4, +3.2) → P(0.92, 2.35, 1.08, 23.7, +7.0); look (1.30, 3.40, 1.20) → (1.38, 3.40, 1.22); kid's-eye push-in | 27.38-27.62 the kid pulls both fridge doors open, light on (berries, grapes, milk, cheese, greens, clementines, eggs); 27.66 kid leans in; 27.80 head shake; 27.98-28.08 claps both doors shut; 28.15-28.45 the whole column rocks to 9° and back; 28.25 kid jumps; 28.68 presses the plate; 28.72 hops back; 28.95-29.05 column clicks in to 1° | swish + bip 27.40; thud 0.6 28.08; creak (dur 0.3) 28.15; boing 28.25; click 28.68; tick 1900 29.05 | Search 4 is the punchline: the fridge moves |
+| S11 | 27.30-29.00 · f684-725 | P(0.85, 2.05, 1.12, 18.4, +3.2) → P(0.92, 2.35, 1.08, 23.7, +7.0); look (1.30, 3.40, 1.20) → (1.38, 3.40, 1.22); kid's-eye push-in | 27.38-27.62 the kid pulls both fridge doors open, light on (berries, grapes, milk, cheese, greens, clementines, eggs); 27.66 kid leans in; 27.80 head shake; 27.98-28.08 claps both doors shut; 28.15-28.45 the whole column rocks to 9° and back; 28.25 kid jumps; 28.68 presses the plate; 28.72 hops back; 28.95-29.05 column clicks in to 1° | swish + bip 27.40; thud 0.6 28.08; creak (dur 0.3) 28.15; boing 28.25; click 28.68; pip 29.05 | Search 4 is the punchline: the fridge moves |
 | S12 WOW | 29.00-30.80 · f726-770 (cut in) | P(2.75, 3.60, 4.55, −74.1, −62.9) → P(2.53, 3.00, 4.65, −54.3, −62.7); look fixed at (1.00, 4.10, 1.00); VFOV 64; both ceilings hidden; orbits 20° clockwise and rises 0.10 m, against the column's anticlockwise swing | 29.10-30.50 the column swings 1→91.5° on the post (castor on its track, the hose loop following, top grille and back gap in view), settling to 90 by 30.70; shelf LEDs cascade 29.30, 29.55, 29.80, 30.05; counter-shelf LED 30.25; jar spot 30.40; the kid stands clear at (1.55, 2.88), leaning back; 30.55 kid starts in | hum (dur 1.4) 29.10; roll (ends 30.45); clunk 0.9 + deep 0.7 at 30.50; pluck_step 5-8 rising; pluck_step 9 30.25; chime 30.40; pluck_bars 14-15 | THE wow, 63-66% of the runtime; the swing covers about 50% of the frame width |
-| S13 | 30.80-33.60 · f771-840 (cut in) | P(1.15, 2.30, 1.75, 12.5, −9.8) → P(1.30, 2.60, 1.95, 11.3, −15.7); look (1.65, 4.55, 1.35) → (1.72, 4.70, 1.35); partition and its mounted items hidden (a section view from the kitchen); crane up 0.39 m | 30.85-31.80 kid walks in through the passage; 31.80 looks up at the jar; 31.84 and 32.05 two tiptoe reaches, short; 32.22 spots the cord; 32.36 tug; 32.44-32.64 hops back; 32.50-33.08 the treat shelf swings down to the kid's height; 33.32 lid off; 33.42 two cookies | pip 31.93, pip 32.14; click 32.40; swish 32.50 + clunk soft 33.08; clink 33.32; tick 33.42 | The payoff (rule of three: tiptoe, tiptoe, cord) |
+| S13 | 30.80-33.60 · f771-840 (cut in) | P(1.15, 2.30, 1.75, 12.5, −9.8) → P(1.30, 2.60, 1.95, 11.3, −15.7); look (1.65, 4.55, 1.35) → (1.72, 4.70, 1.35); partition and its mounted items hidden (a section view from the kitchen); crane up 0.39 m | 30.80-31.80 the kid (already moving at the cut) walks in through the passage; 31.80 looks up at the jar; 31.84 and 32.05 two tiptoe reaches, short; 32.22 spots the cord; 32.36 tug; 32.44-32.64 hops back; 32.50-33.08 the treat shelf swings down to the kid's height; 33.32 lid off; 33.42 two cookies | pip 31.93, pip 32.14; click 32.40; swish 32.50 + clunk soft 33.08; clink 33.32; tick 33.42 | The payoff (rule of three: tiptoe, tiptoe, cord) |
 | S14 | 33.60-36.20 · f841-905 (cut in) | P(2.15, 3.50, 3.70, −43.6, −64.9) → P(1.75, 3.50, 3.80, −35.5, −68.0); look (1.15, 4.55, 0.60) → (1.00, 4.55, 0.60); VFOV 66; ceilings hidden; truck west 0.40 m | 33.62-33.82 kid steps aside with the cookies; 33.85 bite; 34.00-34.40 five bulk bins tilt open in a ripple west to east; 34.55, 34.70 two counter drawers glide out (pastel tins, canisters); 35.05 bite; 35.25-35.65 bins shut east to west; 35.40, 35.50 drawers in; 35.80 lid hops back on; 35.85 kid pushes the shelf; 35.90-36.20 shelf rises | fr_crunch 33.85; pluck_step 9-5 descending; zip ×2; fr_crunch 35.05; tick ×5; thud 0.4 ×2; clink 35.80; swish 35.90 | The pantry's storage, from above |
 | S15 | 36.20-38.90 · f906-973 (cut in) | P(0.35, 1.90, 4.10, 26.6, −58.7) → P(0.50, 2.25, 4.00, 27.9, −60.5); look (1.30, 3.80, 0.60) → (1.40, 3.95, 0.60); VFOV 66; ceilings hidden, partition walls shown; drifts north 0.39 m. The lintel is hidden too (from this height it would hide the kid's head at the end). | The parent walks up the aisle (in view from about 36.2) to the passage at 37.85; 37.00 kid hears; 37.20 hides the cookie behind its back; 37.95 parent's hands on hips; 37.95-38.30 kid freezes; 38.30-38.45 steps forward; 38.45 offers the cookie; 38.70 parent takes it; 38.85 bites | hush 37.00-38.85; pip 37.00; bwomp 37.95; pip 38.45; pip 38.70; fr_crunch 38.85 | Caught, and the bribe works |
 | S16 | 38.90-41.40 · f974-1035 (cut in) | P(1.25, 2.15, 1.50, 7.1, −10.5) → P(1.05, 2.40, 1.45, 9.2, −10.4); look (1.55, 4.55, 1.05) → (1.40, 4.55, 1.05); trucks west 0.32 m against the column closing toward the east | 38.95-40.05 both walk to the back, framed by the doorway (kid (1.36, 4.70), parent (1.68, 4.60)); 39.40-39.80 daylight dims to 86%, cooler; 40.10-40.25 parent presses the inner plate; 40.20-41.00 kid waves bye at us; 40.30-41.10 the column swings shut in front of them; 41.20 full latch | click 40.15; hum (dur 0.8) 40.30; fr_latch 41.20 | Both shut themselves in |
@@ -409,22 +409,23 @@
 
 - **Shot-list checks**
   - 17 stations, 2.0-4.2 s each (mean 2.6), with a glide in every one: 0.10-0.36 m/s, about 0.1 m/s in S1 and S17.
-  - 8 swings (2.80, 8.40, 11.10, 13.90, 19.40, 24.80, 27.10, 41.40). 8 hard cuts where the pan would be over 150° or the camera changes world (5.75, 16.20, 22.10, 29.00, 30.80, 33.50, 36.20, 38.90).
-  - The longest stretch without a new landing is 1.10 s (17.35-18.45, while the parent walks into the pantry); every other gap is 0.9 s or less. Script check: 203 events, 4.4 per second.
+  - 8 swings (2.80, 8.40, 11.10, 13.90, 19.40, 24.80, 27.10, 41.40). 8 hard cuts where the pan would be over 150° or the camera changes world (5.75, 16.20, 22.10, 29.00, 30.80, 33.60, 36.20, 38.90).
+  - The longest stretches without a new landing are walks, where the figure itself is the motion: 1.13 s (17.33-18.46, the parent crosses into the pantry) and 1.3 s (30.50-31.84, the kid walks in, across the 30.80 cut). Every other gap is 0.9 s or less. About 200 timed events, roughly 4.4 per second; recount after building and keep the longest still under 1.5 s on hh_metrics.
   - The wow runs 29.10-30.50 (63.3-66.3%) for 1.4 s, from the angle that shows the whole arc.
   - S1 and S17 glide on the same line at the same speed (0.11 m/s), so the loop seam is one continuous push-in, with the room emptying.
   - Every camera stays outside the pantry and inside the kitchen or above the walls.
   - Probed with `cam.py`: every key point of each station is in frame at the station's start and end, and none is hidden behind walls, units or figures. These include:
-    - S7: the jar stays centred through the 55° gap the whole time;
+    - S7: the gap, the lowered shelf, the jar as it is set down and the jar as it rises all stay visible through the 70° gap (the parent steps aside east first, and its body stays east of the line of sight);
+    - S8: the seam stays visible through the close and the half latch (the parent steps aside west);
     - S12: the post, the castor at both ends, the loop, the grille, the north unit, the jar and the kid's head;
     - S16: both figures are seen through the doorway until the column covers them.
   - Two framings accept a partial view of a figure:
     - S5: the parent's head is at the frame edge at the mixer;
     - S12: the kid's feet are hidden by the east worktop at the start.
 - **Visibility switches** (at the cut frames):
-  - Ceilings (`ceil_k` with its LED piece, `ceil_p` with its panel; the post's motor box stays) are hidden over [29.00, 30.80) and [33.50, 38.90).
-  - The partition (`part_w`, `part_e`, `lintel`, plus the mini shelf and its jars, the plate, the peg rail and aprons) is hidden over [30.80, 33.50).
-  - The pantry contents (north unit with jars, counter, tray rack, oak floor) appear at 3.00, unseen behind the closed column. Check that no frame before 16.65 shows them through the seam.
+  - Ceilings (`ceil_k` with its LED piece, `ceil_p` with its panel; the post's motor box stays) are hidden over [29.00, 30.80) and [33.60, 38.90). The `lintel` is also hidden over [36.20, 38.90) (S15).
+  - The partition (`part_w`, `part_e`, `lintel`, plus the mini shelf and its jars, the plate, the peg rail and aprons) is hidden over [30.80, 33.60).
+  - The pantry contents (north unit with jars, counter, tray rack, oak floor) appear at 3.00, unseen behind the closed column. With the brush seals and the angle-keyed seam light, no frame before 16.45 can show them, apart from the 6° twitch at 1.95-2.47, when they do not exist yet.
 - **Per-station VFOV**: wrap camkit, e.g. `cam = hold_camera(HOLDS, 85.0)`; `camera = lambda t: dict(cam(t), vfov=VF(t))`, with VF = 64 in S12, 66 in S14 and S15, else 85. blender_render keys the lens per frame, and the changes fall on cut frames.
 
 **Sound and music**
@@ -447,7 +448,7 @@
   - scrape for the sink pull-out;
   - clink for ceramics and the jar;
   - roll for the castor and the rolling pin;
-  - hum for the column motor (dur 0.6, 0.5, 1.4, 0.8; the music dips 4.5 dB under it) and the mixer lift;
+  - hum for the column motor (dur 0.7, 0.5, 1.4, 0.8; the music dips 4.5 dB under it) and the mixer lift;
   - creak for the twitch, the hide, the rock and the end twitches;
   - click for the plates;
   - bip for the oven and fridge lights;
@@ -458,13 +459,13 @@
   - **`fr_latch`**: the fridge's magnetic latch, a "tk-CLUNK" and the video's sound logo.
     - `build`: `add(sfx, tick(1900), t - 0.09, g * 0.6); add(sfx, clack(620), t, g); add(sfx, thud(85), t, g * 0.35)`.
     - `load_cfg`: `dict(kind='fr_latch', gain=0.45 + 0.35 * a)`.
-    - Used at 2.50 (full), 41.20 (full) and 45.40 (gain 0.3). The half latch at 21.05 is a plain tick (1900, gain 0.3), so the missing CLUNK is the clue.
+    - Used at 2.50 (full), 41.20 (full) and 45.40 (gain 0.3). The half latch at 21.05 is a lone 'pip' (strength 0.6), so the missing CLUNK is the clue. (`load_cfg` gives 'tick' and 'pip' their pitch from the event index and has no per-event `freq`, so don't specify one; only `f0` can be overridden per event.)
   - **`fr_crunch`**: a cookie bite, three short band-passed noise bursts.
     - `build`: for dt in (0, 0.055, 0.12), add `bp(rng.standard_normal(n), 1800, 6000) * np.exp(-t / 0.012)` for n = 0.05 s, with gain falling 1.0, 0.8 and 0.6. With `muffle=True` (the end twitches), pass the sum through `lp(x, 900)`.
     - `load_cfg`: `dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))`.
   - **Fallback if music.py can't change**:
-    - fr_latch: a tick (1900) at t−0.09 plus a clack (620) at t.
-    - fr_crunch: three pips (3200, 2600, 2100) at t, t+0.05 and t+0.10.
+    - fr_latch: a 'pip' at t−0.09 plus a 'clunk' (strength 0.7) and a 'thud' (strength 0.3) at t.
+    - fr_crunch: three 'pip' events at t, t+0.05 and t+0.10 (their pitches step automatically with the event index).
 - **Playful effects**: 'bwomp' for the duck (14.95) and the hands on hips (37.95), and 'boing' for the kid's jump (28.25). Three uses of two effects; commenters reward cartoon SFX (214 likes).
 - **Rule of three in sound**: the latch (full at 2.50, half at 21.05, full at 41.20), and three crunches plus three muffled crunches.
 
@@ -480,15 +481,16 @@
   - The aqua doors and the LED cascade carry the read.
   - Probe 29.1, 29.8 and 30.5 at 540x960. If it reads small, try VFOV 58-60 and drop the kid from the frame: S12 then frames the column, post and pantry only, and the kid's reaction is already in S11 and S13.
   - Fallback angle: a near-overhead from the north-east, P(2.30, 4.95, 4.40) looking at (1.00, 3.70, 0.80), orbiting anticlockwise-against. It is untested: run `cam.py` on it first.
-- **The 55° hide pre-empts the wow.**
-  - In S7 only the ceiling panel is on (the shelf LEDs, jar spot and counter LED are off), so it is a slice of a plain lit room.
-  - The camera is at kitchen level, and the gap is less than half the opening.
-  - The full 90° swing from above with the LED cascade stays new. Don't turn the shelf LEDs on before 29.30.
+- **The 70° hide pre-empts the wow.** The hide had to grow from 55° to 70°: at 55° the throat beside the column is 0.53 m, and an adult's shoulders (0.46-0.50 m) jam in it.
+  - In S7 only the ceiling panel is on (the shelf LEDs, jar spot and counter LED are off), so it is a slice of a plain lit room, seen from kitchen eye level past the parent.
+  - The wow differs in four ways: the full 90°, the slow 1.4 s swing (the hide is a quick 0.7 s), the overhead angle showing the post, track and hose, and the LED cascade over 48 jars. Don't turn the shelf LEDs on before 29.30.
+  - The escalation reads as intended: 6° (a line of light), 70° (a glimpse), 90° (the whole room).
+  - Fallback if the preview says the hide steals it: hide at 55° and have the parent squeeze through sideways (facing 125°, jar held overhead; a side-shuffle with hip_out alternating 0↔14° per 0.3 m). That costs about 0.9 s each way; take it from S9-S10 (shorter shrugs) and S6.
 - **The story fails muted.**
-  - The peek/shoo, the jar on the high shelf, the ajar line, the searches, and the "caught" freeze are the beats that must read on a phone.
+  - The peek/shoo, the jar riding the shelf up out of reach, the ajar line, the searches, and the "caught" freeze are the beats that must read on a phone.
   - Probe stills of every fr_ pose at phone size.
   - The cookie jar is the only cranberry object on the worktop.
-  - Give the light line a strong seam light, always sampled.
+  - Give the light line a strong seam light (slot 14, keyed on the angle). The slit is only 12-16 mm, about 5 px at 720 wide: probe it, and if it reads thin open the twitch to 8° and the ajar to 6°.
   - Give the kid's head turns 0.25 s holds.
   - Hold the parent's hands-on-hips and the kid's freeze 0.4 s.
   - If the peek doesn't read in S6, let the kid's whole upper body lean into the doorway (spine_side −30).
@@ -502,11 +504,11 @@
   - Grade start `--grade 1.35,0.03`. If warmth reads under 30, try dinner's warmer grade (1.15, −0.01, 1.45). Measure after grading (LESSONS).
   - If warmth is still low, make the shell (243, 241, 237). Never cream.
 - **Collisions and pops.**
-  - All arcs are checked in a top view (table above). Still, probe the moving-part frames in a top view at 0, 6, 30, 55 and 90°, with figure circles drawn.
-  - Make side-view probes of the fridge door and the kid (27.35-28.10) and of the treat shelf and the kid (32.35-33.40).
+  - All arcs are checked in a top view (table above). Still, probe the moving-part frames in a top view at 0, 6, 30, 70 and 90°, with figure circles and shoulder rectangles drawn.
+  - Make side-view probes of the French doors and the kid (27.38-28.08), and of the treat shelf with the parent (18.46-18.90) and the kid (32.36-33.10).
   - The hose segments must not pass through the column top: check z ≥ 2.33 at 0, 45 and 90°.
   - Members butt and never overlap (the black-dots lesson).
-- **Build size.** 17 stations, about 18 new poses, a re-aimed hose chain, hand props and 27 light slots.
+- **Build size.** 17 stations, 25 new poses (most are one-line dicts), a re-aimed hose chain, hand props and 27 light slots.
   - Reuse heavily (Build notes).
   - Build in this order: the shell and column (with its angle track), S1, S12 and S17 first; then the figure beats; then the fills.
   - Cut list if time runs short:
@@ -529,17 +531,17 @@
   - The pinned comment mentions the inner push plate, so it doesn't read as a trap.
 
 **Probes first** (before modelling everything)
-1. **Plan-view swing diagram** (matplotlib, from `geom.py`): the column at 0, 6, 30, 55 and 90°, with the post, track, hose, both jambs, the north unit and the figure circles at each move time.
+1. **Plan-view swing diagram** (matplotlib, from `geom.py`): the column at 0, 4, 6, 30, 70 and 90°, with the post, track, hose, both jambs, the north unit and the figure circles at each move time.
 2. **ROOM_ST probe** of all 17 stations at their start and end poses, empty and furnished (dinner's `ROOM_ST` pattern, lines 561-563).
 3. **Frame-1 stills** at 0.00, 0.10, 0.28 and 2.10 s:
    - the column at 0.6 m fills the frame without clipping;
    - it is about 52% of the frame height when landed;
    - the light line reads at 6°.
 4. **Ajar line** stills from S8 (21.6), S10 (26.0) and S11 (27.5) at 4°.
-5. **The hide**: S7 at 17.25, 18.80 and 19.30 (the jar centred and unblocked).
+5. **The hide**: S7 at 16.90, 17.20, 18.40, 18.75 and 19.30: the gap clear of the parent, the jar set down, the jar rising, the jar high above the parent's head. Then S8 at 20.80 and 21.10: the seam clear of the parent.
 6. **The wow**: S12 at 29.10, 29.80, 30.50 and 30.75 (post, track, loop, grille, gap, LEDs, kid; brightness).
 7. **Pantry brightness**: S13 at 32.0 and 33.3, and S14 at 34.4 and 35.0, all 150 or more.
-8. **Side views**: the fridge door against the kid (27.35-28.10), and the treat shelf against the kid (32.35-33.40).
+8. **Side views**: the French doors against the kid (27.38-28.08), the treat shelf against the parent (18.46-18.90) and the kid (32.36-33.10), and a top view of the parent walking the 70° throat (17.18-18.32).
 9. **Pose sheet**: every fr_ pose on both kinds, plus the cookie and jar props in the hands.
 10. **Preview pass**: a 216x384 preview with music, then `python3 research/hh_metrics.py`, plus per-second brightness and the near-still list, before any Blender time.
 
@@ -562,7 +564,7 @@
   - `music_cfg()` and the `music.json` dump (lines 1393-1404).
 - **From not_one_handle / kitchen_behind_wall**: the dollhouse pattern (ceilings and walls hidden per station with `appear` windows) and their fill-light fixes. Read their REPORT.md files first: the walk-in fell to 86-103 and the larder to 85.
 - **New pieces**:
-  - `frcol` (column body) with children composed on its transform: `frcol_door` (fridge door, its own hinge), `frcol_drawer`, `frcol_grille`, `castor`.
+  - `frcol` (column body) with children composed on its transform: `frcol_door_w` and `frcol_door_e` (French doors, each on its own hinge), `frcol_drawer`, `frcol_grille`, `castor`, and the brush seals.
   - `post`, `post_plates`, `motor`, `track`.
   - `hose_0..7`: segments re-aimed per frame; build each as a unit tube and set its 4x4 from consecutive Bezier points.
   - `treat_shelf` with `treat_arm_a`/`treat_arm_b` (parallel arms: the shelf stays level, and each arm rotates about its pivot).
@@ -571,15 +573,15 @@
 - **Tracks**:
   - one `col_ang(t)` function (the table above) drives `frcol`, its children, the castor and the hose end;
   - `col_fly(t)` for the hook;
-  - `shelf_ang(t)` (0 → 125 → 0);
+  - `shelf_ang(t)`: 125 (down) until 18.55 → 0 (up) at 18.90; 0 until 32.50 → 125 at 33.08; 125 until 35.90 → 0 at 36.20 (eases as in the moving-parts table);
   - `dusk(t)` for slot 0 and the backdrop swap (via `vis['bd_dusk']`, as dinner does);
   - `vis` keys for every light slot's on-time.
 - **HOLDS**:
 
-  `HOLDS = [(0.0, 2.80, S1), (3.10, 5.75, S2), (5.75, 8.40, S3), (8.70, 11.10, S4), (11.45, 13.90, S5), (14.20, 16.20, S6), (16.20, 19.40, S7), (19.60, 22.10, S8), (22.10, 24.80, S9), (25.00, 27.10, S10), (27.30, 29.00, S11), (29.00, 30.80, S12), (30.80, 33.50, S13), (33.50, 36.20, S14), (36.20, 38.90, S15), (38.90, 41.40, S16), (41.80, 46.00, S17)]`
+  `HOLDS = [(0.0, 2.80, S1), (3.10, 5.75, S2), (5.75, 8.40, S3), (8.70, 11.10, S4), (11.45, 13.90, S5), (14.20, 16.20, S6), (16.20, 19.40, S7), (19.60, 22.10, S8), (22.10, 24.80, S9), (25.00, 27.10, S10), (27.30, 29.00, S11), (29.00, 30.80, S12), (30.80, 33.60, S13), (33.60, 36.20, S14), (36.20, 38.90, S15), (38.90, 41.40, S16), (41.80, 46.00, S17)]`
 
   - The poses are the P() pairs in the shot list.
-  - S17's end pose must equal S1's start pose exactly: P(1.25, 1.05, 1.58, −1.9, −8.7). The yaw is −1.95 to 2 decimals; use the same number in both.
+  - S17's end pose must equal S1's start pose exactly. Define it once, `F1 = P(1.25, 1.05, 1.58, −1.95, −8.70)` (the pose looking at (1.17, 3.40, 1.22)), and use that same object for S1's start and S17's end. The shot list rounds the yaw to −1.9.
   - DUR = 46.0.
 - **BLENDER**:
 
@@ -590,7 +592,7 @@
 
 **Checklist: "What excellent means here"**
 - **Frame 1 is the empty room, and something big lands by 0.3 s close to the camera.** The empty white galley has a glowing doorway; the 2.3 m fridge column flies from 0.6 m in front of the lens and slams in at 0.28 s (S1).
-- **A whole room transforms, with a landing or reveal every 0.3-0.6 s, and 8-12 storage moments.** The floor, both runs, the oven tower, the walls, the window and a whole second room all land. There are 203 timed events (4.4 per second), the longest gap is 1.1 s during a walk, and there are 12 storage moments.
+- **A whole room transforms, with a landing or reveal every 0.3-0.6 s, and 8-12 storage moments.** The floor, both runs, the oven tower, the walls, the window and a whole second room all land. There are about 200 timed events (4.4 per second), the longest gaps between landings are 1.1-1.3 s and both fall during walks, and there are 12 storage moments.
 - **The camera never stops.** Every one of the 17 stations glides, and a new angle comes every 2.0-4.2 s. Stations are joined by 8 eased swings and 8 cuts where a pan would whip over 150° or the camera changes world.
   - Closed doors never hold the frame for more than 0.25 s: S8's closed-door end carries the light line and the parent's exit, and S16 swings out 0.2 s after the latch.
 - **Bright the whole way.**
