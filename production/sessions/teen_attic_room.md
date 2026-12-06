@@ -43,3 +43,10 @@ STEPS (work in /home/user/Home-Design/.render/teen_attic_room, never /tmp)
 PROGRESS CHECKPOINTS to push to claude/video-attic: progress/stills.jpg after step 3; the preview metrics and contact sheet after step 5; the step 7 files. Don't commit .render/ or files named *_preview*.mp4.
 
 USAGE: all sessions share one account usage limit. Spend it on the craft (planning, previews, fixes, reviews), not on idle checking. While the final render runs, keep wake-ups minimal.
+
+COORDINATOR NOTES (apply these on top of the plan)
+- Shared code: pipeline/figure.py already has a 'teen' kind (about 1.58 m) and the poses sit_floor and sit_knees. Never change what an existing name in figure.py, music.py, animkit.py or camkit.py means. Give every new pose, sound or helper the prefix att_, or keep it inside rooms/teen_attic_room/project.py (preferred for gait helpers). Two sister sessions are building other videos at the same time and will be merged with yours.
+- music.json: any MUSIC key replaces music.py's default MUSIC dict, so copy the whole default dict in before adding keys.
+- Accent and palette: heather lilac for the teen and a few den items (as in the plan); muted aqua belongs to the sister video Homework Mode, so don't use aqua.
+- The plan is detailed and checked with numbers, so follow it. But quality beats literalness: if a probe shows a beat doesn't read on a phone, fix it and record the change in rooms/teen_attic_room/PLAN.md. If time runs short, use the plan's own cut list rather than lowering quality.
+- Time: aim to reach the coordinator check (step 7) about 5-6 hours after you start. Commit and push progress at each checkpoint: if the shared usage limit pauses you, you will be resumed, and pushed work is safe.
