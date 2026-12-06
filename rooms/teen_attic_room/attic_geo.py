@@ -29,7 +29,7 @@ def materials():
     mat('lining', tex=3, col=srgb(247, 246, 243), p=(0.010,))
     mat('core', col=srgb(214, 216, 220), rough=0.8)
     mat('snow', tex=3, col=srgb(250, 251, 253), rough=0.9, p=(0.02,))
-    mat('studio', col=srgb(236, 237, 239), rough=0.9)
+    mat('studio', col=srgb(236, 237, 239), rough=0.9, emis=(0.62, 0.63, 0.66))     # pale, never a grey void
     mat('slab', col=srgb(226, 228, 231), rough=0.85)
     mat('subfloor', tex=3, col=srgb(128, 128, 131), p=(0.10,))
     mat('white_in', col=srgb(238, 237, 234), rough=0.6)
