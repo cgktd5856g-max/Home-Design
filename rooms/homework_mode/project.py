@@ -528,7 +528,7 @@ def main_timeline(tl, ta, pa, pr):
     E(30.80, 'roll_in3', 0.4, 'roll')
     # ================================================================ S14 (30.8-32.5): caught studying
     E(30.80, 'lever', 0.4, 'click'); E(30.80, 'door_creak', 0.3, 'creak', dur=0.25); E(30.95, 'book_up', 0.3, 'riffle')
-    E(31.55, 'page', 0.25, 'riffle'); E(32.00, 'twist', 0.4, 'chime2'); E(32.10, 'book_drop', 0.3, 'bonk'); E(32.25, 'yay', 0.4, 'boing')
+    E(31.55, 'page', 0.25, 'riffle'); E(32.00, 'twist', 0.4, 'chime2'); E(32.30, 'book_drop', 0.3, 'bonk'); E(32.45, 'yay', 0.4, 'boing')
     # ================================================================ S15 (32.5-36.3): spin 3
     E(33.25, 'toss', 0.3, 'bwomp'); E(33.55, 'press3', 0.4, 'bip'); E(33.80, 'door_shut2', 0.4, 'click'); E(33.90, 'rollback3', 0.4, 'roll')
     ev(tl, 34.00, 'spin3', 0.0, 'hum', dur=1.5)

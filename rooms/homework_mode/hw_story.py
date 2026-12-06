@@ -143,7 +143,7 @@ def define_poses(teen, par):
     carry = mk(sh(-3, -2, 0, 91), spine=-3, neck=6)
     HW['hw_carry'] = carry
     HW['hw_lean'] = mk(carry, spine_side=15, spine=6, neck_turn=12)
-    HW['hw_holdup'] = mk(carry, sh_l=95, sh_l_out=3, elbow_l=58, neck=-4, sh_r=-3, sh_r_out=-29, sh_r_rot=3, elbow_r=84)
+    HW['hw_holdup'] = mk(carry, sh_l=76, sh_l_out=-10, elbow_l=64, neck=-4, sh_r=-3, sh_r_out=-29, sh_r_rot=3, elbow_r=84)
     pp = mk(sh(21, -16, -16, 110), spine=14, neck=12)
     HW['hw_play_p'] = par.sit_pose(0.42, base=pp)
     plegs = {k: v for k, v in HW['hw_play_p'].items() if k.startswith(('hip', 'knee', 'ankle'))}
@@ -309,9 +309,9 @@ def par_mods(t, q):
         q['spine'] = q.get('spine', 0) + 10 * env(t, tl_, 0.15, 0.25, 0.15)
     for tj in JERKS[1:]:
         q['spine'] = q.get('spine', 0) - 8 * env(t, tj, 0.10, 0.10, 0.20)
-    if 32.05 <= t < 32.45:                                  # waggle the controller on the eighth notes
-        q['sh_l_rot'] = q.get('sh_l_rot', 0) + 14 * math.sin(2 * math.pi * (t - 32.05) / 0.40)
-        q['elbow_l'] = q.get('elbow_l', 0) + 4 * math.sin(2 * math.pi * (t - 32.05) / 0.40)
+    if 32.35 <= t < 32.55:                                  # waggle the controller on the eighth notes
+        q['sh_l_rot'] = q.get('sh_l_rot', 0) + 14 * math.sin(2 * math.pi * (t - 32.35) / 0.40)
+        q['elbow_l'] = q.get('elbow_l', 0) + 4 * math.sin(2 * math.pi * (t - 32.35) / 0.40)
     return q
 
 
@@ -331,8 +331,8 @@ def make_teen(teen):
             (19.55, ch('hw_rest')), (19.80, ch('hw_yay')), (20.20, ch('hw_yay')), (20.40, ch('hw_rest')),
             (25.25, ch('hw_rest')), (25.45, ch('hw_play')), (28.55, ch('hw_play')), (28.67, ch('hw_alert')), (29.07, ch('hw_alert')),
             (29.20, ch('hw_press')), (29.25, ch('hw_press')), (29.48, ch('hw_tuck')), (30.62, ch('hw_tuck')),
-            (30.80, ch('hw_read')), (32.10, ch('hw_read')), (32.15, ch('hw_rest')), (32.35, ch(mk(P['hw_yay'], neck_turn=60))),
-            (32.75, ch(mk(P['hw_yay'], neck_turn=60))), (33.00, ch('hw_rest')), (33.40, ch('hw_rest')), (33.55, ch('hw_press')),
+            (30.80, ch('hw_read')), (32.30, ch('hw_read')), (32.35, ch('hw_rest')), (32.55, ch(mk(P['hw_yay'], neck_turn=60))),
+            (32.85, ch(mk(P['hw_yay'], neck_turn=60))), (33.05, ch('hw_rest')), (33.40, ch('hw_rest')), (33.55, ch('hw_press')),
             (33.65, ch('hw_press')), (33.90, ch('hw_tuck')), (35.75, ch('hw_tuck')), (36.00, ch('hw_rest')), (36.22, ch('hw_play')),
             (37.50, ch('hw_play')), (37.70, ch('hw_yay')), (38.10, ch('hw_yay')), (38.30, ch('hw_play')),
             (40.50, ch('hw_play')), (40.70, ch('hw_yay')), (41.10, ch('hw_yay')), (41.30, ch('hw_play')),
@@ -351,8 +351,8 @@ def make_parent(par):
     st = lambda p, at: dict(pose=P[p] if isinstance(p, str) else p, at=at, seat=None)
     sit = lambda p: dict(pose=P[p], at=(2.48, 1.28, -90.0), seat=0.427)
     keys = [(0.0, HALL), (27.50, HALL), (28.80, HALL), (28.95, st('hw_carry', (2.02, -0.50, 0.0))), (31.05, st('hw_carry', (2.02, -0.50, 0.0))),
-            (31.25, st('hw_carry', (2.02, -0.25, 0.0))), (31.45, st('hw_lean', (2.02, -0.25, 0.0))), (31.85, st('hw_lean', (2.02, -0.25, 0.0))),
-            (32.05, st('hw_holdup', (2.02, -0.25, 0.0))), (32.55, st('hw_holdup', (2.02, -0.25, 0.0))),
+            (31.25, st('hw_carry', (2.02, -0.25, 0.0))), (31.45, st('hw_lean', (2.02, -0.25, 0.0))), (31.70, st('hw_lean', (2.02, -0.25, 0.0))),
+            (31.95, st('hw_holdup', (2.02, -0.25, 0.0))), (32.55, st('hw_holdup', (2.02, -0.25, 0.0))),
             (32.56, IN), (33.75, IN), (33.90, st('p_watch', (3.05, 1.55, -75.0))), (36.10, st('p_watch', (3.05, 1.55, -75.0))),
             (36.12, WK), (36.95, WK), (37.20, sit('hw_play_p')), (37.50, sit('hw_play_p')), (37.70, sit('hw_yay_p')),
             (38.10, sit('hw_yay_p')), (38.30, sit('hw_play_p')), (40.50, sit('hw_play_p')), (40.70, sit('hw_drop_p')),
@@ -476,10 +476,10 @@ class Props:
         stack = lambda t: self.laundry(t) @ self.cp_in_stack
         hand = lambda t: pa.seg(t, 'farm_l') @ self.cp_hand
         seat = lambda t: pa.seg(t, 'farm_r') @ self.cp_seat
-        if t < 31.85:
+        if t < 31.75:
             return stack(t)
-        if t < 32.05:
-            return hop(stack(t), hand(t), t, 31.85, 32.05, 0.06)
+        if t < 31.95:
+            return hop(stack(t), hand(t), t, 31.75, 31.95, 0.06)
         if t < 36.95:
             return hand(t)
         if t < 37.20:
@@ -493,10 +493,10 @@ class Props:
             return tt(t) @ self.B0
         if t < 31.00:
             return hop(tt(t) @ self.B0, held(t), t, 30.80, 31.00, 0.05)
-        if t < 32.10:
-            return held(t)
         if t < 32.30:
-            return hop(held(t), tt(t) @ self.BOOK_DESK2, t, 32.10, 32.30, 0.04)
+            return held(t)
+        if t < 32.50:
+            return hop(held(t), tt(t) @ self.BOOK_DESK2, t, 32.30, 32.50, 0.04)
         return tt(t) @ self.BOOK_DESK2
 
     def flap(self, t):

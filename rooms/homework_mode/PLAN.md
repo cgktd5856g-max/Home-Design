@@ -774,3 +774,7 @@ Each line says what changed from the plan above and why.
 - **Chair roll-in after the whip** starts at 30.62 (plan 30.55), after the bounce has died down, so the chair is at
   x 2.80 whenever the wall moves (the plan's assert, in project.py `check()`).
 - **Sky backdrop and sun** sit inside the white studio box (box north wall at y 9.2), or the window rendered black.
+- **Coordinator fixes before the final render.** The parent's controller now comes up low and centre-right (hw_holdup
+  sh_l 76, sh_l_out -10, elbow_l 64), lifted at 31.75-31.95 and held still until the waggle at 32.35. The teen drops
+  the book at 32.30 and cheers at 32.35-32.85, fully visible above the controller. The whip keeps its u^1.8 profile:
+  a 270x480 Blender strip of frames 741-766 shows about 11 readable mid-turn frames (748-759).
