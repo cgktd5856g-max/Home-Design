@@ -237,15 +237,15 @@ def P(x, y, z, yaw, pitch):
     return dict(pos=(x, y, z), yaw=yaw, pitch=pitch)
 
 
-F1 = P(2.95, 2.85, 0.45, 203.0, 9.0)
+F1 = P(3.95, 3.85, 0.38, 201.0, 12.0)
 S12_LOCK = P(1.611, -3.20, 1.00, 0, 0)
-S14_JOIN = P(3.25, 2.30, 1.10, 8, -8)
+S14_JOIN = P(3.25, 2.30, 1.10, 356, -8)
 HOLDS = [  # (t0, t1, (start, end), (vfov0, vfov1))
-    (0.00, 3.00, (F1, P(3.30, 2.60, 1.35, 238, -8)), (80, 72)),                               # S1
+    (0.00, 3.00, (F1, P(3.80, 3.40, 1.30, 220, 0)), (80, 74)),                                # S1
     (3.30, 5.90, (P(2.85, 3.60, 1.80, 272, -36), P(2.80, 2.70, 1.72, 266, -36)), (72, 72)),   # S2
-    (6.20, 8.80, (P(3.90, 2.70, 1.75, 195, -22), P(4.40, 1.75, 1.80, 192, -38)), (74, 68)),   # S3
-    (9.10, 11.70, (P(3.70, 1.95, 1.85, 116, -30), P(4.05, 1.60, 1.80, 106, -36)), (68, 64)),  # S4
-    (12.00, 14.60, (P(2.80, 1.05, 0.85, 60, -6), P(3.55, 2.40, 1.75, 85, -40)), (70, 66)),    # S5
+    (6.20, 8.80, (P(3.90, 2.70, 1.75, 195, -30), P(4.40, 1.75, 1.80, 194, -38)), (74, 68)),   # S3
+    (9.10, 11.70, (P(3.55, 2.25, 1.85, 128, -34), P(4.05, 1.60, 1.80, 106, -36)), (68, 64)),  # S4
+    (12.00, 14.60, (P(2.75, 1.05, 1.20, 62, -18), P(3.55, 2.40, 1.75, 85, -40)), (70, 66)),   # S5
     (14.90, 17.50, (P(3.30, 0.90, 1.20, 2, 4), P(3.00, 1.25, 1.30, 352, 6)), (72, 72)),       # S6
     (17.80, 20.25, (P(4.45, 0.25, 1.85, 312, -25), P(4.30, 0.35, 1.78, 322, -23)), (78, 78)),  # S7
     (20.25, 23.00, (P(3.10, 1.70, 2.78, 220, -52), P(2.80, 2.15, 2.55, 200, -54)), (66, 66)), # S8
@@ -259,7 +259,7 @@ HOLDS = [  # (t0, t1, (start, end), (vfov0, vfov1))
     (35.40, 37.10, (S14_JOIN, P(3.00, 2.85, 1.85, 338, 30)), (74, 76)),                       # S14b
     (37.10, 39.90, (P(0.55, -1.85, 0.88, 19, 2), P(1.15, -0.95, 0.62, 0, 6)), (64, 60)),      # S15 section
     (39.90, 42.40, (P(3.30, 2.45, 1.20, 221, -8), P(3.05, 2.15, 1.10, 225, -8)), (62, 62)),   # S16
-    (42.70, 46.00, (P(4.85, 2.30, 2.10, 245, -16), F1), (72, 80)),                             # S17
+    (42.70, 46.00, (P(4.30, 1.70, 1.50, 262, -12), F1), (72, 80)),                             # S17
 ]
 SECTION = [(23.00, 24.70), (29.05, 32.35), (37.10, 39.90)]
 SECTION_ST = {8, 11, 12, 16}
@@ -578,8 +578,9 @@ def build_timeline(tl, on_pieces, sky_pieces):
         tl.fly(f'w2bk{k}', tland - 0.16, tland, (0.55, 0, 0.06), 0.05, 0.35, 'none')
         ev_add(tl, tland, f'w2bk{k}', 'pluck_step', 0.5, note=k)
     ev_add(tl, 2.25, 'w2_riffle', 'riffle', 0.4)
-    tl.drop('rug', 2.55, 2.75, 0.6, 0.03, 0.4, 'thud')
-    ev(2.75, 'rug_swish', 0.3, 'swish')
+    for k in range(4):
+        tl.drop(f'rug{k}', 1.50 + 0.09 * k, 1.66 + 0.09 * k, 0.55, 0.03, 0.45, 'thud' if k == 0 else 'tick')
+    ev(1.66, 'rug_swish', 0.3, 'swish')
 
     # ---- S2: W4 and W3 drawers
     def drawer(name, t0, t1, t2, t3, contents=(), fills=(), dist=0.22, sound=True):
@@ -621,6 +622,9 @@ def build_timeline(tl, on_pieces, sky_pieces):
     tl.drop('laptop', 7.33, 7.50, 0.35, 0.04, 0.5, 'clack')
     tl.drop('dplant', 7.47, 7.625, 0.35, 0.05, 0.35, 'tick')
     tl.drop('sketch', 7.55, 7.70, 0.3, 0.04, 0.3, 'tick')
+    tl.fly('peg_cards', 7.30, 7.44, (0, 0.4, 0.05), 0.03, 0.3, 'tink')
+    tl.drop('pen_pot', 7.70, 7.82, 0.3, 0.05, 0.35, 'tink')
+    tl.drop('desk_bk', 7.82, 7.95, 0.35, 0.04, 0.45, 'clack')
     pd1 = lambda t: slide_mv(t, 7.60, 7.85, 8.35, 8.50, (0, 0.38, 0), ease_out=lambda u: eob(u, 1.2))
     pd2 = lambda t: slide_mv(t, 8.00, 8.25, 8.475, 8.625, (0, 0.38, 0), ease_out=lambda u: eob(u, 1.2))
     for nm, o, tin in (('ped_d1', pd1, 6.75), ('ped_d2', pd2, 6.75)):
@@ -633,9 +637,9 @@ def build_timeline(tl, on_pieces, sky_pieces):
     ev_add(tl, 8.18, 'pc2', 'pluck_step', 0.4, note=2); ev_add(tl, 8.30, 'pc3', 'pluck_step', 0.4, note=3)
 
     # ---- S4: E1 pull-out wardrobe, E2 eaves drawer, niche
-    e1o = lambda t: slide_mv(t, 9.15, 9.75, 11.30, 11.50, (-0.85, 0, 0), ease_out=lambda u: eob(u, 0.8))
+    e1o = lambda t: slide_mv(t, 9.02, 9.62, 11.30, 11.50, (-0.85, 0, 0), ease_out=lambda u: eob(u, 0.8))
     tl.custom('e1', lambda t: (T(*e1o(t)), True))
-    ev(9.75, 'e1_roll', 0.5, 'roll'); ev(9.75, 'e1_out', 0.6, 'clunk'); ev(11.50, 'e1_in', 0.7, 'thud')
+    ev(9.62, 'e1_roll', 0.5, 'roll'); ev(9.62, 'e1_out', 0.6, 'clunk'); ev(11.50, 'e1_in', 0.7, 'thud')
     for i in range(5):
         tland = 9.625 + 0.125 * i
         tl.drop(f'e1_g{i}', tland - 0.15, tland, 0.35, 0.05, 0.3, 'swish', parent=lambda t: (T(*e1o(t)), True))
@@ -697,12 +701,12 @@ def build_timeline(tl, on_pieces, sky_pieces):
         return I4, True
     tl.custom('tbox', tbox)
     ev(15.25, 'tbox', 0.9, 'thud'); ev(17.40, 'tbox_slot', 0.3, 'swish')
-    tl.drop('coll', 14.92, 15.06, 0.5, 0.03, 0.5, 'thud')
+    tl.drop('coll', 14.55, 14.70, 0.5, 0.03, 0.5, 'thud')
     for k in range(8):
-        tland = 15.0625 + 0.0625 * k
+        tland = 14.80 + 0.0625 * k
         f = tl.slide(f'shelf{k}', tland - 0.14, tland, (0, -0.45, 0), 1.0, 0.35, 'clack')
         tl.custom(f'shelf{k}_led_off', lambda t, f=f: f(t))
-    tl.drop('coll_bk', 15.45, 15.60, 0.3, 0.04, 0.3, 'tick')
+    tl.drop('coll_bk', 15.30, 15.45, 0.3, 0.04, 0.3, 'tick')
     box_c = np.array([2.85, 3.55, 0.22])
     for k, nm in enumerate(ITEMS):
         tland = 16.625 + 0.125 * (k // 2) + 0.05 * (k % 2)

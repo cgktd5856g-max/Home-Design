@@ -33,10 +33,10 @@ def materials():
     mat('slab', col=srgb(226, 228, 231), rough=0.85)
     mat('subfloor', tex=3, col=srgb(148, 148, 151), p=(0.10,))
     mat('white_in', col=srgb(238, 237, 234), rough=0.6)
-    wood_mats('oak', srgb(212, 184, 146), seed=2.0)
+    wood_mats('oak', srgb(214, 182, 140), seed=2.0)
     wood_mats('birch', srgb(232, 220, 200), seed=6.0)
-    wood_mats('flA', srgb(218, 196, 164), seed=3.0)
-    wood_mats('flB', srgb(206, 182, 148), seed=9.0)
+    wood_mats('flA', srgb(222, 194, 156), seed=3.0)
+    wood_mats('flB', srgb(210, 180, 142), seed=9.0)
     mat('fig_lilac', col=srgb(166, 152, 192), rough=0.5, f0=0.04)
     mat('lilac', tex=6, col=srgb(172, 158, 198))
     mat('lilac_s', col=srgb(172, 158, 198), rough=0.45, f0=0.04)
@@ -722,7 +722,16 @@ def build_desk(rng):
     add('stool', lathe(rprof(0.20, 0.42, 0.46, 0.02, 3), 32, (3.55, 1.10)), 'front')
     add('stool', lathe(rprof(0.13, 0.0005, 0.03, 0.01, 2), 28, (3.55, 1.10)), 'front')
     add('stool', tube([(3.55, 1.10, 0.03), (3.55, 1.10, 0.42)], 0.03, 14), 'metal')
-    add('rug', rbox((3.40, 2.15, 0.004), (2.00, 1.50, 0.008), 0.003, 3), 'rug')
+    for k, m in enumerate(('p_sky', 'p_mint', 'lilac', 'p_mustard')):          # striped rug, four muted bands
+        y0 = 1.40 + 0.375 * k
+        add(f'rug{k}', rbox((3.40, y0 + 0.1875, 0.004), (2.00, 0.373, 0.008), 0.003, 3), m)
+    for k, m in enumerate(('b_rose', 'b_sky', 'b_mustard')):                   # plain coloured cards on the pegboard
+        add('peg_cards', box(2.97 + 0.075 * k, 0.0205, 1.30 + 0.04 * (k % 2), 3.035 + 0.075 * k, 0.024, 1.40 + 0.04 * (k % 2)), m)
+    add('pen_pot', lathe([(0, 0.75), (0.035, 0.75), (0.036, 0.85), (0.031, 0.85), (0.030, 0.76), (0, 0.76)], 20, (3.30, 0.45)), 'b_mint')
+    for k, m in enumerate(('b_terra', 'b_sky', 'b_mustard', 'b_rose')):
+        add('pen_pot', tube([(3.30 + 0.012 * math.cos(k * 1.6), 0.45 + 0.012 * math.sin(k * 1.6), 0.77), (3.30 + 0.02 * math.cos(k * 1.6), 0.45 + 0.02 * math.sin(k * 1.6), 0.90)], 0.005, 6), m)
+    for k, m in enumerate(('b_slate', 'b_mustard', 'b_rose')):
+        add('desk_bk', box(4.18 - 0.01 * k, 0.25 + 0.008 * k, 0.75 + 0.03 * k, 4.42 - 0.01 * k, 0.42 + 0.008 * k, 0.78 + 0.03 * k - 0.0005), m)
 
 
 # ------------------------------------------------------------------------------------------- north: collection wall
