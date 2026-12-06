@@ -143,6 +143,10 @@ looks better.
   varied plans, and the attacks caught real geometry errors (the wardrobe arc, drops through the ceiling).
   - `research/top10_ideas.md` holds the final plans; `production/plans/*.md` are drafts.
 
+- **Calibrate the preview against Blender on two windows before trusting low motion numbers.** The code renderer flattens contrast in white rooms: the teen attic's preview read motion 5.7-5.9, but the same seconds in Blender at 270x480 measured 1.2x (white wardrobe shot) and 2.1x (figures moving). bed_on_the_ceiling went the other way (preview 12.1, final long 9.9), so measure each room's ratio; don't assume it.
+- **A white room needs a big colour surface on the floor.** A muted striped rug that drops at about 1.5 s raised saturation and gave every wide shot colour and visible change; without it, half the contact sheet was white planes.
+- **Plans: have an independent critic score every plan before building.** The three December plans scored 5-6/10 on first draft (pantry revealed before the wow, a 5 px clue, a bribe hidden behind a back), and each fix cost minutes on paper instead of hours after a render.
+
 ## Results so far
 
 Fill in the views after posting (7 days).
