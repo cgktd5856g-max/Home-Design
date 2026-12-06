@@ -14,7 +14,8 @@ notes), 'roll' (a soft castor roll), 'clink' (ceramic plates and cups), 'ratchet
 event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; event key 'len' = seconds ending at t)
 'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur') and
 'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale).
-MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out.
+MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out, and "mute": [[t0, t1], ...],
+stretches where drums and music fall silent (0.12 s fade out, 0.08 s back in) while the sound effects play on.
 """
 import os
 import sys
@@ -452,10 +453,15 @@ def build(cfg, sfx_only=False):
     for h0, h1 in M.get('hush', []):
         i0, i1 = int(h0 * SR), int(h1 * SR)
         drums[i0:i1] *= np.linspace(1, 0, max(i1 - i0, 1)) ** 4
+    mute = np.ones(N)                          # "mute": [[t0, t1], ...] silences drums and music (not the sfx)
+    for m0, m1 in M.get('mute', []):
+        i0, i1 = int(m0 * SR), min(N, int(m1 * SR)); a, r = int(0.12 * SR), int(0.08 * SR)
+        mute[i0:i1] = 0.0
+        mute[i0:i0 + a] = np.linspace(1, 0, a); mute[i1:min(N, i1 + r)] = np.linspace(0, 1, min(N, i1 + r) - i1)
     if sfx_only:
         mix = 0.8 * reverb(sfx, 1.0, 0.12)
     else:
-        mix = (drums * 0.9 + reverb(music * duck, 1.8, 0.22)) * dip + 0.8 * reverb(sfx, 1.0, 0.12)
+        mix = (drums * 0.9 + reverb(music * duck, 1.8, 0.22)) * dip * mute + 0.8 * reverb(sfx, 1.0, 0.12)
     mix = hp(mix, 28)
     mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     tt = t_arr(N)
