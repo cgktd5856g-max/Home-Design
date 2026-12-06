@@ -42,6 +42,17 @@
 - **The peek's arms reach forward** (sh 105-115, elbows 70-80): with sh 60 and spine 65 her arm hung to the floor.
 - **Light slot 22, an east-eaves fill** (a fill light, 4.0) over E1 and E2: the open wardrobe's cavity read black.
 
+**Gate 1, round 1 (independent reviewer 5/10), changes**:
+- **Frame 1 moves to P(2.95, 2.85, 0.45, 203, +9)**, 2.6 m from the secret bay, so the bay is about a third of the frame and the whole floor is the grey subfloor that the planks slam onto. The gable window is traded away for this. S1 now ends at P(3.30, 2.60, 1.35, 238, -8) on W2's books, and S17 still lands exactly on F1, so the loop holds.
+- **The twitch moves to 0.40-0.82 s (20 degrees)**; the latch is at 0.81 s.
+- **The wow is shot telephoto, on the slab's centre line**: S12a P(1.80, -3.60, 1.05, 358, -1) to P(1.611, -3.20, 1.00, 0, 0) at vfov 44 to 42, then the lock creeps 0.30 m to y -2.90 (vfov 40). The narrow lens stops her looking twice his size.
+- **The brother is a deeper peach**, `att_peach` (226, 176, 150), so he separates from the white shell.
+- **The studio box glows a little** (emission 0.62), so no grey wedge sits behind the section shots.
+- **S2 looks down into the drawers** from z 1.8 at pitch -36; every W3 and W4 drawer stays open until 5.45-5.90.
+- **S4 looks down into E1 and E2** from z 1.8.
+- **S7 sits off the pedestal corner**, looking north-west, so the teen and the bumping hatch lid share the frame. Her swivel turns east and over her left shoulder (yaw 115, spine twist 40), toward the hatch.
+- **The cameras move more**: S5's crane is bigger, S10 is lower and closer to the brother, S14a starts 0.75 m further back, S16 pulls back to show the peek whole, and S17 starts high over the bed and cranes down into F1.
+
 ---
 
 ## 1. Why it should work
