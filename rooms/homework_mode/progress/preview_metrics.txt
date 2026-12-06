@@ -1,0 +1,15 @@
+  ok  dmed     9.9  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10      0.5  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   7.92  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  OFF lum      179  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.21  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    35.8  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     45.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second brightness: 0:197 1:199 2:192 3:194 4:193 5:194 6:188 7:192 8:194 9:184 10:169 11:191 12:190 13:177 14:169 15:171 16:168 17:180 18:190 19:164 20:171 21:173 22:147 23:146 24:156 25:185 26:188 27:182 28:181 29:168 30:165 31:172 32:166 33:160 34:164 35:173 36:176 37:179 38:186 39:189 40:189 41:190 42:176 43:181 44:186
+seconds under 140: []
+near-still stretches >= 0.6 s (start, length): [(31.2, 0.8)]
+
+Note: lum here is matched to Blender stills at the old exposure (-0.35). At the final exposure (-0.75) the graded Blender stills measure 152-183 (darkest nook, S10 cubbies, 156).
+Gate 1 (fresh reviewer, 3 rounds): 6, 6, 6. Gate 2 (Blender stills): 6.5; its flagged flaws are fixed (see PLAN.md section 12).
