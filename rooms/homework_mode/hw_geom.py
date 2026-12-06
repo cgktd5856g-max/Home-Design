@@ -244,11 +244,11 @@ def materials():
     mat('plinth', col=srgb(212, 210, 205))
     wood_mats('oak', srgb(212, 178, 136), seed=3.0)
     wood_mats('birch', srgb(234, 220, 196), seed=8.0)
-    mat('disc_oak', tex=3, col=srgb(212, 178, 136), rough=0.4, f0=0.04, p=(0.06,))
-    mat('disc_birch', tex=3, col=srgb(234, 220, 196), rough=0.4, f0=0.04, p=(0.05,))
+    mat('disc_oak', tex=3, col=srgb(224, 200, 166), rough=0.4, f0=0.04, p=(0.06,))
+    mat('disc_birch', tex=3, col=srgb(240, 232, 216), rough=0.4, f0=0.04, p=(0.05,))
     mat('ring_led', col=(0, 0, 0), emis=(12.0, 10.6, 9.0))
     mat('ring_hot', col=(0, 0, 0), emis=(14.0, 12.4, 10.6))
-    mat('ring_off', tex=14, col=srgb(200, 202, 204), rough=0.35, metal=1, p=(0,))
+    mat('ring_off', col=srgb(214, 215, 216), rough=0.5)
     mat('steel', tex=14, col=srgb(200, 202, 204), rough=0.3, metal=1, p=(2,))
     mat('steel_m', col=srgb(196, 198, 200), rough=0.5)
     mat('steel_d', col=srgb(150, 154, 160), rough=0.4)
@@ -313,11 +313,12 @@ def build_shell():
     add(r, box(wx0, D, -0.2, wx1, D + 0.2, wz0), 'wall'); add(r, box(wx0, D, wz1, wx1, D + 0.2, H), 'wall')
     for b in (box(wx0, D, wz0, wx0 + 0.006, D + 0.2, wz1), box(wx1 - 0.006, D, wz0, wx1, D + 0.2, wz1), box(wx0, D, wz1 - 0.006, wx1, D + 0.2, wz1)):
         add(r, b, 'winframe')
-    wood(r, wx0 - 0.03, D - 0.04, wz0 - 0.04, wx1 + 0.03, D + 0.16, wz0, 'oak')                  # oak sill
+    wood(r, wx0 - 0.03, D - 0.04, wz0 - 0.04, wx1 + 0.03, D + 0.095, wz0 + 0.003, 'oak')          # oak sill
     fy0, fy1 = D + 0.10, D + 0.13
     xm = (wx0 + wx1) / 2
-    for b in (box(wx0, fy0, wz0, wx0 + 0.04, fy1, wz1), box(wx1 - 0.04, fy0, wz0, wx1, fy1, wz1), box(wx0, fy0, wz1 - 0.04, wx1, fy1, wz1),
-              box(wx0, fy0, wz0, wx1, fy1, wz0 + 0.04), box(xm - 0.018, fy0, wz0, xm + 0.018, fy1, wz1)):
+    for b in (box(wx0 + 0.007, fy0, wz0 + 0.004, wx0 + 0.04, fy1, wz1 - 0.04), box(wx1 - 0.04, fy0, wz0 + 0.004, wx1 - 0.007, fy1, wz1 - 0.04),
+              box(wx0 + 0.007, fy0, wz1 - 0.04, wx1 - 0.007, fy1, wz1 - 0.007), box(wx0 + 0.04, fy0, wz0 + 0.004, wx1 - 0.04, fy1, wz0 + 0.04),
+              box(xm - 0.018, fy0, wz0 + 0.04, xm + 0.018, fy1, wz1 - 0.04)):
         add(r, b, 'winframe')
     add('bd_day', box(-2.1, D + 3.2, -0.3, 6.2, D + 3.25, 7.9), 'backdrop')
     # south wall (y -0.12..0): sidelight, door opening
@@ -502,9 +503,9 @@ def build_turntable():
         tadd('st_penpot', tube([(px + dx, py + dy, 0.75), (px + dx * 2, py + dy * 2, 0.90)], 0.004, 6), m)
     # homework book: left half (static) and right half (flaps on the spine at v = 0); built open, pages up
     bu0, bu1 = 0.36, 0.60
-    tadd('hw_bk_a', lbox(bu0, -0.17, 0.740, bu1, 0.0, 0.743), 'bk_sky')
+    tadd('hw_bk_a', lbox(bu0, -0.17, 0.740, bu1, 0.0, 0.743), 'bk_coral')
     tadd('hw_bk_a', lbox(bu0 + 0.005, -0.165, 0.743, bu1 - 0.005, -0.002, 0.752), 'paper')
-    tadd('hw_bk_b', lbox(bu0, 0.0, 0.740, bu1, 0.17, 0.743), 'bk_sky')
+    tadd('hw_bk_b', lbox(bu0, 0.0, 0.740, bu1, 0.17, 0.743), 'bk_coral')
     tadd('hw_bk_b', lbox(bu0 + 0.005, 0.002, 0.743, bu1 - 0.005, 0.165, 0.752), 'paper')
     # study button
     for nm, u, v in (('st_btn', 0.62, 0.30), ('dn_btn', -0.62, -0.30)):

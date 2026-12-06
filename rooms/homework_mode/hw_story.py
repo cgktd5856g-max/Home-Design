@@ -310,8 +310,8 @@ def par_mods(t, q):
     for tj in JERKS[1:]:
         q['spine'] = q.get('spine', 0) - 8 * env(t, tj, 0.10, 0.10, 0.20)
     if 32.05 <= t < 32.45:                                  # waggle the controller on the eighth notes
-        q['sh_l_rot'] = q.get('sh_l_rot', 0) + 25 * math.sin(2 * math.pi * (t - 32.05) / 0.25)
-        q['elbow_l'] = q.get('elbow_l', 0) + 6 * math.sin(2 * math.pi * (t - 32.05) / 0.25)
+        q['sh_l_rot'] = q.get('sh_l_rot', 0) + 14 * math.sin(2 * math.pi * (t - 32.05) / 0.40)
+        q['elbow_l'] = q.get('elbow_l', 0) + 4 * math.sin(2 * math.pi * (t - 32.05) / 0.40)
     return q
 
 
