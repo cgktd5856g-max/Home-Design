@@ -343,8 +343,8 @@ def make_teen(teen):
 def make_parent(par):
     P = HW
     hall_pose, hall_at = path_walk([(0.35, -0.45), (1.55, -0.45), (2.02, -0.50)], 27.50, 28.80, par, upper=P['hw_carry'], stride=0.45)
-    in_pose, in_at = path_walk([(2.02, -0.25), (1.95, 0.55), (2.95, 1.30)], 32.55, 33.75, par, upper=lambda t: toss_upper(t))
-    w_pose, w_at = path_walk([(2.95, 1.30), (2.15, 1.28)], 36.10, 36.80, par, upper=P['p_watch'], yaw_end=-90.0)
+    in_pose, in_at = path_walk([(2.02, -0.25), (1.95, 0.55), (3.05, 1.55)], 32.55, 33.75, par, upper=lambda t: toss_upper(t))
+    w_pose, w_at = path_walk([(3.05, 1.55), (2.15, 1.28)], 36.10, 36.80, par, upper=P['p_watch'], yaw_end=-90.0)
     HALL = dict(pose=hall_pose, at=hall_at, seat=None)
     IN = dict(pose=in_pose, at=in_at, seat=None)
     WK = dict(pose=w_pose, at=w_at, seat=None)
@@ -353,7 +353,7 @@ def make_parent(par):
     keys = [(0.0, HALL), (27.50, HALL), (28.80, HALL), (28.95, st('hw_carry', (2.02, -0.50, 0.0))), (31.05, st('hw_carry', (2.02, -0.50, 0.0))),
             (31.25, st('hw_carry', (2.02, -0.25, 0.0))), (31.45, st('hw_lean', (2.02, -0.25, 0.0))), (31.85, st('hw_lean', (2.02, -0.25, 0.0))),
             (32.05, st('hw_holdup', (2.02, -0.25, 0.0))), (32.55, st('hw_holdup', (2.02, -0.25, 0.0))),
-            (32.56, IN), (33.75, IN), (33.90, st('p_watch', (2.95, 1.30, -60.0))), (36.10, st('p_watch', (2.95, 1.30, -60.0))),
+            (32.56, IN), (33.75, IN), (33.90, st('p_watch', (3.05, 1.55, -75.0))), (36.10, st('p_watch', (3.05, 1.55, -75.0))),
             (36.12, WK), (36.95, WK), (37.20, sit('hw_play_p')), (37.50, sit('hw_play_p')), (37.70, sit('hw_yay_p')),
             (38.10, sit('hw_yay_p')), (38.30, sit('hw_play_p')), (40.50, sit('hw_play_p')), (40.70, sit('hw_drop_p')),
             (41.10, sit('hw_drop_p')), (41.30, sit('hw_play_p')), (44.00, sit('hw_play_p')), (44.20, sit('hw_yay_p')),

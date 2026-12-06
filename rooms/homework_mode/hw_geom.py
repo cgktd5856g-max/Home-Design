@@ -246,7 +246,7 @@ def materials():
     wood_mats('birch', srgb(234, 220, 196), seed=8.0)
     mat('disc_oak', tex=3, col=srgb(212, 178, 136), rough=0.4, f0=0.04, p=(0.06,))
     mat('disc_birch', tex=3, col=srgb(234, 220, 196), rough=0.4, f0=0.04, p=(0.05,))
-    mat('ring_led', col=(0, 0, 0), emis=(7.0, 6.2, 5.3))
+    mat('ring_led', col=(0, 0, 0), emis=(12.0, 10.6, 9.0))
     mat('ring_hot', col=(0, 0, 0), emis=(14.0, 12.4, 10.6))
     mat('ring_off', tex=14, col=srgb(200, 202, 204), rough=0.35, metal=1, p=(0,))
     mat('steel', tex=14, col=srgb(200, 202, 204), rough=0.3, metal=1, p=(2,))
@@ -261,7 +261,9 @@ def materials():
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(1.0, 0.0))
     mat('aqua', col=srgb(*AQUA), rough=0.6)
     mat('aqua_k', tex=5, col=srgb(*AQUA), p=(0, 0.012))
-    mat('aqua_glow', col=(0, 0, 0), emis=(1.6, 2.6, 2.4))
+    mat('aqua_glow', col=(0, 0, 0), emis=(3.0, 5.2, 4.8))
+    mat('ctrl_sky', col=srgb(80, 150, 228), rough=0.4, f0=0.04)
+    mat('ctrl_coral', col=srgb(240, 105, 85), rough=0.4, f0=0.04)
     mat('button', col=srgb(242, 242, 240), rough=0.3, f0=0.04, glossy=True)
     mat('linen', tex=3, col=srgb(246, 245, 242), rough=0.9, p=(0.04,))
     mat('mattress', tex=5, col=srgb(246, 245, 241), p=(0, 0.02))
@@ -507,9 +509,9 @@ def build_turntable():
     # study button
     for nm, u, v in (('st_btn', 0.62, 0.30), ('dn_btn', -0.62, -0.30)):
         bx, by = L(u, v)
-        tadd(nm, lathe(rprof(0.04, 0.740, 0.758, 0.004, 3), 28, (bx, by)), 'button')
-        tadd(nm + '_cap', lathe(rprof(0.026, 0.756, 0.765, 0.003, 3), 24, (bx, by)), 'aqua')
-        tadd(nm + '_glow', lathe(rprof(0.026, 0.751, 0.760, 0.003, 3), 24, (bx, by)), 'aqua_glow')
+        tadd(nm, lathe(rprof(0.052, 0.740, 0.758, 0.004, 3), 28, (bx, by)), 'button')
+        tadd(nm + '_cap', lathe(rprof(0.038, 0.756, 0.767, 0.003, 3), 24, (bx, by)), 'aqua')
+        tadd(nm + '_glow', lathe(rprof(0.038, 0.752, 0.762, 0.003, 3), 24, (bx, by)), 'aqua_glow')
     # ---- den face (u < 0)
     lwood('dn_desk', -0.68, -0.75, 0.71, -0.06, 0.75, 0.74)
     for v in (-0.55, 0.55):
@@ -926,8 +928,8 @@ def build():
     TEEN = fg.figure('teen', 'teen', pose='stand', at=(1.90, -0.40, 0), mat='fig_blue')
     PARENT = fg.figure('par', 'adult', pose='stand', at=(0.35, -0.45, 90), mat='fig_parent')
     body, sticks, dots = controller(None)
-    add_prop('ctrl_teen', [(body, 'bk_coral')] + [(s, 'trim') for s in sticks] + [(d, 'trim') for d in dots], T(0.6, -2.0, 0.5))
-    add_prop('ctrl_par', [(body, 'bk_sky')] + [(s, 'trim') for s in sticks] + [(d, 'trim') for d in dots], T(1.0, -2.0, 0.5))
+    add_prop('ctrl_teen', [(body, 'ctrl_coral')] + [(s, 'trim') for s in sticks] + [(d, 'trim') for d in dots], T(0.6, -2.0, 0.5))
+    add_prop('ctrl_par', [(body, 'ctrl_sky')] + [(s, 'trim') for s in sticks] + [(d, 'trim') for d in dots], T(1.0, -2.0, 0.5))
     add_prop('laundry', laundry_parts(), T(1.6, -2.0, 0.5))
 
 
