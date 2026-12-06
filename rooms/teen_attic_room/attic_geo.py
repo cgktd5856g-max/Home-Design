@@ -31,7 +31,7 @@ def materials():
     mat('snow', tex=3, col=srgb(250, 251, 253), rough=0.9, p=(0.02,))
     mat('studio', col=srgb(236, 237, 239), rough=0.9, emis=(0.62, 0.63, 0.66))     # pale, never a grey void
     mat('slab', col=srgb(226, 228, 231), rough=0.85)
-    mat('subfloor', tex=3, col=srgb(148, 148, 151), p=(0.10,))
+    mat('subfloor', tex=3, col=srgb(112, 112, 116), p=(0.10,))
     mat('white_in', col=srgb(238, 237, 234), rough=0.6)
     wood_mats('oak', srgb(214, 182, 140), seed=2.0)
     wood_mats('birch', srgb(232, 220, 200), seed=6.0)
