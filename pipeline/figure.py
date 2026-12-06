@@ -26,7 +26,7 @@ Poses are dicts of joint angles in degrees (missing joints are 0, i.e. standing 
   sh_l, sh_r                arm forward / up (180 = straight up)          sh_l_out, sh_r_out   arm out to the side
   sh_l_rot, sh_r_rot        twist the arm so the bent forearm points up when the arm is out (wave)
   elbow_l, elbow_r          bend the forearm forward / up
-Presets in POSES: stand, sit, sit_desk, reach_up, reach_both, step_up, crouch, wave, plus walk_pose(phase).
+Presets in POSES: stand, sit, sit_desk, sit_floor, sit_knees, reach_up, reach_both, step_up, crouch, wave, plus walk_pose(phase).
 lerp_pose(a, b, u), mirror(pose) (swap left and right), track(keys) (pose keyframes -> pose(t)), walk(keys, fig),
 Figure.sit_pose(seat) (sitting with feet on the floor for any seat height).
 """
@@ -50,6 +50,13 @@ PROPS = {
         r_shin=(0.049, 0.051, 0.046, 0.039, 0.033), r_ankle=0.031, foot=(0.088, 0.25, 0.068, 0.055),
         r_sh=0.050, r_upper=(0.046, 0.044, 0.041, 0.037, 0.034), r_elbow=0.034,
         r_fore=(0.033, 0.034, 0.031, 0.027, 0.024), r_wrist=0.024, hand=(0.021, 0.042, 0.078), r_neck=0.043),
+    'teen': dict(                                    # about 1.58 m (thirteen to fifteen): adult build, 0.94 scale
+        ankle=0.071, shin=0.395, thigh=0.405, hip=0.083, waist=0.094, chest=0.376, sh=(0.162, 0.316), neck=0.072,
+        head=(0.078, 0.092, 0.109), upper=0.273, fore=0.235, girth=0.88, tz=0.94,
+        r_hip=0.065, r_thigh=(0.066, 0.065, 0.060, 0.052, 0.045), r_knee=0.044,
+        r_shin=(0.044, 0.046, 0.041, 0.035, 0.030), r_ankle=0.028, foot=(0.082, 0.235, 0.063, 0.051),
+        r_sh=0.045, r_upper=(0.041, 0.040, 0.037, 0.033, 0.031), r_elbow=0.031,
+        r_fore=(0.030, 0.031, 0.028, 0.024, 0.022), r_wrist=0.022, hand=(0.019, 0.039, 0.073), r_neck=0.039),
     'child': dict(                                   # about 1.15 m (six or seven years old): bigger head, shorter legs
         ankle=0.05, shin=0.27, thigh=0.28, hip=0.062, waist=0.07, chest=0.27, sh=(0.121, 0.230), neck=0.05,
         head=(0.074, 0.086, 0.098), upper=0.19, fore=0.165, girth=0.72, tz=0.675,
@@ -99,6 +106,12 @@ POSES = {
     'crouch': dict(hip_l=105, hip_r=105, knee_l=125, knee_r=125, ankle_l=22, ankle_r=22, spine=22, neck=10,
                    sh_l=40, sh_r=40, elbow_l=30, elbow_r=30, hip_l_out=10, hip_r_out=10),
     'wave': dict(sh_r=20, sh_r_out=78, sh_r_rot=85, elbow_r=105, sh_l_out=5, elbow_l=10, neck_turn=0),
+    # on the floor or a cushion: seat=<surface height>. sit_floor: legs straight out, hands in the lap (feet rest on
+    # the same surface). sit_knees: knees drawn up, forearms on the knees (give it seat = surface + 0.04).
+    'sit_floor': dict(hip_l=90, hip_r=90, knee_l=4, knee_r=4, ankle_l=-30, ankle_r=-30, spine=8, neck=10,
+                      sh_l=30, sh_r=30, sh_l_out=8, sh_r_out=8, elbow_l=40, elbow_r=40),
+    'sit_knees': dict(hip_l=140, hip_r=140, knee_l=120, knee_r=120, ankle_l=-20, ankle_r=-20, spine=14, neck=6,
+                      sh_l=62, sh_r=62, sh_l_out=10, sh_r_out=10, elbow_l=34, elbow_r=34),
 }
 
 
@@ -402,5 +415,5 @@ class Figure:
 
 def figure(inst, kind='adult', pose='stand', M=None, at=None, floor=0.0, seat=None, mat=None):
     """Build a stand-in person as pieces <inst>_<segment>, at rest in `pose`. Returns the Figure (call .animate later).
-    kind 'adult' (about 1.68 m) or 'child' (about 1.15 m); mat defaults to fig_adult / fig_child (see COLOURS)."""
+    kind 'adult' (about 1.68 m), 'teen' (about 1.58 m) or 'child' (about 1.15 m); mat defaults to fig_adult / fig_child (see COLOURS)."""
     return Figure(inst, kind, mat).build(pose, M=M, at=at, floor=floor, seat=seat)
