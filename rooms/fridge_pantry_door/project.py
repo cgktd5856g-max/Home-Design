@@ -45,7 +45,7 @@ I4 = np.eye(4)
 
 # ------------------------------------------------------------------------------------------- materials
 def materials():
-    mat('screed', tex=3, col=srgb(150, 150, 148), p=(0.10,))
+    mat('screed', tex=3, col=srgb(172, 172, 170), p=(0.10,))
     mat('floor', tex=1, col=srgb(228, 214, 192), col2=srgb(216, 200, 176), rough=0.4, f0=0.04, glossy=True, p=(0.20, 1.8))
     mat('wall', tex=3, col=srgb(242, 241, 238), p=(0.012,))
     mat('ceiling', col=srgb(246, 246, 244))
@@ -63,8 +63,9 @@ def materials():
     mat('hob_ring', col=srgb(90, 90, 94))
     mat('ovenglass', col=srgb(70, 72, 76), rough=0.08, f0=0.05, glossy=True)
     mat('enamel', col=srgb(196, 198, 202), rough=0.3)
-    mat('grille', col=srgb(150, 150, 154), rough=0.4)
-    mat('vent', col=srgb(70, 70, 74))
+    mat('grille', col=srgb(212, 214, 217), rough=0.4)
+    mat('vent', col=srgb(160, 162, 166))
+    mat('steel_pale', col=srgb(206, 208, 211), rough=0.3, f0=0.06, glossy=True)
     mat('seal', col=srgb(150, 150, 152))
     mat('winframe', col=srgb(238, 238, 236), rough=0.4)
     mat('sill', col=srgb(242, 242, 240), rough=0.2, f0=0.04, glossy=True)
@@ -72,7 +73,7 @@ def materials():
     mat('backdrop_dusk', tex=9, emis=(1.05, 1.10, 1.28), p=(1.0, 1.0))
     mat('snow', col=srgb(244, 246, 250), emis=(1.20, 1.23, 1.30))
     mat('snow_sill', col=srgb(248, 249, 252), rough=0.8)
-    mat('hall_floor', col=srgb(226, 210, 186))
+    mat('hall_floor', col=srgb(234, 230, 222))
     mat('led_off', col=srgb(232, 231, 228))
     mat('led', col=(0, 0, 0), emis=(7.0, 6.8, 6.3))
     mat('seam', col=(0, 0, 0), emis=(30.0, 29.0, 27.0))
@@ -599,6 +600,15 @@ def build_column():
         add(fi, lathe([(0, 1.728), (0.045, 1.728), (0.045, 1.90), (0.02, 1.95), (0.02, 1.99), (0, 1.99)], 18, (0.95 + 0.11 * k, 3.64)), 'milk')
     for k in range(3):
         add(fi, ellipsoid((1.22 + 0.075 * k, 3.60, 1.765), (0.036, 0.036, 0.033), 9), 'clem')
+    # more colour: yogurt pots, jam jars, a pistachio tub, bottles at the back
+    for k, m in enumerate(('c_pink', 'c_lemon', 'c_sky', 'c_pist')):
+        add(fi, lathe(rprof(0.032, 1.448, 1.53, 0.006, 3), 16, (0.95 + 0.065 * k, 3.80)), m)
+    for k, m in enumerate(('strawb', 'j_gold', 'j_pist')):
+        jar(fi, 1.30 + 0.06 * k, 3.80, 1.168, 0.026, 0.09, m)
+    for k, m in enumerate(('c_mustard', 'c_blush')):
+        add(fi, box(1.20 + 0.11 * k, 3.70, 1.728, 1.29 + 0.11 * k, 3.86, 1.80), m)
+    for k, m in enumerate(('grape', 'c_sage', 'c_sky')):
+        add(fi, lathe([(0, 1.168), (0.03, 1.168), (0.03, 1.33), (0.012, 1.37), (0, 1.37)], 14, (0.96 + 0.065 * k, 3.86)), m)
     # dusty-blue fronts: freezer drawer (with the only pull), two touch-latch doors
     add('fr_drawer', box(0.858, FY, 0.102, 1.452, y0 - 0.0005, 0.818), 'fr_blue')
     add('fr_drawer', box(1.00, FY - 0.025, 0.74, 1.31, FY - 0.013, 0.78), 'steel')
@@ -620,13 +630,13 @@ def build_column():
     add(c, box(1.345, 3.895, 0.03, 1.385, 3.935, z0 + 0.002), 'steel')
     # post (hollow steel), plates, hinge collars + arms, motor box
     px, py = POST
-    add('post', tube([(px, py, 0.0), (px, py, H)], 0.03, 16), 'steel')
-    add('post', lathe(rprof(0.07, 0.0, 0.006, 0.002, 2), 24, (px, py)), 'steel')
-    add('post', lathe(rprof(0.07, H - 0.006, H, 0.002, 2), 24, (px, py)), 'steel')
+    add('post', tube([(px, py, 0.0), (px, py, H)], 0.03, 16), 'steel_pale')
+    add('post', lathe(rprof(0.07, 0.0, 0.006, 0.002, 2), 24, (px, py)), 'steel_pale')
+    add('post', lathe(rprof(0.07, H - 0.006, H, 0.002, 2), 24, (px, py)), 'steel_pale')
     for za in (0.20, 2.05):
-        add('collars', lathe(rprof(0.042, za, za + 0.10, 0.006, 2), 20, (px, py)), 'steel')
-        add('collars', box(px + 0.035, py - 0.02, za + 0.03, x0 + 0.0005, py + 0.02, za + 0.07), 'steel')
-    add('post', box(px - 0.08, py - 0.08, H - 0.056, px + 0.08, py + 0.08, H - 0.006), 'steel')
+        add('collars', lathe(rprof(0.042, za, za + 0.10, 0.006, 2), 20, (px, py)), 'steel_pale')
+        add('collars', box(px + 0.035, py - 0.02, za + 0.03, x0 + 0.0005, py + 0.02, za + 0.07), 'steel_pale')
+    add('post', box(px - 0.08, py - 0.08, H - 0.056, px + 0.08, py + 0.08, H - 0.006), 'steel_pale')
     # floor track: a flush steel arc r 0.721 about the post (30-128 deg from the closed castor)
     a0 = math.atan2(3.915 - py, 1.365 - px)
     pts = []
@@ -867,7 +877,7 @@ camera = make_camera()
 
 # ------------------------------------------------------------------------------------------- light state over time
 LSKY = (11.0, 11.5, 12.4)
-LDOOR = (3.0, 2.92, 2.78)
+LDOOR = (3.0, 2.98, 2.94)
 LSOUTH = (5.0, 4.92, 4.80)
 LTOP = (0.55, 0.55, 0.56)
 LLED = (28.0, 27.0, 25.2)

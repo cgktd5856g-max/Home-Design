@@ -24,6 +24,14 @@ Each change records what the plan said, what we did, and why.
     (146, 178, 138) so the cranberry jar is the only red; the parent waits south of the jar at (0.95, 2.00) so the cookie hop
     is in view; S2 starts tilted down onto the spice pull-out; a fruit bowl and a utensil crock land in S3 (6.80, 6.96);
     the pantry is built from frame 1, so the glowing doorway shows it; S6 is P(1.10, 3.22, 2.05, 178, -18) at VFOV 60.
+11. **Review round 2** (6/10): the kid's peek gets its own close cut-in, S6a (14.96-15.70), with the parent shot after;
+    the fly-in starts 1.40 m out; S2 starts tilted -28 degrees; S11 pulls back to P(1.00, 1.95, 1.70, 7, -13) so the kid is
+    whole in the lower right; the parent leaves S8 faster (18.50-19.20); end twitches 16, 20 and 25 degrees.
+12. **Review round 3** (6.5/10): the ajar angle is 13 degrees (was 10), the rock swings to 28 degrees, S10 pans right to
+    keep the kid at the plate, S13 pushes in to P(1.18, 3.05, 1.58), and the end-twitch spill is 2.2 times brighter.
+13. **Review gate 2** (Blender stills, 6/10): pale grille and vents, pale satin steel post and collars (they rendered black
+    from above), a neutral hallway (no cream), a fuller and more colourful fridge, a paler screed (172) at frame 1.
+    Overlapping boxes were fixed (oven-tower top, pantry uprights, wall corners, fridge top grille): no black edge lines.
 8. Ceilings sit on the walls (walls stop at 2.60) so the dollhouse overheads see clean wall tops.
 
 <!-- id: L1 | one_line: The Fridge Is the Pantry Door: in a 2.4 × 3.4 m galley kitchen a parent hides the cookie jar behind the fridge, the kid searches drawer, sink and fridge, and the whole dusty-blue fridge column swings 90° on a steel post onto a lit 2.4 × 1.6 m walk-in pantry, filmed head-on from the kitchen (wow 27.52-28.92 s, 61-64%). Long cut 45.0 s (1,125 frames), 17 stations, 12 storage moments, an adult and a child; post Mon 21 Dec (fallback Fri 18 Dec). Revision 2, after the independent critique. -->
