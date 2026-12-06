@@ -802,6 +802,25 @@ ST = dict(
     S16=(P(1.25, 2.05, 1.52, 3.5, -10.8), P(1.25, 1.45, 1.58, 2.8, -9.8)),
     S17=(P(1.263, 0.658, 1.645, -1.95, -8.70), F1),
 )
+
+
+def _amp(st, k):
+    """Stretch a station's glide by k (same start pose, k times the move)."""
+    a, b = st
+    return (a, dict(pos=tuple(np.array(a['pos']) + k * (np.array(b['pos']) - np.array(a['pos']))),
+                    yaw=a['yaw'] + k * (b['yaw'] - a['yaw']), pitch=a['pitch'] + k * (b['pitch'] - a['pitch'])))
+
+
+# preview pass 1: the quiet stations glide further (motion was 6.5 against 7.5)
+for _n, _k in (('S4', 1.4), ('S5', 1.8), ('S6', 2.2), ('S8', 1.6), ('S9', 2.0), ('S13', 1.8), ('S14', 1.6), ('S15', 2.5),
+               ('S16', 1.4)):
+    ST[_n] = _amp(ST[_n], _k)
+ST['S3'] = (ST['S3'][0], P(0.95, 2.05, 1.50, 38.0, -8.0))
+# S1 and S17 push in along the same line at 0.22 m/s (was 0.11), so the loop seam is still one move
+_d = np.array([-0.08, 2.35, -0.36]); _d /= np.linalg.norm(_d)
+_p1 = np.array(F1['pos'])
+ST['S1'] = (F1, P(*(_p1 + _d * 0.22 * 2.80), -1.95, -8.70))
+ST['S17'] = (P(*(_p1 - _d * 0.22 * 3.72), -1.95, -8.70), F1)
 ST_VFOV = dict(S12=64.0, S14=66.0, S15=50.0)
 HOLDS_T = [(0.00, 2.80, 'S1'), (3.10, 5.96, 'S2'), (5.96, 8.80, 'S3'), (9.10, 11.70, 'S4'), (12.05, 14.64, 'S5'),
            (14.96, 17.32, 'S6'), (17.32, 18.20, 'S7'), (18.20, 19.92, 'S8'), (19.92, 23.00, 'S9'), (23.00, 27.00, 'S10'),
