@@ -24,6 +24,8 @@ looks better.
 - **The weekly limit can stop everything overnight** (23-24 Nov). Ten sessions working in parallel went silent from
   about 23:50 to 15:15 UTC the next day, 15 hours with no pushes, then all resumed at once. Ten parallel sessions burn
   the weekly limit fast. Run at most 5 at once, and plan post dates with a day of slack.
+- **The weekly limit stopped all three December renders for 32 hours** (6 Dec about 19:00 to 9 Dec 03:30 UTC; the limit itself reset 7 Dec 22:00). Check-ins scheduled during the stop fired into a blocked session and were lost, so nothing restarted after the reset. Before a long render wave, check `rate_limit_info` and schedule one spare check-in 24 h and one 48 h ahead, so one lands after any reset. The render frames survived in the containers (916 of 1,125 and all 1,125), so a resume costs only the missing frames.
+- **Each waiter wake-up costs about $4 at list price in a long session** (the 1-hour cache has expired, so about 500,000 tokens are cached again). Three sessions on a 10-hour render spend about $60 just waking up. Put the encode and push inside `autopipe.sh` so delivery never waits on Claude, and keep the build chat short before the final render.
 - **Workflows run only 2 agents at a time on this 4-core machine** (the cap is CPUs minus 2, per workflow). For a big
   fan-out, run several workflows side by side: 4 batches of 3 ideas ran 8 agents at once.
 - **A stopped workflow resumes from cache.** `resumeFromRunId` with the same script and args reuses every finished
