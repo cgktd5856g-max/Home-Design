@@ -1,0 +1,14 @@
+  ok  dmed     8.2  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.38  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   8.43  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      177  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.28  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    39.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     45.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+cuts at 0.2 2.0 2.8 6.0 9.0 11.8 13.8 14.6 15.8 17.4 18.2 20.0 23.0 24.0 25.0 26.8 27.6 29.4 30.6 33.2 35.6 38.2 40.4 41.0 42.4 43.2 44.0
+per-second brightness: 0:182 1:170 2:178 3:186 4:188 5:188 6:167 7:164 8:149 9:169 10:162 11:158 12:144 13:139 14:144 15:159 16:156 17:164 18:170 19:174 20:187 21:184 22:173 23:182 24:159 25:179 26:172 27:162 28:197 29:191 30:190 31:199 32:196 33:200 34:197 35:194 36:176 37:177 38:192 39:197 40:165 41:174 42:204 43:203 44:202
+seconds under 140: [13]
+near-still stretches >= 0.6 s: [(20.2, 20.8)]
+steps under 7.5 change: 95 of 224

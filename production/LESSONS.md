@@ -162,6 +162,12 @@ looks better.
 - **A `until grep -q DONE log` waiter passes at once if the previous run's log still says DONE.** Delete the log first.
 - **The coordinator's black-patch check:** in any frame, the share of pixels with luma under 12 must stay under 0.5%. Run it on the encoded file before delivery; it caught 6 frames the session's scan missed (a doorway glimpse at the frame edge).
 
+- **Overlapping or coplanar boxes give black edge lines in Cycles** (all three December videos hit it). Trim wall corners, uprights and stiles so no two boxes share a volume.
+- **A light behind a jamb is hidden from a head-on camera.** Put a seam light inside the crack itself.
+- **Keep every camera out of the figures' walk paths.** A figure within 0.6 m of the lens fills the frame black.
+- **A dark appliance face (oven glass, a black hob) can pull a whole shot under brightness 140.** Check per-second brightness on stations with one before the final. After the fact, a per-frame gamma lift limited to the dim seconds (smoothed, aimed at a frame mean of about 147) fixes it without a re-render; keep it off the seconds before a lights-on or reveal beat.
+- **Make every final render resumable from existing frames.** The fridge final survived three container restarts and usage stops because it resumed from the frames on disk.
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -181,3 +187,4 @@ Fill in the views after posting (7 days).
 | #1 Tape Line v2 (posting version) | 10.5 / 0.4 s / 7.07 / 0.4 s / 163 / 0.22 / 33.9: all in range; one second at 131 | – | | |
 | L2 Teen Attic Room (long, 46 s) | 9.8 / 1.2 s / 8.4 / 0.6 s / 176 / 0.21 / 33.5 after the cooling re-encode: misses first move (0.6 s); every second 146 or brighter; render 9 h 40 min | – | | |
 | L3 Homework Mode (long, 45 s) | 9.8 / 0.8 s / 8.17 / 0.2 s / 168 / 0.22 / 36.0: all in range; every second 151 or brighter; black strips fixed in 51 frames after the final | – | | |
+| L1 Fridge Is the Pantry Door (long, 45 s) | 7.5 / 0.8 s / 8.04 / 0.2 s / 166 / 0.22 / 24.7 after the brightness lift: misses the clear-change share (0.37); every second 143 or brighter | – | | |
