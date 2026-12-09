@@ -307,7 +307,7 @@ def build_shell():
     # walls (to the ceiling line; the ceiling slab and the overhead cap sit above)
     add(r, box(X1, -0.12, -0.2, X1 + 0.2, D + 0.2, H), 'wall')                                   # east
     add(r, box(-0.2, -0.12, -0.2, 0.0, D + 0.2, H), 'wall')                                      # alcove back (west)
-    add(r, box(0.0, -0.12, -0.2, X0, AL[2], H), 'wall'); add(r, box(0.0, AL[3], -0.2, X0, D + 0.2, H), 'wall')   # behind the built-ins
+    add(r, box(0.0, 0.0, -0.2, X0, AL[2], H), 'wall'); add(r, box(0.0, AL[3], -0.2, X0, D + 0.2, H), 'wall')   # behind the built-ins
     wx0, wx1, wz0, wz1 = WIN
     add(r, box(-0.2, D, -0.2, wx0, D + 0.2, H), 'wall'); add(r, box(wx1, D, -0.2, X1 + 0.2, D + 0.2, H), 'wall')
     add(r, box(wx0, D, -0.2, wx1, D + 0.2, wz0), 'wall'); add(r, box(wx0, D, wz1, wx1, D + 0.2, H), 'wall')
