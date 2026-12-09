@@ -152,3 +152,8 @@ was:
   before modelling.
 - Reviewer gates on a white-shell preview kept scoring 5. Concrete reframes (looking down into drawers, a rug, the
   attic establishing view) moved the measured numbers more than the scores did.
+
+## Coordinator note (9 Dec)
+The delivered `out/teen_attic_room_long*.mp4` and the still were re-encoded with
+`colorchannelmixer=rr=0.965:bb=1.045` (crf 15) to take the beige off the white shell: warmth 46.8 to 33.5, brightness
+179 to 176, saturation 0.26 to 0.21, first movement 0.4 to 0.6 s. The session's original encode is in commit 7b5aa91.

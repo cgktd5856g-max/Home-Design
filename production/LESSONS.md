@@ -148,6 +148,12 @@ looks better.
 - **Plans: have an independent critic score every plan before building.** The three December plans scored 5-6/10 on first draft (pantry revealed before the wow, a 5 px clue, a bribe hidden behind a back), and each fix cost minutes on paper instead of hours after a render.
 - **A flat or beige frame on a hard cut in the code preview is not a bug.** The preview renderer averages sub-frames across the cut; check one Blender still at that frame before changing anything (the fridge video's 23.0 s frame was clean in Blender).
 
+- **A white shell takes the grade's warmth first.** With a white or pale-grey shell use a warm value of about 0.02 and let oak and storage carry the warmth; 0.04 tinted the attic's walls beige (warmth 46.8). If a final is already encoded, `colorchannelmixer=rr=0.965:bb=1.045` in ffmpeg cools the walls without a re-render (attic: warmth 46.8 to 33.5, brightness 179 to 176, saturation 0.26 to 0.21).
+- **Run long previews detached** (`setsid nohup`): `run.py preview` on a 46 s gliding cut takes about 1 s a record (3,450 records), and a background tool call dies at 30 minutes.
+- **A camera outside the studio box renders a blank grey frame.** Clamp section (cut-away) cameras inside it (attic: y > -4.4).
+- **Re-check first movement after any frame-1 camera change.** Restoring a frame-1 pose silently moved the attic's first clear movement from 0.2 s to 3.0 s; a darker subfloor (112) brought it back.
+- **Check rail height against a sloped ceiling before modelling a wardrobe under it** (attic: z = 7.40 - x).
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -165,3 +171,4 @@ Fill in the views after posting (7 days).
 | #9 Count the Beds | 9.7 / 0.2 s / 6.77 / 0.2 s / 167 / 0.22 / 32.1: all in range | – | | |
 | #6 Pull One Book | 11.4 / 0.0 s / 7.63 / 0.2 s / 176 / 0.24 / 44.8: all in range | – | | |
 | #1 Tape Line v2 (posting version) | 10.5 / 0.4 s / 7.07 / 0.4 s / 163 / 0.22 / 33.9: all in range; one second at 131 | – | | |
+| L2 Teen Attic Room (long, 46 s) | 9.8 / 1.2 s / 8.4 / 0.6 s / 176 / 0.21 / 33.5 after the cooling re-encode: misses first move (0.6 s); every second 146 or brighter; render 9 h 40 min | – | | |
