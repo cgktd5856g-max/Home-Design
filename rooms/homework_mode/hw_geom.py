@@ -325,10 +325,10 @@ def build_shell():
     dx0, dx1, dh = DOOR
     sx0, sx1, sz0, sz1 = SIDE
     add(r, box(-0.2, -0.12, -0.2, sx0 - 0.03, 0, H), 'wall')
-    add(r, box(sx1 + 0.03, -0.12, -0.2, dx0, 0, H), 'wall')
+    add(r, box(sx1 + 0.03, -0.12, -0.2, dx0 - 0.02, 0, H), 'wall')
     add(r, box(sx0 - 0.03, -0.12, -0.2, sx1 + 0.03, 0, sz0 - 0.03), 'wall'); add(r, box(sx0 - 0.03, -0.12, sz1 + 0.03, dx0, 0, H), 'wall')
-    add(r, box(dx0, -0.12, dh, dx1, 0, H), 'wall')
-    add(r, box(dx1, -0.12, -0.2, X1 + 0.2, 0, H), 'wall')
+    add(r, box(dx0 - 0.02, -0.12, dh + 0.02, dx1 + 0.02, 0, H), 'wall')
+    add(r, box(dx1 + 0.02, -0.12, -0.2, X1 + 0.2, 0, H), 'wall')
     for b in (box(sx0 - 0.03, -0.10, sz0 - 0.03, sx0, -0.02, sz1 + 0.03), box(sx1, -0.10, sz0 - 0.03, sx1 + 0.03, -0.02, sz1 + 0.03),
               box(sx0, -0.10, sz0 - 0.03, sx1, -0.02, sz0), box(sx0, -0.10, sz1, sx1, -0.02, sz1 + 0.03)):
         add(r, b, 'white_cab')
