@@ -156,7 +156,7 @@ def lights(mats4, vis):
     Ls.append(rect_light((G.X1 - 0.07, 0.42, G.H - 0.062), (0, 3.16, 0), (0.06, 0, 0), k(LCOVE, ramp(t, 37.50, 1e9, 0.1))))  # 12 cove
     Ls.append(sphere_light((3.94, 3.45, 1.205), 0.02, k(LLAMP, ramp(t, 37.55, 1e9, 0.08))))                       # 13 reading
     Ls.append(rect_light((3.95, 2.08, 1.2955), (0, 1.24, 0), (0.02, 0, 0), k(LSHELF, ramp(t, 37.60, 1e9, 0.08))))  # 14 shelf strip
-    fh = ramp(t, 14.10, 15.60) + ramp(t, 17.40, 19.30) + ramp(t, 27.45, 33.80)
+    fh = ramp(t, 10.50, 11.30) + ramp(t, 14.10, 15.60) + ramp(t, 17.40, 19.30) + ramp(t, 27.45, 33.80)
     Ls.append(rect_light((0.3, -1.15, 2.58), (0, 0.8, 0), (2.4, 0, 0), k(LHALL, fh)))                              # 15 hall
     return Ls
 
