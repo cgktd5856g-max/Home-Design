@@ -1,0 +1,42 @@
+== hh_metrics (final, graded 2.0,0.04,0.80)
+/home/user/Home-Design/out/teen_attic_room_long.mp4
+  ok  dmed     9.8  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.48  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.2  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   8.53  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.4  target -0.4       first clear movement in seconds
+  OFF lum      179  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.26  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    46.8  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     46.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== qa.py
+lights_chime  35.50   35.474      -26 ms
+row1          35.62   35.474     -151 ms
+row2          35.75   35.474     -276 ms
+row3          35.88   35.474     -401 ms
+row4          36.00   35.474     -526 ms
+row5          36.12   35.474     -651 ms
+row6          36.25   35.474     -776 ms
+row7          36.38   35.474     -901 ms
+purlins_on    36.50   35.474    -1026 ms
+ridge_on      36.62   37.744    +1119 ms
+hb_on         36.75   37.744     +994 ms
+desk_on       36.88   37.744     +869 ms
+niche_on      37.00   37.744     +744 ms
+phones_off    37.75   37.744       -6 ms
+phones_on     38.00   37.994       -6 ms
+crate         38.25   38.243       -7 ms
+pack0         38.38   38.368       -7 ms
+pack1         38.50   38.498       -2 ms
+pack2         38.62   38.498     -127 ms
+pack_lap      38.75   38.932     +182 ms
+riffle3       39.00   38.932      -68 ms
+w1_latch3     40.00   39.994       -6 ms
+peek_creak    40.10   40.084      -16 ms
+w1_latch4     41.91   41.905       -5 ms
+w1_latch5     45.36   45.352       -8 ms
+== per second
+brightness per second: 0:175 1:176 2:172 3:169 4:169 5:171 6:178 7:173 8:173 9:173 10:167 11:179 12:193 13:193 14:193 15:189 16:181 17:183 18:174 19:174 20:151 21:146 22:152 23:187 24:184 25:190 26:186 27:187 28:185 29:182 30:178 31:177 32:153 33:150 34:188 35:197 36:195 37:198 38:193 39:188 40:178 41:176 42:180 43:184 44:188 45:193
+seconds under 140: []
+== glitch re-renders
+

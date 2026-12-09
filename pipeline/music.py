@@ -12,7 +12,7 @@ button), 'boing' (cartoon bounce) and 'hum' (a motor; the event's 'dur' sets its
 4.5 dB under it), 'pip' (baby-sized items: higher, softer tick), 'bwomp' (two falling
 notes), 'roll' (a soft castor roll), 'clink' (ceramic plates and cups), 'ratchet' (three quick wooden knocks), 'pluck' (a pitched note:
 event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; event key 'len' = seconds ending at t)
-'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur') and
+'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur'), 'att_latch' (a two-note latch, the attic video's sound logo) and
 'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale).
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out.
 """
@@ -310,6 +310,17 @@ def ratchet():
     return out
 
 
+def att_latch():
+    """Two-note latch: a bright 'tk', then 0.09 s later a lower woody 'TOK' (the attic video's hidden-bay sound logo)."""
+    r = np.random.default_rng(11); n = int(0.30 * SR); t = t_arr(n); out = np.zeros(n)
+    out += hp(r.standard_normal(n), 2200, 2) * np.exp(-t / 0.002) * 0.6 + np.sin(2 * np.pi * 2400 * t) * np.exp(-t / 0.008) * 0.5
+    i = int(0.09 * SR); tt = t[:n - i]
+    tok = (np.sin(2 * np.pi * 420 * tt) * np.exp(-tt / 0.04) + 0.5 * np.sin(2 * np.pi * 1100 * tt) * np.exp(-tt / 0.012)
+           + bp(r.standard_normal(n - i), 300, 1800) * np.exp(-tt / 0.006) * 0.4)
+    out[i:] += tok * 0.9
+    return out * 0.8
+
+
 def reverb(x, secs=1.6, mix=0.18):
     n = int(secs * SR); t = t_arr(n)
     ir = lp(rng.standard_normal(n) * np.exp(-t / (secs / 5.5)), 6000)
@@ -446,6 +457,8 @@ def build(cfg, sfx_only=False):
             add(sfx, click(), t, g)
         elif k == 'creak':
             add(sfx, creak(s.get('dur', 1.7)), t, g)
+        elif k == 'att_latch':
+            add(sfx, att_latch(), t, g)
         elif k == 'pluck_step':
             add(sfx, pluck(s.get('note', 72), 0.4), t, g)
             add(sfx, whoosh(0.12, up=True), t - 0.12, g * 0.25)
@@ -544,6 +557,8 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='click', gain=0.45 + 0.4 * a)
         elif k == 'creak':
             sfx = dict(kind='creak', gain=0.35 + 0.3 * a, dur=e.get('dur', 1.7))
+        elif k == 'att_latch':
+            sfx = dict(kind='att_latch', gain=0.40 + 0.35 * a)
         elif k == 'pluck_step':
             scale = [0, 2, 4, 7, 9]
             nt = int(e.get('note', 0))
