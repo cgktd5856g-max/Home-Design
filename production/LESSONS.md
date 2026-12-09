@@ -156,6 +156,12 @@ looks better.
 - **Re-check first movement after any frame-1 camera change.** Restoring a frame-1 pose silently moved the attic's first clear movement from 0.2 s to 3.0 s; a darker subfloor (112) brought it back.
 - **Check rail height against a sloped ceiling before modelling a wardrobe under it** (attic: z = 7.40 - x).
 
+- **Probe every doorway from both sides in Blender before the final render.** A door lining overlapping the wall box, a wall behind built-ins overlapping the south wall, and a translucent sidelight all rendered black from the hall in Homework Mode; the final scan caught them only after 10 hours of rendering.
+- **Pans move the motion number; orbits barely do.** A 23°/s pan measured 13, a 10°/s orbit around the subject 6.5 (Homework Mode).
+- **Brushed metal (`metal=1`) on a floor ring reads as a dark seam in Cycles.** Use matte pale grey.
+- **A `until grep -q DONE log` waiter passes at once if the previous run's log still says DONE.** Delete the log first.
+- **The coordinator's black-patch check:** in any frame, the share of pixels with luma under 12 must stay under 0.5%. Run it on the encoded file before delivery; it caught 6 frames the session's scan missed (a doorway glimpse at the frame edge).
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -174,3 +180,4 @@ Fill in the views after posting (7 days).
 | #6 Pull One Book | 11.4 / 0.0 s / 7.63 / 0.2 s / 176 / 0.24 / 44.8: all in range | – | | |
 | #1 Tape Line v2 (posting version) | 10.5 / 0.4 s / 7.07 / 0.4 s / 163 / 0.22 / 33.9: all in range; one second at 131 | – | | |
 | L2 Teen Attic Room (long, 46 s) | 9.8 / 1.2 s / 8.4 / 0.6 s / 176 / 0.21 / 33.5 after the cooling re-encode: misses first move (0.6 s); every second 146 or brighter; render 9 h 40 min | – | | |
+| L3 Homework Mode (long, 45 s) | 9.8 / 0.8 s / 8.17 / 0.2 s / 168 / 0.22 / 36.0: all in range; every second 151 or brighter; black strips fixed in 51 frames after the final | – | | |
