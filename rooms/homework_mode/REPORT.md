@@ -31,8 +31,7 @@ Project: `rooms/homework_mode/project.py` (camera, 16 light slots, landing sched
 | warmth | 36.0 | 22-57 |
 | length | 45.0 s | 44-48 s |
 
-Every target hits. The numbers are from the first encode; the re-encode after the sidelight fix changes only 24
-frames of the hall shot (27.6-28.5 s).
+Every target hits (measured on the final encode).
 
 ## Shot list (as rendered)
 
@@ -86,11 +85,17 @@ drawer (three trips).
 - 1,125 frames in one pass, 07:04-18:12 UTC on 6 Dec: about 11 h, averaging 35 s a frame.
 - The session then stopped at the account's weekly usage limit before encoding. The frames survived, and the encode
   ran on 9 Dec.
-- **Frame scan**: it flagged frames 273-275 and 689-712 in both passes, so they were content, not random glitches.
-  - 273-275 (10.9-11.0 s): a thin dark edge at the left of the south-unit shot. Accepted.
-  - 689-712, the hall shot: two black strips beside the door. The door lining overlapped the wall (coplanar faces),
-    and the translucent frosted sidelight rendered black from the hall side. I fixed both (the lining now butts the
-    wall; the sidelight is opaque frosted white) and re-rendered those 24 frames in fresh processes.
+- **Frame scan** found real black areas, not random glitches, so re-rendering alone did not clear them. Each cause
+  was fixed:
+  - Hall shot (frames 689-712, 27.6-28.5 s): a wall box behind the built-ins overlapped the room's south wall
+    (coplanar faces render black in Cycles). I also made the door lining butt the wall and the sidelight opaque.
+    Re-rendered in fresh processes.
+  - South-unit shot (269-276, 10.8-11.0 s): the frame edge looked through the open doorway into the unlit hall. The
+    hall light is now also on at 10.5-11.3 s; re-rendered.
+  - Thin real shadow lines at the door jamb (359-371) and the door head (771-774), 0.4-1.4% of the frame: inpainted
+    in the PNGs (OpenCV Telea) rather than re-rendering whole shots.
+  - Coordinator's check on the encoded video: no frame has more than 0.5% of pixels under luma 12 (worst 0.45%).
+- Files: 49.2 MB and 49.1 MB (crf 17).
 
 ## Honest notes
 
@@ -100,7 +105,6 @@ drawer (three trips).
 - The teen is cut at the left edge of the whip shot.
 - The parent's raised arm crosses the lower frame when the controller comes up.
 - Frame 1 has no visible sun patch on the floor; the plan wanted one.
-- Three frames (10.9-11.0 s) have a thin dark strip at the left edge.
 
 ## Lessons for next time
 
