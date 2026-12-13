@@ -35,7 +35,7 @@ DUR = 18.4
 CAPTIONS = []
 I4 = np.eye(4)
 PX, PY = M.PX, M.PY
-POLE_R, POLE_TOP = 0.032, 2.86
+POLE_R, POLE_TOP = 0.036, 2.86
 STAR_C = (PX, PY, 2.985)
 SWY0, SWY1, SWZ = 3.60, 4.19, 2.30          # storage wall front, back, top
 DKY, DKZ = M.DECK_Y, M.DECK_Z               # deck front edge, deck top
@@ -60,6 +60,7 @@ def materials():
     wood_mats('oak', srgb(226, 202, 168), seed=3.0)
     wood_mats('oakb', srgb(230, 208, 176), seed=7.0)
     mat('steel', col=srgb(200, 202, 205), rough=0.38, f0=0.05, glossy=True)
+    mat('steel_m', col=srgb(150, 152, 156), rough=0.36, f0=0.05, glossy=True)
     mat('steel_d', col=srgb(176, 178, 182), rough=0.40, f0=0.05, glossy=True)
     mat('brass', col=srgb(214, 184, 120), rough=0.35, f0=0.06, glossy=True)
     mat('brass_on', col=srgb(250, 226, 170), emis=(9.0, 7.6, 4.8))
@@ -101,7 +102,7 @@ def materials():
     mat('toy_blue', col=srgb(120, 160, 206), rough=0.4)
     mat('toy_teal', col=srgb(110, 170, 160), rough=0.4)
     mat('basket', tex=5, col=srgb(214, 206, 192), p=(2, 0.01))
-    mat('fig_child_t', col=srgb(238, 214, 196), rough=0.48)
+    mat('fig_child_t', col=srgb(124, 152, 184), rough=0.5)
     mat('hidden', col=srgb(128, 128, 128))
 
 
@@ -254,7 +255,7 @@ def build_shell():
 
 # ------------------------------------------------------------------------------------------- the tree
 def build_tree():
-    add('pole', lathe(rprof(POLE_R, 0.012, POLE_TOP, 0.006, 3), 20, (PX, PY)), 'steel')
+    add('pole', lathe(rprof(POLE_R, 0.012, POLE_TOP, 0.006, 3), 20, (PX, PY)), 'steel_m')
     add('pole', lathe(rprof(0.10, 0.0005, 0.012, 0.004, 2), 28, (PX, PY)), 'steel_d')
     add('star', star_prism(STAR_C, 0.13, 0.055, 0.036), 'brass')
     add('star', lathe(rprof(0.018, POLE_TOP + 0.0005, STAR_C[2] - 0.10, 0.004, 2), 14, (PX, PY)), 'brass')
@@ -490,22 +491,22 @@ def LA(pos, tgt):
     return P(*pos, math.degrees(math.atan2(dx, dy)), math.degrees(math.atan2(dz, math.hypot(dx, dy))))
 
 
-F1 = LA((2.75, 0.55, 1.25), (1.90, 2.58, 1.45))
+F1 = LA((2.75, 0.55, 1.25), (1.90, 2.58, 1.30))
 ST = dict(
     S1=(F1, LA((2.55, 0.95, 1.60), (1.90, 2.58, 1.35))),
     S2=(LA((1.05, 0.75, 1.30), (1.90, 2.50, 1.10)), LA((1.15, 0.85, 2.45), (1.90, 2.55, 2.30))),
-    S3=(LA((3.45, 0.25, 2.30), (1.50, 2.90, 1.00)), LA((3.20, 0.50, 2.05), (1.40, 3.00, 1.20))),
+    S3=(LA((3.45, 0.25, 2.30), (1.50, 2.90, 1.00)), LA((3.55, 1.10, 2.10), (2.30, 3.60, 1.30))),
     S4=(LA((3.35, 1.70, 1.25), (2.55, 3.60, 1.20)), LA((3.40, 0.90, 1.50), (2.10, 3.30, 1.30))),
-    S5=(LA((3.20, 1.60, 3.10), (2.30, 3.70, 2.50)), LA((2.85, 1.90, 3.35), (2.00, 3.80, 2.50))),
+    S5=(LA((3.20, 1.60, 3.10), (2.30, 3.70, 2.50)), LA((2.95, 2.70, 3.95), (2.45, 3.85, 2.50))),
     S6=(LA((0.30, 0.12, 2.60), (2.00, 2.40, 1.00)), LA((0.50, 0.15, 2.45), (2.00, 2.50, 1.05))),
-    S7=(LA((3.40, 0.95, 3.55), (1.90, 2.45, 1.25)), LA((2.65, 0.30, 3.75), (1.95, 2.55, 1.30))),
-    S8=(LA((1.00, 1.00, 0.85), (2.10, 1.80, 0.90)), LA((0.85, 1.35, 1.45), (2.10, 2.80, 2.20))),
+    S7=(LA((3.40, 0.35, 1.85), (1.95, 2.60, 1.30)), LA((2.30, 0.05, 1.75), (1.90, 2.60, 1.35))),
+    S8=(LA((0.55, 1.60, 1.05), (2.10, 2.10, 1.20)), LA((0.85, 1.35, 1.45), (2.10, 2.80, 2.20))),
     S9=(LA((0.60, 1.90, 3.10), (2.30, 3.60, 2.20)), LA((0.80, 2.05, 3.00), (2.30, 3.40, 1.90))),
     S10=(LA((0.85, 0.30, 2.30), (1.90, 2.50, 1.30)), F1),
 )
 ST_VFOV = {}
 HOLDS_T = [(0.00, 1.55, 'S1'), (1.75, 3.40, 'S2'), (3.60, 5.60, 'S3'), (5.75, 7.60, 'S4'), (7.75, 9.15, 'S5'),
-           (9.30, 10.50, 'S6'), (10.60, 12.40, 'S7'), (12.50, 15.10, 'S8'), (15.25, 16.20, 'S9'), (16.35, 18.40, 'S10')]
+           (9.30, 10.50, 'S6'), (10.56, 12.60, 'S7'), (12.70, 15.35, 'S8'), (15.45, 16.25, 'S9'), (16.35, 18.40, 'S10')]
 
 
 def make_camera():
@@ -617,8 +618,8 @@ def drop_off(t, t1, h, dt=0.14, bounce=0.04):
 
 # kid keyframes -------------------------------------------------------------------------------------------
 KID_ARRIVE = 9.90
-CLIMB_T0, CLIMB_DT = 12.30, 0.20
-T_WALK1, T_SIT = 15.55, 15.75
+CLIMB_T0, CLIMB_DT = 12.55, 0.20
+T_WALK1, T_SIT = 15.80, 16.00
 DECK_IN = (1.75, 3.47)
 SIT_AT = (2.50, 3.78, 225.0)
 PAD_TOP = DKZ + 0.10
@@ -648,10 +649,10 @@ def kid_state(t):
     if CLIMB is None:
         CLIMB = climb_points()
     stand = fg.POSES['stand']
-    if t < 8.80:
+    if t < 8.60:
         return stand, (-0.4, 0.7, 90.0), 0.0, None, False
     if t < KID_ARRIVE:
-        u = (t - 8.80) / (KID_ARRIVE - 8.80)
+        u = (t - 8.60) / (KID_ARRIVE - 8.60)
         s = smooth(u) * 0.35 + u * 0.65
         x = -0.30 + (1.20 - (-0.30)) * s
         y = 0.70 + (0.90 - 0.70) * s
@@ -858,7 +859,7 @@ def story_timeline():
         return about((RUG_C[0], RUG_C[1], 0), S(s_, s_, 1.0)), True
     tl.custom('rug', rug_f)
     ev(tl, 5.25, 'rug', 0.5, 'swish')
-    fly('bench', 4.90, (0.0, 0.0, 0.9), 0.8, 'thud', dt=0.20)
+    fly('bench', 4.08, (0.0, 0.0, 0.9), 0.8, 'thud', dt=0.20)
     # bench drawers: open, contents, close (5.05-5.60)
     bd_f = []
     for j in range(3):
@@ -918,7 +919,7 @@ def story_timeline():
     KID.animate(tl, pose=lambda t: kid_state(t)[0], at=lambda t: kid_state(t)[1],
                 floor=lambda t: (kid_state(t)[2] or 0.0), seat=lambda t: kid_state(t)[3], visible=lambda t: kid_state(t)[4])
     for i in range(5):
-        ev(tl, 8.95 + 0.21 * i, f'step{i}', 0.18, 'tick')
+        ev(tl, 8.75 + 0.23 * i, f'step{i}', 0.18, 'tick')
     ev(tl, 10.30, 'bwomp', 0.5, 'bwomp')
     # ---------------- the wow (10.70-12.35) and its sounds
     a0, st, du = M.TWIST
