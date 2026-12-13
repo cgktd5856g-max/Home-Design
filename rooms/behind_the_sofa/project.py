@@ -348,11 +348,11 @@ def build_nook(rng):
         for z in (0.03, 0.368, 0.708):
             books_y(nm, xa, xb, 2.975, 3.82, z, 0.29, rng, face=face)
     # the nook: bench, back cushions, shelves (part of the storage wall), lamp, tea, plant, books, LED, rug
-    add('nk_bench', box(1.06, 3.22, 0.0, 3.44, 3.84, 0.03), 'oak_x')
-    add('nk_bench', rbox((2.25, 3.53, 0.075), (2.36, 0.60, 0.09), 0.03, 3), 'bench')
-    for k, x in enumerate((1.55, 2.25, 2.95)):
-        pillow('nk_bench', (x, 3.80, 0.34), (0.55, 0.13, 0.38), -0.20, ('fb_sand', 'fb_greyb', 'fb_sand')[k])
-    add('nk_rug', box(1.06, 2.97, 0.0, 3.44, 3.215, 0.008), 'rug3')
+    add('nk_bench', box(1.06, 2.97, 0.0, 3.44, 3.84, 0.03), 'oak_x')
+    add('nk_bench', rbox((2.25, 3.405, 0.075), (2.36, 0.85, 0.09), 0.03, 3), 'bench')
+    for k, x in enumerate((1.55, 2.95)):
+        pillow('nk_bench', (x, 3.06, 0.36), (0.55, 0.13, 0.40), 0.18, ('fb_sand', 'fb_greyb')[k])
+    pillow('nk_bench', (2.30, 3.04, 0.36), (0.50, 0.11, 0.40), 0.20, 'fb_sky')
     # nook-facing shelves (z 0.42 and 0.72) in cols 2-6 are storage-wall boards; contents:
     inst = 'nk_books'
     for c in range(2, 7):
@@ -365,10 +365,10 @@ def build_nook(rng):
     add('nk_lamp', tube([(2.95, 4.02, 0.44), (2.95, 4.02, 0.62)], 0.008, 8), 'steel_pale')
     add('nk_shade', lathe([(0.10, 0.60), (0.12, 0.60), (0.085, 0.72), (0.07, 0.72)], 24, (2.95, 4.02)), 'shade_on')
     add('nk_lamp_off', lathe([(0.10, 0.6005), (0.1205, 0.6005), (0.0855, 0.7205), (0.0705, 0.7205)], 24, (2.95, 4.02)), 'shade')
-    add('nk_tea', box(1.33, 3.47, 0.12, 1.73, 3.73, 0.135), 'oakl_x')
+    add('nk_tea', box(1.33, 3.47, 0.122, 1.73, 3.73, 0.137), 'oakl_x')
     add('nk_tea', lathe([(0, 0.135), (0.06, 0.135), (0.075, 0.19), (0.055, 0.23), (0.02, 0.24), (0, 0.24)], 20, (1.45, 3.60)), 'pot')
     mug_mesh('nk_tea', 1.62, 3.58, 0.135, m='pl_sky')
-    plant('nk_plant', 1.20, 3.08, 0.008, 0.07, 0.14, rng, n=11)
+    plant('nk_plant', 1.20, 3.65, 0.122, 0.07, 0.14, rng, n=11)
     books('nk_stack', 3.18, 3.40, 3.44, 3.70, 0.12, 0.05, rng)
     add('nk_led', box(COLS[2] + 0.02, 3.86, 0.702, COLS[7] - 0.02, 3.875, 0.704), 'led')
 
@@ -421,16 +421,16 @@ def build_room_pieces(rng):
     add('ct_lid', box(1.60, 0.85, 0.357, 2.90, 1.35, 0.38), 'oakl_x')
     add('ct_deco', lathe([(0, 0.38), (0.05, 0.38), (0.065, 0.45), (0.03, 0.52), (0.035, 0.55), (0, 0.55)], 20, (2.55, 1.12)), 'pot')
     books('ct_deco', 1.80, 2.10, 1.00, 1.22, 0.38, 0.04, rng)
-    # west toy unit x 0.00-0.42, y 1.50-3.20, z 0-0.80: 4 cubbies with fabric bins; a seat cushion on top
+    # west toy unit x 0.00-0.42, y 1.30-2.80, z 0-0.80: 4 cubbies with fabric bins; a seat cushion on top
     t = 'toyu'
-    add(t, box(0.0005, 1.50, 0.0, 0.42, 3.20, 0.04), 'plinth')
-    add(t, box(0.0005, 1.50, 0.765, 0.42, 3.20, 0.80), 'white_cab')
-    for y in np.linspace(1.50, 3.20, 5):
-        add(t, box(0.0005, y - (0.0 if y == 1.50 else 0.009) + (0.0 if y > 1.50 else 0.0), 0.04,
-                   0.42, y + (0.018 if y == 1.50 else (0.0 if y == 3.20 else 0.009)) - (0.018 if y == 3.20 else 0.0), 0.765), 'white_cab')
-    add(t, box(0.42, 1.50, 0.40, 0.4205, 1.5005, 0.40), 'white_cab')
-    add(t, box(0.0005, 1.52, 0.395, 0.42, 3.18, 0.413), 'white_cab')
-    ys = np.linspace(1.50, 3.20, 5)
+    add(t, box(0.0005, 1.30, 0.0, 0.42, 2.80, 0.04), 'plinth')
+    add(t, box(0.0005, 1.30, 0.765, 0.42, 2.80, 0.80), 'white_cab')
+    for y in np.linspace(1.30, 2.80, 5):
+        add(t, box(0.0005, y - (0.0 if y == 1.30 else 0.009) + (0.0 if y > 1.30 else 0.0), 0.04,
+                   0.42, y + (0.018 if y == 1.30 else (0.0 if y == 2.80 else 0.009)) - (0.018 if y == 2.80 else 0.0), 0.765), 'white_cab')
+    add(t, box(0.42, 1.30, 0.40, 0.4205, 1.3005, 0.40), 'white_cab')
+    add(t, box(0.0005, 1.32, 0.395, 0.42, 2.78, 0.413), 'white_cab')
+    ys = np.linspace(1.30, 2.80, 5)
     bin_cols = ['fb_blue', 'fb_mint', 'fb_lilac', 'fb_coral']
     for k in range(4):
         ya, yb = ys[k] + 0.03, ys[k + 1] - 0.03
@@ -440,9 +440,9 @@ def build_room_pieces(rng):
             add(inst, rbox((0.21, (ya + yb) / 2, zb + 0.15), (0.34, yb - ya, 0.30), 0.02, 3), m)
             add(inst, rbox((0.385, (ya + yb) / 2, zb + 0.24), (0.006, 0.10, 0.03), 0.003, 3), 'plinth')
             toys(inst, 0.20, (ya + yb) / 2, zb + 0.30, rng, n=3, spread=0.10)
-    add('toyu_cush', rbox((0.21, 2.35, 0.835), (0.40, 1.66, 0.07), 0.03, 3), 'knit_grey')
-    plant('toyu_plant', 0.20, 3.00, 0.87, 0.07, 0.12, rng, n=9)
-    pillow('toyu_pil', (0.12, 1.92, 1.00), (0.38, 0.12, 0.32), 0.0, 'fb_teal', yaw=math.pi / 2)
+    add('toyu_cush', rbox((0.21, 2.05, 0.835), (0.40, 1.46, 0.07), 0.03, 3), 'knit_grey')
+    plant('toyu_plant', 0.20, 2.62, 0.87, 0.07, 0.12, rng, n=9)
+    pillow('toyu_pil', (0.12, 1.62, 1.00), (0.38, 0.12, 0.32), 0.0, 'fb_teal', yaw=math.pi / 2)
     # the coral bin (bin3_0 at y ~2.81) is the one kid A tips; its spilled toys are separate pieces
     for k in range(5):
         add(f'spill{k}', ellipsoid((0.0, 0.0, 0.04), (0.04, 0.04, 0.04), 10) if k % 2 else rbox((0, 0, 0.03), (0.06, 0.06, 0.06), 0.008, 3),
@@ -511,16 +511,17 @@ ST = dict(
     S1=(F1, P(2.25, 0.40, 1.42, 0.0, -15.0)),
     S2=(P(2.00, 0.95, 1.85, 12.0, -4.0), P(2.85, 1.10, 1.80, 18.0, -5.0)),
     S3=(P(1.75, 1.15, 1.30, -62.0, -16.0), P(1.60, 1.95, 1.22, -78.0, -14.0)),
-    S4=(P(3.95, 0.55, 1.50, -64.0, -18.0), P(3.75, 0.95, 1.45, -70.0, -16.0)),
+    S4=(P(3.55, 0.75, 1.45, -64.0, -16.0), P(3.40, 1.05, 1.40, -70.0, -14.0)),
     S5=(P(2.95, 0.45, 1.42, -56.0, -6.0), P(2.80, 0.65, 1.40, -46.0, -8.0)),
-    S6=(P(4.25, 0.85, 1.70, -50.0, -20.0), P(4.50, 1.40, 2.15, -63.0, -22.0)),
-    S7=(P(4.55, 2.85, 1.20, -88.0, -5.0), P(4.20, 3.00, 1.14, -84.0, -4.0)),
+    S6=(P(4.00, 1.20, 1.75, -62.0, -24.0), P(4.10, 1.55, 2.15, -60.0, -32.0)),
+    S6b=(P(2.30, 0.30, 1.75, 0.0, -16.0), P(2.30, 0.60, 1.70, 0.0, -17.0)),
+    S7=(P(4.55, 2.70, 1.00, -88.0, -10.0), P(4.30, 2.78, 1.00, -90.0, -10.0)),
     S8=(P(4.20, 0.30, 1.50, -55.0, -20.0), P(4.05, 0.55, 1.45, -50.0, -18.0)),
     S9=(P(2.25, -0.10, 1.47, 0.0, -12.2), F1),
 )
-ST_VFOV = dict(S2=78.0, S3=72.0, S5=70.0, S6=75.0, S8=80.0)
-HOLDS_T = [(0.00, 2.10, 'S1'), (2.30, 4.30, 'S2'), (4.50, 6.20, 'S3'), (6.40, 8.40, 'S4'), (8.60, 10.60, 'S5'),
-           (10.80, 14.30, 'S6'), (14.50, 16.10, 'S7'), (16.30, 17.40, 'S8'), (17.60, DUR, 'S9')]
+ST_VFOV = dict(S2=78.0, S3=72.0, S5=70.0, S6=70.0, S6b=75.0, S7=70.0, S8=80.0)
+HOLDS_T = [(0.00, 2.10, 'S1'), (2.35, 4.25, 'S2'), (4.55, 6.20, 'S3'), (6.50, 8.40, 'S4'), (8.65, 10.60, 'S5'),
+           (10.85, 12.75, 'S6'), (13.00, 14.30, 'S6b'), (14.60, 16.10, 'S7'), (16.40, 17.40, 'S8'), (17.65, DUR, 'S9')]
 
 
 def _vf(t):
@@ -565,8 +566,8 @@ LTOP = (0.5, 0.5, 0.5)
 LNOOK = (5.0, 4.55, 3.9)         # 4000 K nook fill (about 2x the room's level at the nook)
 LLED = (26.0, 24.0, 21.5)
 LCUT = (2.4, 2.3, 2.2)
-T_NOOK = (12.05, 12.20, 12.35)   # fill, shelf LED, lamp
-CUT = (14.30, 16.30)             # the east end case is cut away (S7); off-frame at both swaps
+T_NOOK = (11.85, 12.00, 12.15)   # fill, shelf LED, lamp
+CUT = (14.30, 16.40)             # the east end case is cut away (S7); off-frame at both swaps
 T_FLAMP = 17.80
 
 
@@ -834,7 +835,7 @@ class Actor:
 
 
 # ------------------------------------------------------------------------------------------- timeline helpers
-FOLD = (11.40, 12.70)   # the wow: the backrest folds forward
+FOLD = (11.25, 12.50)   # the wow: the backrest folds forward
 CLOSE = (13.90, 14.28)
 
 
@@ -1004,7 +1005,7 @@ def story_timeline():
     for nm, t1 in (('plant_tall', 6.25), ('plant_sw', 6.22), ('plant_top', 3.92)):
         tl.drop(nm, t1 - 0.16, t1, 0.4, strength=0.3, kind='tick')
     # the nook: invisible until just before the fold (no camera sees in), the shade glows with the lamp
-    for nm in ('nk_bench', 'nk_rug', 'nk_books', 'nk_lamp', 'nk_lamp_off', 'nk_tea', 'nk_plant', 'nk_stack'):
+    for nm in ('nk_bench', 'nk_books', 'nk_lamp', 'nk_lamp_off', 'nk_tea', 'nk_plant', 'nk_stack'):
         tl.custom(nm, lambda t: (I4, t >= 10.70))
     tl.custom('nk_lamp_off', lambda t: (I4, 10.70 <= t < T_NOOK[2]))
     tl.custom('nk_shade', lambda t: (I4, t >= T_NOOK[2]))
@@ -1025,7 +1026,6 @@ def story_timeline():
         ev(7.22 + 0.05 * k, f'spill{k}', 0.3, 'tick')
         ev(UNSPILL + 0.10 + 0.06 * k, f'unspill{k}', 0.45, 'pluck_step', note=4 + k)
     ev(BIN_BACK + 0.23, 'bin_back', 0.5, 'thud')
-    ev(T_FLAMP, 'flamp_on', 0.5, 'click')
     # ================= lids: coffee table (kid A) and the sofa seat (kid B)
     ev(LID_CT[0], 'ct_open', 0.5, 'swish'); ev(LID_CT[1] + 0.20, 'ct_shut', 0.6, 'thud')
     ev(LID_SEAT[0], 'seat_open', 0.5, 'swish'); ev(LID_SEAT[1] + 0.20, 'seat_shut', 0.6, 'thud')
@@ -1049,7 +1049,7 @@ LID_SEAT = (16.45, 17.10)
 
 
 def td6_M(t):
-    a = open_close(t, 3.96, 4.08, -95.0, out=0.14, shut=0.16) if t < 4.6 else 0.0
+    a = open_close(t, 3.96, 4.08, -85.0, out=0.14, shut=0.16) if t < 4.6 else 0.0
     return about((0, 3.848, 2.672), R('x', math.radians(a)))
 
 
@@ -1105,7 +1105,7 @@ def pillow_M(k, t):
     return T(0, 0, bounce(t - d, 0.012)), True
 
 
-BIN_C = np.array([0.21, 2.81, 0.045])       # coral bin (bin3_0) bottom centre
+BIN_C = np.array([0.21, 2.6125, 0.045])       # coral bin (bin3_0) bottom centre
 
 
 def bin_tip_M(t):
@@ -1149,9 +1149,9 @@ def spill_M(k, t):
 def story_people(tl, ev):
     # ---------------- kid A (blue): toy unit, bin, south-west, peeks under the sofa (S7), the coffee table (S8), out
     A = Actor(KA, (-0.40, 0.80, 90.0)).show(6.40, 18.40)
-    A.walk([(-0.40, 0.80), (0.55, 0.95), (0.80, 2.15)], 6.40, 6.92, gait=sf_run, end_yaw=-90)
+    A.walk([(-0.40, 0.80), (0.55, 0.95), (0.80, 2.61)], 6.40, 6.92, gait=sf_run, end_yaw=-90)
     A.to(6.92, 7.05, 'sf_pull').to(7.10, 7.30, 'sf_arms_up')
-    A.walk([(0.80, 2.15), (1.30, 1.62), (1.30, 0.55), (2.20, 0.45)], 7.35, 8.30, gait=sf_run)
+    A.walk([(0.80, 2.61), (1.30, 1.62), (1.30, 0.55), (2.20, 0.45)], 7.35, 8.30, gait=sf_run)
     A.walk([(2.20, 0.45), (1.60, 0.60), (1.00, 0.70)], 8.40, 9.40, gait=sf_run, end_yaw=40)
     A.to(9.40, 9.60, 'sf_arms_up').to(9.60, 9.90, 'stand')
     A.walk([(1.00, 0.70), (0.55, 1.05)], 10.00, 10.40, gait=sf_run, end_yaw=60)
@@ -1160,10 +1160,11 @@ def story_people(tl, ev):
     A.to(15.85, 16.00, 'stand')
     A.walk([(2.05, 1.70), (3.05, 1.65), (3.08, 1.10)], 15.95, 16.32, gait=sf_run, end_yaw=-90)
     A.to(16.32, 16.45, 'sf_lift_low').to(16.95, 17.10, 'sf_shrug')
-    A.walk([(3.08, 1.10), (3.05, 1.65), (1.00, 1.66), (0.40, 1.10), (-0.40, 0.80)], 17.25, 18.40, gait=sf_run)
+    A.walk([(3.08, 1.10), (3.05, 1.65), (1.00, 1.66), (0.62, 1.12), (-0.40, 0.80)], 17.25, 18.40, gait=sf_run)
     A.animate(tl)
     ACT['A'] = A
-    tl.custom('ka_toy', lambda t: toy_M(A, t, 'r', 6.40, 6.92))
+    tl.custom('ka_toy', lambda t: plane_M(A, t))
+    ev(PLANE[0], 'plane_throw', 0.3, 'swish'); ev(PLANE[1], 'plane_land', 0.5, 'bonk')
     # ---------------- kid B (yellow): pillows, bouncing on the sofa, jumps off, plops onto the sofa (S7), seat lid, out
     B = Actor(KB, (-0.40, 0.50, 90.0)).show(6.55, 18.30)
     B.walk([(-0.40, 0.50), (1.20, 0.60), (1.35, 1.62), (1.90, 1.70)], 6.55, 7.00, gait=sf_run, end_yaw=0)
@@ -1186,7 +1187,7 @@ def story_people(tl, ev):
     B.to(16.00, 16.12, 'stand')
     B.move(16.00, 16.30, (2.62, 2.42, 180), (1.75, 1.74, 0))
     B.to(16.30, 16.45, 'sf_lift').to(16.95, 17.10, 'sf_shrug')
-    B.walk([(1.75, 1.74), (1.00, 1.62), (0.40, 1.10), (-0.40, 0.70)], 17.15, 18.30, gait=sf_run)
+    B.walk([(1.75, 1.74), (1.00, 1.62), (0.62, 1.12), (-0.40, 0.70)], 17.15, 18.30, gait=sf_run)
     B.floor([(0, 0.0), (7.95, 0.0), (8.15, 0.52), (10.20, 0.52), (10.45, 0.0), (14.40, 0.0), (14.58, 0.52), (16.00, 0.52),
              (16.30, 0.0)])
 
@@ -1215,14 +1216,12 @@ def story_people(tl, ev):
     c0 = FOLD[1] + 0.15
     Pa.move(c0, c0 + 0.30, (2.30, 1.80, 0), (2.30, 2.40, 0))
     Pa.move(c0 + 0.30, c0 + 0.55, (2.30, 2.40, 0), (2.30, 2.83, 0))
-    Pa.move(c0 + 0.55, c0 + 0.80, (2.30, 2.83, 0), (2.30, 3.15, 0))
-    Pa.turn(c0 + 0.70, c0 + 1.00, 180.0)
-    Pa.move(c0 + 0.85, c0 + 1.10, (2.30, 3.15, 180), (2.30, 3.42, 180))
+    Pa.move(c0 + 0.55, c0 + 0.80, (2.30, 2.83, 0), (2.30, 3.32, 0))
+    Pa.move(c0 + 0.85, c0 + 1.10, (2.30, 3.32, 0), (2.30, PAR_SEAT_Y, 0))      # sits back against the backrest
     Pa.floor([(0, 0.0), (c0, 0.0), (c0 + 0.25, 0.76), (c0 + 0.38, 0.76), (c0 + 0.52, 0.52), (c0 + 0.60, 0.52), (c0 + 0.78, 0.0)])
     Pa.to(c0, c0 + 0.22, SF_POSES['sf_climb1']).to(c0 + 0.25, c0 + 0.40, SF_POSES['sf_climb2']).to(c0 + 0.45, c0 + 0.62, SF_POSES['sf_down'])
     Pa.to(c0 + 0.62, c0 + 0.85, 'sf_hold_mug')
-    seat = dict(PAR.sit_pose(BENCH_Z + 0.03), spine=-18, neck=6, sh_r=30, sh_r_out=8, elbow_r=105, sh_l=34, sh_l_out=6,
-                elbow_l=70)
+    seat = par_seat_pose()
     Pa.to(c0 + 0.85, c0 + 1.10, seat)
     Pa.seat = lambda t: BENCH_Z + 0.03 if t >= c0 + 1.02 else None
     SIPS = (14.90, 15.80, 16.70)
@@ -1249,6 +1248,29 @@ def story_people(tl, ev):
     for k, tt in enumerate(SIPS):
         ev(tt + 0.35, f'sip{k}', 0.2, 'pip')
     ev(15.35, 'book_flip', 0.3, 'riffle')
+
+
+PAR_SEAT_Y = 3.17
+PLANE = (9.00, 9.45)
+PLANE_REST = np.array([1.35, 1.48, 0.035])
+
+
+def plane_M(A, t):
+    if t < 6.40:
+        return I4, False
+    if t < PLANE[0]:
+        return toy_M(A, t, 'r', 6.40, 99.0)
+    p0 = toy_M(A, PLANE[0], 'r', 6.40, 99.0)[0][:3, 3]
+    if t < PLANE[1]:
+        u = (t - PLANE[0]) / (PLANE[1] - PLANE[0])
+        p = hop_path(p0, PLANE_REST, u, 0.5)
+        return T(*p) @ R('z', 4.0 * u) @ R('x', 0.4 * math.sin(6 * u)), True
+    return T(*(PLANE_REST + np.array([0, 0, bounce(t - PLANE[1], 0.04)]))) @ R('z', 4.0), True
+
+
+def par_seat_pose():
+    q = PAR.sit_pose(BENCH_Z + 0.03)
+    return dict(q, spine=-8, neck=10, sh_r=30, sh_r_out=8, elbow_r=105, sh_l=40, sh_l_out=6, elbow_l=75)
 
 
 def toy_M(A, t, side, t0, t1):
@@ -1295,7 +1317,7 @@ def rest_timeline():
     for nm in hidep:
         tl.custom(nm, hide)
     if os.environ.get('ROOM_FIGS') == '1':
-        PAR.animate(tl, pose=dict(PAR.sit_pose(BENCH_Z + 0.03), spine=-14, neck=4), at=(2.30, 3.52, 180.0), seat=BENCH_Z + 0.03)
+        PAR.animate(tl, pose=par_seat_pose(), at=(2.30, PAR_SEAT_Y, 0.0), seat=BENCH_Z + 0.03)
         KB.animate(tl, pose=KB.sit_pose(0.52), at=(2.62, 2.42, 180.0), seat=0.52)
         KA.animate(tl, pose=SF_POSES['sf_peek'], at=(2.95, 1.66, 0.0))
         for nm in ('par_mug', 'par_book', 'ka_toy', 'kb_toy'):
@@ -1312,7 +1334,7 @@ def timeline():
 def music_cfg():
     return {"bpm": 120, "MUSIC": {"drop_at": 0.0, "riser": False,
                                   "chords": [[57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 62]],
-                                  "roots": [45, 41, 43, 40], "pluck_bars": [3, 4], "hush": [[12.9, 14.7]]}}
+                                  "roots": [45, 41, 43, 40], "pluck_bars": [3, 4], "hush": [[14.6, 16.1]]}}
 
 
 if __name__ == '__main__':

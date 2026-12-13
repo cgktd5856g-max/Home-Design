@@ -40,99 +40,52 @@ sofa seat lid with blankets and plush.
 the rug: dusty blue, mint, lilac-grey, soft coral, sky, light mustard (small items only), no cranberry, no blush pink.
 Figures: parent warm grey (176, 170, 164), kid A muted blue (150, 178, 214), kid B soft yellow (236, 206, 128).
 
-## 2. Moving parts and their swept areas (checked by `plan_check.py`, output in `plan_check.txt`, 0 failures)
+## 2. Moving parts and their swept areas (current code; `plan_check.py` → `plan_check.txt`)
 
 | Part | Pivot / rail | Travel | Timing, ease | Swept area check |
 |---|---|---|---|---|
-| Backrest | axis x at (y 2.71, z 0.52) | 0 → 90° forward | opens 10.60-11.40 (0.8 s, smooth-in, heavy ease-out with a 2° settle bounce); closes 12.30-12.72 (ease-in-out) | sweeps y 2.18-2.95, z ≥ 0.52: never below the seat top, never into the nook (y ≤ 2.95); 0.30 m clear of the parent's chest at y 1.72. |
-| Throw pillows | fly | arcs to the rug | out 7.00 / 7.20; back 16.70 / 16.95 | clear of the coffee table (arc apex 0.9 m). |
-| Coffee-table lid | axis x at (y 1.35, z 0.38) | 0 → 70° | 15.00-15.25 open, 15.85-16.05 shut | front edge never moves south of y 0.85; kid A stands at y 0.60 (+0.13). |
-| Seat lid (W cushion) | axis x at (y 2.71, z 0.52) | 0 → 65° | 15.20-15.45 open, 15.95-16.15 shut | front edge rises to y 2.40, z 1.19; kid B at y 1.72 (+0.13). Parent is behind the closed backrest. |
-| Base doors col 0 / col 8 | vertical hinges at x 0.02 / 4.02, y 3.84 | 0 → 100° | 3.50-3.95 / 3.70-4.15 (pop open full, slam) | col 0 tip clears the toy unit by 0.16; col 8 clears the east end case by 0.14 and the lamp by 0.39. |
-| Top door col 3 | horizontal hinge at its top (z 2.68) | 0 → 95° up | 3.95-4.25 | above everything. |
-| East end case | hidden 12.80-14.80 (cut-away) | | | the camera never sees the swap: it happens during the S6→S7 swing (12.70-12.90), facing away. |
+| Backrest | axis x at (y 2.71, z 0.52) | 0 → 90° forward | opens 11.25-12.50 (1.25 s, slow start, lands on the beat at 12.50, 2.5° settle); closes 13.90-14.28 | sweeps y 2.11-2.95, z ≥ 0.52: never below the seat top, never into the nook; 0.15 m clear of the parent's chest (she stands at y 1.80). |
+| Throw pillows | fly | arcs to the rug | out 7.00 / 7.20; back 18.05 / 18.25 | arc apex 0.75 m, clear of the coffee table. |
+| Toy plane (kid A) | thrown | hand → rug (1.35, 1.48) | 9.00-9.45 | lands on the rug west of the table. |
+| Coral bin | pulled 0.30 m, tips 95° about its front-bottom edge | | 6.95-7.30; rights itself 18.55-18.78 | toys spill to x 0.80-1.15, y 1.90-2.65 (clear of the west end case). |
+| Coffee-table lid | axis x at (y 1.35, z 0.38) | 0 → 70° | 16.35 open, 17.05 shut | front edge never south of y 0.85; kid A stands at the table's east end (3.08, 1.10). |
+| Seat lid (W cushion) | axis x at (y 2.71, z 0.52) | 0 → 65° | 16.45 open, 17.10 shut | kid B at (1.75, 1.74), 0.13 m clear. |
+| Base doors col 8 / col 9 | vertical hinges at x 4.012 / 4.988 (a pair) | 0 → 90° | 3.50 / 3.62 open, slam 3.82-3.98 | col 8 stays at x ≥ 4.012 (east end case ends at 4.00); col 9 tip reaches (4.988, 3.37). |
+| Top door col 6 | horizontal hinge at its top (z 2.672) | 0 → 85° up | 3.96-4.26 | tip stays under the 2.70 ceiling. |
+| East end case | hidden 14.30-16.40 (the cut-away) | | | off-frame at both swaps: S6b end (23° half-fov, case at ≥ 30°) and S8 start (case 51° off-axis). |
 
 ## 3. Lights (fixed slots; off = zero)
 
 | Slot | Light | Level / state |
 |---|---|---|
-| 0 | east window sky (rect in the window, faces -x), always sampled | daylight 100% all video |
-| 1 | west window sky (faces +x), always sampled | 75% |
-| 2 | south fill (wall-size rect at y -0.85, faces +y) | fill (hidden from reflections) |
-| 3 | ceiling bounce (faces down) | fill |
-| 4 | nook fill: rect 2.4 x 0.6 at z 2.4 over the nook, faces down, warm white | 0 until 10.75, then 2x the room LED level (ramps 0.15 s); this is the "lit nook" |
-| 5 | nook LED strip under the 0.72 shelf | ripples on 10.85 |
-| 6 | nook reading lamp bulb (sphere) | on 11.00 |
-| 7 | storage-wall cubby LED line (under the 1.00 shelf, x 0-5) | on from 2.3 (part of the fill), warm |
-| 8 | cut-away fill (rect east of the nook, faces -x) | 12.80-14.80 only, keeps the section ≥ 150 |
-| 9 | floor lamp bulb | 16.6 on (small) |
+| 0 | east window sky (faces -x), always sampled | 100% all video |
+| 1 | west window sky (faces +x), always sampled | 70% |
+| 2 | south fill (faces +y) | fill, hidden from glossy |
+| 3 | ceiling bounce (faces down) | fill, hidden from glossy |
+| 4 | nook fill over the nook, faces down, about 4000 K | 0 until 11.85, then about 2x the room's level at the nook |
+| 5 | nook shelf LED | 12.00 |
+| 6 | nook reading lamp | 12.15 |
+| 7 | storage-wall cubby LED line | 2.35 on |
+| 8 | cut-away fill (faces -x) | 14.30-16.40, hidden from glossy |
+| 9 | floor lamp (south-west corner) | décor, on at 17.80 |
 
-## 4. Figures and their paths (`plan_check.py` PATHS; figures never in a moving part's path)
+## 4. Figures and their paths
 
-- **Kid A (blue):** in at the west door 6.40 → (0.55, 0.95) → toy unit (0.80, 2.10-2.20), tips the coral bin
-  7.00-7.30 (toys spill onto the rug), runs arms-up to (2.20, 0.45) 7.9-8.3, plays around the south-west (1.0, 0.7)
-  8.3-12.6 (out of S6's sight line, behind the camera's left), 12.75-12.95 runs to (2.95, 1.66) and crouches looking
-  under the sofa (S7), 14.8-15.0 runs round the table's east end to (2.25, 0.58), lifts the coffee-table lid
-  15.00-16.05, runs out 16.3-17.5 (lane y 0.80).
-- **Kid B (yellow):** in 6.55 (lane y 0.50) → (1.35, 1.62) → (1.90, 1.70) grabs and throws both throw pillows
-  7.00 / 7.20, climbs onto the sofa seat at (1.45, 2.30) and bounces 8.1-10.0 (z bob 0.08 m at 2 Hz, arms up), jumps
-  off west at 10.0-10.25 to (0.85, 1.55) (well before the backrest moves at 10.60), 12.45-12.85 hops onto the east seat
-  cushion at (2.65, 2.40) and plops down seated facing south, back against the backrest (S7: turns head left/right),
-  15.05 stands at (1.75, 1.72) and lifts the seat lid 15.20-16.15, shrugs, runs out 16.3-17.8 (lane y 0.50).
-- **Parent (warm grey, mug of tea in her right hand, a mug that rides the hand):** in at the west door 7.20, walks
-  to (1.20, 1.60) by 8.10, turns to face the S5 camera and lifts the mug an inch (the complicit look) 8.40-9.20,
-  walks to (2.30, 1.72) facing north 9.30-10.20, waits while the backrest folds (10.60-11.40), climbs: steps onto the
-  folded backrest (feet z 0.76, root y 2.30) 11.30-11.65, onto the back frame (z 0.52, y 2.83) 11.65-11.95, down
-  into the nook (y 3.25) 11.95-12.25, turns 180° and sits on the bench (seat 0.12) at (2.30, 3.55) 12.15-12.55.
-  Seated: leans back 12°, mug sip cycles (arm up 0.4 s, down 0.6 s) from 13.3; an open book on her lap from 12.6.
-  Head top ≈ 0.93-0.96, under the backrest top (1.05): hidden from the room's eye lines (probe from F1 and from kid
-  B's eye).
-- Kids' "running" is a fast walk: 1.3x stride, arms up (sh 140°), toys in hand (a plush in B's hand, a toy plane in
-  A's), no run cycle.
-
-## 5. THE SHOT LIST (revised after critic round 1; 19.0 s, 475 frames)
-
-Stations (pose = (x, y, z, yaw, pitch); yaw 0 = looking north, 90 = east; vfov 85 unless given). Swings of
-0.20 s join them (smoothstep with a 2° lift). S9 ends on F1 moving along the same line and speed as S1 (the loop).
-
-| Station | Time | Start pose → end pose (glide) | vfov | Looks at |
-|---|---|---|---|---|
-| S1 hero front | 0.00-2.10 | F1 (2.25, 0.10, 1.45, 0, -13) → (2.25, 0.40, 1.42, 0, -15): push-in | 85 | sofa, storage wall, coffee table |
-| S2 cubbies + doors | 2.30-4.30 | (2.00, 0.95, 1.85, 12, -4) → (2.85, 1.10, 1.80, 18, -5): slide east | 78 | storage wall cols 3-9, base doors 8/9, top door 6 |
-| S3 toy wall | 4.50-6.20 | (1.75, 1.15, 1.30, -62, -16) → (1.60, 1.95, 1.22, -78, -14) | 72 | toy unit, window, west end case |
-| S4 chaos | 6.40-8.40 | (3.95, 0.55, 1.50, -64, -18) → (3.75, 0.95, 1.45, -70, -16) | 85 | door, rug, sofa, toy unit |
-| S5 complicity | 8.60-10.60 | (2.95, 0.45, 1.42, -56, -6) → (2.80, 0.65, 1.40, -46, -8) | 70 | the parent face-on (toast 8.80-9.80), kid B bouncing behind |
-| S6 WOW + climb | 10.80-14.30 | (4.25, 0.85, 1.70, -50, -20) → (4.50, 1.40, 2.15, -63, -22): crane up + orbit, against the backrest falling toward the lens | 75 | backrest, hinges, the nook lighting up, the climb in profile |
-| S7 cut-away (cover) | 14.50-16.10 | (4.55, 2.85, 1.20, -88, -5) → (4.20, 3.00, 1.14, -84, -4): push-in | 85 | the section: kid B on the sofa, backrest, the parent in the lit nook, storage wall |
-| S8 search | 16.30-17.40 | (4.20, 0.30, 1.50, -55, -20) → (4.05, 0.55, 1.45, -50, -18) | 80 | kid A at the coffee-table lid (east end), kid B at the seat lid |
-| S9 final → loop | 17.60-19.00 | (2.25, -0.10, 1.47, 0, -12.2) → F1 | 85 | the tidy room |
-
-| Time | Station | What lands / moves | Sound |
-|---|---|---|---|
-| 0.0-0.3 | S1 | empty white room, oak floor. 0.06-0.30 the 2.5 m sage sofa base slams down from 1.9 m, 1.9 m from the lens (squash and settle) | deep + thud |
-| 0.3-1.1 | S1 | storage-wall thirds recede in from the camera 0.55 / 0.80 / 1.05; oak top doors tick in along the top | thud x3 |
-| 1.1-2.1 | S1 | rug flies in low 1.30; backrest drops onto its hinges 1.55; coffee table 1.80; seat cushions 1.95 / 2.02 | swish+thud, clunk, thud, pip pip |
-| 2.1-2.5 | swing | throw pillows 2.20 / 2.30; cubby LED line on 2.35 | pip pip |
-| 2.5-3.5 | S2 | cubby rows fill west → east in sweeps (2.48, 2.98) | riffle + rising pluck_steps |
-| 3.5-4.3 | S2 | base doors col 8 / 9 pop open on games, toys, blankets 3.50 / 3.62, slam 3.98; row 3 fills 3.50; top door col 6 flips up on stacked bins 3.96, shuts 4.26 | swish x2, thud, swish, clack |
-| 4.4-5.0 | S3 | toy unit slides down 4.58; curtains swish 4.82; end cases drop 4.70 | thud, swish, thud |
-| 5.0-5.5 | S3 | eight bins land full 4.98-5.40 | pluck_step x4 |
-| 5.5-6.3 | S3 | seat cushion, pillow, plant 5.55-5.76; end-case books 5.90; side table 6.10; lamp 6.18; plants 6.22 / 6.25 | pips, riffle, thuds |
-| 6.4-7.0 | S4 | kids burst in 6.40 / 6.55, arms up, toys in hand | pip patter |
-| 7.0-7.7 | S4 | kid B throws both pillows 7.00 / 7.20; kid A tips the coral bin 7.10, toys spill 7.22-7.42; parent in the doorway 7.40 | boing x2, bwomp, ticks, thuds |
-| 7.7-8.4 | S4 | kids zigzag; B climbs onto the sofa 8.15 | ticks |
-| 8.6-9.8 | S5 | the parent turns to camera and toasts: mug to her chin, head tilted, two beats (8.80-9.80); B bounces on the sofa behind on every beat | chime2 8.85, pluck 9.35, pips 8.5/9.0/9.5/10.0 |
-| 9.9-10.6 | S5 | she walks to the sofa centre; B jumps off 10.20-10.45 | steps |
-| 10.8-11.4 | S6 | she leans in and pushes the backrest (click 11.05) | click |
-| **11.40-12.70** | **S6 WOW** | **the whole 2.1 m backrest folds forward on three steel hinges (1.3 s, slow start, heavy landing, 2.5° settle) as the camera cranes up; the nook lights ripple on 12.05 / 12.20 / 12.35 (fill, shelf LED, lamp): bench, cushions, books, lamp, plant, tea** | creak (1.25 s), pluck_step x2, chime, clunk + deep 12.70 |
-| 12.85-13.95 | S6 | she climbs over: onto the folded backrest (z 0.76), onto the back frame (z 0.52), down into the nook, turns and sits | tick, tick, thud, pip |
-| 13.9-14.3 | S6 | the backrest closes (0.38 s); kid B walks in along the sofa front | clunk 14.28 |
-| 14.3 | swing | east end case cut away (off-frame) | |
-| 14.5-16.1 | **S7 cut-away** | B hops up and plops onto the sofa 14.60, head turning left/right on the beat; the parent sips (14.90, 15.80), flips her book 15.35, inches behind B through the backrest; drums hush | boing, ticks, pips, riffle |
-| 16.3-17.4 | S8 | A lifts the coffee-table lid 16.35, B the seat lid 16.45 (plush, blankets); nothing; lids slam 17.25 / 17.30; shrugs | swish x2, thud x2 |
-| 17.6-19.0 | S9 | kids run out along y 1.65; pillows fly back 18.05 / 18.25; spilled toys hop back 18.35-18.59, bin rights itself 18.78; floor lamp on 17.80; push-in to F1 | click, pips, pluck_steps, thud |
-
-The wow is at 60-67% of the runtime (11.40-12.70) and the climb plus the close run on to 14.3 in the same gliding station.
+- **Kid A (blue):** in at the west door 6.40 → toy unit (0.80, 2.61), tips the coral bin 6.95-7.30, runs arms-up to
+  (2.20, 0.45) by 8.30, to the south-west (1.0, 0.7), throws the toy plane 9.00 (lands 9.45), waits at (0.55, 1.05)
+  out of S6/S6b, 13.80-14.60 runs round the west end of the table to (2.05, 1.70) and peeks under the sofa,
+  15.95-16.32 runs to the table's east end (3.08, 1.10), lifts the lid 16.35-17.05, shrugs, leaves 17.25-18.40
+  along y 1.65 and out the west door.
+- **Kid B (yellow):** in 6.55 → (1.90, 1.70), throws both pillows 7.00 / 7.20, climbs onto the seat (1.45, 2.30)
+  8.15 and bounces on the beat to 10.20, jumps off to (0.85, 1.55) by 10.45 (before the fold at 11.25), 13.70-14.40
+  walks in along y 1.78, hops up and plops seated on the east cushion (2.62, 2.42) facing south at 14.60, head
+  turning on the beat, stands 16.00, lifts the seat lid at (1.75, 1.74) 16.45-17.10, leaves 17.15-18.30 along y 1.65.
+- **Parent (warm grey, mug in her right hand):** in 7.40, to (1.20, 1.60) by 8.50, turns to the S5 camera and
+  toasts (mug to the chin, head tilted) 8.80-9.80, walks to (2.30, 1.80) by 10.75, leans in and pushes the backrest
+  10.85-11.15, climbs 12.65-13.75 (folded backrest z 0.76 → back frame z 0.52 → nook floor), sits facing north on
+  the daybed (seat 0.15) with her back against the rear of the backrest at y 3.17, 13.50-13.75. Back to back with
+  kid B, about 0.5 m apart through the 0.24 m backrest. Sips 14.90 / 15.80 / 16.70, book open in her left hand.
+  Head top about 0.98, under the backrest top (1.12): hidden from F1 and S9 (probe-checked).
 
 ## 6. Music and sounds
 
@@ -164,3 +117,12 @@ The wow is at 60-67% of the runtime (11.40-12.70) and the climb plus the close r
 - S8 moved to the east side (kid A at the table's east end); the S7 → S8 swing runs down the east side, clear of the kids.
 - The look is a toast to the chin with a head tilt held two beats; book flip and head turns fill 13.5-16.
 - Nook and LED light colour about 4000 K (no orange); fill lights hidden from glossy rays.
+
+## 9. Revisions after critic round 2 (score 6/10; the last allowed round)
+
+- Sections 2-4 rewritten from the shot list; `plan_check.py` re-run.
+- The parent now sits facing north with her back against the rear of the backrest (daybed, seat 0.15): back to back with kid B, about 0.5 m apart through the backrest, both in one S7 frame (vfov 70, z 1.0, pitch -10).
+- S6 split into S6 (the fold, a more oblique front-east crane at vfov 70) and S6b (the climb and the close from the front); the fold lands on the beat at 12.50.
+- A thrown toy plane (9.00-9.45) fills the S5 gap; kid B bounces on every beat.
+- West toy unit shortened to y 1.30-2.80 so the west end case's books face open floor; top door capped at 85°; swings lengthened to 0.25-0.30 s; S4 pulled in to about 2.3 m from the kids.
+- Not taken: the tidy-up hop-back in S9 stays partly off-frame (its sounds carry it); kid A is not in the S7 frame (he is the S8 beat).
