@@ -49,7 +49,7 @@ SUN_DIR = np.array([-0.80, 0.30, -0.52]) / np.linalg.norm([-0.80, 0.30, -0.52])
 
 # ------------------------------------------------------------------------------------------- materials
 def materials():
-    mat('subfloor', tex=3, col=srgb(150, 150, 152), p=(0.06,))
+    mat('subfloor', tex=3, col=srgb(112, 113, 116), p=(0.06,))
     mat('floor', tex=1, col=srgb(230, 216, 194), col2=srgb(218, 202, 178), rough=0.4, f0=0.04, glossy=True, p=(0.271, 1.9))
     mat('wall', tex=3, col=srgb(242, 242, 240), p=(0.010,))
     mat('ceiling', col=srgb(246, 246, 245))
@@ -69,7 +69,7 @@ def materials():
     mat('backdrop', tex=9, emis=(1.45, 1.47, 1.52), p=(1.0, 1.0))
     mat('roundsky', col=srgb(220, 232, 244), emis=(1.6, 1.68, 1.82))
     mat('hall_floor', col=srgb(232, 230, 226))
-    mat('rug', tex=7, col=srgb(160, 178, 196), col2=srgb(236, 238, 240), rough=0.95, p=(2, 0.16))
+    mat('rug', tex=7, col=srgb(122, 148, 180), col2=srgb(232, 236, 240), rough=0.95, p=(2, 0.16))
     mat('bulb_off', col=srgb(238, 236, 230), rough=0.2, f0=0.05, glossy=True)
     mat('bulb_on', col=(0, 0, 0), emis=(14.0, 12.4, 9.6))
     mat('wire', col=srgb(210, 212, 214))
@@ -491,9 +491,9 @@ def LA(pos, tgt):
     return P(*pos, math.degrees(math.atan2(dx, dy)), math.degrees(math.atan2(dz, math.hypot(dx, dy))))
 
 
-F1 = LA((2.75, 0.55, 1.25), (1.90, 2.58, 1.30))
+F1 = LA((2.45, 1.10, 1.15), (1.90, 2.52, 0.60))
 ST = dict(
-    S1=(F1, LA((2.55, 0.95, 1.60), (1.90, 2.58, 1.35))),
+    S1=(F1, LA((2.30, 1.20, 1.75), (1.90, 2.52, 1.30))),
     S2=(LA((1.05, 0.75, 1.30), (1.90, 2.50, 1.10)), LA((1.15, 0.85, 2.45), (1.90, 2.55, 2.30))),
     S3=(LA((3.45, 0.25, 2.30), (1.50, 2.90, 1.00)), LA((3.55, 1.10, 2.10), (2.30, 3.60, 1.30))),
     S4=(LA((3.35, 1.70, 1.25), (2.55, 3.60, 1.20)), LA((3.40, 0.90, 1.50), (2.10, 3.30, 1.30))),
@@ -574,7 +574,7 @@ def lights(mats4, vis):
 
 
 BLENDER = dict(
-    exposure=-0.30,
+    exposure=-0.60,
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop', 'studio', 'roundsky'],
