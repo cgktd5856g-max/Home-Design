@@ -514,7 +514,7 @@ ST = dict(
     S4=(P(3.30, 0.95, 1.40, -64.0, -14.0), P(3.15, 1.25, 1.36, -70.0, -12.0)),
     S5=(P(2.95, 0.45, 1.42, -56.0, -6.0), P(2.35, 0.95, 1.45, -58.0, -5.0)),
     S6=(P(2.55, 0.70, 1.60, -18.0, -22.0), P(2.45, 1.25, 2.25, -12.0, -40.0)),
-    S6b=(P(2.00, 0.55, 1.55, 8.0, -4.0), P(1.85, 1.00, 1.25, 4.0, -6.0)),
+    S6b=(P(2.10, 0.95, 1.55, 6.0, 0.0), P(2.05, 1.12, 1.30, 2.0, -4.0)),
     S7=(P(4.30, 2.82, 1.55, -91.0, -19.0), P(3.85, 2.86, 1.45, -92.0, -17.0)),
     S8=(P(4.20, 0.30, 1.50, -55.0, -20.0), P(4.05, 0.55, 1.45, -50.0, -18.0)),
     S9=(P(2.25, -0.24, 1.48, 0.0, -11.0), F1),
@@ -573,9 +573,9 @@ LSKY_E = (7.5, 7.8, 8.4)
 LSKY_W = (5.0, 5.2, 5.6)
 LSOUTH = (2.2, 2.2, 2.2)
 LTOP = (0.5, 0.5, 0.5)
-LNOOK = (5.0, 4.55, 3.9)         # 4000 K nook fill (about 2x the room's level at the nook)
+LNOOK = (8.5, 7.7, 6.6)         # 4000 K nook fill (about 2x the room's level at the nook)
 LLED = (26.0, 24.0, 21.5)
-LCUT = (2.4, 2.3, 2.2)
+LCUT = (3.8, 3.7, 3.5)
 T_NOOK = (11.85, 12.00, 12.15)   # fill, shelf LED, lamp
 CUT = (14.30, 16.40)             # the east end case is cut away (S7); off-frame at both swaps
 T_FLAMP = 17.80
@@ -926,12 +926,12 @@ def story_timeline():
     sofa_pieces = ['sofa', 'back_hinge']
 
     def sofa_drop(t):
-        t0, t1 = -0.10, 0.30
+        t0, t1 = -0.22, 0.30
         if t < t0:
             return I4, False
         u = (t - t0) / (t1 - t0)
         if u < 1:
-            return T(0, 0, 2.2 * (1 - u * u)), True
+            return T(0, 0, 1.7 * (1 - u * u)), True
         tau = t - t1
         sq = 1 - 0.05 * math.exp(-tau / 0.06) * abs(math.sin(math.pi * tau / 0.12))
         return about((2.25, 2.45, 0.0), S(1.0 + (1 - sq) * 0.5, 1.0 + (1 - sq) * 0.5, sq)), True
@@ -1219,8 +1219,8 @@ def story_people(tl, ev):
     Pa.walk([(-0.40, 0.80), (0.60, 1.00), (1.20, 1.60)], 7.40, 8.50, gait=walk_with(SF_POSES['sf_hold_mug']), end_yaw=120)
     Pa.to(7.40, 7.50, 'sf_hold_mug')
     Pa.turn(8.60, 8.85, 128.0)                                    # faces the S5 camera
-    Pa.to(8.80, 9.05, 'sf_cheers').to(9.70, 9.90, 'sf_hold_mug')  # the toast: mug to the chin, head tilted, two beats
-    Pa.walk([(1.20, 1.60), (1.45, 1.70), (1.75, 1.80)], 9.95, 10.75, gait=walk_with(SF_POSES['sf_hold_mug']), end_yaw=0)
+    Pa.to(8.80, 9.05, 'sf_cheers').to(9.40, 9.60, 'sf_hold_mug')  # the toast: mug to the chin, head tilted, two beats
+    Pa.walk([(1.20, 1.60), (1.45, 1.70), (1.75, 1.80)], 9.60, 10.45, gait=walk_with(SF_POSES['sf_hold_mug']), end_yaw=0)
     Pa.to(10.85, 11.15, 'sf_push').to(11.40, 11.70, 'sf_hold_mug')
     # climb over (after the fold settles): the folded backrest (z 0.76), the back frame (z 0.52), down into the nook
     c0 = FOLD[1] + 0.15
