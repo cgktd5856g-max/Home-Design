@@ -63,15 +63,15 @@ def materials():
     mat('steel_m', col=srgb(150, 152, 156), rough=0.36, f0=0.05, glossy=True)
     mat('steel_d', col=srgb(176, 178, 182), rough=0.40, f0=0.05, glossy=True)
     mat('brass', col=srgb(214, 184, 120), rough=0.35, f0=0.06, glossy=True)
-    mat('brass_on', col=srgb(250, 226, 170), emis=(24.0, 20.0, 12.5))
+    mat('brass_on', col=srgb(250, 236, 200), emis=(30.0, 27.0, 20.0))
     mat('winframe', col=srgb(240, 240, 238), rough=0.4)
     mat('sill', col=srgb(244, 244, 242), rough=0.2, f0=0.04, glossy=True)
     mat('backdrop', tex=9, emis=(1.45, 1.47, 1.52), p=(1.0, 1.0))
     mat('roundsky', col=srgb(220, 232, 244), emis=(1.6, 1.68, 1.82))
     mat('hall_floor', col=srgb(232, 230, 226))
-    mat('rug', tex=7, col=srgb(122, 148, 180), col2=srgb(232, 236, 240), rough=0.95, p=(2, 0.16))
+    mat('rug', tex=7, col=srgb(150, 170, 194), col2=srgb(232, 236, 240), rough=0.95, p=(2, 0.16))
     mat('bulb_off', col=srgb(238, 236, 230), rough=0.2, f0=0.05, glossy=True)
-    mat('bulb_on', col=(0, 0, 0), emis=(36.0, 31.0, 24.0))
+    mat('bulb_on', col=(0, 0, 0), emis=(34.0, 32.0, 28.0))
     mat('wire', col=srgb(210, 212, 214))
     mat('led_strip', col=(0, 0, 0), emis=(14.0, 12.4, 9.6))
     mat('shade', col=srgb(244, 243, 240), rough=0.6)
@@ -86,7 +86,7 @@ def materials():
     mat('knit_w', tex=5, col=srgb(240, 239, 236), p=(0, 0.012))
     mat('knit_b', tex=5, col=srgb(150, 172, 196), p=(0, 0.012))
     mat('knit_c', tex=5, col=srgb(176, 92, 104), p=(0, 0.012))
-    for nm, c in (('bx_denim', (118, 146, 178)), ('bx_mustard', (214, 172, 84)), ('bx_teal', (108, 158, 156)),
+    for nm, c in (('bx_denim', (118, 146, 178)), ('bx_mustard', (210, 178, 100)), ('bx_teal', (108, 158, 156)),
                   ('bx_terra', (204, 124, 96)), ('bx_lilac', (170, 150, 186)), ('bx_grey', (206, 208, 212)),
                   ('bx_cran', (168, 76, 88)), ('bx_sky', (160, 192, 222))):
         mat(nm, tex=6, col=srgb(*c), rough=0.9)
@@ -103,7 +103,7 @@ def materials():
     mat('toy_blue', col=srgb(120, 160, 206), rough=0.4)
     mat('toy_teal', col=srgb(110, 170, 160), rough=0.4)
     mat('basket', tex=5, col=srgb(214, 206, 192), p=(2, 0.01))
-    mat('fig_child_t', col=srgb(124, 152, 184), rough=0.5)
+    mat('fig_child_t', col=srgb(118, 138, 162), rough=0.6)
     mat('hidden', col=srgb(128, 128, 128))
 
 
@@ -540,8 +540,8 @@ LTOP = (0.45, 0.45, 0.46)
 LHALL = (2.4, 2.4, 2.4)
 LDECK = (9.0, 9.0, 8.8)
 LDEN = (3.0, 3.0, 3.0)
-LLAMP = (300.0, 260.0, 200.0)
-LSTAR = (230.0, 200.0, 140.0)
+LLAMP = (300.0, 275.0, 235.0)
+LSTAR = (230.0, 210.0, 170.0)
 LBULB = (15.0, 13.5, 10.5)
 T_STAR, T_BULB0, T_LAMP, T_STR = 15.45, 15.50, 16.05, 16.10
 
