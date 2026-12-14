@@ -693,7 +693,7 @@ def lights(mats4, vis):
 
 BLENDER = dict(
     exposure=-0.30,
-    persistent=True,
+    persistent=False,                  # fresh scene data each frame (long sequential renders)
     look='AgX - Medium High Contrast',
     separate=['studio'],
     glass=['glass'],
