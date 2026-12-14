@@ -1,14 +1,14 @@
 bz_preview.mp4
-  ok  dmed     8.4  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
-  ok  s10     0.43  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
-  ok  calm     1.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
-  ok  camera   6.62  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  dmed     8.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.39  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   7.08  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
   ok  fb       0.2  target -0.4       first clear movement in seconds
-  OFF lum      194  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
-  OFF sat     0.15  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
-  ok  warm    25.5  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF lum      196  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  OFF sat     0.13  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    23.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   OFF len     18.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
-per-second brightness: 0s:193 1s:195 2s:195 3s:190 4s:189 5s:193 6s:203 7s:209 8s:206 9s:199 10s:190 11s:194 12s:185 13s:167 14s:186 15s:195 16s:196 17s:203
-min second: 166.68689727777775
-near-still stretches (s, starting at): [(1.0, 2.2), (0.4, 5.4), (0.2, 6.0), (0.2, 4.6000000000000005)]
+per-second brightness: 0s:194 1s:197 2s:196 3s:189 4s:189 5s:194 6s:202 7s:208 8s:211 9s:201 10s:195 11s:201 12s:190 13s:167 14s:187 15s:195 16s:203 17s:205
+min second: 166.64773005555554
+near-still stretches (s, starting at): [(0.4, 5.4), (0.2, 6.0), (0.2, 4.6000000000000005)]
 Calibration: Blender/preview motion ratio 0.95 (2.5-3.5 s) and 1.06 (11-12 s); Blender brightness 144-191 on test stills (preview reads about 30 brighter); final encode adds saturation x1.35, warmth 0.02.
