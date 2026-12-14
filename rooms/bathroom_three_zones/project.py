@@ -45,8 +45,8 @@ T_HOOK0, T_HOOK = 0.04, 0.28
 T_TURN0, T_TURN1 = 10.75, 11.50
 DW0, DW_DOCK = 11.50, (11.75, 11.875, 12.00)
 DE0, DE_DOCK = 12.00, (12.25, 12.375, 12.50)
-T_RET0, T_RET1 = 16.10, 16.60
-CEIL_HIDE = (9.95, 12.75)
+T_RET0, T_RET1 = 16.80, 17.20
+CEIL_HIDE = (9.70, 12.85)
 
 
 # ------------------------------------------------------------------------------------------- materials
@@ -86,6 +86,8 @@ def materials():
     mat('rug', tex=7, col=srgb(244, 242, 240), col2=srgb(214, 172, 170), p=(0, 0.12))
     mat('woven', tex=3, col=srgb(214, 190, 156), p=(0.25,))
     mat('hidden', col=srgb(128, 128, 128))
+    mat('cap_blush', col=srgb(222, 186, 182), rough=0.5)
+    mat('led_blush', col=(0, 0, 0), emis=(4.0, 2.6, 2.5))
     # towels and toiletries: the colour of the room (one muted accent: blush)
     for nm, c in (('tw_blush', (214, 172, 170)), ('tw_white', (244, 243, 240)), ('tw_grey', (206, 208, 210)),
                   ('tw_sky', (176, 198, 220)), ('tw_butter', (238, 222, 168)), ('tw_rose', (226, 190, 186))):
@@ -147,6 +149,8 @@ def towel_roll(inst, cx, cy, z, r, L, ang, m):
 
 
 # ------------------------------------------------------------------------------------------- shell
+NICHE = (0.25, 0.85, 1.00, 1.60)          # x0, x1, z0, z1: the blush niche in the north wall inside the shower
+
 def build_shell():
     r = 'room'
     add(r, box(-0.12, -0.12, -0.25, W + 0.12, D + 0.12, -0.002), 'plinth')               # slab under the floor
@@ -158,7 +162,20 @@ def build_shell():
     add(r, box(-0.12, -0.12, -0.012, 0.0, D + 0.12, H), 'tile_x')
     add(r, box(W, -0.12, -0.012, W + 0.12, D + 0.12, H), 'tile_x')
     WX0, WX1, WZ0, WZ1 = 1.95, 2.55, 1.45, 2.15
-    for b in (box(0.0, D, -0.012, WX0, D + 0.12, H), box(WX1, D, -0.012, W, D + 0.12, H),
+    nx0, nx1, nz0, nz1 = NICHE
+    ND = D + 0.09                                                                             # niche back plane
+    for b in (box(0.0, D, -0.012, nx0, D + 0.12, H), box(nx1, D, -0.012, WX0, D + 0.12, H),
+              box(nx0, D, -0.012, nx1, D + 0.12, nz0), box(nx0, D, nz1, nx1, D + 0.12, H),
+              box(nx0, ND + 0.0005, nz0, nx1, D + 0.12, nz1)):
+        add(r, b, 'tile_y')
+    add('niche', box(nx0 + 0.0005, ND - 0.006, nz0 + 0.0005, nx1 - 0.0005, ND, nz1 - 0.0005), 'tile_blush')
+    for b in (box(nx0 + 0.0005, D + 0.0005, nz0 + 0.0005, nx0 + 0.006, ND - 0.0065, nz1 - 0.0005),
+              box(nx1 - 0.006, D + 0.0005, nz0 + 0.0005, nx1 - 0.0005, ND - 0.0065, nz1 - 0.0005),
+              box(nx0 + 0.0065, D + 0.0005, nz0 + 0.0005, nx1 - 0.0065, ND - 0.0065, nz0 + 0.006),
+              box(nx0 + 0.0065, D + 0.0005, nz1 - 0.006, nx1 - 0.0065, ND - 0.0065, nz1 - 0.0005)):
+        add('niche', b, 'tile_blush')
+    add('niche_led', box(nx0 + 0.02, D + 0.008, nz1 - 0.0075, nx1 - 0.02, D + 0.028, nz1 - 0.0062), 'led')
+    for b in (box(WX1, D, -0.012, W, D + 0.12, H),
               box(WX0, D, -0.012, WX1, D + 0.12, WZ0), box(WX0, D, WZ1, WX1, D + 0.12, H)):
         add(r, b, 'tile_y')
     add(r, box(WX0 + 0.004, D + 0.004, WZ0, WX1 - 0.004, D + 0.03, WZ0 + 0.004), 'white_gl')   # sill (inside reveal)
@@ -188,26 +205,12 @@ def build_shell():
 
 
 # ------------------------------------------------------------------------------------------- spine + shower (NW)
-NICHE = (2.75, 3.25, 0.95, 1.55)          # y0, y1, z0, z1 in the spine's west face
 
 
 def build_spine():
     sp = 'spine'
-    x0, x1, xm = 1.32, 1.48, 1.41
-    y0, y1 = 2.07, D - 0.001
-    ny0, ny1, nz0, nz1 = NICHE
-    tile_box(sp, xm + 0.006, y0, 0.0, x1, y1, 2.10)                     # east part, full
-    tile_box(sp, x0, y0, 0.0, xm + 0.0055, ny0, 2.10)                   # west part around the niche
-    tile_box(sp, x0, ny1, 0.0, xm + 0.0055, y1, 2.10)
-    tile_box(sp, x0, ny0, 0.0, xm + 0.0055, ny1, nz0)
-    tile_box(sp, x0, ny0, nz1, xm + 0.0055, ny1, 2.10)
-    add(sp, box(xm, ny0 + 0.0005, nz0 + 0.0005, xm + 0.0055, ny1 - 0.0005, nz1 - 0.0005), 'tile_blush')   # niche back
-    add(sp, box(x0 + 0.004, ny0 + 0.0005, nz0 + 0.0005, xm - 0.0005, ny0 + 0.006, nz1 - 0.0005), 'tile_blush')
-    add(sp, box(x0 + 0.004, ny1 - 0.006, nz0 + 0.0005, xm - 0.0005, ny1 - 0.0005, nz1 - 0.0005), 'tile_blush')
-    add(sp, box(x0 + 0.004, ny0 + 0.006, nz1 - 0.006, xm - 0.0005, ny1 - 0.006, nz1 - 0.0005), 'tile_blush')
-    add(sp, box(x0 + 0.004, ny0 + 0.006, nz0 + 0.0005, xm - 0.0005, ny1 - 0.006, nz0 + 0.006), 'tile_blush')
-    add(sp, box(x0 + 0.002, y0 + 0.002, 2.10, x1 - 0.002, y1, 2.112), 'white_gl')           # cap
-    add('niche_led', box(x0 + 0.01, ny0 + 0.02, nz1 - 0.0075, x0 + 0.03, ny1 - 0.02, nz1 - 0.0062), 'led')
+    tile_box(sp, 1.32, 2.07, 0.0, 1.48, D - 0.001, 2.10)
+    add(sp, box(1.322, 2.072, 2.10, 1.478, D - 0.001, 2.112), 'white_gl')                   # cap
 
 
 def build_shower():
@@ -219,9 +222,10 @@ def build_shower():
     add('rain', tube([(0.65, D - 0.002, 2.24), (0.65, 3.05, 2.24), (0.65, 3.00, 2.20)], 0.012, 8), 'metal')
     add('rain', lathe(rprof(0.13, 2.17, 2.195, 0.008, 3), 28, (0.65, 3.00)), 'metal')
     # niche contents (three bottles), round mirror, a hook with a blush towel
-    ny0, ny1, nz0, nz1 = NICHE
-    for k, (y, m, h) in enumerate(((2.86, 'b_blush', 0.20), (3.00, 'b_mint', 0.17), (3.13, 'b_white', 0.22))):
-        bottle(f'nb{k}', 1.365, y, nz0 + 0.006, 0.030, h, m, pump=(k != 1))
+    nx0, nx1, nz0, nz1 = NICHE
+    for k, (x, m, h) in enumerate(((0.40, 'b_blush', 0.22), (0.55, 'b_mint', 0.18), (0.70, 'b_white', 0.24))):
+        bottle(f'nb{k}', x, D + 0.045, nz0 + 0.006, 0.030, h, m, pump=(k != 1))
+    add('glass_towel', rbox((0.40, 2.50, 1.86), (0.34, 0.07, 0.32), 0.03), 'tw_blush')      # over the screen bar (17.45)
     add('rmirror', lathe(rprof(0.30, 0.0, 0.025, 0.006, 3), 40, (0.0, 0.0)), 'metal')
     add('rmirror', lathe(rprof(0.285, 0.0, 0.028, 0.004, 3), 40, (0.0, 0.0)), 'mirror')
     # rotate the round mirror onto the west wall (its axis along +x)
@@ -286,7 +290,7 @@ def build_tower():
     cx, cy = C
     add(tw, arc_wall(0.282, TR, BAY, 2 * math.pi - BAY, 0.05, TH - 0.04), 'oak_z')
     add(tw, lathe(rprof(TR, 0.0, 0.05, 0.004, 2), 48, C), 'plinth')                     # base
-    add(tw, lathe(rprof(TR, TH - 0.04, TH, 0.006, 2), 48, C), 'white_gl')               # top cap (pale from above)
+    add(tw, lathe(rprof(TR, TH - 0.04, TH, 0.006, 2), 48, C), 'cap_blush')              # top cap: a blush circle from above
     add(tw, box(cx + BACK_X - 0.018, cy - 0.27, 0.05, cx + BACK_X, cy + 0.27, TH - 0.04), 'white_in')   # bay back
     for z in SHELF_Z:
         add(tw, sector_slab(0.281, -BAY - 0.3, BAY + 0.3, BACK_X + 0.001, z, z + 0.02), 'white_in')
@@ -303,6 +307,7 @@ def build_tower():
             add(tw, box(xa2, min(yo + sg * 0.0006, yi), 0.07, xb2, max(yo + sg * 0.0006, yi), DOOR_Z - 0.005), 'oak_edge')
     # the button (adult presses it before the turn): south face at rest, z 1.10
     add('button', lathe(rprof(0.022, 0.0, 0.010, 0.003, 2), 16, (0.0, 0.0)), 'metal')
+    add('button', lathe([(0.026, 0.0), (0.034, 0.0), (0.034, 0.004), (0.026, 0.004)], 20, (0.0, 0.0)), 'led_blush')
     Mb = T(cx + 0.16, cy - TR - 0.002, 1.10) @ R('x', math.pi / 2)      # axis along -y (pointing south)
     rk.INST['button'] = [(xform((p, n), Mb)[0].astype(np.float32), xform((p, n), Mb)[1].astype(np.float32), m)
                          for p, n, m in rk.INST['button']]
@@ -386,6 +391,8 @@ def build_vanity():
                                 36, (0.25, y)), 'white_gl')
         add(f'basin{k}', tube([(0.002, y, 1.08), (0.09, y, 1.08), (0.10, y, 1.06)], 0.011, 8), 'metal')
         add(f'basin{k}', lathe(rprof(0.024, 0.0, 0.012, 0.004, 2), 14, (0.0, 0.0)), 'metal') if False else None
+    add('kcup', lathe([(0, 0.862), (0.032, 0.862), (0.036, 0.96), (0.032, 0.96), (0.029, 0.868), (0, 0.868)], 16, (0.40, 1.44)), 'b_sky')
+    add('kcup', tube([(0.40, 1.44, 0.93), (0.41, 1.445, 1.05)], 0.005, 6), 'b_butter')
     # toe-kick step (stored under the vanity x 0.10..0.40; pulls out +0.38)
     st = 'step'
     obox(st, 0.10, 1.02, 0.008, 0.39, 1.38, 0.14)
@@ -397,7 +404,7 @@ def build_vanity():
               box(0.002, 0.20, 1.07, 0.028, 0.22, 1.83), box(0.002, 1.48, 1.07, 0.028, 1.50, 1.83)):
         add('lm_led', b, 'led')
     # rug, hamper
-    add('rug', rbox((1.40, 0.825, 0.007), (1.40, 0.95, 0.014), 0.006, 3), 'rug')
+    add('rug', rbox((1.15, 0.825, 0.007), (1.10, 0.95, 0.014), 0.006, 3), 'rug')
     add('hamper', lathe([(0, 0.0), (0.16, 0.0), (0.175, 0.02), (0.175, 0.56), (0.168, 0.56), (0.16, 0.02), (0, 0.02)], 28, (2.575, 1.375)), 'woven')
     add('hamper', rbox((2.575, 1.375, 0.555), (0.30, 0.30, 0.03), 0.012), 'tw_white')
     add('hamper', rbox((2.575, 1.215, 0.45), (0.26, 0.03, 0.24), 0.012), 'tw_blush')
@@ -479,7 +486,7 @@ def P(x, y, z, yaw, pitch):
     return dict(pos=(x, y, z), yaw=yaw, pitch=pitch)
 
 
-F1 = P(1.40, 0.16, 2.35, -8.0, -30.0)
+F1 = P(1.40, 0.16, 2.35, -8.0, -30.0)               # vfov 96
 _d = np.array([-1.0, 0.0, 0.0])                     # the seam move: a slide west along the south wall
 _p1 = np.array(F1['pos'])
 V_SEAM = 0.20                                       # m/s along _d at the loop seam
@@ -488,16 +495,32 @@ ST = dict(
     S2=(P(2.68, 1.28, 1.55, -66.0, -8.0), P(2.62, 1.02, 1.62, -52.0, -10.0)),
     S3=(P(1.80, 0.55, 1.55, -80.0, -22.0), P(1.75, 0.95, 1.52, -95.0, -22.0)),
     S4=(P(1.85, 1.40, 1.55, 50.0, -12.0), P(1.97, 1.62, 1.50, 44.0, -12.0)),
-    S5=(P(2.35, 1.45, 2.32, 188.0, -27.0), P(2.32, 1.42, 2.30, 242.0, -27.0)),
-    S6=(P(1.40, 0.30, 2.30, 10.0, -50.0), P(1.40, 0.80, 4.20, -10.0, -74.0)),
-    S7=(P(1.22, 2.34, 2.10, -98.0, -28.0), P(1.18, 2.18, 2.05, -84.0, -26.0)),
-    S8=(P(1.50, 0.86, 1.45, -68.0, -12.0), P(1.45, 0.70, 1.42, -76.0, -12.0)),
+    S5=(P(1.95, 1.55, 2.30, 174.0, -35.0), P(1.92, 1.50, 2.28, 248.0, -30.0)),
+    S6=(P(1.40, 0.30, 2.30, 0.0, -50.0), P(1.40, 0.75, 3.70, -8.0, -74.0)),
+    S7=(P(1.10, 2.05, 2.10, -84.0, -32.0), P(1.08, 2.14, 2.06, -72.0, -30.0)),
+    S8=(P(1.50, 0.86, 1.50, -68.0, -28.0), P(1.45, 0.70, 1.47, -76.0, -28.0)),
     S9=(P(1.65, 2.95, 2.30, 128.0, -34.0), P(1.72, 2.85, 2.28, 118.0, -33.0)),
-    S10=(P(*(_p1 - _d * V_SEAM * 2.05), -8.0, -30.0), F1),
+    S10=(P(*(_p1 - _d * V_SEAM * 2.60), -8.0, -30.0), F1),
 )
-ST_VFOV = dict(S1=92.0, S2=90.0, S4=72.0, S6=78.0, S10=92.0)
-HOLDS_T = [(0.00, 2.00, 'S1'), (2.25, 4.20, 'S2'), (4.45, 6.40, 'S3'), (6.60, 7.70, 'S4'), (7.90, 9.70, 'S5'),
-           (9.95, 12.75, 'S6'), (12.95, 13.75, 'S7'), (13.90, 14.70, 'S8'), (14.85, 15.65, 'S9'), (15.95, 18.00, 'S10')]
+ST_VFOV = dict(S1=96.0, S2=90.0, S4=72.0, S6=78.0, S10=96.0)
+HOLDS_T = [(0.00, 2.00, 'S1'), (2.25, 4.20, 'S2'), (4.45, 6.40, 'S3'), (6.60, 7.70, 'S4'), (7.85, 9.45, 'S5'),
+           (9.70, 12.85, 'S6'), (12.85, 13.70, 'S7'), (13.70, 14.55, 'S8'), (14.55, 15.40, 'S9'), (15.40, 18.00, 'S10')]
+
+def s6_cam(t):
+    """The wow crane: 85 % of the rise by the first door (11.50), yaw against each door in turn."""
+    u = c01((t - 9.70) / 3.15)
+    r = 1 - (1 - u) ** 2.5
+    a, b = ST['S6']
+    pos = tuple(np.array(a['pos']) + r * (np.array(b['pos']) - np.array(a['pos'])))
+    pitch = a['pitch'] + r * (b['pitch'] - a['pitch'])
+    keys = [(9.70, 0.0), (11.50, -8.0), (12.00, 8.0), (12.50, -6.0), (12.85, -8.0)]
+    yaw = keys[-1][1]
+    for (t0, y0), (t1, y1) in zip(keys, keys[1:]):
+        if t0 <= t < t1:
+            v = (t - t0) / (t1 - t0)
+            yaw = y0 + (y1 - y0) * (v if t0 >= 12.50 else smooth(v))
+            break
+    return dict(pos=pos, yaw=yaw, pitch=pitch, vfov=78.0)
 
 
 def make_camera():
@@ -517,6 +540,8 @@ def make_camera():
 
     def camera(t):
         c = cam(t)
+        if 9.70 <= t < 12.85:
+            c = s6_cam(t)
         vf = 85.0
         for i, (t0, t1, n) in enumerate(HOLDS_T):
             nxt = HOLDS_T[i + 1][0] if i + 1 < len(HOLDS_T) else t1
@@ -590,8 +615,8 @@ def leaf_M(spec, t):
 def entry_ang(t):
     if REST:
         return 0.0
-    if 7.95 <= t < 9.45:
-        return -88.0 * eoc((t - 7.95) / 0.20)
+    if 7.85 <= t < 9.45:
+        return -88.0 * eoc((t - 7.85) / 0.22)
     if 9.45 <= t < 9.65:
         return -88.0 * (1 - ((t - 9.45) / 0.20) ** 2)
     if 9.65 <= t < 9.95:
@@ -625,10 +650,10 @@ def lstate(t):
                     fill=1.0)
     s = {}
     s['lmir'] = ramp(t, 5.25, 0.10)
-    s['mcab'] = 1.0 if (7.00 <= t < 7.55) or t >= 15.00 else 0.0
+    s['mcab'] = 1.0 if (7.00 <= t < 7.55) or t >= 14.65 else 0.0
     s['niche'] = ramp(t, 12.55)
-    s['plinth'] = ramp(t, 14.05)
-    s['tower'] = ramp(t, 16.70)
+    s['plinth'] = ramp(t, 13.85)
+    s['tower'] = ramp(t, 17.30)
     s['doll'] = 1.0 if in_ceil_hide(t) else 0.0
     s['fill'] = 1.0
     return s
@@ -649,7 +674,7 @@ def lights(mats4, vis):
         Ls.append(rect_light((x0, y0, H - 0.008), (0, 0.58, 0), (0.58, 0, 0), k(LCEIL, 1.0)))
     Ls.append(rect_light((0.03, 0.22, 1.10), (0, 1.26, 0), (0, 0, 0.70), k((6.0, 5.9, 5.7), s['lmir'])))          # 6 lit mirror glow (+x)
     Ls.append(rect_light((2.69, 2.00, 1.83), (0.10, 0, 0), (0, 0.50, 0), k(LLED, s['mcab'])))                     # 7 cabinet (down)
-    Ls.append(rect_light((1.33, NICHE[0] + 0.02, NICHE[3] - 0.009), (0.02, 0, 0), (0, 0.46, 0), k(LLED, s['niche'])))   # 8 niche
+    Ls.append(rect_light((NICHE[0] + 0.02, D + 0.008, NICHE[3] - 0.009), (0, 0.02, 0), (0.56, 0, 0), k(LLED, s['niche'])))   # 8 niche
     Ls.append(rect_light((0.37, VY0 + 0.05, 0.145), (0, 1.30, 0), (0.02, 0, 0), k(LLED, s['plinth'])))           # 9 plinth
     Mt = tower_M(t)
     c0 = (Mt @ np.array([C[0] + BACK_X + 0.003, C[1] - 0.22, TH - 0.053, 1.0]))[:3]
@@ -852,21 +877,21 @@ def story_timeline():
     for nm in ('tower', 'tower_post', 'button'):
         tl.custom(nm, tw_f)
     ev(T_HOOK, 'hook_deep', 1.0, 'deep'); ev(T_HOOK, 'hook_thud', 0.9, 'thud')
-    tl.custom('tower_led', lambda t: (tower_M(t), t >= 16.70))
+    tl.custom('tower_led', lambda t: (tower_M(t), t >= 17.30))
     fly('spine', 0.60, (-1.30, 0.0, 0.0), 0.8, 'thud', dt=0.26, arc=0.10)
     fly('tray', 0.80, (0.0, 0.0, 0.45), 0.5, 'thud', dt=0.16, arc=0.0)
     tl.slide('glass', 0.82, 1.00, (-0.90, 0, 0), 0.6, 0.5, 'tink')
     tl.custom('niche_led', lambda t: (I4, t >= 12.55))
-    for k in range(3):
-        appear(f'nb{k}', 0.60)
+    for k, t1 in enumerate((1.62, 1.72, 1.85)):
+        drop(f'nb{k}', t1, 0.22, 0.45, 'pip', dt=0.12)
     fly('wc', 1.15, (0.0, -0.80, 0.10), 0.8, 'thud', dt=0.22)
     tl.slide('ne_vanity', 1.18, 1.35, (0, -0.70, 0), 0.8, 0.7, 'thud')
     fly('rain', 1.50, (0.0, 0.0, 0.25), 0.4, 'tink', dt=0.14, arc=0.0)
-    drop('rug', 1.75, 0.35, 0.6, 'thud', dt=0.18)
+    drop('rug', 0.45, 0.35, 0.6, 'thud', dt=0.14)
     drop('wc_baskets', 2.00, 0.25, 0.4, 'tick', dt=0.14)
     appear('hamper', 1.95)
-    appear('rmirror', 1.95); appear('nw_hook', 1.95)
-    drop('nw_towel', 13.30, 0.30, 0.5, 'none', dt=0.16)
+    fly('rmirror', 1.75, (0.6, -0.4, 0.0), 0.4, 'tick', dt=0.18); appear('nw_hook', 1.75)
+    drop('nw_towel', 13.20, 0.30, 0.5, 'none', dt=0.16)
     # ================= S2 (2.25-4.2): the tower bay fills with rolled towels, rising notes
     tw_on = lambda t0: (lambda t: (tower_M(t), t >= t0))
     tl.custom('tw_basket', tw_on(2.20))
@@ -877,7 +902,7 @@ def story_timeline():
         ev(t1, f'tw_pip{k}', 0.4, 'pip')
     drop('top_basket', 4.00, 0.25, 0.5, 'tick', parent=lambda t: (tower_M(t), True), dt=0.16)
     # ================= S3 (4.45-6.4): double vanity, basins, lit mirror, drawer, toe-kick step
-    tl.slide('vanity', 4.55, 4.80, (1.10, 0, 0), 0.8, 0.8, 'thud')
+    tl.slide('vanity', 4.28, 4.50, (1.10, 0, 0), 0.8, 0.8, 'thud')
     drop('basin0', 4.95, 0.30, 0.5, 'clink')
     drop('basin1', 5.10, 0.30, 0.5, 'clink')
     fly('lmirror', 5.25, (0.9, -0.2, 0.0), 0.6, 'thud', dt=0.2)
@@ -919,7 +944,7 @@ def story_timeline():
         if REST:
             return 0.0
         a = 0.0
-        for to, tc in ((7.00, 7.52), (15.25, 15.55)):
+        for to, tc in ((7.00, 7.52), (14.90, 15.20)):
             if to <= t < tc:
                 a = 100.0 * eoc((t - to) / 0.16)
             elif tc <= t < tc + 0.14:
@@ -932,7 +957,7 @@ def story_timeline():
         drop(f'mcb{k}', t1, 0.15, 0.45, 'pip', dt=0.10)
     # ================= S5 (7.9-9.7): the morning rush at the entry door
     tl.custom('edoor', lambda t: (about((2.50, 0.0, 0.0), R('z', math.radians(entry_ang(t)))), True))
-    ev(7.95, 'door_open', 0.6, 'swish'); ev(8.15, 'door_stop', 0.4, 'bonk')
+    ev(7.85, 'door_open', 0.6, 'swish'); ev(8.07, 'door_stop', 0.4, 'bonk')
     ev(9.65, 'door_shut', 0.7, 'thud')
     # the crowd: three in the doorway, a shoulder bump, then the rush
     tp, ta = walk_path([(1.80, -0.46), (1.45, 0.55), (1.05, 1.25), (0.82, 1.60), (0.66, 2.15)], 8.42, 10.15, TEEN, end_yaw=-90.0)
@@ -992,14 +1017,16 @@ def story_timeline():
     ev(12.55, 'zones', 0.7, 'chime2')
     appear('jambs', 0.62)
     # ================= S7-S9 (12.95-15.65): each zone in use, its light comes on
-    ev(13.30, 'nw_towel', 0.5, 'tick')
-    ev(14.05, 'plinth_on', 0.6, 'chime')
-    ev(15.00, 'cab_on', 0.6, 'chime'); ev(15.25, 'cab_open', 0.4, 'swish'); ev(15.69, 'cab_shut', 0.5, 'thud')
+    ev(13.20, 'nw_towel', 0.5, 'tick')
+    ev(13.85, 'plinth_on', 0.6, 'chime')
+    drop('kcup', 14.20, 0.25, 0.5, 'pip', dt=0.14)
+    ev(14.65, 'cab_on', 0.6, 'chime'); ev(14.90, 'cab_open', 0.4, 'swish'); ev(15.34, 'cab_shut', 0.5, 'thud')
     # ================= S10 (15.95-18.0): the doors glide home, the tower bay lights, drift into frame 1
-    ev(T_RET0, 'ret_zip', 0.5, 'zip', len=0.50)
-    ev(16.70, 'tower_on', 0.7, 'chime2')
+    ev(T_RET0, 'ret_zip', 0.5, 'zip', len=0.40)
+    ev(17.30, 'tower_on', 0.7, 'chime2')
+    drop('glass_towel', 17.45, 0.30, 0.5, 'tick', dt=0.16)
     for i in range(4):
-        ev(16.70 + 0.1 * i, f'ripple{i}', 0.4, 'pluck_step', note=5 + i)
+        ev(17.30 + 0.1 * i, f'ripple{i}', 0.4, 'pluck_step', note=5 + i)
     return tl
 
 
