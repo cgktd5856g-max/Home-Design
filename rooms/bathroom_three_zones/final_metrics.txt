@@ -1,0 +1,46 @@
+== qa.py
+turn_clunk    11.50   11.494       -6 ms
+turn_deep     11.50   11.494       -6 ms
+dw_zip        11.50   11.494       -6 ms
+dw_dock0      11.75   11.868     +118 ms
+dw_dock1      11.88   11.868       -7 ms
+dw_dock2      12.00   11.993       -7 ms
+de_zip        12.00   11.993       -7 ms
+de_dock0      12.25   12.247       -3 ms
+de_dock1      12.38   12.367       -8 ms
+de_dock2      12.50   12.492       -8 ms
+zones         12.55   12.492      -58 ms
+nw_towel      13.20   13.844     +644 ms
+plinth_on     13.85   13.844       -6 ms
+kcup          14.20   13.844     -356 ms
+cab_on        14.65   14.642       -8 ms
+cab_open      14.90   14.642     -258 ms
+cab_shut      15.34   15.335       -5 ms
+glass_towel   16.25   16.243       -7 ms
+ret_zip       16.55   16.448     -102 ms
+ret_home      17.00   16.991       -9 ms
+tower_on      17.15   17.146       -4 ms
+ripple0       17.15   17.146       -4 ms
+ripple1       17.25   17.146     -104 ms
+ripple2       17.35   17.146     -204 ms
+ripple3       17.45   17.146     -304 ms
+== hh_metrics
+out/bathroom_three_zones_short.mp4
+  ok  dmed     9.7  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.46  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   9.44  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      160  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat      0.2  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    30.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     18.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== per second
+per-second brightness: 0s:162 1s:157 2s:162 3s:156 4s:154 5s:158 6s:168 7s:167 8s:170 9s:163 10s:156 11s:165 12s:162 13s:149 14s:152 15s:157 16s:152 17s:166
+min second: 149.43330299999997
+near-still stretches (s, starting at): []
+== black-patch check (share of pixels under luma 12, worst frames)
+worst: [(317, 0.156), (312, 0.155), (316, 0.154), (321, 0.154), (315, 0.154)] frames over 0.5%: 0
+-rw-r--r-- 1 root root 19294864 Dec 14 17:52 out/bathroom_three_zones_short.mp4
+-rw-r--r-- 1 root root 19281597 Dec 14 17:54 out/bathroom_three_zones_short_sfx_only.mp4
+-rw-r--r-- 1 root root   105213 Dec 14 17:54 out/bathroom_three_zones_still.jpg
