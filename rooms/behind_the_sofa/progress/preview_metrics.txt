@@ -1,0 +1,14 @@
+sofa_graded_preview.mp4
+  OFF dmed     6.4  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.22  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   2.09  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       1.6  target -0.4       first clear movement in seconds
+  OFF lum      214  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  OFF sat     0.15  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    25.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     19.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+
+Check preview 6 (after the coordinator fixes), code renderer 216x384, graded 1.8,0.035. Blender calibration on 2.4-4.0 s: motion 1.6x the preview.
+Brightness/saturation judged on Blender stills at exposure -0.95 + grade 1.8,0.035: brightness ~170 (every still >= 160), saturation ~0.19, warmth ~25.
+per-second brightness: 0:220 1:214 2:214 3:216 4:216 5:209 6:211 7:213 8:211 9:211 10:208 11:195 12:221 13:223 14:222 15:223 16:217 17:216 18:216
