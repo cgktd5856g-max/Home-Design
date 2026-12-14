@@ -615,7 +615,7 @@ def lights(mats4, vis):
 
 BLENDER = dict(
     exposure=-0.65,
-    persistent=True,
+    persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop', 'backdrop_w', 'studio'],
     translucent={'sheer': 0.6},
