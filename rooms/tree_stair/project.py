@@ -273,8 +273,8 @@ def build_tree():
         nbulb = max(3, int(round(L / 0.20)))
         for j in range(nbulb):
             x = PX - L / 2 + 0.06 + (L - 0.12) * j / (nbulb - 1)
-            add(f'blo{k}', ellipsoid((x, yc - M.DEP / 2 - 0.016, zt - 0.024), (0.011, 0.011, 0.015), 8), 'bulb_off')
-            add(f'bln{k}', ellipsoid((x, yc - M.DEP / 2 - 0.016, zt - 0.024), (0.011, 0.011, 0.015), 8), 'bulb_on')
+            add(f'blo{k}', ellipsoid((x, yc - M.DEP / 2 - 0.016, zt - 0.024), (0.016, 0.016, 0.021), 8), 'bulb_off')
+            add(f'bln{k}', ellipsoid((x, yc - M.DEP / 2 - 0.016, zt - 0.024), (0.016, 0.016, 0.021), 8), 'bulb_on')
         add(f'blo{k}', tube([(PX - L / 2 + 0.03, yc - M.DEP / 2 - 0.004, zt - 0.010), (PX + L / 2 - 0.03, yc - M.DEP / 2 - 0.004, zt - 0.010)],
                             0.0025, 6), 'wire')
         add(f'bln{k}', tube([(PX - L / 2 + 0.03, yc - M.DEP / 2 - 0.004, zt - 0.010), (PX + L / 2 - 0.03, yc - M.DEP / 2 - 0.004, zt - 0.010)],
