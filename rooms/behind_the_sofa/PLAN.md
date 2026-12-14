@@ -87,6 +87,59 @@ Figures: parent warm grey (176, 170, 164), kid A muted blue (150, 178, 214), kid
   kid B, about 0.5 m apart through the 0.24 m backrest. Sips 14.90 / 15.80 / 16.70, book open in her left hand.
   Head top about 0.98, under the backrest top (1.12): hidden from F1 and S9 (probe-checked).
 
+## 5. THE SHOT LIST (current code; 19.0 s, 475 frames)
+
+Stations (pose = (x, y, z, yaw, pitch); yaw 0 = looking north, 90 = east). The camera glides inside every station;
+eased swings of 0.25-0.30 s join them. S9 ends on F1 moving along the same line and at the same speed as S1 (the loop).
+
+| Station | Time | Start pose → end pose (glide) | vfov |
+|---|---|---|---|
+| S1 | 0.00-2.10 | (2.25, 0.10, 1.45, 0, -13) → (2.25, 0.62, 1.40, 0, -16) | 85 |
+| S2 | 2.35-4.25 | (2.00, 0.95, 1.85, 10, -4) → (3.10, 1.15, 1.78, 14, -5) | 78 |
+| S3 | 4.55-6.20 | (1.75, 1.15, 1.30, -62, -16) → (1.51, 2.43, 1.17, -88, -13) | 72 |
+| S4 | 6.50-8.40 | (3.30, 0.95, 1.40, -64, -14) → (3.06, 1.43, 1.34, -74, -11) | 85 |
+| S5 | 8.65-10.60 | (2.95, 0.45, 1.42, -56, -6) → (2.35, 0.95, 1.45, -58, -5) | 66 |
+| S6 | 10.85-12.75 | (2.90, 0.75, 1.60, -12, -22) → (2.70, 1.30, 2.25, -8, -40) | 70 |
+| S6b | 13.00-14.30 | (2.00, 0.55, 1.55, 8, -10) → (1.85, 1.00, 1.25, 4, -6) | 75 |
+| S7 | 14.60-16.10 | (4.75, 2.70, 1.25, -88, -12) → (4.35, 2.86, 1.12, -91, -9) | 72 |
+| S8 | 16.40-17.40 | (4.20, 0.30, 1.50, -55, -20) → (3.96, 0.70, 1.42, -47, -17) | 80 |
+| S9 | 17.65-19.00 | (2.25, -0.24, 1.48, 0, -11) → (2.25, 0.10, 1.45, 0, -13) | 85 |
+
+What each station is for: S1 the hook and the big pieces; S2 the storage wall filling, base doors 8/9 and top door 6;
+S3 the toy unit, bins and end cases; S4 the chaos (a pillow flies past the lens at 7.2); S5 the parent's toast, pushing
+in on her; S6 the wow from a front three-quarter crane that looks down into the lit nook (she stands at x 1.75, west of
+the camera line); S6b the climb and the backrest closing, low and close; S7 the cut-away (kid B and the parent back to
+back through the backrest, centred); S8 the search (lids); S9 the tidy-up and the push into F1.
+
+| Time | Station | What lands / moves | Sound |
+|---|---|---|---|
+| 0.0-0.3 | S1 | empty white room, oak floor; the 2.5 m sage sofa base is already falling into the top of frame 1 and slams down at 0.30, 1.9 m from the lens (squash and settle) | deep + thud |
+| 0.3-1.1 | S1 | storage-wall thirds recede in from the camera 0.55 / 0.80 / 1.05; oak top doors tick in along the top | thud x3 |
+| 1.1-2.1 | S1 | rug flies in low 1.30; backrest drops onto its hinges 1.55; coffee table 1.80; seat cushions 1.95 / 2.02 | swish+thud, clunk, thud, pip pip |
+| 2.1-2.5 | swing | throw pillows 2.20 / 2.30; cubby LED line on 2.35 | pip pip |
+| 2.5-3.5 | S2 | cubby rows fill west → east in sweeps (2.48, 2.98) | riffle + rising pluck_steps |
+| 3.5-4.3 | S2 | base doors col 8 / 9 pop open on games, toys, blankets 3.50 / 3.62, slam 3.98; row 3 fills 3.50; top door col 6 flips up on stacked bins 3.96, shuts 4.26 | swish x2, thud, swish, clack |
+| 4.4-5.0 | S3 | toy unit slides down 4.58; curtains swish 4.82; end cases drop 4.70 | thud, swish, thud |
+| 5.0-5.5 | S3 | eight bins land full 4.98-5.40 | pluck_step x4 |
+| 5.5-6.3 | S3 | seat cushion, pillow, plant 5.55-5.76; end-case books 5.90; side table 6.10; lamp 6.18; plants 6.22 / 6.25 | pips, riffle, thuds |
+| 6.4-7.0 | S4 | kids burst in 6.40 / 6.55, arms up, toys in hand | pip patter |
+| 7.0-7.7 | S4 | kid B throws both pillows 7.00 / 7.20; kid A tips the coral bin 7.10, toys spill 7.22-7.42; parent in the doorway 7.40 | boing x2, bwomp, ticks, thuds |
+| 7.7-8.4 | S4 | kids zigzag; B climbs onto the sofa 8.15 | ticks |
+| 8.6-9.8 | S5 | the parent turns to camera and toasts: mug to her chin, head tilted, two beats (8.80-9.80); B bounces on the sofa behind on every beat | chime2 8.85, pluck 9.35, pips 8.5/9.0/9.5/10.0 |
+| 9.9-10.6 | S5 | she walks to the sofa centre; B jumps off 10.20-10.45 | steps |
+| 10.8-11.4 | S6 | she leans in and pushes the backrest (click 11.05) | click |
+| **11.40-12.70** | **S6 WOW** | **the whole 2.1 m backrest folds forward on three steel hinges (1.3 s, slow start, heavy landing, 2.5° settle) as the camera cranes up; the nook lights ripple on 12.05 / 12.20 / 12.35 (fill, shelf LED, lamp): bench, cushions, books, lamp, plant, tea** | creak (1.25 s), pluck_step x2, chime, clunk + deep 12.70 |
+| 12.85-13.95 | S6 | she climbs over: onto the folded backrest (z 0.76), onto the back frame (z 0.52), down into the nook, turns and sits | tick, tick, thud, pip |
+| 13.9-14.3 | S6 | the backrest closes (0.38 s); kid B walks in along the sofa front | clunk 14.28 |
+| 14.3 | swing | east end case cut away (off-frame) | |
+| 14.5-16.1 | **S7 cut-away** | B hops up and plops onto the sofa 14.60, head turning left/right on the beat; the parent sips (14.90, 15.80), flips her book 15.35, inches behind B through the backrest; drums hush | boing, ticks, pips, riffle |
+| 16.3-17.4 | S8 | A lifts the coffee-table lid 16.35, B the seat lid 16.45 (plush, blankets); nothing; lids slam 17.25 / 17.30; shrugs | swish x2, thud x2 |
+| 17.6-19.0 | S9 | kids run out along y 1.65; pillows fly back 18.05 / 18.25; spilled toys hop back 18.35-18.59, bin rights itself 18.78; floor lamp on 17.80; push-in to F1 | click, pips, pluck_steps, thud |
+
+
+The wow is at 59-66% of the runtime (11.25-12.50, landing on the beat). Times after 6.4 s follow section 4 and the
+code (`rooms/behind_the_sofa/project.py`); the parent climbs at x 1.75 and kid B sits at (1.95, 2.42).
+
 ## 6. Music and sounds
 
 - `music.json`: bpm 120; the full default MUSIC dict copied in, plus `drop_at` 0.0, `riser` false,
@@ -126,3 +179,10 @@ Figures: parent warm grey (176, 170, 164), kid A muted blue (150, 178, 214), kid
 - A thrown toy plane (9.00-9.45) fills the S5 gap; kid B bounces on every beat.
 - West toy unit shortened to y 1.30-2.80 so the west end case's books face open floor; top door capped at 85°; swings lengthened to 0.25-0.30 s; S4 pulled in to about 2.3 m from the kids.
 - Not taken: the tidy-up hop-back in S9 stays partly off-frame (its sounds carry it); kid A is not in the S7 frame (he is the S8 beat).
+
+## 10. Revisions after review gate 1 (score 6/10)
+
+- The shot list (section 5) was lost in an edit and is restored from the code.
+- S6 is now a front three-quarter crane (2.90, 0.75, 1.60) → (2.70, 1.30, 2.25) looking down into the lit nook; the parent climbs at x 1.75, so she never blocks it.
+- S6b is low and close, so the backrest closing is the punch; S7 is re-centred with kid B and the parent both whole.
+- S5 pushes in on the toast; frame 1 already shows the sofa falling; a pillow flies past the S4 lens; S2 keeps doors 8/9 and top door 6 in frame.
