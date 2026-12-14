@@ -45,7 +45,7 @@ T_HOOK0, T_HOOK = 0.04, 0.28
 T_TURN0, T_TURN1 = 10.75, 11.50
 DW0, DW_DOCK = 11.50, (11.75, 11.875, 12.00)
 DE0, DE_DOCK = 12.00, (12.25, 12.375, 12.50)
-T_RET0, T_RET1 = 15.80, 16.25
+T_RET0, T_RET1 = 16.55, 17.00
 CEIL_HIDE = (9.70, 12.85)
 
 
@@ -88,7 +88,7 @@ def materials():
     mat('woven', tex=3, col=srgb(214, 190, 156), p=(0.25,))
     mat('hidden', col=srgb(128, 128, 128))
     mat('cap_blush', col=srgb(238, 212, 208), rough=0.5, emis=(0.12, 0.10, 0.10))
-    mat('led_blush', col=(0, 0, 0), emis=(4.0, 2.6, 2.5))
+    mat('led_blush', col=(0, 0, 0), emis=(9.0, 5.6, 5.4))
     # towels and toiletries: the colour of the room (one muted accent: blush)
     for nm, c in (('tw_blush', (214, 160, 158)), ('tw_white', (244, 243, 240)), ('tw_grey', (196, 200, 206)),
                   ('tw_sky', (150, 186, 226)), ('tw_butter', (240, 208, 120)), ('tw_rose', (226, 172, 168))):
@@ -292,7 +292,7 @@ def build_tower():
     cx, cy = C
     add(tw, arc_wall(0.282, TR, BAY, 2 * math.pi - BAY, 0.05, TH - 0.04), 'oak_z')
     add(tw, lathe(rprof(TR, 0.0, 0.05, 0.004, 2), 48, C), 'plinth')                     # base
-    add(tw, lathe(rprof(TR, TH - 0.04, TH, 0.006, 2), 48, C), 'cap_blush')              # top cap: a blush circle from above
+    add(tw, lathe(rprof(TR, TH - 0.04, TH, 0.006, 2), 48, C), 'white_gl')               # top cap (pale: the doors carry the contrast)
     add(tw, box(cx + BACK_X - 0.018, cy - 0.27, 0.05, cx + BACK_X, cy + 0.27, TH - 0.04), 'white_in')   # bay back
     for z in SHELF_Z:
         add(tw, sector_slab(0.281, -BAY - 0.3, BAY + 0.3, BACK_X + 0.001, z, z + 0.02), 'white_in')
@@ -310,7 +310,8 @@ def build_tower():
     # the button (adult presses it before the turn): south face at rest, z 1.10
     add('button', lathe(rprof(0.022, 0.0, 0.010, 0.003, 2), 16, (0.0, 0.0)), 'metal')
     add('button', lathe([(0.026, 0.0), (0.034, 0.0), (0.034, 0.004), (0.026, 0.004)], 20, (0.0, 0.0)), 'led_blush')
-    Mb = T(cx + 0.16, cy - TR - 0.002, 1.10) @ R('x', math.pi / 2)      # axis along -y (pointing south)
+    ab = math.radians(-50.0)
+    Mb = T(cx + (TR + 0.002) * math.cos(ab), cy + (TR + 0.002) * math.sin(ab), 1.10) @ R('z', ab + math.pi / 2) @ R('x', math.pi / 2)
     rk.INST['button'] = [(xform((p, n), Mb)[0].astype(np.float32), xform((p, n), Mb)[1].astype(np.float32), m)
                          for p, n, m in rk.INST['button']]
     add('tower_post', lathe(rprof(0.026, TH, H, 0.003, 2), 16, C), 'metal')
@@ -493,21 +494,21 @@ def P(x, y, z, yaw, pitch):
 F1 = P(1.40, 0.16, 2.35, -8.0, -30.0)               # vfov 96
 _d = np.array([-1.0, 0.0, 0.0])                     # the seam move: a slide west along the south wall
 _p1 = np.array(F1['pos'])
-V_SEAM = 0.20                                       # m/s along _d at the loop seam
+V_SEAM = 0.28                                       # m/s along _d at the loop seam
 ST = dict(
     S1=(F1, P(*(_p1 + _d * V_SEAM * 2.0), -8.0, -30.0)),
     S2=(P(2.70, 1.25, 1.55, -66.0, -8.0), P(2.32, 1.12, 1.50, -58.0, -10.0)),
-    S3=(P(1.80, 0.55, 1.55, -80.0, -22.0), P(1.75, 0.95, 1.52, -95.0, -22.0)),
-    S4=(P(1.92, 1.55, 1.58, 58.0, -10.0), P(2.08, 1.72, 1.52, 64.0, -12.0)),
-    S5=(P(1.95, 1.55, 2.30, 174.0, -35.0), P(1.92, 1.50, 2.28, 248.0, -30.0)),
-    S6=(P(1.40, 0.30, 2.30, 0.0, -50.0), P(1.40, 1.05, 4.30, -12.0, -80.0)),
-    S7=(P(1.10, 2.05, 2.10, -84.0, -32.0), P(1.08, 2.14, 2.06, -72.0, -30.0)),
+    S3=(P(1.82, 0.45, 1.55, -78.0, -22.0), P(1.66, 1.08, 1.50, -100.0, -22.0)),
+    S4=(P(1.98, 1.88, 1.55, 84.0, -8.0), P(2.06, 2.06, 1.50, 94.0, -10.0)),
+    S5=(P(2.08, 1.05, 2.25, 180.0, -32.0), P(2.02, 1.00, 2.25, 245.0, -30.0)),
+    S6=(P(1.40, 0.30, 2.30, 0.0, -50.0), P(1.40, 0.30, 3.85, -12.0, -63.0)),
+    S7=(P(0.20, 1.86, 1.95, 64.0, -30.0), P(0.24, 1.90, 1.92, 54.0, -28.0)),
     S8=(P(1.50, 0.86, 1.50, -68.0, -28.0), P(1.45, 0.70, 1.47, -76.0, -28.0)),
     S9=(P(1.65, 2.95, 2.30, 128.0, -34.0), P(1.72, 2.85, 2.28, 118.0, -33.0)),
     S10=(P(*(_p1 - _d * V_SEAM * 2.60), -8.0, -30.0), F1),
 )
-ST_VFOV = dict(S1=96.0, S2=84.0, S4=62.0, S5=74.0, S6=78.0, S10=96.0)
-HOLDS_T = [(0.00, 2.00, 'S1'), (2.25, 4.20, 'S2'), (4.45, 6.40, 'S3'), (6.60, 7.70, 'S4'), (7.85, 9.45, 'S5'),
+ST_VFOV = dict(S1=96.0, S2=84.0, S4=58.0, S5=74.0, S6=78.0, S7=95.0, S10=96.0)
+HOLDS_T = [(0.00, 2.00, 'S1'), (2.25, 4.20, 'S2'), (4.45, 6.40, 'S3'), (6.60, 7.85, 'S4'), (7.85, 9.45, 'S5'),
            (9.70, 12.85, 'S6'), (12.85, 13.70, 'S7'), (13.70, 14.55, 'S8'), (14.55, 15.40, 'S9'), (15.40, 18.00, 'S10')]
 
 def s6_cam(t):
@@ -524,7 +525,7 @@ def s6_cam(t):
             v = (t - t0) / (t1 - t0)
             yaw = y0 + (y1 - y0) * (v if t0 >= 12.50 else smooth(v))
             break
-    return dict(pos=pos, yaw=yaw, pitch=pitch, vfov=78.0 + 12.0 * r)
+    return dict(pos=pos, yaw=yaw, pitch=pitch, vfov=78.0 + 8.0 * r)
 
 
 def make_camera():
@@ -658,7 +659,7 @@ def lstate(t):
     s['mcab'] = 1.0 if (6.80 <= t < 7.45) or t >= 14.65 else 0.0
     s['niche'] = ramp(t, 12.55)
     s['plinth'] = ramp(t, 13.85)
-    s['tower'] = ramp(t, 16.60)
+    s['tower'] = ramp(t, 17.15)
     s['doll'] = 1.0 if in_ceil_hide(t) else 0.0
     s['fill'] = 1.0
     return s
@@ -883,7 +884,7 @@ def story_timeline():
     for nm in ('tower', 'tower_post', 'button'):
         tl.custom(nm, tw_f)
     ev(T_HOOK, 'hook_deep', 1.0, 'deep'); ev(T_HOOK, 'hook_thud', 0.9, 'thud')
-    tl.custom('tower_led', lambda t: (tower_M(t), t >= 16.60))
+    tl.custom('tower_led', lambda t: (tower_M(t), t >= 17.15))
     fly('spine', 0.60, (-1.30, 0.0, 0.0), 0.8, 'thud', dt=0.26, arc=0.10)
     fly('tray', 0.80, (0.0, 0.0, 0.45), 0.5, 'thud', dt=0.16, arc=0.0)
     tl.slide('glass', 0.82, 1.00, (-0.90, 0, 0), 0.6, 0.5, 'tink')
@@ -970,8 +971,8 @@ def story_timeline():
     # the crowd: three in the doorway, a shoulder bump, then the rush
     tp, ta = walk_path([(1.80, -0.46), (1.45, 0.55), (1.05, 1.25), (0.82, 1.60), (0.66, 2.15)], 8.42, 10.15, TEEN, end_yaw=-90.0)
     kp, ka = walk_path([(2.05, -0.12), (1.40, 0.42), (0.80, 0.80)], 8.36, 9.10, KID, end_yaw=-20.0)
-    apos, aat = walk_path([(2.32, -0.50), (2.08, 0.35), (1.78, 0.85), (1.60, 1.15)], 8.55, 9.70, ADULT, end_yaw=-18.0)
-    a2p, a2a = walk_path([(1.60, 1.15), (2.05, 1.40), (2.06, 2.25)], 10.62, 11.38, ADULT, end_yaw=90.0)
+    apos, aat = walk_path([(2.32, -0.50), (2.10, 0.35), (1.95, 0.95), (1.88, 1.28)], 8.55, 9.70, ADULT, end_yaw=-50.0)
+    a2p, a2a = walk_path([(1.88, 1.28), (2.08, 1.50), (2.06, 2.25)], 10.62, 11.38, ADULT, end_yaw=90.0)
 
     def bump(t, t0, dx):
         u = c01((t - t0) / 0.30)
@@ -984,7 +985,7 @@ def story_timeline():
                                      (8.55, apos), (9.70, 'stand'),
                                      (10.25, fg.track([(10.25, 'stand'), (10.45, BZ['bz_press']), (10.55, BZ['bz_press']), (10.62, 'stand')])),
                                      (10.62, a2p), (11.38, brushing(11.38))),
-                  at=piecewise((0.0, lambda t: (2.32 - bump(t, 8.14, 0.035), -0.50, 0.0)), (8.55, aat), (9.70, (1.60, 1.15, -18.0)),
+                  at=piecewise((0.0, lambda t: (2.32 - bump(t, 8.14, 0.035), -0.50, 0.0)), (8.55, aat), (9.70, (1.88, 1.28, -50.0)),
                                (10.62, a2a), (11.38, (2.06, 2.25, 90.0))),
                   visible=lambda t: t >= 7.90)
     ev(8.30, 'bump', 0.5, 'bwomp')
@@ -1031,10 +1032,10 @@ def story_timeline():
     ev(14.65, 'cab_on', 0.6, 'chime'); ev(14.90, 'cab_open', 0.4, 'swish'); ev(15.34, 'cab_shut', 0.5, 'thud')
     # ================= S10 (15.95-18.0): the doors glide home, the tower bay lights, drift into frame 1
     ev(T_RET0, 'ret_zip', 0.5, 'zip', len=0.40)
-    ev(16.60, 'tower_on', 0.7, 'chime2')
-    drop('glass_towel', 17.45, 0.30, 0.5, 'tick', dt=0.16)
+    ev(17.15, 'tower_on', 0.7, 'chime2'); ev(17.00, 'ret_home', 0.7, 'clunk')
+    drop('glass_towel', 16.25, 0.30, 0.5, 'tick', dt=0.16)
     for i in range(4):
-        ev(16.60 + 0.1 * i, f'ripple{i}', 0.4, 'pluck_step', note=5 + i)
+        ev(17.15 + 0.1 * i, f'ripple{i}', 0.4, 'pluck_step', note=5 + i)
     return tl
 
 
