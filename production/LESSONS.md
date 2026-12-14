@@ -135,6 +135,9 @@ looks better.
 - The older lessons in `HANDOFF.md` section 8 still apply: lift-up beds seen from the side, black renders from
   winding, window views in `separate`.
 
+- **Grade from Blender stills, not the preview** (sofa, 14 Dec): the code renderer's preview is washed out and shows about 1.6x less motion than Blender. The sofa needed exposure -0.95 with grade 1.8,0.035, chosen from Blender stills.
+- **Keep the hook drop to 0.3 s or less from frame 1** (sofa, 14 Dec): a slower drop pushed the first move to 1.6 s. Check frames 1-40 in Blender.
+
 ## Process and reviews
 
 - **`hh_metrics.py` targets are a direction, not a gate.** Only 9 of 29 hits pass every one. Aim to miss at most one.
@@ -169,6 +172,9 @@ looks better.
 - **A dark appliance face (oven glass, a black hob) can pull a whole shot under brightness 140.** Check per-second brightness on stations with one before the final. After the fact, a per-frame gamma lift limited to the dim seconds (smoothed, aimed at a frame mean of about 147) fixes it without a re-render; keep it off the seconds before a lights-on or reveal beat.
 - **Make every final render resumable from existing frames.** The fridge final survived three container restarts and usage stops because it resumed from the frames on disk.
 
+- **Edit PLAN.md one section at a time** (sofa, 14 Dec): splicing several sections in one edit once deleted the shot list. Diff before committing.
+- **Measure per-second brightness as grey luma** (the same as hh_metrics), not the RGB mean, which reads about 6 lower in green or blue shots. A deep shadow in open storage can trip the black-patch check: look at the flagged frame before re-rendering.
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -189,3 +195,4 @@ Fill in the views after posting (7 days).
 | L2 Teen Attic Room (long, 46 s) | 9.8 / 1.2 s / 8.4 / 0.6 s / 176 / 0.21 / 33.5 after the cooling re-encode: misses first move (0.6 s); every second 146 or brighter; render 9 h 40 min | – | | |
 | L3 Homework Mode (long, 45 s) | 9.8 / 0.8 s / 8.17 / 0.2 s / 168 / 0.22 / 36.0: all in range; every second 151 or brighter; black strips fixed in 51 frames after the final | – | | |
 | L1 Fridge Is the Pantry Door (long, 45 s) | 7.5 / 0.8 s / 8.04 / 0.2 s / 166 / 0.22 / 24.7 after the brightness lift: misses the clear-change share (0.37); every second 143 or brighter | – | | |
+| S2 Behind the Sofa (short, 19.0 s) | 10.6 / 1.4 s / 6.54 / 0.2 s / 167 / 0.19 / 22.6: all in range (longest still 1.4 s is over the 1.2 s short target); every second 143 or brighter (grey luma) | – | | |
