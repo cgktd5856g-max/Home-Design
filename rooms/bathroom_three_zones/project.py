@@ -62,8 +62,7 @@ def materials():
     for ax, nm in ((0, 'tile_x'), (1, 'tile_y')):          # wall tiles 0.60 x 0.30 (stack bond), pale grey grout
         mat(nm, tex=12, col=srgb(244, 244, 242), col2=srgb(214, 215, 216), rough=0.2, f0=0.04, glossy=True,
             p=(0.60, 0.30, 0.0025, ax, 0.0))
-    mat('floor', tex=12, col=srgb(214, 214, 211), col2=srgb(196, 196, 194), rough=0.35, f0=0.04, glossy=True,
-        p=(0.60, 0.60, 0.003, 2, 0.0))
+    mat('floor', tex=1, col=srgb(226, 205, 174), col2=srgb(212, 190, 160), rough=0.4, f0=0.04, glossy=True, p=(0.20, 1.8))
     mat('tile_blush', tex=12, col=srgb(214, 172, 170), col2=srgb(232, 220, 218), rough=0.18, f0=0.04, glossy=True,
         p=(0.10, 0.10, 0.003, 0, 0.0))
     mat('wall', col=srgb(244, 244, 242))
@@ -83,7 +82,9 @@ def materials():
     mat('led_off', col=srgb(236, 236, 234))
     mat('panel', col=srgb(248, 248, 248), emis=(2.2, 2.2, 2.25))
     mat('hall_floor', col=srgb(232, 230, 226))
-    mat('rug', tex=7, col=srgb(240, 226, 224), col2=srgb(206, 148, 146), p=(0, 0.12))
+    mat('rug', tex=7, col=srgb(240, 224, 222), col2=srgb(204, 138, 136), p=(0, 0.12))
+    mat('mat_nw', tex=7, col=srgb(240, 224, 222), col2=srgb(204, 138, 136), p=(1, 0.08))
+    mat('mat_ne', tex=5, col=srgb(150, 182, 222), col2=srgb(136, 166, 204), rough=0.95, p=(0, 0.012))
     mat('woven', tex=3, col=srgb(214, 190, 156), p=(0.25,))
     mat('hidden', col=srgb(128, 128, 128))
     mat('cap_blush', col=srgb(222, 186, 182), rough=0.5)
@@ -96,7 +97,8 @@ def materials():
                   ('b_mint', (176, 214, 200)), ('b_white', (246, 246, 244)), ('b_lilac', (200, 186, 222)),
                   ('b_peach', (240, 190, 160)), ('b_grey', (190, 194, 198))):
         mat(nm, col=srgb(*c), rough=0.25, f0=0.045, glossy=True)
-    fg.materials(['fig_adult', 'fig_blue', 'fig_child'])
+    for nm, c in (('bz_fig_adult', (190, 184, 214)), ('bz_fig_teen', (150, 180, 222)), ('bz_fig_child', (238, 184, 152))):
+        mat(nm, col=srgb(*c), rough=0.48, f0=0.04)
 
 
 # ------------------------------------------------------------------------------------------- helpers
@@ -405,6 +407,8 @@ def build_vanity():
         add('lm_led', b, 'led')
     # rug, hamper
     add('rug', rbox((1.15, 0.825, 0.007), (1.10, 0.95, 0.014), 0.006, 3), 'rug')
+    add('mat_nw', rbox((0.55, 2.13, 0.006), (0.80, 0.52, 0.012), 0.005, 3), 'mat_nw')
+    add('mat_ne', rbox((1.98, 2.25, 0.006), (0.62, 0.60, 0.012), 0.005, 3), 'mat_ne')
     add('hamper', lathe([(0, 0.0), (0.16, 0.0), (0.175, 0.02), (0.175, 0.56), (0.168, 0.56), (0.16, 0.02), (0, 0.02)], 28, (2.575, 1.375)), 'woven')
     add('hamper', rbox((2.575, 1.375, 0.555), (0.30, 0.30, 0.03), 0.012), 'tw_white')
     add('hamper', rbox((2.575, 1.215, 0.45), (0.26, 0.03, 0.24), 0.012), 'tw_blush')
@@ -476,9 +480,9 @@ def build():
     build_ne()
     build_entry()
     global ADULT, TEEN, KID
-    ADULT = fg.figure('ad', 'adult', pose='stand', at=(2.06, 2.25, 90.0), mat='fig_adult')
-    TEEN = fg.figure('tn', 'teen', pose='stand', at=(0.62, 2.15, -90.0), mat='fig_blue')
-    KID = fg.figure('kd', 'child', pose='stand', at=(0.64, 1.20, -90.0), floor=0.14, mat='fig_child')
+    ADULT = fg.figure('ad', 'adult', pose='stand', at=(2.06, 2.25, 90.0), floor=0.012, mat='bz_fig_adult')
+    TEEN = fg.figure('tn', 'teen', pose='stand', at=(0.62, 2.15, -90.0), mat='bz_fig_teen')
+    KID = fg.figure('kd', 'child', pose='stand', at=(0.64, 1.20, -90.0), floor=0.14, mat='bz_fig_child')
 
 
 # ------------------------------------------------------------------------------------------- camera
@@ -580,7 +584,7 @@ def tower_hook(t):
     u = c01((t - T_HOOK0) / (T_HOOK - T_HOOK0))
     cam = np.array(F1['pos'])
     piv = np.array([C[0], C[1], 1.2])
-    off = (1 - eoc(u)) * 0.55 * (cam - piv)
+    off = (1 - smooth(u)) * 0.78 * (cam - piv)
     s = 0.55 + 0.45 * smooth(u / 0.4)
     return T(*off) @ about(piv, S(s, s, s))
 
@@ -694,6 +698,7 @@ BLENDER = dict(
     glass=['glass'],
     fill_lights=[1, 2, 11, 12],
     wood_scale=(55.0, 1.6),
+    bake_px={'floor': 0.0015},
     world=0.05,
 )
 
@@ -890,6 +895,8 @@ def story_timeline():
     fly('rain', 1.50, (0.0, 0.0, 0.25), 0.4, 'tink', dt=0.14, arc=0.0)
     drop('rug', 0.45, 0.35, 0.6, 'thud', dt=0.14)
     drop('wc_baskets', 2.00, 0.25, 0.4, 'tick', dt=0.14)
+    drop('mat_nw', 1.30, 0.30, 0.4, 'tick', dt=0.14)
+    drop('mat_ne', 1.88, 0.30, 0.4, 'tick', dt=0.14)
     appear('hamper', 1.95)
     fly('rmirror', 1.75, (0.6, -0.4, 0.0), 0.4, 'tick', dt=0.18); appear('nw_hook', 1.75)
     drop('nw_towel', 13.20, 0.30, 0.5, 'none', dt=0.16)
