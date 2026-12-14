@@ -69,7 +69,8 @@ def materials():
     mat('led', col=(0, 0, 0), emis=(7.0, 6.6, 6.0))
     mat('led_off', col=srgb(232, 231, 228))
     mat('shade', col=srgb(246, 244, 240), rough=0.8)
-    mat('shade_on', col=srgb(250, 246, 236), emis=(3.0, 2.7, 2.2))
+    mat('shade_on', col=srgb(250, 246, 236), emis=(7.0, 6.45, 5.6))
+    mat('led_nook', col=(0, 0, 0), emis=(16.0, 14.7, 12.8))
     mat('bulb', col=(0, 0, 0), emis=(12.0, 10.6, 8.6))
     mat('mug', col=srgb(236, 238, 240), rough=0.2, f0=0.05, glossy=True)
     mat('tea', col=srgb(150, 104, 70), rough=0.1, f0=0.04, glossy=True)
@@ -86,7 +87,7 @@ def materials():
         mat(f'fb_{nm}', tex=6, col=srgb(*c))                            # fabric boxes (boucle)
         mat(f'pl_{nm}', col=srgb(*c), rough=0.3, f0=0.045, glossy=True)  # plastic toys, book spines
     mat('basket', tex=5, col=srgb(214, 196, 162), p=(2, 0.01))
-    for i, c in enumerate(((150, 176, 206), (226, 210, 176), (176, 192, 178), (244, 242, 238), (232, 172, 146))):
+    for i, c in enumerate(((122, 160, 208), (228, 198, 140), (146, 182, 156), (244, 242, 238), (236, 150, 126))):
         mat(f'rug{i}', tex=6, col=srgb(*c))
     mat('fig_par', col=srgb(176, 170, 164), rough=0.55, f0=0.04)
     mat('fig_ka', col=srgb(150, 178, 214), rough=0.55, f0=0.04)
@@ -370,7 +371,9 @@ def build_nook(rng):
     mug_mesh('nk_tea', 2.92, 3.58, 0.137, m='pl_sky')
     plant('nk_plant', 1.20, 3.65, 0.122, 0.07, 0.14, rng, n=11)
     books('nk_stack', 3.18, 3.40, 3.44, 3.70, 0.12, 0.05, rng)
-    add('nk_led', box(COLS[2] + 0.02, 3.86, 0.702, COLS[7] - 0.02, 3.875, 0.704), 'led')
+    for z in (0.700, 0.400):                                     # warm 4000 K strips under both nook shelves
+        add('nk_led', box(COLS[2] + 0.02, 3.862, z - 0.004, COLS[7] - 0.02, 3.885, z), 'led_nook')
+    add('nk_led', box(1.08, 3.80, 0.136, 3.42, 3.83, 0.146), 'led_nook')        # a glow line along the back of the daybed
 
 
 # ------------------------------------------------------------------------------------------- sofa
@@ -400,7 +403,7 @@ def build_sofa():
         add('back_hinge', box(x - 0.03, 2.62, 0.522, x + 0.03, 2.70, 0.526), 'steel')               # leaf on the frame
     # throw pillows leaning on the backrest
     pillow('pil1', (1.62, 2.62, 0.76), (0.46, 0.14, 0.44), 0.28, 'fb_blue')
-    pillow('pil2', (2.92, 2.62, 0.76), (0.46, 0.14, 0.44), 0.28, 'fb_sand', yaw=0.05)
+    pillow('pil2', (2.92, 2.62, 0.76), (0.46, 0.14, 0.44), 0.28, 'fb_mustard', yaw=0.05)
     add('throw', rbox((3.12, 2.32, 0.535), (0.34, 0.62, 0.03), 0.012, 3), 'knit_grey')
 
 
@@ -514,8 +517,8 @@ ST = dict(
     S4=(P(3.30, 0.95, 1.40, -64.0, -14.0), P(3.15, 1.25, 1.36, -70.0, -12.0)),
     S5=(P(2.95, 0.45, 1.42, -56.0, -6.0), P(2.35, 0.95, 1.45, -58.0, -5.0)),
     S6=(P(2.70, 1.45, 1.95, -6.0, -38.0), P(2.55, 2.05, 2.35, -10.0, -58.0)),
-    S6b=(P(3.90, 2.35, 1.55, -90.0, -8.0), P(3.70, 2.55, 1.45, -92.0, -6.0)),
-    S7=(P(4.25, 2.82, 1.42, -92.0, -12.0), P(3.85, 2.86, 1.36, -93.0, -11.0)),
+    S6b=(P(3.95, 2.30, 1.30, -80.0, 2.0), P(3.70, 2.55, 1.25, -82.0, -2.0)),
+    S7=(P(4.60, 2.95, 1.40, -86.0, -11.0), P(4.30, 2.98, 1.36, -86.0, -10.0)),
     S8=(P(4.20, 0.30, 1.50, -55.0, -20.0), P(4.05, 0.55, 1.45, -50.0, -18.0)),
     S9=(P(2.25, -0.24, 1.48, 0.0, -11.0), F1),
 )
@@ -529,9 +532,9 @@ def _amp(st, k):
 
 for _n in ('S3', 'S4', 'S8'):
     ST[_n] = _amp(ST[_n], 1.6)
-ST_VFOV = dict(S2=78.0, S3=72.0, S5=66.0, S6=78.0, S6b=70.0, S7=60.0, S8=80.0)
+ST_VFOV = dict(S2=78.0, S3=72.0, S5=66.0, S6=78.0, S6b=60.0, S7=66.0, S8=80.0)
 HOLDS_T = [(0.00, 2.10, 'S1'), (2.35, 4.25, 'S2'), (4.55, 6.20, 'S3'), (6.50, 8.40, 'S4'), (8.65, 10.60, 'S5'),
-           (10.85, 12.75, 'S6'), (13.00, 14.30, 'S6b'), (14.60, 16.10, 'S7'), (16.40, 17.40, 'S8'), (17.65, DUR, 'S9')]
+           (10.85, 12.55, 'S6'), (12.75, 14.30, 'S6b'), (14.60, 16.10, 'S7'), (16.40, 17.40, 'S8'), (17.65, DUR, 'S9')]
 
 
 def _vf(t):
@@ -576,6 +579,7 @@ LTOP = (0.5, 0.5, 0.5)
 LNOOK = (8.5, 7.7, 6.6)         # 4000 K nook fill (about 2x the room's level at the nook)
 LLED = (26.0, 24.0, 21.5)
 LCUT = (3.8, 3.7, 3.5)
+LNLED = (40.0, 36.8, 32.0)        # nook shelf strips, about 4000 K
 T_NOOK = (11.85, 12.00, 12.15)   # fill, shelf LED, lamp
 CUT = (14.30, 16.40)             # the east end case is cut away (S7); off-frame at both swaps
 T_FLAMP = 17.80
@@ -605,16 +609,17 @@ def lights(mats4, vis):
     Ls.append(rect_light((0.2, Y0 + 0.05, 0.3), (0, 0, 2.2), (4.6, 0, 0), LSOUTH))                        # 2 south fill (+y)
     Ls.append(rect_light((0.4, -0.5, H - 0.02), (0, 4.2, 0), (4.2, 0, 0), LTOP))                           # 3 ceiling bounce (-z)
     Ls.append(rect_light((1.10, 3.05, 2.45), (0, 0.70, 0), (2.30, 0, 0), k(LNOOK, s['nook'])))             # 4 nook fill (-z)
-    Ls.append(rect_light((COLS[2] + 0.02, 3.87, 0.70), (0, 0.30, 0), (2.46, 0, 0), k(LLED, s['nled'])))   # 5 nook shelf LED
+    Ls.append(rect_light((COLS[2] + 0.02, 3.87, 0.69), (0, 0.30, 0), (2.46, 0, 0), k(LNLED, s['nled'])))  # 5 nook shelf LED
     Ls.append(sphere_light((2.95, 4.02, 0.66), 0.035, k((40.0, 36.0, 30.0), s['lamp'])))                   # 6 nook lamp
     Ls.append(rect_light((0.03, 3.86, 0.985), (0, 0.30, 0), (W - 0.06, 0, 0), k(LLED, 0.6 * s['cub'])))   # 7 cubby LED line
     Ls.append(rect_light((4.30, 2.90, 0.15), (0, 1.0, 0), (0, 0, 1.3), k(LCUT, s['cut'])))                # 8 cut-away fill (-x)
     Ls.append(sphere_light((0.40, -0.50, 1.43), 0.04, k((22.0, 20.5, 18.0), s['flamp'])))                   # 9 floor lamp
+    Ls.append(rect_light((COLS[2] + 0.02, 3.87, 0.39), (0, 0.30, 0), (2.46, 0, 0), k(LNLED, s['nled'])))  # 10 lower nook LED
     return Ls
 
 
 BLENDER = dict(
-    exposure=-0.65,
+    exposure=-0.95,
     persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop', 'backdrop_w', 'studio'],
@@ -1206,7 +1211,9 @@ def story_people(tl, ev):
     B.seat = seat_b
     B.animate(tl)
     ACT['B'] = B
-    tl.custom('kb_toy', lambda t: toy_M(B, t, 'l', 6.55, 7.00))
+    tl.custom('kb_toy', lambda t: plush_M(B, t))
+    for k in range(4):
+        ev(TOSS[0] + 0.5 * k + 0.25, f'toss{k}', 0.3, 'pip')
     ev(14.60, 'plop', 0.6, 'boing')
     for k, tt in enumerate((8.50, 9.00, 9.50, 10.00)):
         ev(tt, f'bounce{k}', 0.3, 'pip')
@@ -1282,6 +1289,21 @@ def plane_M(A, t):
 def par_seat_pose():
     q = PAR.sit_pose(BENCH_Z + 0.03)
     return dict(q, spine=-8, neck=10, sh_r=30, sh_r_out=8, elbow_r=105, sh_l=40, sh_l_out=6, elbow_l=75)
+
+
+TOSS = (14.75, 16.75)      # kid B tosses the plush up on every beat while she sits (S7)
+
+
+def plush_M(B, t):
+    if 6.55 <= t < 7.6:
+        return toy_M(B, t, 'l', 6.55, 7.0)
+    if 14.62 <= t < 16.0:
+        M, v = toy_M(B, t, 'l', 0.0, 99.0)
+        if TOSS[0] <= t < 15.95:
+            ph = ((t - TOSS[0]) % 0.5) / 0.5
+            M = T(0, 0, 0.42 * 4 * ph * (1 - ph)) @ M
+        return M, v
+    return I4, False
 
 
 def toy_M(A, t, side, t0, t1):
