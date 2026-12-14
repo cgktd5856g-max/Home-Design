@@ -186,3 +186,11 @@ code (`rooms/behind_the_sofa/project.py`); the parent climbs at x 1.75 and kid B
 - S6 is now a front three-quarter crane (2.90, 0.75, 1.60) → (2.70, 1.30, 2.25) looking down into the lit nook; the parent climbs at x 1.75, so she never blocks it.
 - S6b is low and close, so the backrest closing is the punch; S7 is re-centred with kid B and the parent both whole.
 - S5 pushes in on the toast; frame 1 already shows the sofa falling; a pillow flies past the S4 lens; S2 keeps doors 8/9 and top door 6 in frame.
+
+## 11. Revisions after review gate 1 rounds 2-3 (scores 5, 6; the gate's 3 rounds are used)
+
+- S6 (the wow) now looks down from above the sofa back (2.70, 1.45, 1.95) → (2.55, 2.05, 2.35), pitch -38 → -58: the backrest falls toward the lens and the lit nook (blue daybed, tea tray, cushions, glowing shelves) fills the frame beneath it. The nook fill is about 1.7x brighter than before.
+- S6b (the climb and the close) is shot from the east side, so the climb and the backrest rising read as silhouettes; kid B leaps in as it closes.
+- S7 is tighter (vfov 60, z 1.4); kid B leans back against the backrest, back to back with the parent.
+- Frame 1 shows the sofa sharp in mid-frame, falling; the toast is one beat (8.80-9.40).
+- Blender check stills at 0.0 / 11.9 / 12.4 / 13.3 / 14.1 / 15.4 s: `progress/blender_test.jpg`.
