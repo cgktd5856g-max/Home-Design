@@ -931,12 +931,12 @@ def story_timeline():
     sofa_pieces = ['sofa', 'back_hinge']
 
     def sofa_drop(t):
-        t0, t1 = -0.40, 0.30
+        t0, t1 = -0.26, 0.30
         if t < t0:
             return I4, False
         u = (t - t0) / (t1 - t0)
         if u < 1:
-            return T(0, 0, 1.2 * (1 - u * u)), True
+            return T(0, 0, 1.55 * (1 - u * u)), True
         tau = t - t1
         sq = 1 - 0.05 * math.exp(-tau / 0.06) * abs(math.sin(math.pi * tau / 0.12))
         return about((2.25, 2.45, 0.0), S(1.0 + (1 - sq) * 0.5, 1.0 + (1 - sq) * 0.5, sq)), True
