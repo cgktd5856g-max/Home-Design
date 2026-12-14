@@ -121,23 +121,27 @@ the payoff is lights on top of day, never a dusk (LESSONS: every second 140+).
   south-west over the rail.
 - Off every board before the untwist (16.20) [check]. No camera within 0.85 m of any figure position.
 
-## 6. Shot list (10 stations, glide in every one, swings 0.10-0.20 s)
+## 6. Shot list (13 stations, glide in every one, swings 0.10-0.20 s)
 
 `P(x, y, z) -> look-at`; vfov 85. The camera never holds; the shortest glide is 0.95 s. Framing checked with a pinhole
 projection (1080x1920) and code-renderer probes; revisions from critic round 1 marked (R1).
 
 | Station | Time | Start pose -> look-at | End pose -> look-at | Glide |
 |---|---|---|---|---|
-| S1 (F1) | 0.00-1.55 | (2.75, 0.55, 1.25) -> (1.90, 2.58, 1.30) | (2.55, 0.95, 1.60) -> (1.90, 2.58, 1.35) | push-in + crane up |
+| S1 (F1) | 0.00-1.55 | (2.45, 1.10, 1.15) -> (1.90, 2.52, 0.60) | (2.30, 1.20, 1.75) -> (1.90, 2.52, 1.30) | close on the pole base, crane up with the boards |
 | S2 | 1.75-3.40 | (1.05, 0.75, 1.30) -> (1.90, 2.50, 1.10) | (1.15, 0.85, 2.45) -> (1.90, 2.55, 2.30) | crane up the tree |
-| S3 (R2) | 3.60-5.60 | (3.45, 0.25, 2.30) -> (1.50, 2.90, 1.00) | (3.55, 1.10, 2.10) -> (2.30, 3.60, 1.30) | wide from SE corner, then round past the tree onto the filling cubbies |
-| S4 (R1) | 5.75-7.60 | (3.35, 1.70, 1.25) -> (2.55, 3.60, 1.20) | (3.40, 0.90, 1.50) -> (2.10, 3.30, 1.30) | cubbies clear of the tree, pull back onto the baubles |
-| S5 (R2) | 7.75-9.15 | (3.20, 1.60, 3.10) -> (2.30, 3.70, 2.50) | (2.95, 2.70, 3.95) -> (2.45, 3.85, 2.50) | crane up over the rail into the den |
-| S6 (R1) | 9.30-10.50 | (0.30, 0.12, 2.60) -> (2.00, 2.40, 1.00) | (0.50, 0.15, 2.45) -> (2.00, 2.50, 1.05) | high behind the child: hands well below the fascia |
-| S7 WOW (R2) | 10.56-12.60 | (3.40, 0.35, 1.85) -> (1.95, 2.60, 1.30) | (2.30, 0.05, 1.75) -> (1.90, 2.60, 1.35) | eye-level orbit clockwise, against the twist: the helix fills 42% of the frame height and tread 10 meets the deck on screen; holds the finished stair 0.25 s |
-| S8 (R2) | 12.70-15.35 | (0.55, 1.60, 1.05) -> (2.10, 2.10, 1.20) | (0.85, 1.35, 1.45) -> (2.10, 2.80, 2.20) | low SW, crane up with the climb |
-| S9 (R1) | 15.45-16.25 | (0.60, 1.90, 3.10) -> (2.30, 3.60, 2.20) | (0.80, 2.05, 3.00) -> (2.30, 3.40, 1.90) | high west: den, star, the board-light ripple |
+| S3 | 3.60-5.60 | (3.45, 0.25, 2.30) -> (1.50, 2.90, 1.00) | (3.55, 1.10, 2.10) -> (2.30, 3.60, 1.30) | wide from SE corner, round onto the filling cubbies |
+| S4 | 5.75-6.35 | (3.05, 2.30, 1.55) -> (3.05, 3.60, 1.45) | (2.95, 2.65, 1.50) -> (2.85, 3.60, 1.45) | push in on the books |
+| S4b | 6.45-7.60 | (3.20, 2.70, 1.15) -> (2.00, 3.75, 0.25) | (2.45, 2.72, 1.15) -> (1.00, 3.75, 0.25) | slide along the open gift drawers, looking in |
+| S5 | 7.75-8.75 | (3.20, 1.60, 3.10) -> (2.30, 3.70, 2.50) | (2.95, 2.70, 3.95) -> (2.45, 3.85, 2.50) | crane up over the rail into the den |
+| S5b | 8.85-9.55 | (1.85, 1.55, 1.30) -> (0.00, 0.65, 0.95) | (1.95, 1.75, 1.40) -> (0.20, 0.75, 0.95) | the child walks in through the doorway |
+| S6 | 9.65-10.60 | (0.15, 0.25, 1.70) -> (2.20, 2.20, 1.30) | (0.22, 0.25, 1.85) -> (2.20, 2.25, 1.35) | side-on reach: hands 380 px below the deck fascia |
+| S7 WOW | 10.68-12.55 | (1.00, 0.20, 2.10) -> (2.15, 2.45, 1.20) | (0.60, 0.60, 2.20) -> (2.10, 2.50, 1.35) | south-west, 2.1-2.2 m high, orbiting clockwise against the twist; the whole helix, tread 0 to the deck gap, in frame |
+| S8 | 12.70-15.35 | (0.45, 1.75, 1.10) -> (1.60, 1.20, 0.90) | (0.50, 0.90, 1.75) -> (1.95, 2.75, 2.25) | on the child from the first step, crane up and back so the loft stays in frame |
+| S9 | 15.45-16.25 | (0.50, 0.70, 3.00) -> (2.20, 3.00, 1.90) | (0.70, 0.90, 2.90) -> (2.20, 3.00, 1.80) | high and wide: the whole tree, the star and the den |
 | S10 | 16.35-18.40 | (0.85, 0.30, 2.30) -> (1.90, 2.50, 1.30) | **F1 exactly** | drift down into the frame-1 pose during the untwist |
+
+Review gate 1 (fresh reviewer on the contact sheet each round): round 1 6.5, round 2 6.5, round 3 see progress/.
 
 ### Every 0.5 s
 
