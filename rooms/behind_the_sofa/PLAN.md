@@ -125,16 +125,16 @@ back through the backrest, centred); S8 the search (lids); S9 the tidy-up and th
 | 6.4-7.0 | S4 | kids burst in 6.40 / 6.55, arms up, toys in hand | pip patter |
 | 7.0-7.7 | S4 | kid B throws both pillows 7.00 / 7.20; kid A tips the coral bin 7.10, toys spill 7.22-7.42; parent in the doorway 7.40 | boing x2, bwomp, ticks, thuds |
 | 7.7-8.4 | S4 | kids zigzag; B climbs onto the sofa 8.15 | ticks |
-| 8.6-9.8 | S5 | the parent turns to camera and toasts: mug to her chin, head tilted, two beats (8.80-9.80); B bounces on the sofa behind on every beat | chime2 8.85, pluck 9.35, pips 8.5/9.0/9.5/10.0 |
-| 9.9-10.6 | S5 | she walks to the sofa centre; B jumps off 10.20-10.45 | steps |
-| 10.8-11.4 | S6 | she leans in and pushes the backrest (click 11.05) | click |
-| **11.40-12.70** | **S6 WOW** | **the whole 2.1 m backrest folds forward on three steel hinges (1.3 s, slow start, heavy landing, 2.5° settle) as the camera cranes up; the nook lights ripple on 12.05 / 12.20 / 12.35 (fill, shelf LED, lamp): bench, cushions, books, lamp, plant, tea** | creak (1.25 s), pluck_step x2, chime, clunk + deep 12.70 |
-| 12.85-13.95 | S6 | she climbs over: onto the folded backrest (z 0.76), onto the back frame (z 0.52), down into the nook, turns and sits | tick, tick, thud, pip |
-| 13.9-14.3 | S6 | the backrest closes (0.38 s); kid B walks in along the sofa front | clunk 14.28 |
+| 8.65-9.8 | S5 | the parent turns to camera and toasts: mug to her chin, head tilted, two beats (8.80-9.80); B bounces on the sofa behind on every beat | chime2 8.85, pluck 9.35, pips 8.5/9.0/9.5/10.0 |
+| 9.9-10.6 | S5 | she walks to the sofa (x 1.75); B jumps off 10.20-10.45 | steps |
+| 10.85-11.25 | S6 | she leans in and pushes the backrest (click 11.05) | click |
+| **11.25-12.50** | **S6 WOW** | **the whole 2.1 m backrest folds forward on three steel hinges (1.25 s, slow start, heavy landing, 2.5° settle) as the camera cranes up; the nook lights ripple on 11.85 / 12.00 / 12.15 (fill, shelf LED, lamp): bench, cushions, books, lamp, plant, tea** | creak (1.25 s), pluck_step x2, chime, clunk + deep 12.50 |
+| 12.65-13.75 | S6 → S6b | she climbs over: onto the folded backrest (z 0.76), onto the back frame (z 0.52), down into the nook, sits back against the backrest facing north | tick, tick, thud, pip |
+| 13.9-14.3 | S6b | the backrest closes (0.38 s); kid B walks in along the sofa front | clunk 14.28 |
 | 14.3 | swing | east end case cut away (off-frame) | |
-| 14.5-16.1 | **S7 cut-away** | B hops up and plops onto the sofa 14.60, head turning left/right on the beat; the parent sips (14.90, 15.80), flips her book 15.35, inches behind B through the backrest; drums hush | boing, ticks, pips, riffle |
-| 16.3-17.4 | S8 | A lifts the coffee-table lid 16.35, B the seat lid 16.45 (plush, blankets); nothing; lids slam 17.25 / 17.30; shrugs | swish x2, thud x2 |
-| 17.6-19.0 | S9 | kids run out along y 1.65; pillows fly back 18.05 / 18.25; spilled toys hop back 18.35-18.59, bin rights itself 18.78; floor lamp on 17.80; push-in to F1 | click, pips, pluck_steps, thud |
+| 14.6-16.1 | **S7 cut-away** | B hops up and plops onto the sofa 14.60, head turning left/right on the beat; the parent sips (14.90, 15.80), flips her book 15.35, inches behind B through the backrest; drums hush | boing, ticks, pips, riffle |
+| 16.4-17.4 | S8 | A lifts the coffee-table lid 16.35, B the seat lid 16.45 (plush, blankets); nothing; lids slam 17.25 / 17.30; shrugs | swish x2, thud x2 |
+| 17.65-19.0 | S9 | kids run out along y 1.65; pillows fly back 18.05 / 18.25; spilled toys hop back 18.35-18.59, bin rights itself 18.78; floor lamp on 17.80; push-in to F1 | click, pips, pluck_steps, thud |
 
 
 The wow is at 59-66% of the runtime (11.25-12.50, landing on the beat). Times after 6.4 s follow section 4 and the
