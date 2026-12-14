@@ -83,8 +83,9 @@ pale grey; a book gradient; toys. No cream, no orange cast, no dark wood. Grade 
 1. Cubbies: coloured bins and 3 toys pop into 10 open cubbies, 0.065 s apart (4.45-5.10), right after the wall lands,
    so colour is on screen from 4.5 s (critic round 1).
 2. Books slide into five cubbies as gradient rows (5.85-6.25, riffle).
-3. Gift drawers: the 5 bottom drawers ripple open (6.20-6.44), wrapped gifts drop in (6.50-6.76), ripple shut (6.90-7.14).
-4. Baubles: 16 baubles drop onto the board ends, bottom to top, on rising notes (6.95-7.55).
+3. Gift drawers: the 5 bottom drawers ripple open (6.40-6.64), wrapped gifts drop in (6.72-6.98), ripple shut (7.15-7.39).
+4. Baubles: 16 baubles hop onto the board ends just after each board lands (0.35-2.19), so the stack reads as a
+   Christmas tree (taper + baubles + star) from the first second [coordinator].
 5. Den: mattress pad, cushions, lamp, books on the ledge, a basket, string lights (7.75-8.70).
 6. Bench drawers: three open, folded blankets drop into two, and close (5.30-5.95).
 7. Gifts under the tree (9.05-9.35, seen in S6 as the child walks in).
@@ -145,7 +146,7 @@ projection (1080x1920) and code-renderer probes; revisions from critic round 1 m
 | 0.0 | S1 | empty room, sun on grey subfloor, camera already pushing in | music from bar 1 |
 | 0.02-0.16 | S1 | **pole spikes down from above the frame** | deep + clunk at 0.16 |
 | 0.25 | S1 | board 0 (1.64 m, 73% of the frame width) drops onto the pole: the hook (R1) | clack + pluck 0 |
-| 0.5-1.5 | S1 | boards 1-5, every 0.25 s on the 8th notes, camera craning up | clacks rising |
+| 0.5-1.5 | S1 | boards 1-5, every 0.25 s on the 8th notes, two baubles hop onto each, camera craning up | clacks rising, pips |
 | 1.75-2.75 | S2 | boards 6-10, crane up | clacks rising |
 | 3.00 | S2 | star clicks onto the pole top | tink + chime2 |
 | 3.25-3.65 | S3 | 14 plank strips ripple out from the tree | ticks / clacks |
@@ -158,8 +159,7 @@ projection (1080x1920) and code-renderer probes; revisions from critic round 1 m
 | 5.25 | S3 | round rug spreads under the tree | swish |
 | 5.30-5.95 | S3/S4 | bench drawers open, blankets drop in, shut | zip, ticks, thud |
 | 5.85-6.25 | S4 | books slide into five cubbies | riffle |
-| 6.20-7.14 | S4 | gift drawers open, gifts drop in, drawers shut | zip, ticks, thud |
-| 6.95-7.55 | S4 | 16 baubles drop onto board ends, bottom up | rising plucks |
+| 6.40-7.54 | S4 | gift drawers open, gifts drop in, drawers shut | zip, ticks, thud |
 | 7.75-8.52 | S5 | den: pad, 3 cushions, lamp, ledge, books, basket | thud, ticks, tink, clack, riffle |
 | 8.60-9.90 | S5/S6 | child walks in from the west door | soft steps |
 | 9.05-9.35 | S6 | 3 gifts drop under the tree | thud, ticks |

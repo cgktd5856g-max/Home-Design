@@ -890,20 +890,20 @@ def story_timeline():
         j += 1
     # ---------------- gift drawers (6.30-7.24)
     for c in range(5):
-        to, tcl = 6.20 + 0.06 * c, 6.90 + 0.06 * c
+        to, tcl = 6.40 + 0.06 * c, 7.15 + 0.06 * c
         f = drawer(f'gd{c}', to, tcl, (0, -0.42, 0), out=0.22)
         base = (lambda t, f=f, c=c: (f(t)[0] @ tl_anim_sw(t), t >= 3.73))
         tl.custom(f'gd{c}', base)
         ev(tl, to, f'gd_o{c}', 0.4, 'zip', len=0.18)
         ev(tl, tcl + 0.15, f'gd_c{c}', 0.5, 'thud')
         for jj in range(3):
-            drop(f'gdg{c}_{jj}', 6.50 + 0.05 * c + 0.03 * jj, 0.30, 0.25, 'tick', base=base)
-    # ---------------- baubles (6.95-7.55), bottom up, riding their boards
+            drop(f'gdg{c}_{jj}', 6.72 + 0.05 * c + 0.03 * jj, 0.30, 0.25, 'tick', base=base)
+    # ---------------- baubles land with their boards (0.35-2.19), riding them
     for n in range(16):
         k = n // 2
-        tt = 6.95 + 0.038 * n
+        tt = 0.25 + 0.25 * k + 0.10 + 0.04 * (n % 2)
         fb = tl.anims[f'bd{k}']
-        drop(f'bb{n}', tt, 0.22, 0.3, 'pluck_step', dt=0.12, base=fb, note=min(9, n // 2 + 2))
+        drop(f'bb{n}', tt, 0.18, 0.25, 'pip', dt=0.10, base=fb)
     # ---------------- den (7.75-8.70)
     drop('pad', 7.75, 0.45, 0.6, 'thud')
     drop('cush0', 7.90, 0.40, 0.35, 'tick'); drop('cush1', 8.00, 0.40, 0.35, 'tick'); drop('cush2', 8.10, 0.40, 0.35, 'tick')
