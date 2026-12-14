@@ -138,6 +138,11 @@ looks better.
 - **Grade from Blender stills, not the preview** (sofa, 14 Dec): the code renderer's preview is washed out and shows about 1.6x less motion than Blender. The sofa needed exposure -0.95 with grade 1.8,0.035, chosen from Blender stills.
 - **Keep the hook drop to 0.3 s or less from frame 1** (sofa, 14 Dec): a slower drop pushed the first move to 1.6 s. Check frames 1-40 in Blender.
 
+- **Map preview colour to Blender with a per-channel quadratic fit** to 4-5 Blender test stills (tree stair, 14 Dec, `calib.npy`) before grading; the graded preview then stands in reliably.
+- **Blender motion runs 1.3-1.4x the preview's** (tree stair: s10 0.35 in the preview, 0.77 final). Don't over-fix a borderline preview s10.
+- **Too bright (lum over 178) is fixed without a re-render**: `curves=all='0/0 0.08/0.08 0.5/0.465 0.85/0.82 1/0.975',eq=saturation=1.07`, crf 17, audio copied. The curve keeps shadows put, so the black-patch check doesn't trip (plain `eq=gamma=0.93` did). Tree stair: 184 → 174, saturation 0.17 → 0.20.
+- **Spiral stairs read best from the south-west at about 2.2 m**; from the east or south the treads fan at the lens. Find framings with a pinhole projection search over camera positions (child, tree and loft in frame) before probe stills.
+
 ## Process and reviews
 
 - **`hh_metrics.py` targets are a direction, not a gate.** Only 9 of 29 hits pass every one. Aim to miss at most one.
@@ -196,3 +201,4 @@ Fill in the views after posting (7 days).
 | L3 Homework Mode (long, 45 s) | 9.8 / 0.8 s / 8.17 / 0.2 s / 168 / 0.22 / 36.0: all in range; every second 151 or brighter; black strips fixed in 51 frames after the final | – | | |
 | L1 Fridge Is the Pantry Door (long, 45 s) | 7.5 / 0.8 s / 8.04 / 0.2 s / 166 / 0.22 / 24.7 after the brightness lift: misses the clear-change share (0.37); every second 143 or brighter | – | | |
 | S2 Behind the Sofa (short, 19.0 s) | 10.6 / 1.4 s / 6.54 / 0.2 s / 167 / 0.19 / 22.6: all in range (longest still 1.4 s is over the 1.2 s short target); every second 143 or brighter (grey luma) | – | | |
+| S1 The Tree Is the Stairs (short, 18.4 s) | 12.5 / 0.6 s / 9.36 / 0.4 s / 174 / 0.20 / 27.4 after the curves darken (was 184): all in range; every second 152 or brighter | – | | |
