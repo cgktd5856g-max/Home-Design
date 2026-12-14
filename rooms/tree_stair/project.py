@@ -578,7 +578,7 @@ def lights(mats4, vis):
 
 BLENDER = dict(
     exposure=-0.60,
-    persistent=True,
+    persistent=False,                  # fresh scene data each frame: avoids black-patch frames in long runs
     look='AgX - Medium High Contrast',
     separate=['backdrop', 'studio', 'roundsky'],
     fill_lights=[2, 3, 4, 5, 6, 9],
