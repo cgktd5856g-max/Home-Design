@@ -1,0 +1,16 @@
+.render/tree_stair/tree_graded_preview.mp4
+  ok  dmed     8.6  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.35  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   3.33  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.4  target -0.4       first clear movement in seconds
+  OFF lum      193  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  OFF sat     0.16  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    23.8  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     18.4  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second brightness: 0s:190 1s:193 2s:194 3s:201 4s:196 5s:185 6s:176 7s:184 8s:196 9s:194 10s:187 11s:185 12s:187 13s:192 14s:189 15s:191 16s:198 17s:192 18s:194
+near-still stretches (start s, length s): none >= 0.6 s
+Calibration against Blender (270x480), two 2 s windows: 0-2 s motion 12.1 (preview 8.8), 10.6-12.6 s motion 8.6
+(preview 6.5): Blender runs 1.3-1.4x the preview's motion. Blender graded (2.0,0.025) brightness 166-196 at the five
+test moments, saturation 0.13-0.25, warmth 24-30. Trust Blender for colour and brightness; the preview's colour is a fit.
+Gates: plan critic 6, 6; preview reviewer 6.5, 6.5, 6.5 (3-round cap); Blender look reviewer 6 (fixes applied).
