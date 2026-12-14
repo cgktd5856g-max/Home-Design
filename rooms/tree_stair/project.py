@@ -63,7 +63,7 @@ def materials():
     mat('steel_m', col=srgb(150, 152, 156), rough=0.36, f0=0.05, glossy=True)
     mat('steel_d', col=srgb(176, 178, 182), rough=0.40, f0=0.05, glossy=True)
     mat('brass', col=srgb(214, 184, 120), rough=0.35, f0=0.06, glossy=True)
-    mat('brass_on', col=srgb(250, 226, 170), emis=(9.0, 7.6, 4.8))
+    mat('brass_on', col=srgb(250, 226, 170), emis=(24.0, 20.0, 12.5))
     mat('winframe', col=srgb(240, 240, 238), rough=0.4)
     mat('sill', col=srgb(244, 244, 242), rough=0.2, f0=0.04, glossy=True)
     mat('backdrop', tex=9, emis=(1.45, 1.47, 1.52), p=(1.0, 1.0))
@@ -71,10 +71,11 @@ def materials():
     mat('hall_floor', col=srgb(232, 230, 226))
     mat('rug', tex=7, col=srgb(122, 148, 180), col2=srgb(232, 236, 240), rough=0.95, p=(2, 0.16))
     mat('bulb_off', col=srgb(238, 236, 230), rough=0.2, f0=0.05, glossy=True)
-    mat('bulb_on', col=(0, 0, 0), emis=(14.0, 12.4, 9.6))
+    mat('bulb_on', col=(0, 0, 0), emis=(36.0, 31.0, 24.0))
     mat('wire', col=srgb(210, 212, 214))
+    mat('led_strip', col=(0, 0, 0), emis=(14.0, 12.4, 9.6))
     mat('shade', col=srgb(244, 243, 240), rough=0.6)
-    mat('shade_on', col=srgb(250, 246, 238), emis=(5.0, 4.6, 3.8))
+    mat('shade_on', col=srgb(250, 246, 238), emis=(13.0, 12.0, 9.8))
     mat('cran', tex=6, col=srgb(168, 76, 88), rough=0.9)
     mat('cran_gl', col=srgb(168, 76, 88), rough=0.22, f0=0.05, glossy=True)
     mat('white_gl', col=srgb(244, 244, 242), rough=0.22, f0=0.05, glossy=True)
@@ -400,7 +401,7 @@ def build_loft(rng):
     d = 'deck'
     add(d, box(0.0, DKY, DKZ - 0.08, W, D - 0.0005, DKZ), 'oak_x')
     add(d, box(0.0, DKY - 0.022, DKZ - 0.12, W, DKY - 0.0005, DKZ), 'oak_x')            # fascia
-    add(d, box(0.0, SWY0 - 0.30, DKZ - 0.0805, W, SWY0 - 0.27, DKZ - 0.083), 'bulb_on')   # under-deck LED line
+    add(d, box(0.0, SWY0 - 0.30, DKZ - 0.0805, W, SWY0 - 0.27, DKZ - 0.083), 'led_strip')   # under-deck LED line
     # rails (gap x 1.45-2.05 at the landing)
     for nm, xa, xb in (('rail_w', 0.06, 1.45), ('rail_e', 2.05, 3.74)):
         add(nm, box(xa, DKY + 0.012, DKZ + 0.52, xb, DKY + 0.052, DKZ + 0.56), 'white_cab')
@@ -496,17 +497,18 @@ ST = dict(
     S1=(F1, LA((2.30, 1.20, 1.75), (1.90, 2.52, 1.30))),
     S2=(LA((1.05, 0.75, 1.30), (1.90, 2.50, 1.10)), LA((1.15, 0.85, 2.45), (1.90, 2.55, 2.30))),
     S3=(LA((3.45, 0.25, 2.30), (1.50, 2.90, 1.00)), LA((3.55, 1.10, 2.10), (2.30, 3.60, 1.30))),
-    S4=(LA((3.35, 1.70, 1.25), (2.55, 3.60, 1.20)), LA((3.40, 0.90, 1.50), (2.10, 3.30, 1.30))),
+    S4=(LA((3.05, 2.30, 1.55), (3.05, 3.60, 1.45)), LA((2.95, 2.65, 1.50), (2.85, 3.60, 1.45))),
+    S4b=(LA((3.20, 2.75, 0.62), (2.00, 3.60, 0.30)), LA((2.45, 2.78, 0.62), (1.00, 3.60, 0.30))),
     S5=(LA((3.20, 1.60, 3.10), (2.30, 3.70, 2.50)), LA((2.95, 2.70, 3.95), (2.45, 3.85, 2.50))),
-    S6=(LA((0.30, 0.12, 2.60), (2.00, 2.40, 1.00)), LA((0.50, 0.15, 2.45), (2.00, 2.50, 1.05))),
-    S7=(LA((3.40, 0.35, 1.85), (1.95, 2.60, 1.30)), LA((2.30, 0.05, 1.75), (1.90, 2.60, 1.35))),
-    S8=(LA((0.55, 1.60, 1.05), (2.10, 2.10, 1.20)), LA((0.85, 1.35, 1.45), (2.10, 2.80, 2.20))),
-    S9=(LA((0.60, 1.90, 3.10), (2.30, 3.60, 2.20)), LA((0.80, 2.05, 3.00), (2.30, 3.40, 1.90))),
+    S6=(LA((0.20, 0.40, 1.60), (1.55, 2.20, 1.05)), LA((0.30, 0.32, 1.90), (1.60, 2.30, 1.10))),
+    S7=(LA((3.65, 1.20, 2.05), (1.95, 2.60, 1.25)), LA((3.40, 0.15, 1.95), (1.95, 2.60, 1.30))),
+    S8=(LA((0.45, 1.75, 1.10), (1.60, 1.20, 0.90)), LA((0.80, 1.40, 1.95), (2.00, 3.00, 2.75))),
+    S9=(LA((0.70, 1.30, 2.60), (2.60, 3.30, 2.50)), LA((0.90, 1.50, 2.55), (2.60, 3.40, 2.40))),
     S10=(LA((0.85, 0.30, 2.30), (1.90, 2.50, 1.30)), F1),
 )
 ST_VFOV = {}
-HOLDS_T = [(0.00, 1.55, 'S1'), (1.75, 3.40, 'S2'), (3.60, 5.60, 'S3'), (5.75, 7.60, 'S4'), (7.75, 9.15, 'S5'),
-           (9.30, 10.50, 'S6'), (10.56, 12.60, 'S7'), (12.70, 15.35, 'S8'), (15.45, 16.25, 'S9'), (16.35, 18.40, 'S10')]
+HOLDS_T = [(0.00, 1.55, 'S1'), (1.75, 3.40, 'S2'), (3.60, 5.60, 'S3'), (5.75, 6.35, 'S4'), (6.45, 7.60, 'S4b'), (7.75, 9.55, 'S5'),
+           (9.65, 10.60, 'S6'), (10.68, 12.55, 'S7'), (12.70, 15.35, 'S8'), (15.45, 16.25, 'S9'), (16.35, 18.40, 'S10')]
 
 
 def make_camera():
@@ -537,9 +539,9 @@ LTOP = (0.45, 0.45, 0.46)
 LHALL = (2.4, 2.4, 2.4)
 LDECK = (9.0, 9.0, 8.8)
 LDEN = (3.0, 3.0, 3.0)
-LLAMP = (120.0, 104.0, 80.0)
-LSTAR = (90.0, 78.0, 56.0)
-LBULB = (6.0, 5.4, 4.2)
+LLAMP = (300.0, 260.0, 200.0)
+LSTAR = (230.0, 200.0, 140.0)
+LBULB = (15.0, 13.5, 10.5)
 T_STAR, T_BULB0, T_LAMP, T_STR = 15.45, 15.50, 16.05, 16.10
 
 
@@ -665,7 +667,7 @@ def kid_state(t):
     reach = dict(fg.POSES['reach_both'], ankle_l=-28, ankle_r=-28)
     slump = dict(stand, spine=10, neck=12, sh_l=6, sh_r=6)
     if t < CLIMB_T0:
-        q = fg.track([(10.00, 'stand'), (10.14, reach), (10.42, reach), (10.58, slump), (11.30, slump), (11.70, 'stand')])(t)
+        q = fg.track([(9.98, 'stand'), (10.12, reach), (10.48, reach), (10.60, slump), (11.30, slump), (11.70, 'stand')])(t)
         return q, (1.20, 0.90, 13.0), 0.0, None, True
     # climb: step i goes from CLIMB[i] to CLIMB[i+1]
     nsteps = len(CLIMB) - 1
@@ -805,9 +807,7 @@ def story_timeline():
 
     # ---------------- the pole (0.02-0.26) and the boards (0.50 + 0.25k)
     def pole_f(t):
-        if t < 0.02:
-            return I4, False
-        u = (t - 0.02) / 0.14
+        u = t / 0.16
         if u < 1:
             return T(0, 0, 1.30 * (1 - u * u)), True
         tau = t - 0.16
@@ -914,13 +914,13 @@ def story_timeline():
     fly('dbooks', 8.40, (0.4, 0, 0), 0.5, 'riffle', dt=0.16, arc=0.0)
     drop('basket', 8.52, 0.35, 0.35, 'tick')
     # ---------------- gifts under the tree (9.05-9.35)
-    drop('gift0', 9.05, 0.45, 0.45, 'thud'); drop('gift1', 9.20, 0.45, 0.4, 'tick'); drop('gift2', 9.35, 0.45, 0.4, 'tick')
+    drop('gift0', 9.68, 0.45, 0.45, 'thud'); drop('gift1', 9.80, 0.45, 0.4, 'tick'); drop('gift2', 9.92, 0.45, 0.4, 'tick')
     # ---------------- the child
     KID.animate(tl, pose=lambda t: kid_state(t)[0], at=lambda t: kid_state(t)[1],
                 floor=lambda t: (kid_state(t)[2] or 0.0), seat=lambda t: kid_state(t)[3], visible=lambda t: kid_state(t)[4])
     for i in range(5):
         ev(tl, 8.75 + 0.23 * i, f'step{i}', 0.18, 'tick')
-    ev(tl, 10.30, 'bwomp', 0.5, 'bwomp')
+    ev(tl, 10.40, 'bwomp', 0.5, 'bwomp')
     # ---------------- the wow (10.70-12.35) and its sounds
     a0, st, du = M.TWIST
     ev(tl, 10.70, 'creak', 0.5, 'creak', dur=1.6)
