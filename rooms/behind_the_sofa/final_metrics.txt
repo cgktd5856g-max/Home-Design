@@ -1,0 +1,44 @@
+== qa.py
+sit           13.70   13.424     -276 ms
+close_clunk   14.28   14.273       -7 ms
+plop          14.60   14.597       -3 ms
+toss0         15.00   14.996       -4 ms
+look0         15.25   15.240      -10 ms
+sip0          15.25   15.240      -10 ms
+book_flip     15.35   15.355       +5 ms
+toss1         15.50   15.495       -5 ms
+look1         15.75   15.744       -6 ms
+toss2         16.00   15.994       -6 ms
+sip1          16.15   16.143       -7 ms
+ct_open       16.35   16.493     +143 ms
+seat_open     16.45   16.493      +43 ms
+toss3         16.50   16.493       -7 ms
+sip2          17.05   17.041       -9 ms
+ct_shut       17.25   17.241       -9 ms
+seat_shut     17.30   17.241      -59 ms
+pil1_back     18.05   18.044       -6 ms
+pil2_back     18.25   18.244       -6 ms
+unspill0      18.35   18.343       -7 ms
+unspill1      18.41   18.343      -67 ms
+unspill2      18.47   18.343     -127 ms
+unspill3      18.53   18.343     -187 ms
+unspill4      18.59   18.772     +182 ms
+bin_back      18.78   18.772       -8 ms
+
+== hh_metrics
+/home/user/Home-Design/out/behind_the_sofa_short.mp4
+  ok  dmed    10.6  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.55  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.54  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      167  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.19  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    22.6  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     19.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+
+== per-second brightness and black-patch check (encoded file)
+per second: 0:169 1:157 2:158 3:165 4:164 5:159 6:159 7:161 8:158 9:159 10:156 11:142 12:183 13:181 14:185 15:190 16:173 17:167 18:167
+min second: 142   frames with black patches: [139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155]
+
+dark frames left after re-renders: 143 145 146
