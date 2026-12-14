@@ -45,7 +45,7 @@ T_HOOK0, T_HOOK = 0.04, 0.28
 T_TURN0, T_TURN1 = 10.75, 11.50
 DW0, DW_DOCK = 11.50, (11.75, 11.875, 12.00)
 DE0, DE_DOCK = 12.00, (12.25, 12.375, 12.50)
-T_RET0, T_RET1 = 16.80, 17.20
+T_RET0, T_RET1 = 15.80, 16.25
 CEIL_HIDE = (9.70, 12.85)
 
 
@@ -82,12 +82,12 @@ def materials():
     mat('led_off', col=srgb(236, 236, 234))
     mat('panel', col=srgb(248, 248, 248), emis=(2.2, 2.2, 2.25))
     mat('hall_floor', col=srgb(232, 230, 226))
-    mat('rug', tex=7, col=srgb(240, 224, 222), col2=srgb(204, 138, 136), p=(0, 0.12))
-    mat('mat_nw', tex=7, col=srgb(240, 224, 222), col2=srgb(204, 138, 136), p=(1, 0.08))
-    mat('mat_ne', tex=5, col=srgb(150, 182, 222), col2=srgb(136, 166, 204), rough=0.95, p=(0, 0.012))
+    mat('rug', tex=7, col=srgb(242, 230, 228), col2=srgb(214, 162, 160), p=(0, 0.12))
+    mat('mat_nw', tex=7, col=srgb(242, 230, 228), col2=srgb(214, 162, 160), p=(1, 0.08))
+    mat('mat_ne', tex=5, col=srgb(206, 208, 212), col2=srgb(190, 192, 198), rough=0.95, p=(0, 0.012))
     mat('woven', tex=3, col=srgb(214, 190, 156), p=(0.25,))
     mat('hidden', col=srgb(128, 128, 128))
-    mat('cap_blush', col=srgb(222, 186, 182), rough=0.5)
+    mat('cap_blush', col=srgb(238, 212, 208), rough=0.5, emis=(0.12, 0.10, 0.10))
     mat('led_blush', col=(0, 0, 0), emis=(4.0, 2.6, 2.5))
     # towels and toiletries: the colour of the room (one muted accent: blush)
     for nm, c in (('tw_blush', (214, 160, 158)), ('tw_white', (244, 243, 240)), ('tw_grey', (196, 200, 206)),
@@ -496,35 +496,35 @@ _p1 = np.array(F1['pos'])
 V_SEAM = 0.20                                       # m/s along _d at the loop seam
 ST = dict(
     S1=(F1, P(*(_p1 + _d * V_SEAM * 2.0), -8.0, -30.0)),
-    S2=(P(2.68, 1.28, 1.55, -66.0, -8.0), P(2.62, 1.02, 1.62, -52.0, -10.0)),
+    S2=(P(2.70, 1.25, 1.55, -66.0, -8.0), P(2.32, 1.12, 1.50, -58.0, -10.0)),
     S3=(P(1.80, 0.55, 1.55, -80.0, -22.0), P(1.75, 0.95, 1.52, -95.0, -22.0)),
-    S4=(P(1.85, 1.40, 1.55, 50.0, -12.0), P(1.97, 1.62, 1.50, 44.0, -12.0)),
+    S4=(P(1.92, 1.55, 1.58, 58.0, -10.0), P(2.08, 1.72, 1.52, 64.0, -12.0)),
     S5=(P(1.95, 1.55, 2.30, 174.0, -35.0), P(1.92, 1.50, 2.28, 248.0, -30.0)),
-    S6=(P(1.40, 0.30, 2.30, 0.0, -50.0), P(1.40, 0.75, 3.70, -8.0, -74.0)),
+    S6=(P(1.40, 0.30, 2.30, 0.0, -50.0), P(1.40, 1.05, 4.30, -12.0, -80.0)),
     S7=(P(1.10, 2.05, 2.10, -84.0, -32.0), P(1.08, 2.14, 2.06, -72.0, -30.0)),
     S8=(P(1.50, 0.86, 1.50, -68.0, -28.0), P(1.45, 0.70, 1.47, -76.0, -28.0)),
     S9=(P(1.65, 2.95, 2.30, 128.0, -34.0), P(1.72, 2.85, 2.28, 118.0, -33.0)),
     S10=(P(*(_p1 - _d * V_SEAM * 2.60), -8.0, -30.0), F1),
 )
-ST_VFOV = dict(S1=96.0, S2=90.0, S4=72.0, S6=78.0, S10=96.0)
+ST_VFOV = dict(S1=96.0, S2=84.0, S4=62.0, S5=74.0, S6=78.0, S10=96.0)
 HOLDS_T = [(0.00, 2.00, 'S1'), (2.25, 4.20, 'S2'), (4.45, 6.40, 'S3'), (6.60, 7.70, 'S4'), (7.85, 9.45, 'S5'),
            (9.70, 12.85, 'S6'), (12.85, 13.70, 'S7'), (13.70, 14.55, 'S8'), (14.55, 15.40, 'S9'), (15.40, 18.00, 'S10')]
 
 def s6_cam(t):
     """The wow crane: 85 % of the rise by the first door (11.50), yaw against each door in turn."""
     u = c01((t - 9.70) / 3.15)
-    r = 1 - (1 - u) ** 2.5
+    r = 1 - (1 - u) ** 1.7
     a, b = ST['S6']
     pos = tuple(np.array(a['pos']) + r * (np.array(b['pos']) - np.array(a['pos'])))
     pitch = a['pitch'] + r * (b['pitch'] - a['pitch'])
-    keys = [(9.70, 0.0), (11.50, -8.0), (12.00, 8.0), (12.50, -6.0), (12.85, -8.0)]
+    keys = [(9.70, 0.0), (11.50, -14.0), (12.00, 14.0), (12.50, -10.0), (12.85, -16.0)]
     yaw = keys[-1][1]
     for (t0, y0), (t1, y1) in zip(keys, keys[1:]):
         if t0 <= t < t1:
             v = (t - t0) / (t1 - t0)
             yaw = y0 + (y1 - y0) * (v if t0 >= 12.50 else smooth(v))
             break
-    return dict(pos=pos, yaw=yaw, pitch=pitch, vfov=78.0)
+    return dict(pos=pos, yaw=yaw, pitch=pitch, vfov=78.0 + 12.0 * r)
 
 
 def make_camera():
@@ -634,7 +634,7 @@ LK = float(os.environ.get('ROOM_LK', '0.55'))     # overall room light level (ca
 LCEIL = tuple(v * LK for v in (13.0, 13.0, 12.8))
 LSKY = tuple(v * LK for v in (9.0, 9.4, 10.2))
 LTOP = tuple(v * LK for v in (0.55, 0.55, 0.56))
-LHALL = tuple(v * LK for v in (2.4, 2.38, 2.34))
+LHALL = tuple(v * LK for v in (5.0, 4.95, 4.85))
 LLED = (26.0, 25.4, 24.0)
 LDOLL = tuple(v * LK for v in (1.1, 1.1, 1.1))
 LFILL = tuple(v * LK for v in (1.6, 1.6, 1.58))
@@ -655,10 +655,10 @@ def lstate(t):
                     fill=1.0)
     s = {}
     s['lmir'] = ramp(t, 5.25, 0.10)
-    s['mcab'] = 1.0 if (7.00 <= t < 7.55) or t >= 14.65 else 0.0
+    s['mcab'] = 1.0 if (6.80 <= t < 7.45) or t >= 14.65 else 0.0
     s['niche'] = ramp(t, 12.55)
     s['plinth'] = ramp(t, 13.85)
-    s['tower'] = ramp(t, 17.30)
+    s['tower'] = ramp(t, 16.60)
     s['doll'] = 1.0 if in_ceil_hide(t) else 0.0
     s['fill'] = 1.0
     return s
@@ -883,7 +883,7 @@ def story_timeline():
     for nm in ('tower', 'tower_post', 'button'):
         tl.custom(nm, tw_f)
     ev(T_HOOK, 'hook_deep', 1.0, 'deep'); ev(T_HOOK, 'hook_thud', 0.9, 'thud')
-    tl.custom('tower_led', lambda t: (tower_M(t), t >= 17.30))
+    tl.custom('tower_led', lambda t: (tower_M(t), t >= 16.60))
     fly('spine', 0.60, (-1.30, 0.0, 0.0), 0.8, 'thud', dt=0.26, arc=0.10)
     fly('tray', 0.80, (0.0, 0.0, 0.45), 0.5, 'thud', dt=0.16, arc=0.0)
     tl.slide('glass', 0.82, 1.00, (-0.90, 0, 0), 0.6, 0.5, 'tink')
@@ -945,23 +945,23 @@ def story_timeline():
     tl.custom('step', lambda t: (tl.anims['vanity'](t)[0] @ T(0.38 * step_k(t), 0, 0), t >= 4.55))
     ev(6.24, 'step_boing', 0.6, 'boing'); ev(6.48, 'step_in', 0.5, 'click')
     # ================= S4 (6.6-7.7): NE basin, mirror cabinet (opens, fills, shuts), WC, baskets
-    fly('mcab', 6.88, (-0.70, 0.0, 0.0), 0.6, 'thud', dt=0.18)
-    appear('mc_led', 6.88)
+    fly('mcab', 6.66, (-0.70, 0.0, 0.0), 0.6, 'thud', dt=0.18)
+    appear('mc_led', 6.66)
 
     def mcd_ang(t):
         if REST:
             return 0.0
         a = 0.0
-        for to, tc in ((7.00, 7.52), (14.90, 15.20)):
+        for to, tc in ((6.80, 7.40), (14.90, 15.20)):
             if to <= t < tc:
                 a = 100.0 * eoc((t - to) / 0.16)
             elif tc <= t < tc + 0.14:
                 a = 100.0 * (1 - ((t - tc) / 0.14) ** 2)
         return a
-    tl.custom('mcd0', lambda t: (tl.anims['mcab'](t)[0] @ about((2.664, 1.982, 0), R('z', math.radians(mcd_ang(t)))), t >= 6.66))
-    tl.custom('mcd1', lambda t: (tl.anims['mcab'](t)[0] @ about((2.664, 2.518, 0), R('z', -math.radians(mcd_ang(t)))), t >= 6.66))
-    ev(7.00, 'mc_open', 0.5, 'swish'); ev(7.66, 'mc_shut', 0.6, 'thud')
-    for k, t1 in enumerate((7.12, 7.24, 7.36)):
+    tl.custom('mcd0', lambda t: (tl.anims['mcab'](t)[0] @ about((2.664, 1.982, 0), R('z', math.radians(mcd_ang(t)))), t >= 6.44))
+    tl.custom('mcd1', lambda t: (tl.anims['mcab'](t)[0] @ about((2.664, 2.518, 0), R('z', -math.radians(mcd_ang(t)))), t >= 6.44))
+    ev(6.80, 'mc_open', 0.5, 'swish'); ev(7.54, 'mc_shut', 0.6, 'thud')
+    for k, t1 in enumerate((6.94, 7.06, 7.18)):
         drop(f'mcb{k}', t1, 0.15, 0.45, 'pip', dt=0.10)
     # ================= S5 (7.9-9.7): the morning rush at the entry door
     tl.custom('edoor', lambda t: (about((2.50, 0.0, 0.0), R('z', math.radians(entry_ang(t)))), True))
@@ -1031,10 +1031,10 @@ def story_timeline():
     ev(14.65, 'cab_on', 0.6, 'chime'); ev(14.90, 'cab_open', 0.4, 'swish'); ev(15.34, 'cab_shut', 0.5, 'thud')
     # ================= S10 (15.95-18.0): the doors glide home, the tower bay lights, drift into frame 1
     ev(T_RET0, 'ret_zip', 0.5, 'zip', len=0.40)
-    ev(17.30, 'tower_on', 0.7, 'chime2')
+    ev(16.60, 'tower_on', 0.7, 'chime2')
     drop('glass_towel', 17.45, 0.30, 0.5, 'tick', dt=0.16)
     for i in range(4):
-        ev(17.30 + 0.1 * i, f'ripple{i}', 0.4, 'pluck_step', note=5 + i)
+        ev(16.60 + 0.1 * i, f'ripple{i}', 0.4, 'pluck_step', note=5 + i)
     return tl
 
 
