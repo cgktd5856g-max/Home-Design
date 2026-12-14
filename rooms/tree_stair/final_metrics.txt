@@ -1,0 +1,36 @@
+== qa.py
+flop          16.00   15.445     -555 ms
+bulb10        16.00   15.445     -555 ms
+lamp_on       16.05   15.445     -605 ms
+ut10          17.15   17.146       -4 ms
+ut9           17.21   17.146      -64 ms
+ut8           17.27   17.146     -124 ms
+ut7           17.33   17.146     -184 ms
+ut6           17.39   17.146     -244 ms
+ut5           17.45   17.146     -304 ms
+ut4           17.51   17.146     -364 ms
+ut3           17.57   17.146     -424 ms
+ut2           17.63   17.146     -484 ms
+ut1           17.69   17.146     -544 ms
+ut0           17.75   17.146     -604 ms
+ut_clunk      17.75   17.146     -604 ms
+== hh_metrics
+out/tree_stair_short.mp4
+  ok  dmed    12.6  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.77  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   9.04  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.4  target -0.4       first clear movement in seconds
+  OFF lum      184  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.17  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    24.7  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     18.4  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== per second
+per-second brightness: 0s:179 1s:182 2s:182 3s:192 4s:187 5s:172 6s:163 7s:170 8s:189 9s:182 10s:175 11s:173 12s:176 13s:181 14s:178 15s:181 16s:196 17s:194 18s:199
+near-still stretches (start s, length s): none >= 0.6 s
+== black-patch check on the encode (luma < 12 over > 0.5%)
+frames: 460 bad: none
+== sizes
+-rw-r--r-- 1 root root 22169593 Dec 14 16:24 out/tree_stair_short.mp4
+-rw-r--r-- 1 root root 22163796 Dec 14 16:26 out/tree_stair_short_sfx_only.mp4
+-rw-r--r-- 1 root root   149822 Dec 14 16:26 out/tree_stair_still.jpg
