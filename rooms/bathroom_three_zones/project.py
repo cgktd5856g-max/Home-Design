@@ -72,7 +72,7 @@ def materials():
     mat('white_in', col=srgb(240, 240, 238), rough=0.45)
     mat('white_gl', col=srgb(246, 246, 245), rough=0.12, f0=0.05, glossy=True)          # ceramic, quartz top
     mat('plinth', col=srgb(212, 212, 210))
-    wood_mats('oak', srgb(222, 196, 160), seed=3.0)
+    wood_mats('oak', srgb(214, 180, 138), seed=3.0)
     mat('oak_edge', col=srgb(196, 168, 132), rough=0.5)
     mat('metal', col=srgb(206, 207, 210), rough=0.32, f0=0.06, glossy=True)              # matte pale grey, no chrome
     mat('slot', col=srgb(150, 140, 128))
@@ -83,14 +83,14 @@ def materials():
     mat('led_off', col=srgb(236, 236, 234))
     mat('panel', col=srgb(248, 248, 248), emis=(2.2, 2.2, 2.25))
     mat('hall_floor', col=srgb(232, 230, 226))
-    mat('rug', tex=7, col=srgb(244, 242, 240), col2=srgb(214, 172, 170), p=(0, 0.12))
+    mat('rug', tex=7, col=srgb(240, 226, 224), col2=srgb(206, 148, 146), p=(0, 0.12))
     mat('woven', tex=3, col=srgb(214, 190, 156), p=(0.25,))
     mat('hidden', col=srgb(128, 128, 128))
     mat('cap_blush', col=srgb(222, 186, 182), rough=0.5)
     mat('led_blush', col=(0, 0, 0), emis=(4.0, 2.6, 2.5))
     # towels and toiletries: the colour of the room (one muted accent: blush)
-    for nm, c in (('tw_blush', (214, 172, 170)), ('tw_white', (244, 243, 240)), ('tw_grey', (206, 208, 210)),
-                  ('tw_sky', (176, 198, 220)), ('tw_butter', (238, 222, 168)), ('tw_rose', (226, 190, 186))):
+    for nm, c in (('tw_blush', (214, 160, 158)), ('tw_white', (244, 243, 240)), ('tw_grey', (196, 200, 206)),
+                  ('tw_sky', (150, 186, 226)), ('tw_butter', (240, 208, 120)), ('tw_rose', (226, 172, 168))):
         mat(nm, tex=5, col=srgb(*c), col2=srgb(*(int(v * 0.9) for v in c)), rough=0.95, p=(2, 0.012))
     for nm, c in (('b_blush', (226, 168, 166)), ('b_sky', (160, 190, 222)), ('b_butter', (240, 214, 130)),
                   ('b_mint', (176, 214, 200)), ('b_white', (246, 246, 244)), ('b_lilac', (200, 186, 222)),
@@ -626,13 +626,14 @@ def entry_ang(t):
 
 
 # ------------------------------------------------------------------------------------------- lights
-LCEIL = (13.0, 13.0, 12.8)
-LSKY = (9.0, 9.4, 10.2)
-LTOP = (0.55, 0.55, 0.56)
-LHALL = (2.4, 2.38, 2.34)
+LK = float(os.environ.get('ROOM_LK', '0.55'))     # overall room light level (calibrated on probes)
+LCEIL = tuple(v * LK for v in (13.0, 13.0, 12.8))
+LSKY = tuple(v * LK for v in (9.0, 9.4, 10.2))
+LTOP = tuple(v * LK for v in (0.55, 0.55, 0.56))
+LHALL = tuple(v * LK for v in (2.4, 2.38, 2.34))
 LLED = (26.0, 25.4, 24.0)
-LDOLL = (1.1, 1.1, 1.1)
-LFILL = (1.6, 1.6, 1.58)
+LDOLL = tuple(v * LK for v in (1.1, 1.1, 1.1))
+LFILL = tuple(v * LK for v in (1.6, 1.6, 1.58))
 
 
 def ramp(t, t0, dt=0.15):
