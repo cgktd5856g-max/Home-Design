@@ -143,6 +143,11 @@ looks better.
 - **Too bright (lum over 178) is fixed without a re-render**: `curves=all='0/0 0.08/0.08 0.5/0.465 0.85/0.82 1/0.975',eq=saturation=1.07`, crf 17, audio copied. The curve keeps shadows put, so the black-patch check doesn't trip (plain `eq=gamma=0.93` did). Tree stair: 184 → 174, saturation 0.17 → 0.20.
 - **Spiral stairs read best from the south-west at about 2.2 m**; from the east or south the treads fan at the lens. Find framings with a pinhole projection search over camera positions (child, tree and loft in frame) before probe stills.
 
+- **An all-white bathroom needs a light-oak floor and striped accent mats** to reach saturation 0.17 or more (bathroom, 14 Dec): white tile alone sat at about 0.05. In that white room the code preview read about 30 brighter than Blender, so judge brightness from a Blender look test.
+- **Where a turning piece blocks the camera path, cut hard instead of swinging** (bathroom, 14 Dec): every camera swing through the tower clipped it.
+- **Keep sound landings at least 0.3 s from a hard cut** (bathroom, 14 Dec): a landing inside a shot of 1 s or less gets swallowed by the cut.
+- **Knit texture 5 needs `p=(axis, period)`** (bathroom, 14 Dec): a single value divides by zero and fills the frame with yellow-green garbage.
+
 ## Process and reviews
 
 - **`hh_metrics.py` targets are a direction, not a gate.** Only 9 of 29 hits pass every one. Aim to miss at most one.
@@ -202,3 +207,4 @@ Fill in the views after posting (7 days).
 | L1 Fridge Is the Pantry Door (long, 45 s) | 7.5 / 0.8 s / 8.04 / 0.2 s / 166 / 0.22 / 24.7 after the brightness lift: misses the clear-change share (0.37); every second 143 or brighter | – | | |
 | S2 Behind the Sofa (short, 19.0 s) | 10.6 / 1.4 s / 6.54 / 0.2 s / 167 / 0.19 / 22.6: all in range (longest still 1.4 s is over the 1.2 s short target); every second 143 or brighter (grey luma) | – | | |
 | S1 The Tree Is the Stairs (short, 18.4 s) | 12.5 / 0.6 s / 9.36 / 0.4 s / 174 / 0.20 / 27.4 after the curves darken (was 184): all in range; every second 152 or brighter | – | | |
+| S3 Bathroom, Three Zones (short, 18.0 s) | 9.7 / 0.0 s / 9.44 / 0.2 s / 160 / 0.20 / 30.2: all in range; every second 144 or brighter; render 3 h 41 min | – | | |
