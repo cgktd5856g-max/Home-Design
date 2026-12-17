@@ -679,6 +679,10 @@ ST = [
 ]
 
 
+HOOK_T = 0.45
+HOOK_P = look(0.80, 3.25, 2.05, 0.95, 0.20, 1.35, 84)
+
+
 def _pose(a, b, s):
     c = lerp_cam(a, b, s, lift=0.0)
     c['vfov'] = a['vf'] + (b['vf'] - a['vf']) * s
@@ -690,6 +694,12 @@ def camera(t):
         st = ST[min(len(ST) - 1, int(t))][2]
         c = dict(st[1] if REST_END else st[0])
         c['vfov'] = c.pop('vf')
+        return c
+    if t < HOOK_T:                       # frame 1 looks level at the empty room, then tilts down with the falling base
+        A = HOOK_P
+        Bc = _pose(*ST[0][2], c01(t / (ST[0][1] - ST[0][0])))
+        c = lerp_cam(A, Bc, eoc(t / HOOK_T), lift=0.0)
+        c['vfov'] = A['vf'] + (Bc['vfov'] - A['vf']) * eoc(t / HOOK_T)
         return c
     for i, (t0, t1, (a, b)) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
@@ -927,7 +937,7 @@ def timeline():
     SPANS['lift'] = (o0 + 0.05, c1 - 0.05)
     ev(o0 + 0.30, 'lift_hiss', 0.7, 'swish')
     ev(o1, 'lift_top', 0.6, 'clunk')
-    appear('st_duv', 0.0); appear('st_bag', 0.0)
+    appear('st_duv', 0.28); appear('st_bag', 0.28)
     drop('st_box', o1 + 0.25, o1 + 0.45, 0.80, 0.04, 0.6, 'thud')
     drop('st_suit', o1 + 0.55, o1 + 0.77, 0.85, 0.04, 0.7, 'thud')
     drop('st_roll', o1 + 0.88, o1 + 1.06, 0.80, 0.06, 0.45, 'boing')
