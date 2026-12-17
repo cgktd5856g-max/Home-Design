@@ -852,7 +852,7 @@ def hook_pose(t):
     pitch = 1.0 - 13.0 * g
     yaw = 0.0
     # small shakes at the pop (0.28) and the break (0.85)
-    for t0, a in ((0.18, 2.6), (0.75, 1.2)):
+    for t0, a in ((0.08, 2.6), (0.75, 1.2)):
         if t >= t0:
             tau = t - t0
             pitch += a * math.exp(-tau / 0.12) * math.sin(2 * math.pi * tau / 0.09)
@@ -902,7 +902,7 @@ for _n, _a in (('FR', (2.0, 25, 0.85, 0.15, 8)), ('PA', (1.6, -22, 0.80, 0.0, -8
     if _n not in ('WOW', 'FR', 'HC'):
         th_, pan_ = th_ * 1.4, pan_ * 1.5
     ST[_n] = orbit(ST[_n], d_, th_, f_, dz_, pan_)
-ST['FR'] = (P(0.70, 2.45, 0.42, -8.0, 38.0), P(0.52, 2.62, 1.55, 2.0, 18.0))
+ST['FR'] = (P(0.45, 2.70, 1.62, 6.0, 24.0), P(0.85, 2.30, 0.95, -24.0, 8.0))
 ST['FW'] = (ST['FW'][0], P(1.15, 0.10, 2.00, 8.0, -17.0))
 
 
@@ -1295,10 +1295,11 @@ def slab_plan():
         if s['hole']:
             t0 = -1.0
         elif k in pop:
-            t0 = 0.18
+            t0 = 0.08
         else:
             t0 = (0.72 + 0.95 * s['d'] if s['d'] < 1.0 else 1.67 + 0.6 * (s['d'] - 1.0) / max(dmax - 1.0, 0.1)) + 0.10 * (r4 - 0.5)
-        out.append(dict(t0=t0, v=0.25 + 0.55 * r1, w0=0.8 + 1.4 * r2, spin=(r3 - 0.5) * 1.6,
+        fast = k in pop
+        out.append(dict(t0=t0, v=(1.3 if fast else 0.25) + 0.55 * r1, w0=(3.0 if fast else 0.8) + 1.4 * r2, spin=(r3 - 0.5) * 1.6,
                         piv=np.array([s['c'][0], -0.12, s['zmin']]), c3=np.array([s['c'][0], -0.06, s['c'][1]])))
     return out
 
@@ -1389,11 +1390,11 @@ def story_timeline():
     for k, p in enumerate(plan):
         tl.custom(f'slab{k}', slab_fn(p))
     for g in range(8):
-        tg = 0.02 + 0.02 * g
+        tg = 0.0 + 0.012 * g
         tl.custom(f'crack{g}', lambda t, tg=tg: (I4, tg <= t < 0.80))
     rng = np.random.default_rng(3)
     for k in range(12):
-        t0 = 0.18 if k < 6 else 0.80 + 0.05 * (k - 6)
+        t0 = 0.08 if k < 6 else 0.80 + 0.05 * (k - 6)
         ref = tl.cen[f'deb{k}']
         v = np.array([(ref[0] - HOLE_C[0]) * 2.0 + (rng.random() - 0.5) * 0.6, -0.8 - 1.2 * rng.random(), 0.6 + 0.8 * rng.random()])
         spin = rng.random() * 8
@@ -1405,9 +1406,9 @@ def story_timeline():
             o = v * tau + np.array([0, 0, -0.5 * 9.8 * tau * tau])
             return T(*o) @ about(ref, R('x', spin * tau) @ R('z', spin * 0.7 * tau)), True
         tl.custom(f'deb{k}', deb)
-    ev(0.03, 'crack0', 0.5, 'kw_crack'); ev(0.10, 'crack1', 0.6, 'kw_crack'); ev(0.18, 'crack_pop', 1.0, 'kw_crack')
-    ev(0.18, 'pop_deep', 0.8, 'deep')
-    for t_ in (0.32, 0.40, 0.51, 0.60):
+    ev(0.0, 'crack0', 0.6, 'kw_crack'); ev(0.08, 'crack_pop', 1.0, 'kw_crack')
+    ev(0.08, 'pop_deep', 0.8, 'deep')
+    for t_ in (0.24, 0.33, 0.45, 0.58):
         ev(t_, f'deb{t_}', 0.35, 'tick')
     ev(0.85, 'break', 0.9, 'kw_crack'); ev(2.70, 'rumble', 0.7, 'rumble', len=1.9)
     falls = sorted([p['t0'] for p in plan if p['t0'] > 0.5])
