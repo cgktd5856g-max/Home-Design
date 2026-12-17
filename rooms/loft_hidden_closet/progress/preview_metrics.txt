@@ -1,0 +1,13 @@
+Preview 2 (216x384 code render, calibrated to Blender, grade 1.35,0.02,0.78), 17 Dec
+/home/user/Home-Design/.render/loft_hidden_closet/graded_preview_b.mp4
+  ok  dmed    10.1  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.52  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.08  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      170  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat      0.2  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    34.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     47.6  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:177 1:157 2:149 3:142 4:154 5:167 6:173 7:172 8:174 9:201 10:190 11:186 12:193 13:178 14:172 15:164 16:167 17:175 18:159 19:152 20:157 21:161 22:171 23:184 24:183 25:179 26:178 27:172 28:172 29:173 30:164 31:158 32:163 33:172 34:143 35:148 36:167 37:166 38:170 39:160 40:154 41:158 42:186 43:181 44:181 45:180 46:179 47:183
+min 141.8 at 3 s; seconds under 140: []

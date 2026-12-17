@@ -183,21 +183,21 @@ F1 = P(1.95, 2.15, 1.30, -14.0, 4.0, 84.0)
 HOLDS = [  # (t0, t1, (start, end))
     (0.00, 2.70, (F1, P(1.75, 2.70, 1.32, 6.0, 2.0, 80.0))),                                       # S1 closet hook
     (2.95, 5.25, (P(1.05, 2.55, 1.45, -24.0, -2.0, 80.0), P(2.55, 2.60, 1.50, 16.0, -2.0, 80.0))),  # S2 slide east
-    (5.50, 8.20, (P(2.05, 2.55, 1.55, -10.0, -40.0, 80.0), P(2.35, 2.80, 1.50, 14.0, -44.0, 80.0))),  # S3 drawers, ottoman
+    (5.50, 8.20, (P(2.10, 2.95, 1.75, -4.0, -55.0, 80.0), P(2.60, 3.10, 1.70, 12.0, -58.0, 80.0))),  # S3 drawers, ottoman
     (8.40, 9.30, (P(1.85, 1.45, 1.40, 2.0, 2.0, 82.0), P(1.95, 1.05, 1.40, 0.0, 2.0, 82.0))),       # S4 wall builds
-    (9.30, 12.00, (P(2.65, 1.55, 1.40, -18.0, 0.0, 78.0), P(2.45, 1.85, 1.38, -34.0, 0.0, 78.0))),  # S5 she vanishes
-    (12.25, 14.70, (P(3.15, 0.40, 1.35, -58.0, 10.0, 90.0), P(3.00, 0.80, 1.45, -74.0, 8.0, 88.0))),  # S6 loft frame
-    (14.90, 17.70, (P(1.95, 1.10, 2.75, -45.0, -28.0, 78.0), P(2.30, 1.60, 1.15, -82.0, 14.0, 82.0))),  # S7 bed, crane down to the lights
+    (9.30, 11.95, (P(1.00, 1.55, 1.45, 48.0, 0.0, 80.0), P(1.20, 1.75, 1.40, 22.0, 0.0, 78.0))),  # S5 she vanishes
+    (12.15, 14.70, (P(3.15, 0.40, 1.35, -58.0, 10.0, 90.0), P(3.00, 0.80, 1.45, -74.0, 8.0, 88.0))),  # S6 loft frame
+    (14.90, 17.70, (P(1.80, 0.95, 2.72, -46.0, -26.0, 80.0), P(1.70, 1.30, 2.78, -58.0, -30.0, 78.0))),  # S7 bed, crane down to the lights
     (17.95, 20.45, (P(2.05, 2.45, 1.05, -88.0, -6.0, 80.0), P(1.80, 2.30, 1.00, -110.0, -8.0, 80.0))),  # S8 desk
     (20.65, 23.05, (P(2.25, 2.55, 1.30, -128.0, -10.0, 80.0), P(2.35, 2.25, 1.40, -158.0, -12.0, 80.0))),  # S9 bookcase, stairs
     (23.25, 25.75, (P(3.25, 1.05, 1.15, -128.0, -28.0, 80.0), P(3.20, 1.10, 1.45, -108.0, -30.0, 80.0))),  # S10a stairs low
     (25.95, 28.55, (P(3.12, 1.15, 2.05, -122.0, -36.0, 80.0), P(3.05, 1.12, 2.40, -100.0, -38.0, 80.0))),  # S10b stairs high
-    (28.75, 32.75, (P(2.95, 2.55, 1.45, -150.0, -6.0, 82.0), P(2.60, 2.60, 2.60, -106.0, -18.0, 82.0))),  # S11 the boy climbs
+    (28.75, 32.75, (P(3.05, 1.45, 1.10, -150.0, 0.0, 78.0), P(2.15, 1.65, 2.55, -88.0, -22.0, 78.0))),  # S11 the boy climbs
     (32.95, 35.65, (P(2.05, 1.95, 1.55, 80.0, -6.0, 80.0), P(2.35, 1.85, 1.60, 100.0, -6.0, 80.0))),      # S12 nook shelves
     (35.85, 38.65, (P(2.45, 1.30, 1.35, 60.0, -40.0, 80.0), P(2.55, 1.55, 1.30, 90.0, -42.0, 80.0))),     # S13 platform drawers
-    (38.85, 41.85, (P(2.20, 0.95, 1.25, 45.0, -10.0, 80.0), P(2.35, 1.20, 1.20, 75.0, -10.0, 80.0))),     # S14 fold-down desk
+    (38.85, 41.85, (P(2.55, 1.10, 1.00, 50.0, -6.0, 80.0), P(2.70, 1.30, 0.95, 72.0, -4.0, 80.0))),     # S14 fold-down desk
     (42.05, 45.45, (P(1.15, 0.72, 1.85, 20.0, -14.0, 86.0), P(1.30, 0.85, 1.75, 56.0, -12.0, 86.0))),     # S15 she comes back
-    (45.65, 47.60, (P(2.20, 0.30, 2.85, -26.0, -40.0, 100.0), P(2.30, 0.22, 2.85, -2.0, -38.0, 98.0))),  # S16 final wide
+    (45.65, 47.60, (P(3.25, 0.22, 1.90, -38.0, -10.0, 95.0), P(3.18, 0.30, 1.88, -31.0, -10.0, 95.0))),  # S16 final wide
 ]
 
 
@@ -251,6 +251,7 @@ LNLED = (40.0, 37.0, 31.0)
 LNFILL = (4.0, 4.0, 4.05)
 LUNDER = (1.2, 1.2, 1.22)
 LSTAIR = (1.4, 1.4, 1.42)
+LHB = (70.0, 62.0, 50.0)
 T_ON = 17.00
 T_DLAMP = 19.70
 T_NLED = 40.75
@@ -278,6 +279,7 @@ def lights(mats4, vis):
     Ls.append(rect_light((3.45, 1.35, G.NZ1 - 0.01), (0, 1.10, 0), (0.35, 0, 0), LNFILL))                      # 11 nook fill (-z)
     Ls.append(rect_light((0.10, 0.70, G.LZ0 - 0.01), (0, 2.40, 0), (0.80, 0, 0), LUNDER))                      # 12 under-loft fill (-z)
     Ls.append(rect_light((1.00, 1.40, 0.10), (1.6, 0, 0), (0, 0, 1.5), LSTAIR))                     # 13 stairs fill (-y)
+    Ls.append(rect_light((0.06, G.PY0 - 0.06, 2.43), (0, 0.03, 0), (0.86, 0, 0), k(LHB, on(T_ON + 0.1))))      # 14 headboard LED (-z)
     return Ls
 
 
@@ -321,17 +323,17 @@ def door_angle(t):
         return amp * math.exp(-tau / 0.06) * abs(math.sin(math.pi * tau / 0.12)) if tau > 0 else 0.0
     if t < 10.35:
         return 0.0
-    if t < 10.85:
-        return 88.0 * eob((t - 10.35) / 0.50, 0.6)
+    if t < 10.95:
+        return 88.0 * eob((t - 10.35) / 0.60, 0.6)
     if t < 11.35:
         return 88.0
     if t < 11.70:
         u = (t - 11.35) / 0.35
         return 88.0 * (1 - u * u)
-    if t < 42.20:
+    if t < 42.05:
         return settle(t - 11.70, 2.0)
-    if t < 42.55:
-        return 80.0 * eoc((t - 42.20) / 0.35)
+    if t < 42.45:
+        return 80.0 * eoc((t - 42.05) / 0.40)
     if t < 43.40:
         return 80.0
     if t < 43.75:
@@ -382,7 +384,7 @@ def rest_timeline(tl):
     hide = lambda t: (I4, False)
     for nm in ('part_w', 'part_e', 'part_top', 'hdoor'):
         tl.custom(nm, lambda t: (I4, int(t) > 2 and int(t) < len(HOLDS) - (len(os.environ.get('LC_TEST', '').split(';')) if os.environ.get('LC_TEST') else 0) or int(t) >= 17))
-    for nm in ('led_strip',):
+    for nm in ('led_strip', 'hb_led_off'):
         tl.custom(nm, hide)
     tl.custom('nflap', lambda t: (M_flap(t), True))
     tl.custom('nled_off', hide)
@@ -402,12 +404,12 @@ def build_timeline(tl):
         tl.custom(name, lambda t: (parent(t)[0], t >= t_on and parent(t)[1]))
 
     # ================= S1 (0.00-2.70): the closet carcass fills
-    tow = tl.drop('cl_tower', 0.05, 0.27, 1.3, 0.04, 1.0, 'none'); ev_add(tl, 0.27, 'tower', 'deep', 1.0)
-    for nm, t1, s_ in (('cl_railA1', 0.12, 'tink'), ('cl_railA2', 0.40, 'tink'), ('cl_railB', 0.55, 'tink')):
+    tow = tl.drop('cl_tower', -0.06, 0.20, 1.4, 0.04, 1.0, 'none'); ev_add(tl, 0.20, 'tower', 'deep', 1.0)
+    for nm, t1, s_ in (('cl_railA1', 0.06, 'tink'), ('cl_railA2', 0.40, 'tink'), ('cl_railB', 0.55, 'tink')):
         tl.fly(nm, t1 - 0.10, t1, (0, -0.5, 0.05), 0.04, 0.5, s_)
     for k in range(8):
-        t1 = 0.16 + 0.035 * k
-        tl.drop(f'gA1_{k}', t1 - 0.14, t1, 0.35, 0.03, 0.0, 'none'); ev_add(tl, t1, f'gA1_{k}', 'pluck_step', 0.45, note=k)
+        t1 = 0.10 + 0.035 * k
+        tl.drop(f'gA1_{k}', t1 - 0.16, t1, 0.35, 0.03, 0.0, 'none'); ev_add(tl, t1, f'gA1_{k}', 'pluck_step', 0.45, note=k)
     for k in range(8):
         t1 = 0.45 + 0.045 * k
         tl.drop(f'gA2_{k}', t1 - 0.14, t1, 0.35, 0.03, 0.0, 'none'); ev_add(tl, t1, f'gA2_{k}', 'pluck_step', 0.4, note=k + 3)
@@ -477,14 +479,14 @@ def build_timeline(tl):
     # ================= S5 (9.30-12.00): she walks up, presses, the wall swings open, she is gone
     ev(10.28, 'press', 0.7, 'click')
     ev_add(tl, 10.38, 'door_creak', 'creak', 0.4, dur=0.45)
-    ev(10.85, 'door_open', 0.4, 'swish')
+    ev(10.95, 'door_open', 0.4, 'swish')
     ev(11.30, 'vanish_whoosh', 0.6, 'swish')
     ev(11.70, 'door_shut', 0.8, 'thud'); ev_add(tl, 11.72, 'door_latch', 'click', 0.7)
     ev_add(tl, 11.82, 'gone', 'bwomp', 0.6)
 
     # ================= S6 (12.25-14.70): the loft frame
     for k in range(3):
-        t1 = 12.35 + 0.12 * k
+        t1 = 12.20 + 0.10 * k
         tl.drop(f'post{k}', t1 - 0.18, t1, 2.4, 0.02, 0.6, 'clank' if k else 'thud')
     tl.fly('beam', 12.62, 12.82, (0, -1.5, 0), 0.0, 0.6, 'clank')
     for k in range(3):
@@ -498,6 +500,9 @@ def build_timeline(tl):
     ride('sconce_on', tl.anims['sconce'], T_ON)
     tl.drop('led_strip', 14.50, 14.62, 0.2, 0.02, 0.3, 'tick')
     ride('led_on', tl.anims['led_strip'], T_ON)
+    ride('hb_led', tl.anims['headboard'], T_ON + 0.1)
+    hbo = tl.anims['headboard']
+    tl.custom('hb_led_off', lambda t: (hbo(t)[0], hbo(t)[1] and t < T_ON + 0.1))
     led_off = tl.anims['led_strip']
     tl.custom('led_strip', lambda t: (led_off(t)[0], led_off(t)[1] and t < T_ON))
 
@@ -566,10 +571,10 @@ def build_timeline(tl):
     boy_timeline(tl)
 
     # ================= S12 (32.95-35.65): the nook
-    tl.drop('nplat', 33.00, 33.18, 0.6, 0.02, 0.8, 'thud')
+    tl.drop('nplat', 32.80, 32.98, 0.6, 0.02, 0.8, 'thud')
     for k in range(2):
         ride(f'npd{k}', tl.anims['nplat'])
-    cab = tl.drop('ncab', 33.22, 33.42, 0.7, 0.02, 0.8, 'thud')
+    cab = tl.drop('ncab', 33.05, 33.25, 0.7, 0.02, 0.8, 'thud')
     for nm in ('npeg', 'ncab_c', 'nled_off'):
         ride(nm, cab)
     for k in range(3):
@@ -607,7 +612,7 @@ def build_timeline(tl):
 
     # ================= S15-S16 (42.05-47.60): she comes back out and sits at the new desk
     mom_timeline(tl)
-    ev(42.20, 'door_open2', 0.5, 'click'); ev(42.55, 'door_open2s', 0.35, 'swish')
+    ev(42.05, 'door_open2', 0.5, 'click'); ev(42.45, 'door_open2s', 0.35, 'swish')
     ev(43.75, 'door_shut2', 0.6, 'thud'); ev_add(tl, 43.77, 'door_latch2', 'click', 0.6)
     ev(46.10, 'final', 0.5, 'chime2')
 
@@ -619,23 +624,23 @@ BOY_ACTOR = None
 def mom_timeline(tl):
     global MOM_ACTOR
     fig = MOM
-    w1_pose, w1_at = lc_path(9.30, 10.12, [(3.20, 2.60), (2.55, 2.75), (1.95, 2.86)], fg.walk_pose, 0.66, r=0.10)
-    w2_pose, w2_at = lc_path(10.55, 11.30, [(1.95, 2.86), (1.86, 3.40), (1.55, 3.72), (1.30, 3.86)], fg.walk_pose, 0.66, r=0.12)
+    w1_pose, w1_at = lc_path(9.30, 10.12, [(2.75, 2.35), (2.35, 2.70), (1.95, 2.86)], fg.walk_pose, 0.66, r=0.10)
+    w2_pose, w2_at = lc_path(10.65, 11.30, [(1.95, 2.86), (1.86, 3.40), (1.55, 3.72), (1.30, 3.86)], fg.walk_pose, 0.66, r=0.12)
     w3_pose, w3_at = lc_path(42.30, 44.10, [(1.30, 3.86), (1.70, 3.55), (1.90, 3.10), (2.10, 2.60), (2.50, 2.10), (2.62, 1.92)],
                              fg.walk_pose, 0.66, r=0.12)
     sit = dict(LC['lc_sit_write'])
     write = lambda t: dict(sit, elbow_r=72 + 10 * math.sin(2 * math.pi * 3.0 * (t - 44.9)) * (44.9 <= t <= 45.8))
     pose = fg.track([
-        (9.30, w1_pose), (10.12, w1_pose), (10.18, LC['lc_press']), (10.34, LC['lc_press']), (10.48, 'stand'), (10.55, w2_pose),
+        (9.30, w1_pose), (10.12, w1_pose), (10.18, LC['lc_press']), (10.34, LC['lc_press']), (10.55, 'stand'), (10.65, w2_pose),
         (11.30, w2_pose), (11.40, 'stand'),
-        (42.25, 'stand'), (42.30, w3_pose), (44.10, w3_pose), (44.20, 'stand'), (44.30, 'stand'), (44.65, sit), (44.90, write),
+        (42.15, 'stand'), (42.30, w3_pose), (44.10, w3_pose), (44.20, 'stand'), (44.30, 'stand'), (44.65, sit), (44.90, write),
         (47.60, write)])
     at = lc_track([
-        (9.30, w1_at), (10.12, w1_at), (10.12, (1.95, 2.86, 0.0)), (10.55, (1.95, 2.86, 0.0)), (10.55, w2_at), (11.30, w2_at),
+        (9.30, w1_at), (10.12, w1_at), (10.12, (1.95, 2.86, 0.0)), (10.65, (1.95, 2.86, 0.0)), (10.65, w2_at), (11.30, w2_at),
         (11.40, (1.30, 3.86, 290.0)), (42.25, (1.30, 3.86, 130.0)), (42.30, w3_at), (44.10, w3_at), (44.25, (2.62, 1.92, 90.0)),
         (44.65, WOMAN_SIT), (47.60, WOMAN_SIT)], yaw_index=2)
     w = lc_track([(44.30, 0.0), (44.65, 1.0)])
-    MOM_ACTOR = Actor(fig, pose, at, floor=0.0, seat=0.47, w=w, visible=lambda t: (9.25 <= t < 11.80) or t >= 42.20)
+    MOM_ACTOR = Actor(fig, pose, at, floor=0.0, seat=0.47, w=w, visible=lambda t: (9.25 <= t < 11.80) or t >= 42.05)
     MOM_ACTOR.animate(tl)
     for k in range(3):
         tl.ev(9.55 + 0.25 * k, f'step{k}', 0.15, 'tick')

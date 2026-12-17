@@ -99,7 +99,7 @@ def materials():
     mat('bag_cream', col=srgb(232, 222, 200), rough=0.55)
     mat('screen_off', col=srgb(40, 42, 46), rough=0.25, f0=0.04, glossy=True)
     mat('lamp_shade', col=srgb(246, 244, 238), rough=0.6)
-    mat('lc_rose', col=srgb(214, 168, 160), rough=0.48, f0=0.04)
+    mat('lc_rose', col=srgb(198, 130, 122), rough=0.48, f0=0.04)
     fg.materials(['fig_blue'])
 
 
@@ -384,7 +384,7 @@ def build_closet(rng):
     # the pull-out ottoman (slides -y), with shoe boxes inside
     O = 'cl_ott'
     add(O, box(x0 + 0.012, BACK0 + 0.005, 0.02, x1 - 0.012, BACK0 + 0.025, 0.40), 'white_cab')
-    add(O, rbox(((x0 + x1) / 2, BACK0 + 0.27, 0.43), (x1 - x0 - 0.03, 0.56, 0.07), 0.03, 3), 'ott_top')
+    add('cl_ott_lid', rbox(((x0 + x1) / 2, BACK0 + 0.27, 0.43), (x1 - x0 - 0.03, 0.56, 0.07), 0.03, 3), 'ott_top')
     add(O, box(x0 + 0.03, BACK0 + 0.025, 0.02, x1 - 0.03, CY1 - 0.04, 0.035), 'white_in')
     add(O, box(x0 + 0.012, BACK0 + 0.025, 0.035, x0 + 0.03, CY1 - 0.04, 0.38), 'white_in')
     add(O, box(x1 - 0.03, BACK0 + 0.025, 0.035, x1 - 0.012, CY1 - 0.04, 0.38), 'white_in')
@@ -439,6 +439,8 @@ def build_loft(rng):
     add('rail_bar', box(LX1 - 0.052, SW_ - 0.05, 2.15, LX1 + 0.002, PY0 - 0.052, 2.19), 'steel')
     # headboard against the partition
     wood('headboard', 0.03, PY0 - 0.05, LZ1, LX1 - 0.06, PY0 - 0.012, 2.42)
+    add('hb_led_off', box(0.06, PY0 - 0.045, 2.42, LX1 - 0.09, PY0 - 0.017, 2.426), 'led_off')
+    add('hb_led', box(0.06, PY0 - 0.046, 2.4205, LX1 - 0.09, PY0 - 0.016, 2.4275), 'led')
     add('mattress', rbox(((0.04 + LX1 - 0.06) / 2, (MY0 + MY1) / 2, (LZ1 + MZ1) / 2), (LX1 - 0.10, MY1 - MY0, MZ1 - LZ1), 0.035, 5), 'mattress')
     cloth('duvet', 0.07, LX1 - 0.09, MY0 + 0.02, 2.65, MZ1 + 0.035, LZ1 + 0.06, 0.03, 'duvet', 5, sides=('e', 's'))
     cloth('throw', 0.06, LX1 - 0.08, MY0 + 0.08, 1.55, MZ1 + 0.05, MZ1 - 0.08, 0.02, 'throw', 9, sides=('e',), puff=0.01)
@@ -601,7 +603,8 @@ def build_nook(rng):
     add(C, box(FLAP_X + 0.025, yA, cz1, NX1, yB, cz1 + 0.02), 'white_cab')
     add('npeg', box(NX1 - 0.012, yA, cz0, NX1 - 0.002, yB, cz1), 'peg')
     # the flap (closed: vertical at FLAP_X..FLAP_X+0.025)
-    add('nflap', box(FLAP_X, yA + 0.003, cz0 + 0.003, FLAP_X + 0.025, yB - 0.003, cz1 - 0.003), 'oak_z')
+    add('nflap', box(FLAP_X + 0.004, yA + 0.003, cz0 + 0.003, FLAP_X + 0.025, yB - 0.003, cz1 - 0.003), 'oak_y')
+    add('nflap', box(FLAP_X, yA + 0.003, cz0 + 0.003, FLAP_X + 0.004, yB - 0.003, cz1 - 0.003), 'white_cab')
     # inside the cabinet: notebooks, a cup of pens, a small lamp, a photo-free frame (plain colour)
     for i, m in enumerate(('bk_terra', 'bk_teal', 'bk_cream')):
         add('ncab_c', box(NX1 - 0.16, yA + 0.05 + i * 0.03, cz0, NX1 - 0.02, yA + 0.075 + i * 0.03, cz0 + 0.24), m)
