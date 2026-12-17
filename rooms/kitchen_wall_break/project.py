@@ -324,7 +324,7 @@ def build_wall():
     info = []
     for k, P in enumerate(cells):
         c = P.mean(axis=0)
-        Pin = c + (P - c) * (1 - 0.0004 / max(np.linalg.norm(P - c, axis=1).min(), 0.01))
+        Pin = P
         fb, sd = prism_xz([tuple(p) for p in Pin], -0.12, 0.0)
         add(f'slab{k}', fb, 'wall_ext')
         add(f'slab{k}', sd, 'plaster')
@@ -852,7 +852,7 @@ def hook_pose(t):
     pitch = 1.0 - 13.0 * g
     yaw = 0.0
     # small shakes at the pop (0.28) and the break (0.85)
-    for t0, a in ((0.28, 1.4), (0.80, 0.8)):
+    for t0, a in ((0.18, 1.4), (0.75, 0.8)):
         if t >= t0:
             tau = t - t0
             pitch += a * math.exp(-tau / 0.12) * math.sin(2 * math.pi * tau / 0.09)
@@ -876,6 +876,31 @@ ST = dict(
     TB=(P(0.30, 0.42, 1.55, 15.0, -24.0), P(0.38, 0.62, 1.58, 18.0, -24.0)),
     FW=(P(0.25, 0.20, 2.20, 30.0, -20.0), P(0.45, 0.15, 2.22, 26.0, -20.0)),
 )
+
+
+def orbit(st, d, dth, f=1.0, dz=0.0):
+    """Replace a station's end pose: orbit the start pose dth degrees round the point d metres ahead (horizontally),
+    dolly to f times the distance and rise dz, keeping that point centred (yaw follows, pitch kept)."""
+    a = st[0]
+    yaw = math.radians(a['yaw'])
+    p = np.array(a['pos'], float)
+    tgt = p[:2] + d * np.array([math.sin(yaw), math.cos(yaw)])
+    v = p[:2] - tgt
+    th = math.radians(dth)
+    v2 = np.array([v[0] * math.cos(th) - v[1] * math.sin(th), v[0] * math.sin(th) + v[1] * math.cos(th)]) * f
+    q = tgt + v2
+    yaw2 = math.degrees(math.atan2(-v2[0], -v2[1]))
+    return (a, P(q[0], q[1], p[2] + dz, yaw2, a['pitch']))
+
+
+for _n, _a in (('FR', (1.9, -16, 0.92, 0.12)), ('PA', (1.6, -16, 0.75, 0.0)), ('AP1', (1.4, 18, 0.80, -0.05)),
+               ('AP2', (1.1, -20, 0.85, 0.0)), ('HC', (1.6, 22, 0.85, 0.05)), ('HB', (1.2, -22, 0.85, 0.0)),
+               ('SP', (0.9, 25, 0.90, 0.0)), ('WOW', (1.5, -12, 0.80, 0.0)), ('BT', (1.1, 22, 0.85, 0.0)),
+               ('RK', (1.1, 22, 0.85, 0.0)), ('WN', (1.0, -20, 0.80, 0.0)), ('TB', (2.0, 15, 0.85, 0.0)),
+               ):
+    ST[_n] = orbit(ST[_n], *_a)
+ST['FW'] = (ST['FW'][0], P(0.72, 0.12, 2.14, 21.0, -19.0))
+ST['FR'] = (P(1.00, 1.95, 1.12, -22.0, 17.0), P(0.60, 2.35, 1.32, -6.0, 15.0))
 ST_VFOV = {}
 HOLDS_T = [(0.00, 3.90, 'HOOK'), (4.15, 8.35, 'FR'), (8.60, 11.70, 'PA'), (11.95, 14.65, 'AP1'), (14.90, 17.45, 'AP2'),
            (17.70, 20.70, 'HC'), (20.95, 24.45, 'HB'), (24.70, 28.20, 'SP'), (28.45, 32.85, 'WOW'), (33.10, 35.90, 'BT'),
@@ -913,7 +938,7 @@ camera = make_camera()
 
 # ------------------------------------------------------------------------------------------- lights
 LSKY = (10.0, 10.3, 11.0)
-LSOUTH = (1.6, 1.6, 1.6)
+LSOUTH = (3.0, 3.0, 3.0)
 LCEIL = (0.90, 0.90, 0.92)
 LLOW = (1.5, 1.48, 1.45)
 LLED = (25.0, 24.0, 22.0)
@@ -949,7 +974,7 @@ def lights(mats4, vis):
     Ls.append(rect_light((0.40, 0.40, H - 0.02), (0, 3.6, 0), (2.8, 0, 0), LCEIL))                         # 2 ceiling fill (-z)
     Ls.append(rect_light((2.40, 1.50, 0.15), (0, 2.2, 0), (0, 0, 0.70), LLOW))                             # 3 low fill east (+x)
     Ls.append(rect_light((0.10, 3.00, 0.20), (0, 0, 1.00), (2.3, 0, 0), LLOW))                             # 4 low fill north (+y)
-    Ls.append(rect_light((1.10, 0.90, 0.15), (0, 0, 0.80), (1.0, 0, 0), LLOW))                             # 5 island south (+y)
+    Ls.append(rect_light((1.10, 0.90, 0.15), (0, 0, 0.80), (1.0, 0, 0), tuple(2.4 * v / 1.5 for v in LLOW)))                             # 5 island south (+y)
     Ls.append(rect_light((3.272, 1.472, 1.447), (0, 1.506, 0), (0.036, 0, 0), LLED))                       # 6 under-cabinet LED (-z)
     Ls.append(rect_light((3.20, 3.14, 1.571), (0, 0.52, 0), (0.30, 0, 0), k(LLED, s['hood'])))             # 7 hood light (-z)
     Ls.append(rect_light((0.80, 3.80, 0.20), (0, 0, 2.3), (0.82, 0, 0), k(LIN, s['pantry'])))              # 8 pantry inside (+y)
@@ -1265,7 +1290,7 @@ def slab_plan():
         if s['hole']:
             t0 = -1.0
         elif k in pop:
-            t0 = 0.28
+            t0 = 0.18
         else:
             t0 = (0.72 + 0.95 * s['d'] if s['d'] < 1.0 else 1.67 + 0.6 * (s['d'] - 1.0) / max(dmax - 1.0, 0.1)) + 0.10 * (r4 - 0.5)
         out.append(dict(t0=t0, v=0.25 + 0.55 * r1, w0=0.8 + 1.4 * r2, spin=(r3 - 0.5) * 1.6,
@@ -1359,11 +1384,11 @@ def story_timeline():
     for k, p in enumerate(plan):
         tl.custom(f'slab{k}', slab_fn(p))
     for g in range(8):
-        tg = 0.03 + 0.04 * g
+        tg = 0.02 + 0.02 * g
         tl.custom(f'crack{g}', lambda t, tg=tg: (I4, tg <= t < 0.80))
     rng = np.random.default_rng(3)
     for k in range(12):
-        t0 = 0.28 if k < 6 else 0.85 + 0.05 * (k - 6)
+        t0 = 0.18 if k < 6 else 0.80 + 0.05 * (k - 6)
         ref = tl.cen[f'deb{k}']
         v = np.array([(ref[0] - HOLE_C[0]) * 2.0 + (rng.random() - 0.5) * 0.6, -0.8 - 1.2 * rng.random(), 0.6 + 0.8 * rng.random()])
         spin = rng.random() * 8
@@ -1375,9 +1400,9 @@ def story_timeline():
             o = v * tau + np.array([0, 0, -0.5 * 9.8 * tau * tau])
             return T(*o) @ about(ref, R('x', spin * tau) @ R('z', spin * 0.7 * tau)), True
         tl.custom(f'deb{k}', deb)
-    ev(0.06, 'crack0', 0.5, 'kw_crack'); ev(0.19, 'crack1', 0.6, 'kw_crack'); ev(0.28, 'crack_pop', 1.0, 'kw_crack')
-    ev(0.28, 'pop_deep', 0.8, 'deep')
-    for t_ in (0.42, 0.50, 0.61, 0.70):
+    ev(0.03, 'crack0', 0.5, 'kw_crack'); ev(0.10, 'crack1', 0.6, 'kw_crack'); ev(0.18, 'crack_pop', 1.0, 'kw_crack')
+    ev(0.18, 'pop_deep', 0.8, 'deep')
+    for t_ in (0.32, 0.40, 0.51, 0.60):
         ev(t_, f'deb{t_}', 0.35, 'tick')
     ev(0.85, 'break', 0.9, 'kw_crack'); ev(2.70, 'rumble', 0.7, 'rumble', len=1.9)
     falls = sorted([p['t0'] for p in plan if p['t0'] > 0.5])
