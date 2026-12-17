@@ -334,10 +334,10 @@ def build_closet(rng):
     for i in range(5):
         for j in range(3):
             c = (x0 + 0.08 + i * 0.125, BACK0 + 0.14 + j * 0.14, 0.05 + 0.004 + 0.024 + 0.035)
-            add('cl_drc0', ellipsoid(c, (0.05, 0.05, 0.035), 8), ['cl_rose', 'cl_white', 'cl_grey', 'cl_sage', 'cl_navy'][(i + j) % 5])
+            add('cl_drc0', ellipsoid(c, (0.05, 0.05, 0.035), 8), ['cl_red', 'cl_mustard', 'cl_teal', 'cl_blue', 'cl_terra'][(i + j) % 5])
     # 1: folded tees
     for i in range(3):
-        stack('cl_drc1', x0 + 0.13 + i * 0.22, yc, 0.05 + 0.2325 + 0.03, (0.19, 0.30, 0.035), [['cl_white', 'cl_blue', 'cl_terra'][i], 'cl_cream', 'cl_grey'], 4, rng)
+        stack('cl_drc1', x0 + 0.13 + i * 0.22, yc, 0.05 + 0.2325 + 0.03, (0.19, 0.30, 0.035), [['cl_terra', 'cl_blue', 'cl_mustard'][i], ['cl_teal', 'cl_red', 'cl_navy'][i], 'cl_white'], 5, rng)
     # 2: jeans
     for i in range(3):
         stack('cl_drc2', x0 + 0.13 + i * 0.22, yc, 0.05 + 2 * 0.2325 + 0.03, (0.19, 0.32, 0.04), ['cl_denim', 'cl_navy', 'cl_black'][i:] + ['cl_denim'], 3, rng)
@@ -582,13 +582,13 @@ def build_stairs(rng):
         add('sdrc2', ellipsoid((xb - 0.10 - 0.18 * (j % 2), 0.16 + 0.24 * (j // 2) + 0.04 * (j % 2), z + r), (r, r, r), 12), m)
     xb = stx(3)[1]; z = 2 * RS + 0.006 + 0.024
     for j in range(2):
-        stack('sdrc3', xb - 0.16 - 0.24 * j, 0.30, z, (0.20, 0.44, 0.032), [['cl_blue', 'cl_white', 'cl_sage'], ['cl_terra', 'cl_cream', 'cl_navy']][j], 5, rng)
+        stack('sdrc3', xb - 0.16 - 0.24 * j, 0.30, z, (0.20, 0.44, 0.032), [['cl_terra', 'cl_mustard', 'cl_teal'], ['cl_red', 'cl_blue', 'cl_mustard']][j], 6, rng)
     xb = stx(4)[1]; z = 3 * RS + 0.006 + 0.024
     for j, m in enumerate(('bin_mustard', 'bin_blue', 'bin_terra')):
         add('sdrc4', rbox((xb - 0.14 - 0.0, 0.12 + 0.17 * j, z + 0.03 + 0.04 * (j % 2)), (0.20, 0.15, 0.06 + 0.08 * (j % 2)), 0.008, 3), m)
     xb = stx(5)[1]; z = 4 * RS + 0.006 + 0.024
     for j in range(2):
-        stack('sdrc5', xb - 0.16 - 0.24 * j, 0.30, z, (0.22, 0.46, 0.05), [['cl_grey', 'cl_cream'], ['cl_sage', 'cl_white']][j], 4, rng)
+        stack('sdrc5', xb - 0.16 - 0.24 * j, 0.30, z, (0.22, 0.46, 0.05), [['cl_teal', 'cl_red'], ['cl_mustard', 'cl_blue']][j], 5, rng)
 
 
 # ------------------------------------------------------------------------------------------- nook
