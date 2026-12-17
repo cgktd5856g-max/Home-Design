@@ -878,9 +878,9 @@ ST = dict(
 )
 
 
-def orbit(st, d, dth, f=1.0, dz=0.0):
+def orbit(st, d, dth, f=1.0, dz=0.0, pan=0.0):
     """Replace a station's end pose: orbit the start pose dth degrees round the point d metres ahead (horizontally),
-    dolly to f times the distance and rise dz, keeping that point centred (yaw follows, pitch kept)."""
+    dolly to f times the distance and rise dz, keeping that point centred (yaw follows, plus pan degrees; pitch kept)."""
     a = st[0]
     yaw = math.radians(a['yaw'])
     p = np.array(a['pos'], float)
@@ -889,18 +889,19 @@ def orbit(st, d, dth, f=1.0, dz=0.0):
     th = math.radians(dth)
     v2 = np.array([v[0] * math.cos(th) - v[1] * math.sin(th), v[0] * math.sin(th) + v[1] * math.cos(th)]) * f
     q = tgt + v2
-    yaw2 = math.degrees(math.atan2(-v2[0], -v2[1]))
+    yaw2 = math.degrees(math.atan2(-v2[0], -v2[1])) + pan
     return (a, P(q[0], q[1], p[2] + dz, yaw2, a['pitch']))
 
 
-for _n, _a in (('FR', (1.9, -16, 0.92, 0.12)), ('PA', (1.6, -16, 0.75, 0.0)), ('AP1', (1.4, 18, 0.80, -0.05)),
-               ('AP2', (1.1, -20, 0.85, 0.0)), ('HC', (1.6, 22, 0.85, 0.05)), ('HB', (1.2, -22, 0.85, 0.0)),
-               ('SP', (0.9, 25, 0.90, 0.0)), ('WOW', (1.5, -12, 0.80, 0.0)), ('BT', (1.1, 22, 0.85, 0.0)),
-               ('RK', (1.1, 22, 0.85, 0.0)), ('WN', (1.0, -20, 0.80, 0.0)), ('TB', (2.0, 15, 0.85, 0.0)),
-               ):
+ST['FR'] = (P(1.00, 1.95, 1.12, -22.0, 17.0), ST['FR'][1])
+for _n, _a in (('FR', (2.0, 25, 0.85, 0.15, 8)), ('PA', (1.6, -22, 0.80, 0.0, -8)), ('AP1', (1.4, 30, 0.80, -0.05, -8)),
+               ('AP2', (1.1, -30, 0.85, 0.0, 8)), ('HC', (1.6, 35, 0.85, 0.05, -10)), ('HB', (1.2, -32, 0.85, 0.0, 8)),
+               ('SP', (0.9, 35, 0.90, 0.0, -8)), ('WOW', (1.5, -16, 0.80, 0.0, 0)), ('BT', (1.1, 32, 0.85, 0.0, -8)),
+               ('RK', (1.1, 32, 0.85, 0.0, -8)), ('WN', (1.0, -30, 0.80, 0.0, 8)), ('TB', (2.0, 22, 0.85, 0.0, -6))):
     ST[_n] = orbit(ST[_n], *_a)
-ST['FW'] = (ST['FW'][0], P(0.72, 0.12, 2.14, 21.0, -19.0))
-ST['FR'] = (P(1.00, 1.95, 1.12, -22.0, 17.0), P(0.60, 2.35, 1.32, -6.0, 15.0))
+ST['FW'] = (ST['FW'][0], P(0.95, 0.10, 2.05, 14.0, -18.0))
+
+
 ST_VFOV = {}
 HOLDS_T = [(0.00, 3.90, 'HOOK'), (4.15, 8.35, 'FR'), (8.60, 11.70, 'PA'), (11.95, 14.65, 'AP1'), (14.90, 17.45, 'AP2'),
            (17.70, 20.70, 'HC'), (20.95, 24.45, 'HB'), (24.70, 28.20, 'SP'), (28.45, 32.85, 'WOW'), (33.10, 35.90, 'BT'),
@@ -1283,7 +1284,7 @@ def slab_plan():
     rng = np.random.default_rng(21)
     out = []
     near = sorted([k for k, s in enumerate(WALL) if not s['hole']], key=lambda k: WALL[k]['d'])
-    pop = set(near[:3])
+    pop = set(near[:5])
     dmax = max(s['d'] for s in WALL)
     for k, s in enumerate(WALL):
         r1, r2, r3, r4 = rng.random(4)
