@@ -328,7 +328,7 @@ def build_wall():
         fb, sd = prism_xz([tuple(p) for p in Pin], -0.12, 0.0)
         add(f'slab{k}', fb, 'wall_ext')
         add(f'slab{k}', sd, 'plaster')
-        dd = (c - HOLE_C) / np.array([0.26, 0.30])
+        dd = (c - HOLE_C) / np.array([0.34, 0.38])
         info.append(dict(c=c, zmin=float(P[:, 1].min()), poly=P, hole=bool(np.hypot(*dd) < 1.0),
                          d=float(np.hypot(*((c - HOLE_C) / np.array([1.0, 1.2]))))))
     # crack lines: shared borders near the hole that run roughly outward, drawn as jagged ribbons on the front face
@@ -852,7 +852,7 @@ def hook_pose(t):
     pitch = 1.0 - 13.0 * g
     yaw = 0.0
     # small shakes at the pop (0.28) and the break (0.85)
-    for t0, a in ((0.18, 1.4), (0.75, 0.8)):
+    for t0, a in ((0.18, 2.6), (0.75, 1.2)):
         if t >= t0:
             tau = t - t0
             pitch += a * math.exp(-tau / 0.12) * math.sin(2 * math.pi * tau / 0.09)
@@ -898,8 +898,12 @@ for _n, _a in (('FR', (2.0, 25, 0.85, 0.15, 8)), ('PA', (1.6, -22, 0.80, 0.0, -8
                ('AP2', (1.1, -30, 0.85, 0.0, 8)), ('HC', (1.6, 35, 0.85, 0.05, -10)), ('HB', (1.2, -32, 0.85, 0.0, 8)),
                ('SP', (0.9, 35, 0.90, 0.0, -8)), ('WOW', (1.5, -16, 0.80, 0.0, 0)), ('BT', (1.1, 32, 0.85, 0.0, -8)),
                ('RK', (1.1, 32, 0.85, 0.0, -8)), ('WN', (1.0, -30, 0.80, 0.0, 8)), ('TB', (2.0, 22, 0.85, 0.0, -6))):
-    ST[_n] = orbit(ST[_n], *_a)
-ST['FW'] = (ST['FW'][0], P(0.95, 0.10, 2.05, 14.0, -18.0))
+    d_, th_, f_, dz_, pan_ = _a
+    if _n not in ('WOW', 'FR', 'HC'):
+        th_, pan_ = th_ * 1.4, pan_ * 1.5
+    ST[_n] = orbit(ST[_n], d_, th_, f_, dz_, pan_)
+ST['FR'] = (P(0.70, 2.45, 0.42, -8.0, 38.0), P(0.52, 2.62, 1.55, 2.0, 18.0))
+ST['FW'] = (ST['FW'][0], P(1.15, 0.10, 2.00, 8.0, -17.0))
 
 
 ST_VFOV = {}
