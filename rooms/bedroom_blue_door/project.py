@@ -58,7 +58,7 @@ WRY = (0.9, 3.0)
 SEC = [(0.9 + 0.7 * k, 1.6 + 0.7 * k) for k in range(3)]
 BENCH = (0.0, 1.25, 3.8, D, 0.46)                # x0, x1, y0, y1, carcass top
 DESK = (1.3, W, 3.75, D, 0.75)
-SUN_DIR = np.array([0.30, -0.72, -0.62]) / np.linalg.norm([0.30, -0.72, -0.62])
+SUN_DIR = np.array([0.25, -0.85, -0.47]) / np.linalg.norm([0.25, -0.85, -0.47])
 CAPTIONS = []                                    # no on-screen text
 
 
@@ -76,6 +76,7 @@ def materials():
     mat('white_cab', col=srgb(243, 243, 241), rough=0.45)
     mat('white_in', col=srgb(236, 236, 234))
     mat('plinth', col=srgb(218, 218, 216))
+    mat('store_floor', tex=3, col=srgb(150, 156, 166), p=(0.05,))
     wood_mats('oak', srgb(210, 182, 146), seed=3.0)
     wood_mats('birch', srgb(226, 206, 176), seed=8.0)
     mat('blue', tex=3, col=srgb(86, 124, 170), rough=0.5, p=(0.02,))
@@ -89,9 +90,9 @@ def materials():
     mat('sheet_fold', tex=3, col=srgb(236, 238, 240), rough=0.9, p=(0.04,))
     mat('pil_white', tex=3, col=srgb(246, 246, 244), rough=0.9, p=(0.04,))
     mat('pil_grey', tex=6, col=srgb(190, 192, 196))
-    mat('pil_blue', tex=6, col=srgb(150, 172, 198))
-    mat('throw', tex=5, col=srgb(178, 182, 188), p=(0, 0.012))
-    mat('rug', tex=7, col=srgb(232, 230, 224), col2=srgb(160, 180, 204), p=(0, 0.16))
+    mat('pil_blue', tex=6, col=srgb(122, 152, 196))
+    mat('throw', tex=5, col=srgb(132, 160, 198), p=(0, 0.012))
+    mat('rug', tex=7, col=srgb(236, 232, 222), col2=srgb(118, 152, 200), p=(0, 0.16))
     mat('ceramic', col=srgb(244, 243, 240), rough=0.22, f0=0.04, glossy=True)
     mat('leaf', col=srgb(70, 118, 64)); mat('leaf2', col=srgb(100, 146, 78))
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(1.0, 0.0))
@@ -107,9 +108,9 @@ def materials():
     mat('cush_grey', tex=6, col=srgb(206, 206, 210))
     mat('vac_bag', tex=3, col=srgb(236, 238, 242), rough=0.35, f0=0.05, glossy=True, p=(0.08,))
     mat('suitcase', col=srgb(160, 184, 206), rough=0.3, f0=0.05, glossy=True)
-    for nm, c in (('bin_blue', (124, 152, 186)), ('bin_sage', (162, 182, 152)), ('bin_sand', (218, 198, 162)),
-                  ('bin_terra', (206, 146, 116)), ('bin_grey', (176, 178, 184)), ('bin_white', (236, 236, 232)),
-                  ('bin_rose', (214, 170, 164)), ('bin_navy', (84, 104, 140))):
+    for nm, c in (('bin_blue', (104, 142, 190)), ('bin_sage', (146, 176, 132)), ('bin_sand', (222, 192, 140)),
+                  ('bin_terra', (210, 132, 98)), ('bin_grey', (168, 172, 182)), ('bin_white', (236, 234, 228)),
+                  ('bin_rose', (220, 158, 150)), ('bin_navy', (70, 94, 140))):
         mat(nm, tex=5, col=srgb(*c), p=(2, 0.012))
     mat('bin_slot', col=srgb(60, 60, 64))
     for nm, c in (('cl_white', (242, 242, 240)), ('cl_grey', (160, 162, 168)), ('cl_navy', (60, 74, 108)), ('cl_blue', (124, 152, 190)),
@@ -376,13 +377,13 @@ def build_cubby_fill(rng):
 def build_bed(rng):
     t = 0.04
     bb = 'bed_base'
-    wood(bb, BX0, BY0, 0.0, BX0 + t, BY1, DECK_Z - 0.01, 'oak')                       # west side
-    wood(bb, BX1 - t, BY0, 0.0, BX1, BY1, DECK_Z - 0.01, 'oak')                       # east side
-    wood(bb, BX0 + t, BY0, 0.0, BX1 - t, BY0 + t, DECK_Z - 0.01, 'oak')               # head
-    wood(bb, BX0 + t, BY1 - t, 0.30, BX1 - t, BY1, DECK_Z - 0.01, 'oak')              # foot rail over the drawer
-    wood(bb, BX0 + t, BY1 - t, 0.0, 0.17, BY1, 0.30, 'oak')
-    wood(bb, 1.45, BY1 - t, 0.0, BX1 - t, BY1, 0.30, 'oak')
-    add(bb, box(BX0 + t, BY0 + t, 0.03, BX1 - t, 1.58, 0.05), 'white_in')               # storage floor
+    add(bb, box(BX0, BY0, 0.0, BX0 + t, BY1, DECK_Z - 0.01), 'white_cab')               # west side (white lacquer frame)
+    add(bb, box(BX1 - t, BY0, 0.0, BX1, BY1, DECK_Z - 0.01), 'white_cab')               # east side
+    add(bb, box(BX0 + t, BY0, 0.0, BX1 - t, BY0 + t, DECK_Z - 0.01), 'white_cab')       # head
+    add(bb, box(BX0 + t, BY1 - t, 0.30, BX1 - t, BY1, DECK_Z - 0.01), 'white_cab')      # foot rail over the drawer
+    add(bb, box(BX0 + t, BY1 - t, 0.0, 0.17, BY1, 0.30), 'white_cab')
+    add(bb, box(1.45, BY1 - t, 0.0, BX1 - t, BY1, 0.30), 'white_cab')
+    add(bb, box(BX0 + t, BY0 + t, 0.03, BX1 - t, 1.58, 0.05), 'store_floor')            # storage floor
     add(bb, box(BX0 + t, 1.58, 0.03, BX1 - t, 1.60, 0.30), 'white_in')                 # divider before the drawer
     add(bb, box(BX0 + t, BY0 + t, 0.05, BX0 + t + 0.006, 1.58, 0.30), 'white_in')      # inner linings
     add(bb, box(BX1 - t - 0.006, BY0 + t, 0.05, BX1 - t, 1.58, 0.30), 'white_in')
@@ -664,17 +665,17 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 
 ST = [
-    (0.00, 4.40, (look(1.30, 2.85, 1.55, 0.75, 1.05, 0.30, 84), look(1.80, 2.95, 1.62, 0.80, 1.00, 0.36, 82))),   # S1 hook: the bed
-    (B(8), B(14) - 0.25, (look(3.30, 2.45, 1.85, 1.75, 0.55, 1.00, 84), look(3.25, 1.85, 1.72, 1.85, 0.40, 1.00, 82))),  # S2 partition + door
+    (0.00, 4.40, (look(0.95, 2.95, 1.75, 0.80, 1.05, 0.30, 84), look(2.05, 2.70, 1.50, 0.75, 1.00, 0.40, 82))),   # S1 hook: the bed
+    (B(8), B(14) - 0.25, (look(3.30, 2.90, 1.95, 1.70, 1.00, 1.00, 84), look(3.20, 1.60, 1.60, 1.95, 0.30, 0.90, 82))),  # S2 partition + door
     (B(14), B(21) - 0.25, (look(3.28, 2.75, 1.55, 1.92, 2.15, 1.45, 84), look(3.28, 1.15, 1.60, 1.92, 0.35, 1.35, 84))),  # S3 bins
-    (B(22), B(29) + 0.10, (look(2.78, 1.05, 1.30, 0.70, 1.20, 0.85, 84), look(2.62, 1.40, 1.42, 0.70, 1.35, 0.85, 82))),  # S4 wow: the lift
-    (B(30), B(33) + 0.10, (look(1.75, 3.30, 1.20, 0.80, 2.30, 0.20, 80), look(1.45, 3.15, 1.10, 0.80, 2.35, 0.20, 78))),  # S5 foot drawer
-    (B(34), B(43) + 0.10, (look(0.34, 0.95, 1.55, 3.00, 1.30, 1.25, 88), look(0.40, 1.55, 1.50, 3.00, 1.90, 1.25, 86))),  # S6 wardrobe
-    (B(44), B(50) + 0.25, (look(2.60, 1.80, 1.85, 1.20, 4.00, 0.65, 84), look(2.45, 2.10, 1.75, 1.20, 4.05, 0.65, 82))),  # S7a desk + bench
-    (B(51), B(57) + 0.15, (look(2.74, 2.80, 1.95, 1.05, 3.95, 0.70, 82), look(2.55, 3.05, 1.82, 1.00, 4.00, 0.75, 80))),  # S7b two people
-    (B(58), B(61) + 0.20, (look(0.55, 2.55, 1.30, 0.62, 3.85, 0.25, 82), look(0.80, 2.75, 1.22, 0.62, 3.85, 0.25, 80))),  # S8a bench drawers
-    (B(62), B(65) + 0.20, (look(1.97, 2.58, 1.60, 3.40, 2.70, 1.50, 90), look(2.12, 2.68, 1.52, 3.40, 2.62, 1.30, 88))),  # S8b wardrobe details
-    (B(66), DUR, (look(2.70, 4.08, 2.28, 1.85, 0.90, 0.70, 84), look(2.62, 3.88, 2.20, 1.80, 0.80, 0.70, 84))),     # S9 final wide
+    (B(22), B(29) + 0.10, (look(2.80, 0.95, 1.05, 0.75, 1.25, 0.70, 84), look(2.55, 1.55, 1.75, 0.75, 1.15, 0.75, 82))),  # S4 wow: the lift
+    (B(30), B(33) + 0.10, (look(1.95, 3.45, 1.35, 0.80, 2.30, 0.20, 80), look(1.35, 3.00, 1.00, 0.80, 2.35, 0.20, 78))),  # S5 foot drawer
+    (B(34), B(43) + 0.10, (look(0.34, 0.95, 1.60, 3.00, 1.30, 1.25, 88), look(0.40, 1.60, 1.35, 3.00, 1.95, 1.25, 86))),  # S6 wardrobe
+    (B(44), B(50) + 0.25, (look(2.60, 1.80, 1.85, 1.20, 4.00, 0.65, 84), look(2.30, 2.45, 1.55, 1.10, 4.05, 0.60, 82))),  # S7a desk + bench
+    (B(51), B(57) + 0.15, (look(2.74, 2.75, 1.95, 1.05, 3.95, 0.70, 82), look(2.40, 3.20, 1.65, 0.95, 4.00, 0.80, 80))),  # S7b two people
+    (B(58), B(61) + 0.20, (look(0.50, 2.50, 1.35, 0.62, 3.85, 0.25, 82), look(0.95, 2.90, 1.05, 0.62, 3.85, 0.25, 80))),  # S8a bench drawers
+    (B(62), B(65) + 0.20, (look(1.95, 2.55, 1.62, 3.40, 2.70, 1.50, 90), look(2.22, 2.70, 1.48, 3.40, 2.60, 1.25, 88))),  # S8b wardrobe details
+    (B(66), DUR, (look(2.70, 4.10, 2.30, 1.85, 0.90, 0.70, 84), look(2.45, 3.70, 2.02, 1.80, 0.75, 0.75, 84))),     # S9 final wide
 ]
 
 
@@ -742,7 +743,7 @@ def lights(mats4, vis):
     a0, a1 = SPANS['fdr']
     Ls.append(rect_light((0.25, 2.25, 0.62), (0, 0.45, 0), (1.1, 0, 0), k(LBOX, ramp(t, a0, a1, 0.1) * 0.8)))     # 7 foot drawer
     f = ramp(t, *SPANS['wr'], 0.12) + ramp(t, *SPANS['wr2'], 0.12)
-    Ls.append(rect_light((WRX + 0.05, 1.0, H - 0.06), (0, 1.9, 0), (0.45, 0, 0), k(LBOX, f * 1.6)))               # 8 wardrobe
+    Ls.append(rect_light((WRX + 0.05, 1.0, H - 0.06), (0, 1.9, 0), (0.45, 0, 0), k(LBOX, f * 2.6)))               # 8 wardrobe
     a0, a1 = SPANS['bdr']
     Ls.append(rect_light((0.1, 3.35, 0.75), (0, 0.4, 0), (1.05, 0, 0), k(LBOX, ramp(t, a0, a1, 0.1) * 0.7)))      # 9 bench drawers
     Ls.append(sphere_light((2.40, 4.12, 1.11), 0.02, k(LLAMP, ramp(t, SPANS['lamp'], 1e9, 0.06))))               # 10 desk lamp
@@ -752,7 +753,7 @@ def lights(mats4, vis):
 
 
 BLENDER = dict(
-    exposure=-0.6,
+    exposure=-1.0,
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
