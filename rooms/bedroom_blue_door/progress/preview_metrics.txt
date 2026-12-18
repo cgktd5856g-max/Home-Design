@@ -1,0 +1,22 @@
+bbd_preview_cal.mp4
+  OFF dmed     5.8  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.25  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  OFF calm     3.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   3.33  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       5.0  target -0.4       first clear movement in seconds
+  ok  lum      158  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  OFF sat     0.11  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    11.3  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second brightness: 0:175 1:178 2:177 3:178 4:175 5:160 6:153 7:147 8:164 9:162 10:159 11:148 12:160 13:166 14:160 15:171 16:172 17:177 18:177 19:174 20:155 21:140 22:108 23:117 24:144 25:158 26:156 27:160 28:161 29:164 30:164 31:165 32:164 33:158 34:154 35:159 36:120 37:132 38:156 39:152
+min second 108.46841
+near-still (df<4) stretches >=1.0 s: 2.2-4.2 12.6-13.6 17.2-18.6 28.0-29.0 30.6-32.8 38.6-39.8
+
+Notes:
+- Preview from the code renderer (216x384), colour-calibrated to Blender stills (per-channel quadratic fit, calib.py).
+- Blender measured 1.6-2.3x the preview's motion on two windows (0-4.4 s: 3.2 vs 1.4; 29.4-33 s: 5.6 vs 3.4). Expected final motion is about 9-13.
+- The hook's first 0.2 s step in Blender is 11.9, so first movement is 0.2 s; the preview misses it on pale wood.
+- Saturation and warmth come from Blender plus the final grade: graded Blender stills read 0.17-0.41 saturation and 21-47 warmth.
+- Brightness: Blender stills at exposure -1.25 read 137-194 (the wardrobe close-up at 22.5 s reads 137 after adding the wardrobe lights).
+- Review gate 1 (preview): 6/10, and its fixes were applied (wow framing and a slower lift, colour, final wide, people camera).
+- Review gate 2 (Blender stills): 5.5/10, and its fixes were applied (storage hidden until the lift, soft garments, crisper folds, the window black band, a straighter final).
