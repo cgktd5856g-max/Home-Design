@@ -254,7 +254,7 @@ def arch_z(y):
 def build_shell():
     r = 'room'
     add(r, box(-0.3, -1.6, -0.25, W + 0.3, D + 0.3, -0.012), 'subfloor')
-    add(r, box(-0.3, -1.6, H, W + 0.3, 0.0, H + 0.12), 'ceiling')                                 # hall ceiling (stays)
+    add(r, box(DX0 - 0.9, -1.6, H, DX1 + 0.9, -0.14, H + 0.10), 'ceiling')                      # hall ceiling (stays; below the wall tops)
     add('ceil', box(-0.3, 0.0, H, W + 0.3, D + 0.3, H + 0.12), 'ceiling')                          # room ceiling (lifts off for the final)
     add('ground', box(-25, -25, -0.32, 25, 25, -0.27), 'ground')
     add(r, box(-0.3, -0.3, -0.25, 0, D + 0.3, H + 0.12), 'wall')                                   # west
@@ -276,6 +276,7 @@ def build_shell():
     add(r, box(-0.3, D, -0.25, WX0, D + 0.3, CUT), 'wall')
     add(r, box(WX1, D, -0.25, W + 0.3, D + 0.3, CUT), 'wall')
     add(r, box(WX0, D, -0.25, WX1, D + 0.3, WZ0 - 0.03), 'wall')
+    add(r, box(-0.3, D + 0.302, -0.25, W + 0.3, D + 0.31, CUT), 'ground')                         # pale skin on the outer face (seen in the cut-away)
     nw = 'nwall'
     add(nw, box(-0.3, D, CUT, WX0, D + 0.3, H + 0.12), 'wall')
     add(nw, box(WX1, D, CUT, W + 0.3, D + 0.3, H + 0.12), 'wall')
