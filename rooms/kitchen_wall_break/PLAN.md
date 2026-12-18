@@ -77,7 +77,7 @@ About 3.6 m wide × 4.4 m deep, 2.7 m ceiling. Size it so the wide shows the who
 - Island x 1.15-2.05, y 1.35-2.85: 4 × 3 wine cubbies at the south end, a white table slides 0.80 m out of the west side on a slot, two legs fold down, two sage-seat chairs land beside it.
 - West wall window (y 1.2-2.8) for daylight; five downlights; fill lights for the walnut lowers.
 
-### Shot list (50.0 s)
+### Shot list (50.0 s; superseded by the two-angle split, see REPORT.md for final times)
 | Time | Station | Camera move | What happens |
 |---|---|---|---|
 | 0.00-3.90 | HOOK | slow push on the wall, then through the hole and up | Frame 1: close on the white wall, a jagged hole shows the kitchen. Cracks race out 0.03-0.31, three chunks pop at 0.28 (crack + deep thud, camera shake), the wall breaks 0.72-1.9 and the chunks tip and fall toward and past the camera (rumble, debris ticks), camera through the gap by about 2.6, the empty kitchen revealed (chime 3.0) |
