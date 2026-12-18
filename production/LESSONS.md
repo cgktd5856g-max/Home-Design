@@ -151,6 +151,9 @@ looks better.
 - **A panel that drops through the ceiling exposes the unlit void above it** (loft replica, 18 Dec): drop it from in front of the wall, or keep a back plate behind it, and probe the landing frames in Blender, not only in the preview.
 - **Replicas of the reference's hits** (18 Dec): a beat-by-beat plan from `research/report.md` section 5, with the reference's palette and order, gave the loft our best long-cut metrics (motion 10.2, clear 0.51). White tall units in the kitchen replica kept motion low (6.1 in preview): open doors within 0.3 s and fill fast.
 
+- **White tall units keep motion low** (kitchen replica, 18 Dec): use tighter lenses on storage zones, two angles per zone (the second higher and tighter, looking down) and 0.18 s swings between them. Clear changes rose 0.17 → 0.28 in preview, and 7.3 motion / 0.35 clear in Blender.
+- **An exterior skin box renders window openings black** (kitchen replica): split it around each window. **The Voronoi wall-break needs scipy in `/root/bpyenv`**: install it there before the Blender test.
+
 ## Process and reviews
 
 - **`hh_metrics.py` targets are a direction, not a gate.** Only 9 of 29 hits pass every one. Aim to miss at most one.
@@ -212,3 +215,4 @@ Fill in the views after posting (7 days).
 | S1 The Tree Is the Stairs (short, 18.4 s) | 12.5 / 0.6 s / 9.36 / 0.4 s / 174 / 0.20 / 27.4 after the curves darken (was 184): all in range; every second 152 or brighter | – | | |
 | S3 Bathroom, Three Zones (short, 18.0 s) | 9.7 / 0.0 s / 9.44 / 0.2 s / 160 / 0.20 / 30.2: all in range; every second 144 or brighter; render 3 h 41 min | – | | |
 | R2 Loft With a Hidden Closet (replica of the reference's #2, 47.6 s) | 10.2 / 1.0 s / 7.03 / 0.2 s / 171 / 0.20 / 33.5: all in range; every second 143 or brighter (grey luma) | 6.5 / 7 | | |
+| R1 Kitchen, the Wall Breaks Open (replica of the reference's #1, 50.0 s) | 7.3 / 1.2 s / 5.31 / 0.2 s / 179 / 0.17 / 24.2: just misses motion (7.3) and clear-change share (0.35), the reference itself measured 7.6 / 0.39; every second 140 or brighter; 0 black frames | 6 / 6 | | |
