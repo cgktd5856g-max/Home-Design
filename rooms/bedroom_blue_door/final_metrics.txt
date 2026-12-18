@@ -5,16 +5,16 @@ out/bedroom_blue_door_long.mp4
   ok  calm     0.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
   ok  camera   8.26  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
   ok  fb       0.2  target -0.4       first clear movement in seconds
-  ok  lum      172  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  lum      173  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
   ok  sat     0.21  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
   ok  warm    25.6  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
 == per second
-per-second brightness: 0:190 1:196 2:191 3:193 4:188 5:160 6:150 7:142 8:168 9:164 10:158 11:142 12:161 13:170 14:165 15:188 16:192 17:198 18:200 19:194 20:171 21:177 22:153 23:157 24:170 25:161 26:157 27:167 28:169 29:179 30:181 31:178 32:170 33:161 34:161 35:165 36:162 37:153 38:195 39:192
+per-second brightness: 0:190 1:196 2:191 3:193 4:188 5:160 6:150 7:142 8:168 9:164 10:158 11:142 12:161 13:170 14:165 15:188 16:192 17:198 18:200 19:194 20:171 21:177 22:153 23:157 24:170 25:161 26:157 27:167 28:169 29:179 30:181 31:178 32:170 33:161 34:161 35:165 36:162 37:169 38:195 39:192
 min second 141.7316
 near-still (df<4) stretches >=1.0 s: none
 == black-patch check (share of pixels with luma < 12 per frame, flag > 0.5%)
-frames over 0.5%: 17 max share 0.0777 frames: 548 549 550 551 552 553 554 555 556 557 558 559 560 561 562 826 948
+frames over 0.5%: 16 max share 0.0777 frames: 548 549 550 551 552 553 554 555 556 557 558 559 560 561 562 826
 == qa
 laptop        28.48   28.475      -10 ms
 lamp          28.59   28.580       -5 ms
@@ -42,8 +42,8 @@ pull_up       37.37   37.400      +30 ms
 final         38.13   38.118       -9 ms
 wr2_shut      38.55   38.542       -5 ms
 == sizes
--rw-r--r-- 1 root root 40050950 Dec 18 11:38 out/bedroom_blue_door_long.mp4
--rw-r--r-- 1 root root 40021840 Dec 18 11:42 out/bedroom_blue_door_long_sfx_only.mp4
+-rw-r--r-- 1 root root 40053891 Dec 18 11:54 out/bedroom_blue_door_long.mp4
+-rw-r--r-- 1 root root 40024781 Dec 18 11:58 out/bedroom_blue_door_long_sfx_only.mp4
 == render
 done in 34206s
 passes: 1; flagged: 1

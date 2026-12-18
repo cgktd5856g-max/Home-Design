@@ -744,7 +744,7 @@ LBOX = (7.5, 7.2, 6.8)
 LLAMP = (120.0, 100.0, 70.0)
 LHALL = (3.0, 3.0, 2.9)
 LTOP = (1.6, 1.6, 1.58)
-T_CUT = B(66) - 0.12
+T_CUT = B(66) - 0.22  # hide the ceiling before the rising camera passes through it (was -0.12: 2 dark frames)
 LSCR = (0.45, 0.55, 0.75)
 
 
