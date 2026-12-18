@@ -148,6 +148,9 @@ looks better.
 - **Keep sound landings at least 0.3 s from a hard cut** (bathroom, 14 Dec): a landing inside a shot of 1 s or less gets swallowed by the cut.
 - **Knit texture 5 needs `p=(axis, period)`** (bathroom, 14 Dec): a single value divides by zero and fills the frame with yellow-green garbage.
 
+- **A panel that drops through the ceiling exposes the unlit void above it** (loft replica, 18 Dec): drop it from in front of the wall, or keep a back plate behind it, and probe the landing frames in Blender, not only in the preview.
+- **Replicas of the reference's hits** (18 Dec): a beat-by-beat plan from `research/report.md` section 5, with the reference's palette and order, gave the loft our best long-cut metrics (motion 10.2, clear 0.51). White tall units in the kitchen replica kept motion low (6.1 in preview): open doors within 0.3 s and fill fast.
+
 ## Process and reviews
 
 - **`hh_metrics.py` targets are a direction, not a gate.** Only 9 of 29 hits pass every one. Aim to miss at most one.
@@ -208,3 +211,4 @@ Fill in the views after posting (7 days).
 | S2 Behind the Sofa (short, 19.0 s) | 10.6 / 1.4 s / 6.54 / 0.2 s / 167 / 0.19 / 22.6: all in range (longest still 1.4 s is over the 1.2 s short target); every second 143 or brighter (grey luma) | – | | |
 | S1 The Tree Is the Stairs (short, 18.4 s) | 12.5 / 0.6 s / 9.36 / 0.4 s / 174 / 0.20 / 27.4 after the curves darken (was 184): all in range; every second 152 or brighter | – | | |
 | S3 Bathroom, Three Zones (short, 18.0 s) | 9.7 / 0.0 s / 9.44 / 0.2 s / 160 / 0.20 / 30.2: all in range; every second 144 or brighter; render 3 h 41 min | – | | |
+| R2 Loft With a Hidden Closet (replica of the reference's #2, 47.6 s) | 10.2 / 1.0 s / 7.03 / 0.2 s / 171 / 0.20 / 33.5: all in range; every second 143 or brighter (grey luma) | 6.5 / 7 | | |
