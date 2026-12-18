@@ -34,6 +34,7 @@ import figure as fg
 
 REST = os.environ.get('ROOM_REST') == '1'
 REST_END = os.environ.get('ROOM_END') == '1'
+REST_CAM = os.environ.get("ROOM_CAM")
 
 W, D, H = 3.4, 4.3, 2.7
 FPS = 25
@@ -408,12 +409,12 @@ def build_bed(rng):
         add(f'strut_rod{k}', tube([Bp, Bp - d * 0.48], 0.0065, 8), 'chrome')
         add(f'strut_rod{k}', tube([Bp - d * 0.02, Bp], 0.012, 8), 'strut')
     # storage contents: pre-filled part + three pieces that drop in after the lift
-    add('st_duv', rbox((0.42, 0.42, 0.11), (0.56, 0.48, 0.12), 0.05, 5), 'cl_blue')
+    add('st_duv', rbox((0.42, 0.42, 0.11), (0.56, 0.48, 0.12), 0.05, 5), 'bin_blue')
     add('st_duv', rbox((0.42, 0.42, 0.22), (0.54, 0.46, 0.10), 0.045, 5), 'cl_white')
-    add('st_duv', rbox((0.42, 0.42, 0.30), (0.52, 0.44, 0.07), 0.03, 5), 'cl_rose')
-    add('st_bag', rbox((0.42, 1.12, 0.13), (0.58, 0.72, 0.16), 0.07, 5), 'cl_sage')
-    add('st_bag', rbox((0.42, 1.12, 0.235), (0.52, 0.66, 0.05), 0.02, 5), 'cl_sand')
-    add('st_box', rbox((1.16, 0.40, 0.165), (0.56, 0.42, 0.23), 0.02, 3), 'box_blue')
+    add('st_duv', rbox((0.42, 0.42, 0.30), (0.52, 0.44, 0.07), 0.03, 5), 'bin_rose')
+    add('st_bag', rbox((0.42, 1.12, 0.13), (0.58, 0.72, 0.16), 0.07, 5), 'bin_sage')
+    add('st_bag', rbox((0.42, 1.12, 0.235), (0.52, 0.66, 0.05), 0.02, 5), 'bin_terra')
+    add('st_box', rbox((1.16, 0.40, 0.165), (0.56, 0.42, 0.23), 0.02, 3), 'bin_sand')
     add('st_suit', rbox((1.16, 1.12, 0.155), (0.56, 0.74, 0.21), 0.04, 3), 'suitcase')
     add('st_suit', tube([(1.09, 0.76, 0.22), (1.09, 0.74, 0.23), (1.23, 0.74, 0.23), (1.23, 0.76, 0.22)], 0.009, 6), 'blackm')
     add('st_roll', tube([(0.16, 1.50, 0.30), (1.46, 1.50, 0.30)], 0.055, 16), 'throw')
@@ -425,8 +426,8 @@ def build_bed(rng):
     for b in (box(0.19, 1.62, 0.055, 0.205, BY1 + 0.002, 0.25), box(1.415, 1.62, 0.055, 1.43, BY1 + 0.002, 0.25),
               box(0.205, 1.62, 0.055, 1.415, 1.635, 0.25)):
         add(fd, b, 'white_in')
-    for k, (x, ms) in enumerate(((0.36, ('cl_white', 'cl_blue', 'cl_white')), (0.68, ('cl_sage', 'cl_sand', 'cl_mint')),
-                                 (1.00, ('cl_rose', 'cl_white', 'cl_grey')), (1.28, ('cl_blue', 'cl_white', 'cl_sand')))):
+    for k, (x, ms) in enumerate(((0.36, ('bin_blue', 'cl_white', 'bin_blue')), (0.68, ('bin_sage', 'bin_sand', 'cl_mint')),
+                                 (1.00, ('bin_rose', 'cl_white', 'bin_terra')), (1.28, ('bin_navy', 'bin_sand', 'cl_white')))):
         stack(f'fd_c{k}', x, 1.87, 0.055, (0.27, 0.36, 0.055), ms, 3, rng)
     # headboard
     wood('headboard', BX0, 0.0, DECK_Z - 0.01, BX1, 0.045, 1.05, 'oak')
@@ -666,19 +667,19 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 ST = [
     (0.00, B(4) - 0.17, (look(0.95, 2.95, 1.75, 0.80, 1.05, 0.30, 84), look(1.80, 2.80, 1.55, 0.70, 1.00, 0.35, 82))),   # S1a hook: base, mattress, duvet
-    (B(4), 4.40, (look(2.25, 2.00, 1.50, 0.50, 0.45, 0.62, 84), look(2.05, 1.30, 1.30, 0.55, 0.80, 0.70, 82))),        # S1b pillows, throw, decor
+    (B(4), 4.40, (look(2.30, 2.20, 1.60, 0.45, 0.40, 0.62, 84), look(1.85, 1.05, 1.25, 0.40, 0.95, 0.75, 82))),        # S1b pillows, throw, decor
     (B(8), B(14) - 0.25, (look(3.30, 3.05, 2.00, 1.60, 1.40, 1.00, 84), look(3.15, 1.30, 1.55, 2.10, 0.00, 1.00, 82))),  # S2 partition + door
     (B(14), B(21) - 0.25, (look(3.28, 2.80, 1.55, 1.92, 2.15, 1.50, 84), look(3.25, 1.05, 1.65, 1.92, 0.30, 1.30, 84))),  # S3 bins
-    (B(22), B(26) - 0.20, (look(2.80, 0.90, 1.00, 0.75, 1.30, 0.70, 84), look(2.55, 1.60, 1.80, 0.75, 1.10, 0.80, 82))),  # S4a wow: the lift
-    (B(26), B(29) + 0.10, (look(1.40, 3.10, 1.95, 0.80, 0.85, 0.15, 82), look(1.68, 2.85, 1.72, 0.80, 0.80, 0.15, 80))),  # S4b into the storage
-    (B(30), B(33) + 0.10, (look(1.95, 3.45, 1.35, 0.80, 2.30, 0.20, 80), look(1.30, 2.95, 0.95, 0.80, 2.35, 0.20, 78))),  # S5 foot drawer
+    (B(22), B(26) - 0.20, (look(3.30, 0.80, 1.35, 0.75, 1.20, 0.85, 86), look(3.25, 1.55, 2.05, 0.75, 1.05, 0.95, 86))),  # S4a wow: the lift
+    (B(26), B(29) + 0.10, (look(1.25, 3.25, 2.05, 0.80, 0.85, 0.15, 82), look(1.60, 2.75, 1.55, 0.70, 0.80, 0.20, 80))),  # S4b into the storage
+    (B(30), B(33) + 0.10, (look(2.15, 3.65, 1.55, 0.80, 2.30, 0.20, 80), look(1.15, 2.95, 0.90, 0.75, 2.35, 0.20, 78))),  # S5 foot drawer
     (B(34), B(38) - 0.20, (look(0.34, 0.95, 1.60, 3.00, 1.25, 1.25, 88), look(0.40, 1.65, 1.40, 3.00, 2.05, 1.20, 86))),  # S6a wardrobe through the arch
-    (B(38), B(43) + 0.10, (look(1.76, 0.85, 1.55, 3.20, 1.25, 1.00, 86), look(1.78, 1.85, 1.35, 3.20, 2.15, 1.05, 84))),  # S6b close from the arch
+    (B(38), B(43) + 0.10, (look(1.76, 0.95, 1.50, 3.20, 1.30, 1.00, 86), look(0.55, 1.50, 1.55, 3.10, 1.95, 1.15, 90))),  # S6b close from the arch
     (B(44), B(50) + 0.25, (look(2.62, 1.70, 1.90, 1.25, 4.00, 0.65, 84), look(2.25, 2.55, 1.50, 1.00, 4.05, 0.60, 82))),  # S7a desk + bench
-    (B(51), B(57) + 0.15, (look(2.74, 2.60, 2.00, 1.10, 3.95, 0.70, 82), look(2.30, 3.25, 1.60, 0.85, 3.95, 0.80, 80))),  # S7b two people
+    (B(51), B(57) + 0.15, (look(3.22, 3.95, 1.95, 1.00, 3.70, 0.75, 84), look(3.12, 3.35, 1.65, 0.90, 3.90, 0.75, 82))),  # S7b two people
     (B(58), B(61) + 0.20, (look(0.45, 2.45, 1.40, 0.62, 3.85, 0.25, 82), look(1.00, 2.90, 1.00, 0.55, 3.85, 0.25, 80))),  # S8a bench drawers
     (B(62), B(65) + 0.20, (look(1.95, 2.50, 1.65, 3.40, 2.70, 1.50, 90), look(2.25, 2.72, 1.45, 3.40, 2.60, 1.20, 88))),  # S8b wardrobe details
-    (B(66), DUR, (look(2.75, 4.10, 2.30, 1.95, 0.90, 0.70, 84), look(2.35, 3.65, 2.00, 1.75, 0.70, 0.75, 84))),     # S9 final wide
+    (B(66), DUR, (look(2.62, 3.95, 2.35, 1.40, 0.80, 0.60, 84), look(2.42, 3.55, 2.18, 1.35, 0.70, 0.62, 84))),     # S9 final wide
 ]
 
 
@@ -693,6 +694,10 @@ def _pose(a, b, s):
 
 
 def camera(t):
+    if REST and REST_CAM:                # ROOM_CAM="x,y,z,tx,ty,tz;..." probe candidate poses at t = 0.5, 1.5, ...
+        q = [float(v) for v in REST_CAM.split(';')[min(int(t), REST_CAM.count(';'))].split(',')]
+        c = look(*q, 84); c['vfov'] = c.pop('vf')
+        return c
     if REST:
         st = ST[min(len(ST) - 1, int(t))][2]
         c = dict(st[1] if REST_END else st[0])
@@ -721,7 +726,7 @@ def camera(t):
 
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
 LSKY = (10.0, 10.6, 11.6)
-LSUN = (78000.0, 70000.0, 56000.0)
+LSUN = (80000.0, 68000.0, 50000.0)
 LFILL = (1.9, 1.88, 1.84)
 LCEIL = (0.9, 0.9, 0.9)
 LBOX = (5.0, 4.8, 4.5)
@@ -780,11 +785,11 @@ BLENDER = dict(
 
 # ------------------------------------------------------------------------------------------- timeline
 I4 = np.eye(4)
-LIFT_T = (B(23) - 0.05, B(23) + 1.25, B(28) + 0.00, B(28) + 0.55)   # open start, open end, close start, close end
+LIFT_T = (B(22) + 0.25, B(26) - 0.25, B(28) + 0.00, B(28) + 0.55)   # open start, open end, close start, close end
 FDR_T = (B(30) + 0.25, B(33) - 0.35)
 BDR_T = (B(58) + 0.25, B(61) - 0.45)
 WR_OPEN = (B(34) + 0.95, B(42) + 0.05)                     # wardrobe doors open / shut (fill shot)
-WR2 = (B(62) + 0.20, B(65) - 0.40)                          # sections B + C doors in the details shot
+WR2 = (B(62) + 0.20, B(66) + 0.25)                          # sections B + C doors in the details shot
 DOOR_T = (B(10) + 0.20, B(11) + 0.15)                       # blue door pops in open, swings shut
 
 
@@ -877,10 +882,10 @@ def timeline():
         c = (0.0, yr0, MAT_Z + 0.04)
         return T(0, y - yr0, 0) @ about(c, S(1, s, s)), True
     tl.custom('duv_roll', roll)
-    for i, (nm, t1, kind) in enumerate((('pil1', 2.55, 'tick'), ('pil2', 2.70, 'boing'), ('pil3', 2.90, 'tick'), ('pil4', 3.05, 'pip'))):
+    for i, (nm, t1, kind) in enumerate((('pil1', 2.78, 'tick'), ('pil2', 2.90, 'boing'), ('pil3', 3.05, 'tick'), ('pil4', 3.18, 'pip'))):
         f_ = drop(nm, t1 - 0.20, t1, 0.55, 0.10, 0.45, kind)
         ride(nm, f_, lift_M)
-    f_ = drop('throw', 3.30, 3.50, 0.40, 0.05, 0.4, 'swish', tilt=0.25)
+    f_ = drop('throw', 2.30, 2.50, 0.40, 0.05, 0.4, 'swish', tilt=0.25)
     ride('throw', f_, lift_M)
     slide('sconce', 3.70, 3.88, (0.0, 0.0, 0.35), 0.9, 0.35, 'tick')
     from_camera('art', 3.95, 4.18, np.array(ST[0][2][1]['pos']), 0.35, 0.45, 'tick')
@@ -1034,7 +1039,7 @@ def timeline():
     pull_base = drop('wr_pull', wo + 0.95, wo + 1.10, 0.25, 0.04, 0.4, 'tink')
     clc_base = slide('wr_clC', wo + 1.12, wo + 1.50, (-0.75, 0, 0.04), 1.0, 0.45, 'zip')
     ev(wc + 0.22, 'wr_shut', 0.9, 'thud'); ev(wc + 0.42, 'wr_shut2', 0.7, 'thud')
-    xdr = drawer_fn(WR2[0] + 0.28, WR2[1] - 0.45, (-0.36, 0, 0))
+    xdr = drawer_fn(WR2[0] + 0.28, B(65) - 0.55, (-0.36, 0, 0))
     base_x = tl.anims['wr_drX']
     tl.custom('wr_drX', lambda t: (base_x(t)[0] @ xdr(t), base_x(t)[1]))
     tl.custom('wr_drX_c', lambda t: (base_x(t)[0] @ xdr(t), base_x(t)[1]))
@@ -1122,7 +1127,7 @@ def timeline():
     # ================= S8b (35.8-37.8): wardrobe details: section C opens, the rail pulls down, a drawer of tees
     o2, c2 = WR2
     ev(o2 + 0.10, 'wr2_open', 0.55, 'swish')
-    pd0, pd1 = o2 + 0.45, c2 - 0.42
+    pd0, pd1 = o2 + 0.45, B(65) - 0.45
 
     def pull_k(t):
         if t < pd0:
@@ -1141,7 +1146,7 @@ def timeline():
     tl.events[-1]['dur'] = 0.45
     ev(pd1 + 0.32, 'pull_up', 0.6, 'clunk')
     ev(WR2[0] + 0.36, 'wr_drX_open', 0.5, 'swish')
-    ev(WR2[1] - 0.45 + 0.22, 'wr_drX_shut', 0.7, 'thud')
+    ev(B(65) - 0.55 + 0.22, 'wr_drX_shut', 0.7, 'thud')
     ev(c2 + 0.22, 'wr2_shut', 0.85, 'thud')
 
     # ================= S9 (38.1-40): drifting wide, one last soft accent
