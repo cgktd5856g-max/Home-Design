@@ -154,6 +154,10 @@ looks better.
 - **White tall units keep motion low** (kitchen replica, 18 Dec): use tighter lenses on storage zones, two angles per zone (the second higher and tighter, looking down) and 0.18 s swings between them. Clear changes rose 0.17 → 0.28 in preview, and 7.3 motion / 0.35 clear in Blender.
 - **An exterior skin box renders window openings black** (kitchen replica): split it around each window. **The Voronoi wall-break needs scipy in `/root/bpyenv`**: install it there before the Blender test.
 
+- **Hide the ceiling at least 0.2 s before a rising camera reaches ceiling height** (bedroom replica, 18 Dec); otherwise motion blur shows its dark top as a flash. A wall clip at the frame edge still slipped through at 33.04 s: the coordinator replaced that one frame with `freezeframes=first=826:last=826:replace=827` (filter_complex with split) at crf 17, audio copied.
+- **A pale piece landing on a pale floor doesn't count as the first movement** (bedroom replica): make the hook object contrast with the floor, or tilt the camera with it. Check a fill light's direction with one probe still before trusting it.
+- **Bedding in a white room needs pattern** (bedroom replica): a blue-and-white striped duvet and coloured stand-ins lifted the bedroom from preview gates of 6 and 5.5 to final motion 11.7, clear 0.60 and saturation 0.21.
+
 ## Process and reviews
 
 - **`hh_metrics.py` targets are a direction, not a gate.** Only 9 of 29 hits pass every one. Aim to miss at most one.
@@ -216,3 +220,4 @@ Fill in the views after posting (7 days).
 | S3 Bathroom, Three Zones (short, 18.0 s) | 9.7 / 0.0 s / 9.44 / 0.2 s / 160 / 0.20 / 30.2: all in range; every second 144 or brighter; render 3 h 41 min | – | | |
 | R2 Loft With a Hidden Closet (replica of the reference's #2, 47.6 s) | 10.2 / 1.0 s / 7.03 / 0.2 s / 171 / 0.20 / 33.5: all in range; every second 143 or brighter (grey luma) | 6.5 / 7 | | |
 | R1 Kitchen, the Wall Breaks Open (replica of the reference's #1, 50.0 s) | 7.3 / 1.2 s / 5.31 / 0.2 s / 179 / 0.17 / 24.2: just misses motion (7.3) and clear-change share (0.35), the reference itself measured 7.6 / 0.39; every second 140 or brighter; 0 black frames | 6 / 6 | | |
+| R3 Bedroom With the Blue Door (replica of the reference's #3, 40.0 s) | 11.7 / 0.4 s / 8.24 / 0.2 s / 173 / 0.21 / 25.6: all in range; every second 140 or brighter; one glitched frame replaced | 6 / 5.5 before the fix round | | |
