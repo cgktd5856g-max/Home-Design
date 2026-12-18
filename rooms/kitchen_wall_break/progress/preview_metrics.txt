@@ -1,14 +1,14 @@
 .render/kitchen_wall_break/kw_graded_preview.mp4
-  OFF dmed     5.7  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
-  OFF s10      0.2  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  OFF dmed     5.5  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.17  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
   ok  calm     1.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
-  ok  camera   2.72  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  camera    2.4  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
   ok  fb       0.2  target -0.4       first clear movement in seconds
-  ok  lum      178  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
-  ok  sat     0.17  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
-  ok  warm    26.8  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF lum      182  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.18  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    28.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   OFF len     50.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
-per-second brightness: 0s:187 1s:182 2s:177 3s:177 4s:202 5s:198 6s:199 7s:197 8s:205 9s:193 10s:180 11s:198 12s:198 13s:198 14s:201 15s:188 16s:184 17s:168 18s:162 19s:159 20s:165 21s:164 22s:166 23s:170 24s:177 25s:187 26s:184 27s:182 28s:170 29s:164 30s:166 31s:167 32s:166 33s:164 34s:164 35s:171 36s:166 37s:165 38s:167 39s:163 40s:157 41s:156 42s:163 43s:192 44s:185 45s:184 46s:188 47s:189 48s:184 49s:184
-min second: 156.33433427777777
-near-still stretches (s, starting at): [(1.8, 48.0), (1.2000000000000002, 30.400000000000002), (1.2000000000000002, 12.8), (0.8, 7.800000000000001), (0.6000000000000001, 43.400000000000006)]
+per-second brightness: 0s:190 1s:186 2s:180 3s:180 4s:205 5s:202 6s:202 7s:199 8s:208 9s:198 10s:186 11s:202 12s:201 13s:201 14s:204 15s:194 16s:190 17s:173 18s:166 19s:163 20s:169 21s:170 22s:173 23s:176 24s:182 25s:191 26s:189 27s:187 28s:173 29s:165 30s:168 31s:168 32s:167 33s:169 34s:170 35s:176 36s:171 37s:170 38s:171 39s:165 40s:158 41s:157 42s:164 43s:195 44s:188 45s:188 46s:191 47s:191 48s:187 49s:187
+min second: 157.4993528888889
+near-still stretches (s, starting at): [(1.2000000000000002, 30.400000000000002), (1.2000000000000002, 12.8), (0.8, 7.800000000000001), (0.6000000000000001, 43.400000000000006), (0.6000000000000001, 29.400000000000002)]
 Graded preview: code renderer mapped to Blender (per-channel fit to 5 Blender stills), then grade 1.35,0.02. Blender/preview motion ratio measured 1.1 (18-20 s and 29-31 s).
