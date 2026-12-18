@@ -1,0 +1,20 @@
+out/kitchen_wall_break_long.mp4
+  OFF dmed     7.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.35  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.2  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.31  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  OFF lum      179  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.17  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    24.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     50.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second brightness: 0s:182 1s:178 2s:175 3s:176 4s:205 5s:202 6s:203 7s:198 8s:208 9s:201 10s:193 11s:198 12s:200 13s:195 14s:200 15s:192 16s:183 17s:161 18s:158 19s:148 20s:155 21s:169 22s:173 23s:179 24s:185 25s:195 26s:194 27s:193 28s:172 29s:165 30s:167 31s:167 32s:168 33s:165 34s:166 35s:170 36s:168 37s:167 38s:162 39s:159 40s:151 41s:146 42s:154 43s:194 44s:187 45s:186 46s:188 47s:189 48s:185 49s:184
+min second: 146.45984049999998
+near-still stretches (s, starting at): [(1.2000000000000002, 30.400000000000002), (0.6000000000000001, 29.400000000000002), (0.4, 8.8), (0.2, 29.0), (0.2, 28.400000000000002)]
+fruit3        46.25   46.245       -5 ms
+n46.25        46.25   46.245       -5 ms
+fruit4        46.35   46.345       -5 ms
+n46.35        46.35   46.345       -5 ms
+tb_chime      47.10   47.093       -7 ms
+black-patch check: frames with >0.5% luma<12: 0 max share 0.0028
+render frames re-rendered after scan: 0; still flagged: 0

@@ -14,7 +14,7 @@ notes), 'roll' (a soft castor roll), 'clink' (ceramic plates and cups), 'ratchet
 event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; event key 'len' = seconds ending at t)
 'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur'), 'att_latch' (a two-note latch, the attic video's sound logo),
 'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale), 'fr_latch' (a magnetic latch,
-tk-CLUNK) and 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one).
+tk-CLUNK), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one) and 'kw_crack' (plaster cracking).
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out, and "mute": [[t0, t1], ...],
 stretches where drums and music fall silent (0.12 s fade out, 0.08 s back in) while the sound effects play on.
 """
@@ -468,6 +468,13 @@ def build(cfg, sfx_only=False):
             add(sfx, tick(1900), t - 0.09, g * 0.6)
             add(sfx, clack(620), t, g)
             add(sfx, thud(85), t, g * 0.35)
+        elif k == 'kw_crack':                  # plaster cracking: a sharp snap, a run of small splits, a low knock
+            x = np.zeros(int(0.5 * SR))
+            for dt_, gg in ((0.0, 1.0), (0.035, 0.55), (0.07, 0.7), (0.12, 0.45), (0.19, 0.35), (0.27, 0.25)):
+                n = int(0.03 * SR); i0 = int(dt_ * SR)
+                x[i0:i0 + n] += gg * hp(rng.standard_normal(n), 1400, 2) * np.exp(-t_arr(n) / 0.004)
+            add(sfx, x, t, g)
+            add(sfx, thud(60), t, g * 0.45)
         elif k == 'fr_crunch':                 # a cookie bite: three short band-passed noise bursts
             n = int(0.05 * SR)
             x = np.zeros(int(0.2 * SR))
@@ -581,6 +588,8 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='att_latch', gain=0.40 + 0.35 * a)
         elif k == 'fr_latch':
             sfx = dict(kind='fr_latch', gain=0.45 + 0.35 * a)
+        elif k == 'kw_crack':
+            sfx = dict(kind='kw_crack', gain=0.45 + 0.4 * a)
         elif k == 'fr_crunch':
             sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
         elif k == 'pluck_step':
