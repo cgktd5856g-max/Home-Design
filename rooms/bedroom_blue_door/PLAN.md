@@ -78,19 +78,30 @@ About 3.3 m wide × 4.0 m deep, 2.7 m ceiling.
 - **Window wall (north)**: window x 0.35–2.35. Window seat x 0–1.25 with two drawers and a cushion. Desk x 1.3–3.4 with a drawer pedestal, a chair, shelves and a lamp.
 - Palette as planned: a white shell, light wood (210,182,146), one blue door (86,124,170), white and soft-grey bedding, colour from the bins, clothes and books, and a pale blue-striped rug.
 
-### Shot list (40.0 s, music 104 BPM; every cut lands on a beat)
+### Shot list as rendered (40.0 s, 104 BPM; every cut lands on a beat)
 | Time | Station (camera move) | What happens |
 |---|---|---|
-| 0.00–4.40 | S1 close over the bed's foot, sliding east | The empty room. The slatted base and its frame slam down at 0.28 s. Headboard 0.84 s, mattress 1.24 s, the duvet unrolls 1.6–2.3 s, four pillows 2.55–3.05 s, throw 3.5 s, sconce, print |
-| 4.62–7.83 | S2 from the east (future wardrobe zone), pulling south | The arched partition rises from the floor (5.4 s). The blue door pops in open and swings shut (6.8 s, thud and latch). Coat hooks, a tote and a hat |
-| 8.08–11.86 | S3 slide along the partition face, north to south | 11 bins fly into the cubbies on a rising plucked scale (8.4–11.4 s), plus books and a plant |
-| 12.69–16.83 | S4 side view through the arch | **WOW**: the made bed lifts 40° on its struts (13.2–14.5 s) over full storage. A box, a suitcase and a rolled blanket drop in, then it shuts (16.5 s) |
-| 17.31–19.14 | S5 low at the foot end | The foot drawer slides out full of folded linen; stacks land; it shuts |
-| 19.62–24.91 | S6 from the nook through the arch, sliding north | The wardrobe slides in, the doors open, shelves, rails, clothes, folded stacks, drawers, shoes and boxes; the doors shut |
-| 25.38–29.10 | S7a from the aisle toward the window | Rug, desk, pedestal, shelves, books, window seat, cushions, chair rolls in, laptop, lamp, mug |
-| 29.42–33.03 | S7b high from the aisle | Two people: the adult pops in seated and scoots to the desk, opens the laptop and types; the lamp comes on. The teen pops onto the window seat and reads; the adult waves |
-| 33.46–35.39 | S8a low in front of the window seat | Both seat drawers pull out full (blankets, games) and shut |
-| 35.77–37.70 | S8b close-up on wardrobe section C | The doors open, a drawer of folded tees slides out, the pull-down rail lowers and rises, and it all shuts |
-| 38.08–40.00 | S9 high from the north end, drifting | Final wide: the aisle, partition bins, the arch and bed, the wardrobe, and the blue door |
+| 0.00–2.14 | S1a: frame 1 looks level at the empty room, tilts down with the falling base, then orbits | White slatted base slams down at 0.28 s; headboard 0.84 s, light-grey mattress 1.24 s, blue-and-white duvet unrolls 1.6–2.3 s, blue throw 2.5 s |
+| 2.31–4.40 | S1b close on the head end, sliding south | Four pillows land as separate beats (2.78–3.18 s), then a sconce and a print |
+| 4.62–7.83 | S2 from the east, sliding south | The arched partition rises (5.4 s); the blue door pops in open and swings shut (6.8 s); coat hooks, a tote and a hat |
+| 8.08–11.86 | S3 slide along the partition face | 11 bins fly into the cubbies on a rising plucked scale, plus books and a plant |
+| 12.69–14.80 | S4a wide side view through the arch, craning up | **WOW**: the made bed lifts 40° on its gas struts (12.9–14.5 s, 1.6 s) |
+| 15.00–16.83 | S4b from over the raised foot, looking into the box | Full storage; a box, a suitcase and a rolled blanket drop in; it shuts (16.5 s) |
+| 17.31–19.54 | S5 low at the foot end | The foot drawer slides out full of coloured linen and shuts; a near-cut straight to the wardrobe |
+| 19.62–21.73 | S6a from the nook through the arch | The wardrobe slides in, the doors open, shelves, rails and long clothes |
+| 21.92–24.91 | S6b from the arch opening, pulling back into the nook | Folded stacks, drawers, shoes and boxes fill; the doors shut |
+| 25.38–29.10 | S7a from the aisle toward the window | Rug, desk, pedestal, shelves, books, window seat, cushions, chair, laptop, lamp, mug |
+| 29.42–33.03 | S7b from the desk end, pulling back | The adult (soft blue) pops in seated, scoots in, opens the laptop and types; the lamp comes on. The teen (soft pink) reads on the window seat, lifts the book and draws a knee up; the adult waves |
+| 33.46–35.39 | S8a low in front of the window seat | Both seat drawers pull out full and shut |
+| 35.77–37.70 | S8b straight on to wardrobe section C | The doors open, a drawer of folded tees slides out, the pull-down rail lowers and rises |
+| 38.08–40.00 | S9 cut-away from high in the north, drifting down | The ceiling and upper window wall lift off for a dollhouse wide of the whole room: blue door, arch, bed, wardrobe (C doors shut at 38.5 s), desk and window seat with both people |
 
-Changes from the beat sheet: none in what happens. The bins finish at 11.4 s (the plan says 5–11 s). The wardrobe-details beat shows section C up close (a drawer of folded clothes and the pull-down rail), because open doors block every oblique view in a 0.88 m aisle.
+Changes from the beat sheet (none in what happens):
+- The bins finish at 11.4 s (the plan says 5–11 s).
+- The wardrobe-details beat shows section C up close, because open doors block every angled view in a 0.88 m aisle.
+- The final wide is a cut-away, because no single camera inside the 3.4 × 4.3 m room sees both the door and the people (coordinator request).
+
+Look changes:
+- A white lacquer bed frame, so the hook reads against the light-wood floor.
+- A light-grey mattress and a blue-and-white striped duvet, so the bed isn't white on white (coordinator request).
+- Stand-ins in soft blue and soft pink (coordinator request).
