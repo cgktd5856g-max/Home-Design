@@ -59,7 +59,7 @@ def materials():
     mat('cab', col=srgb(236, 234, 228), rough=0.40)                  # warm white fronts (never cream)
     mat('cab_in', col=srgb(238, 237, 234))
     wood_mats('wal', srgb(116, 83, 60), seed=4.0)                     # walnut
-    mat('wal_in', col=srgb(150, 114, 86), rough=0.5)
+    mat('wal_in', col=srgb(176, 136, 104), rough=0.5)
     mat('plinth', col=srgb(92, 70, 54))
     mat('tile', tex=12, col=srgb(146, 170, 146), col2=srgb(228, 230, 224), rough=0.16, f0=0.04, glossy=True,
         p=(0.30, 0.075, 0.003, 0, 0.5))
@@ -281,15 +281,15 @@ def wall_cells():
     def far(p, r):
         return all(np.hypot(*(np.array(p) - q)) >= r for q in pts)
     tries = 0
-    while len([p for p in pts if 1.10 < p[0] < 2.50 and 0.40 < p[1] < 2.50]) < 34 and tries < 20000:
-        p = np.array([1.10 + 1.40 * rng.random(), 0.40 + 2.10 * rng.random()])
+    while len([p for p in pts if 1.60 < p[0] < 3.00 and 0.40 < p[1] < 2.55]) < 34 and tries < 20000:
+        p = np.array([1.60 + 1.40 * rng.random(), 0.40 + 2.15 * rng.random()])
         if far(p, 0.17):
             pts.append(p)
         tries += 1
     tries = 0
     while tries < 6000:
         p = np.array([W * rng.random(), H * rng.random()])
-        if not (1.10 < p[0] < 2.50 and 0.40 < p[1] < 2.50) and far(p, 0.42):
+        if not (1.60 < p[0] < 3.00 and 0.40 < p[1] < 2.55) and far(p, 0.42):
             pts.append(p)
         tries += 1
     pts = np.array(pts)
@@ -316,7 +316,7 @@ def wall_cells():
     return cells, edges
 
 
-HOLE_C = np.array([1.80, 1.52])
+HOLE_C = np.array([2.30, 1.62])
 
 
 def build_wall():
@@ -328,7 +328,7 @@ def build_wall():
         fb, sd = prism_xz([tuple(p) for p in Pin], -0.12, 0.0)
         add(f'slab{k}', fb, 'wall_ext')
         add(f'slab{k}', sd, 'plaster')
-        dd = (c - HOLE_C) / np.array([0.34, 0.38])
+        dd = (c - HOLE_C) / np.array([0.46, 0.42])
         info.append(dict(c=c, zmin=float(P[:, 1].min()), poly=P, hole=bool(np.hypot(*dd) < 1.0),
                          d=float(np.hypot(*((c - HOLE_C) / np.array([1.0, 1.2]))))))
     # crack lines: shared borders near the hole that run roughly outward, drawn as jagged ribbons on the front face
@@ -527,7 +527,8 @@ def build_base():
         pass
     # ---- the step drawer (in the sink plinth): front flush with the plinth face, a tread box
     sd = 'step_dr'
-    add(sd, box(3.052, 1.952, 0.008, 3.070, 2.748, 0.114), 'wal_x')
+    add(sd, box(3.052, 1.952, 0.008, 3.070, 2.748, 0.104), 'wal_x')
+    add(sd, box(3.050, 1.952, 0.104, 3.070, 2.748, 0.114), 'brass')
     add(sd, box(3.070, 1.960, 0.006, 3.49, 2.740, 0.024), 'cab_in')
     for b in (box(3.070, 1.960, 0.024, 3.49, 1.972, 0.104), box(3.070, 2.728, 0.024, 3.49, 2.740, 0.104),
               box(3.478, 1.972, 0.024, 3.49, 2.728, 0.104)):
@@ -603,7 +604,7 @@ def build_base():
         bowl('u2_items', 3.43, 2.12 + 0.0, 1.908 + 0.05 * k, 0.085, 0.06, m)
     for k, m in enumerate(('c_sage', 'c_white')):
         bowl('u2_items', 3.37, 2.58, 1.908 + 0.05 * k, 0.085, 0.06, m)
-    bowl('wow_bowl', 3.37, 2.58, 2.008, 0.085, 0.06, 'c_terra')
+    bowl('wow_bowl', 3.37, 2.58, 2.008, 0.10, 0.075, 'c_terra')
     # back-corner open walnut shelves (z 1.55, 1.90), x 2.45..3.58
     for k, z in enumerate((1.55, 1.90)):
         add(f'csh{k}', box(2.44, D - 0.23, z - 0.03, W - 0.009, D - 0.009, z), 'wal_x')
@@ -667,9 +668,9 @@ def build_island():
     for k, (m, dx, dy) in enumerate(fr):
         add(f'fruit{k}', ellipsoid((0.70 + dx, 2.48 + dy, 0.765 + 0.075 + (0.03 if k == 0 else 0)), (0.037, 0.037, 0.035), 10), m)
     # wine bottles for the cubbies (12, lying, neck toward -y)
-    bcol = [('b_green', 'foil_gold'), ('b_rose', 'foil_cream'), ('b_white', 'foil_gold'), ('b_vin', 'foil_red'),
-            ('b_white', 'foil_cream'), ('b_green', 'foil_red'), ('b_rose', 'foil_gold'), ('b_amber', 'foil_cream'),
-            ('b_green', 'foil_gold'), ('b_white', 'foil_red'), ('b_rose', 'foil_cream'), ('b_vin', 'foil_gold')]
+    bcol = [('b_white', 'foil_gold'), ('b_rose', 'foil_cream'), ('b_white', 'foil_gold'), ('b_rose', 'foil_red'),
+            ('b_white', 'foil_cream'), ('b_oil', 'foil_red'), ('b_rose', 'foil_gold'), ('b_amber', 'foil_cream'),
+            ('b_oil', 'foil_gold'), ('b_white', 'foil_red'), ('b_rose', 'foil_cream'), ('b_amber', 'foil_gold')]
     k = 0
     for r_ in range(3):
         for c in range(4):
@@ -790,7 +791,7 @@ def build_contents():
     for k in range(4):
         y = 3.16 + 0.15 * k
         lid = xform(lathe([(0, 0), (0.115, 0), (0.11, 0.012), (0.05, 0.025), (0.0, 0.028)], 24, (0, 0)), T(3.30, y, 0.47 + 0.12) @ R('x', math.pi / 2))
-        add(f'lid{k}', lid, ('glass_sh', 'c_sage', 'glass_sh', 'c_terra')[k])
+        add(f'lid{k}', lid, ('c_sage', 'c_terra', 'c_sky', 'c_blush')[k])
         add(f'lid{k}', xform(lathe(rprof(0.015, 0.025, 0.05, 0.005, 2), 10, (0, 0)), T(3.30, y, 0.59) @ R('x', math.pi / 2)), 'wal_z')
     add('hdr1', box(3.04, 3.08, 0.470, 3.54, 3.082, 0.53), 'wal_x')
     sp = ['j_red', 'j_turm', 'j_herb', 'j_pepper', 'j_cinn', 'j_salt']
@@ -857,7 +858,7 @@ def hook_pose(t):
             tau = t - t0
             pitch += a * math.exp(-tau / 0.12) * math.sin(2 * math.pi * tau / 0.09)
             yaw += 0.5 * a * math.exp(-tau / 0.12) * math.sin(2 * math.pi * tau / 0.11)
-    return P(1.80, y, z, yaw, pitch)
+    return P(2.30, y, z, yaw, pitch)
 
 
 ST = dict(
@@ -869,11 +870,11 @@ ST = dict(
     HC=(P(2.20, 2.40, 1.55, 40.0, -6.0), P(2.40, 2.75, 1.62, 50.0, 4.0)),
     HB=(P(2.05, 3.05, 1.35, 100.0, -40.0), P(2.20, 3.45, 1.30, 96.0, -34.0)),
     SP=(P(2.35, 3.10, 1.60, 95.0, -50.0), P(2.45, 3.50, 1.58, 90.0, -52.0)),
-    WOW=(P(2.30, 0.78, 1.30, 16.0, 2.0), P(2.36, 0.98, 1.30, 15.0, 2.0)),
+    WOW=(P(2.64, 0.30, 1.05, 0.0, 5.0), P(2.64, 0.80, 1.05, 0.0, 6.0)),
     BT=(P(2.05, 2.10, 1.35, 45.0, -36.0), P(2.10, 2.35, 1.30, 55.0, -36.0)),
     RK=(P(2.05, 0.95, 1.35, 48.0, -35.0), P(2.15, 1.05, 1.30, 54.0, -35.0)),
     WN=(P(1.60, 0.30, 0.95, 0.0, -12.0), P(1.60, 0.55, 0.92, 0.0, -10.0)),
-    TB=(P(0.30, 0.42, 1.55, 15.0, -24.0), P(0.38, 0.62, 1.58, 18.0, -24.0)),
+    TB=(P(0.55, 0.50, 1.65, 12.0, -28.0), P(0.60, 0.70, 1.60, 14.0, -26.0)),
     FW=(P(0.25, 0.20, 2.20, 30.0, -20.0), P(0.45, 0.15, 2.22, 26.0, -20.0)),
 )
 
@@ -896,17 +897,17 @@ def orbit(st, d, dth, f=1.0, dz=0.0, pan=0.0):
 ST['FR'] = (P(1.00, 1.95, 1.12, -22.0, 17.0), ST['FR'][1])
 for _n, _a in (('FR', (2.0, 25, 0.85, 0.15, 8)), ('PA', (1.6, -22, 0.80, 0.0, -8)), ('AP1', (1.4, 30, 0.80, -0.05, -8)),
                ('AP2', (1.1, -30, 0.85, 0.0, 8)), ('HC', (1.6, 35, 0.85, 0.05, -10)), ('HB', (1.2, -32, 0.85, 0.0, 8)),
-               ('SP', (0.9, 35, 0.90, 0.0, -8)), ('WOW', (1.5, -16, 0.80, 0.0, 0)), ('BT', (1.1, 32, 0.85, 0.0, -8)),
+               ('SP', (0.9, 35, 0.90, 0.0, -8)), ('BT', (1.1, 32, 0.85, 0.0, -8)),
                ('RK', (1.1, 32, 0.85, 0.0, -8)), ('WN', (1.0, -30, 0.80, 0.0, 0)), ('TB', (2.0, 22, 0.85, 0.0, -6))):
     d_, th_, f_, dz_, pan_ = _a
     if _n not in ('WOW', 'FR', 'HC'):
         th_, pan_ = th_ * 1.4, pan_ * 1.5
     ST[_n] = orbit(ST[_n], d_, th_, f_, dz_, pan_)
-ST['FR'] = (P(0.45, 2.70, 1.62, 6.0, 24.0), P(0.85, 2.30, 0.95, -24.0, 8.0))
-ST['FW'] = (ST['FW'][0], P(1.15, 0.10, 2.00, 8.0, -17.0))
+ST['FR'] = (P(0.45, 2.70, 1.62, 6.0, 24.0), P(0.55, 2.85, 1.00, -6.0, 6.0))
+ST['FW'] = (P(0.25, 0.20, 2.30, 35.0, -25.0), P(0.55, 0.12, 2.32, 28.0, -25.0))
 
 
-ST_VFOV = {n: 75.0 for n in ('FR', 'PA', 'AP1', 'AP2', 'HC', 'HB', 'SP', 'BT', 'RK', 'WN')}
+ST_VFOV = {n: 75.0 for n in ('FR', 'PA', 'AP1', 'AP2', 'HC', 'HB', 'SP', 'BT', 'RK', 'TB')}
 HOLDS_T = [(0.00, 3.90, 'HOOK'), (4.15, 8.35, 'FR'), (8.60, 11.70, 'PA'), (11.95, 14.65, 'AP1'), (14.90, 17.45, 'AP2'),
            (17.70, 20.70, 'HC'), (20.95, 24.45, 'HB'), (24.70, 28.20, 'SP'), (28.45, 32.85, 'WOW'), (33.10, 35.90, 'BT'),
            (36.15, 38.75, 'RK'), (39.00, 42.70, 'WN'), (42.95, 47.75, 'TB'), (48.00, 50.00, 'FW')]
@@ -982,7 +983,7 @@ def lights(mats4, vis):
     Ls.append(rect_light((0.40, 0.40, H - 0.02), (0, 3.6, 0), (2.8, 0, 0), LCEIL))                         # 2 ceiling fill (-z)
     Ls.append(rect_light((2.40, 1.50, 0.15), (0, 2.2, 0), (0, 0, 0.70), LLOW))                             # 3 low fill east (+x)
     Ls.append(rect_light((0.10, 3.00, 0.20), (0, 0, 1.00), (2.3, 0, 0), LLOW))                             # 4 low fill north (+y)
-    Ls.append(rect_light((1.10, 0.90, 0.15), (0, 0, 0.80), (1.0, 0, 0), tuple(2.4 * v / 1.5 for v in LLOW)))                             # 5 island south (+y)
+    Ls.append(rect_light((1.10, 0.90, 0.15), (0, 0, 0.80), (1.0, 0, 0), tuple(3.6 * v / 1.5 for v in LLOW)))                             # 5 island south (+y)
     Ls.append(rect_light((3.272, 1.472, 1.447), (0, 1.506, 0), (0.036, 0, 0), LLED))                       # 6 under-cabinet LED (-z)
     Ls.append(rect_light((3.20, 3.14, 1.571), (0, 0.52, 0), (0.30, 0, 0), k(LLED, s['hood'])))             # 7 hood light (-z)
     Ls.append(rect_light((0.80, 3.80, 0.20), (0, 0, 2.3), (0.82, 0, 0), k(LIN, s['pantry'])))              # 8 pantry inside (+y)
@@ -1394,7 +1395,7 @@ def story_timeline():
         tl.custom(f'slab{k}', slab_fn(p))
     for g in range(8):
         tg = 0.0 + 0.012 * g
-        tl.custom(f'crack{g}', lambda t, tg=tg: (I4, tg <= t < 0.80))
+        tl.custom(f'crack{g}', lambda t, tg=tg, g=g: (I4, (tg <= t or g == 0) and t < 0.80))
     rng = np.random.default_rng(3)
     for k in range(12):
         t0 = 0.08 if k < 6 else 0.80 + 0.05 * (k - 6)
@@ -1518,9 +1519,9 @@ def story_timeline():
 
     # ================= WOW (28.45-32.85): tap, the step drawer slides out, step up, open, take a bowl, down, shut
     STEP_H = 0.112
-    sd = kit.drawer('step_dr', 29.50, 32.32, (-0.34, 0, 0), out=0.30, shut=0.18)
-    ev(29.40, 'tap', 0.6, 'click'); ev(29.52, 'step_boing', 0.7, 'boing'); ev(29.80, 'step_out', 0.5, 'zip', len=0.25)
-    ev(30.28, 'step_on', 0.45, 'thud'); ev(30.28, 'step_note', 0.5, 'pluck', note=76)
+    sd = kit.drawer('step_dr', 29.32, 32.32, (-0.34, 0, 0), out=0.30, shut=0.18)
+    ev(29.28, 'tap', 0.6, 'click'); ev(29.36, 'step_boing', 0.7, 'boing'); ev(29.62, 'step_out', 0.5, 'zip', len=0.25)
+    ev(30.42, 'step_on', 0.45, 'thud'); ev(30.42, 'step_note', 0.5, 'pluck', note=76)
     udn = lambda t: open_close(t, 30.50, 31.52, 100.0, out=0.28, shut=0.16)
     kit.hinge('ud_n', (3.23, 2.798, 0), 'z', lambda t: -udn(t))
     ev(30.45, 'touch', 0.5, 'click'); ev(30.52, 'door_open', 0.5, 'swish'); ev(31.68, 'door_shut', 0.6, 'thud')
@@ -1531,15 +1532,15 @@ def story_timeline():
     KP = KW_POSES
     hold_arms = {k_: v for k_, v in KP['kw_hold'].items() if k_.startswith(('sh_', 'elbow_'))}
     carry_arms = {k_: v for k_, v in KP['kw_carry'].items() if k_.startswith(('sh_', 'elbow_'))}
-    mom.walk([(2.55, 3.45), (2.52, 2.80), (2.50, 2.20)], 28.45, 29.25, end_yaw=90)
-    mom.to(29.28, 29.40, KP['kw_tap']).to(29.46, 29.62, 'stand')
-    mom.walk([(2.50, 2.20), (2.80, 2.20)], 29.88, 30.30, face=90, ramp=0.15)
-    mom.to(30.32, 30.45, KP['kw_touch']).to(30.50, 30.62, 'stand')
+    mom.walk([(2.55, 3.45), (2.52, 2.80), (2.50, 2.20)], 28.40, 29.10, end_yaw=90)
+    mom.to(29.14, 29.26, KP['kw_tap']).to(29.32, 29.46, 'stand')
+    mom.walk([(2.50, 2.20), (2.80, 2.20)], 30.04, 30.42, face=90, ramp=0.15)
+    mom.to(30.44, 30.52, KP['kw_touch']).to(30.56, 30.66, 'stand')
     mom.to(30.78, 31.08, KP['kw_reach']).to(31.15, 31.40, KP['kw_hold'])
     mom.walk([(2.80, 2.20), (2.50, 2.20)], 31.72, 32.12, face=90, ramp=0.15, gait=walk_with(hold_arms))
     mom.to(32.16, 32.28, dict(KP['kw_tap'], **hold_arms)).to(32.34, 32.46, KP['kw_hold'])
     mom.turn(32.50, 32.80, 200)
-    mom.floor_fn = lambda t: STEP_H * (smooth((t - 29.98) / 0.26) - smooth((t - 31.80) / 0.26))
+    mom.floor_fn = lambda t: STEP_H * (smooth((t - 30.12) / 0.24) - smooth((t - 31.80) / 0.26))
     # the table scene
     mom.put(40.0, (0.62, 3.45, 180.0))
     mom.to(44.40, 44.45, KP['kw_carry'])
