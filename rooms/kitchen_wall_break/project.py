@@ -56,8 +56,8 @@ def materials():
     mat('ceiling', col=srgb(246, 246, 244))
     mat('studio', col=srgb(236, 236, 236), emis=(0.55, 0.55, 0.56))
     mat('ground', col=srgb(226, 226, 224))
-    mat('cab', col=srgb(236, 234, 228), rough=0.40)                  # warm white fronts (never cream)
-    mat('cab_in', col=srgb(238, 237, 234))
+    mat('cab', col=srgb(243, 241, 236), rough=0.36)                  # warm white fronts (never cream)
+    mat('cab_in', col=srgb(242, 241, 238))
     wood_mats('wal', srgb(116, 83, 60), seed=4.0)                     # walnut
     mat('wal_in', col=srgb(176, 136, 104), rough=0.5)
     mat('plinth', col=srgb(92, 70, 54))
@@ -107,6 +107,8 @@ def materials():
                   ('b_green', (100, 150, 110)), ('b_amber', (200, 140, 70)), ('b_rose', (230, 160, 160)),
                   ('b_white', (210, 214, 160)), ('b_sauce', (206, 80, 60))):
         mat(nm, col=srgb(*c), rough=0.08, f0=0.06, glossy=True)
+    mat('w_green', col=srgb(96, 136, 100), rough=0.05, f0=0.08, glossy=True)
+    mat('w_amber', col=srgb(196, 128, 62), rough=0.05, f0=0.08, glossy=True)
     mat('foil_gold', col=srgb(220, 186, 110), rough=0.25, f0=0.25, glossy=True)
     mat('foil_red', col=srgb(170, 60, 70), rough=0.3, f0=0.1, glossy=True)
     mat('foil_cream', col=srgb(238, 230, 210), rough=0.3, f0=0.05, glossy=True)
@@ -139,9 +141,9 @@ def mug(inst, x, y, z, m, r=0.040, h=0.090, yaw=0.0):
 
 def bottle(inst, x, y, z, r, h, body, cap='foil_gold', axis=None):
     """A bottle standing at (x, y, z); axis='y-' lays it on its side with the neck toward -y (wine cubbies)."""
-    prof = [(0, 0), (r, 0), (r, h * 0.62), (r * 0.45, h * 0.76), (r * 0.36, h * 0.80), (r * 0.36, h * 0.93),
-            (r * 0.40, h * 0.93), (r * 0.40, h), (0, h)]
-    capp = [(0, h * 0.86), (r * 0.42, h * 0.86), (r * 0.42, h * 1.005), (0, h * 1.005)]
+    prof = [(0, 0), (r, 0), (r, h * 0.62), (r * 0.42, h * 0.74), (r * 0.30, h * 0.80), (r * 0.30, h * 0.93),
+            (r * 0.34, h * 0.93), (r * 0.34, h), (0, h)]
+    capp = [(0, h * 0.84), (r * 0.36, h * 0.84), (r * 0.36, h * 1.005), (0, h * 1.005)]
     if axis is None:
         add(inst, xform(lathe(prof, 18, (0, 0)), T(x, y, z)), body)
         add(inst, xform(lathe(capp, 14, (0, 0)), T(x, y, z)), cap)
@@ -400,7 +402,10 @@ def build_shell():
     for b in (box(-3.1, -4.0, -0.30, -3.0, 7.5, 5.0), box(6.6, -4.0, -0.30, 6.7, 7.5, 5.0),
               box(-3.1, -4.1, -0.30, 6.7, -4.0, 5.0), box(-3.1, 7.5, -0.30, 6.7, 7.6, 5.0), box(-3.1, -4.1, 5.0, 6.7, 7.6, 5.1)):
         add(S0, b, 'studio')
-    for b in (box(-0.13, -0.13, -0.012, -0.1205, D + 0.13, H + 0.099), box(W + 0.1205, -0.13, -0.012, W + 0.13, D + 0.13, H + 0.099),
+    for b in (box(-0.13, -0.13, -0.012, -0.1205, WY0, H + 0.099), box(-0.13, WY1, -0.012, -0.1205, D + 0.13, H + 0.099),
+              box(-0.13, WY0, -0.012, -0.1205, WY1, WZ0), box(-0.13, WY0, WZ1, -0.1205, WY1, H + 0.099)):
+        add('skin', b, 'wall_ext')
+    for b in (box(W + 0.1205, -0.13, -0.012, W + 0.13, D + 0.13, H + 0.099),
               box(-0.13, D + 0.1205, -0.012, W + 0.13, D + 0.13, H + 0.099)):
         add('skin', b, 'wall_ext')
     add('skin', box(-0.13, -0.13, H + 0.0995, W + 0.13, D + 0.13, H + 0.1005), 'wall_ext')
@@ -668,9 +673,9 @@ def build_island():
     for k, (m, dx, dy) in enumerate(fr):
         add(f'fruit{k}', ellipsoid((0.70 + dx, 2.48 + dy, 0.765 + 0.075 + (0.03 if k == 0 else 0)), (0.037, 0.037, 0.035), 10), m)
     # wine bottles for the cubbies (12, lying, neck toward -y)
-    bcol = [('b_white', 'foil_gold'), ('b_rose', 'foil_cream'), ('b_white', 'foil_gold'), ('b_rose', 'foil_red'),
-            ('b_white', 'foil_cream'), ('b_oil', 'foil_red'), ('b_rose', 'foil_gold'), ('b_amber', 'foil_cream'),
-            ('b_oil', 'foil_gold'), ('b_white', 'foil_red'), ('b_rose', 'foil_cream'), ('b_amber', 'foil_gold')]
+    bcol = [('w_green', 'foil_gold'), ('b_rose', 'foil_red'), ('w_amber', 'foil_gold'), ('w_green', 'foil_red'),
+            ('b_white', 'foil_gold'), ('w_amber', 'foil_red'), ('w_green', 'foil_gold'), ('b_rose', 'foil_gold'),
+            ('w_amber', 'foil_gold'), ('w_green', 'foil_red'), ('b_white', 'foil_red'), ('w_green', 'foil_gold')]
     k = 0
     for r_ in range(3):
         for c in range(4):
@@ -731,6 +736,12 @@ def build_contents():
         add(fi('ff_grape'), ellipsoid((0.48 + 0.05 * math.cos(a) * (k % 3) / 2, 3.98 + 0.05 * math.sin(a) * (k % 3) / 2, 1.268 + 0.02 * (k % 4)), (0.018, 0.018, 0.02), 6), 'f_green')
     for k in range(5):
         add(fi('ff_greens'), ellipsoid((0.10 + 0.13 * k, 4.10, 0.24), (0.06, 0.10, 0.07), 8), 'f_leaf')
+    for k, m in enumerate(('c_mustard', 'c_sky', 'c_blush', 'c_sage', 'c_terra')):
+        add(fi('ff_yog'), rbox((0.10 + 0.13 * k, 4.15, 0.95), (0.11, 0.16, 0.08), 0.015, 3), m)
+    for k, m in enumerate(('b_oil', 'b_sauce', 'b_green')):
+        bottle(fi('ff_cheese'), 0.12 + 0.07 * k, 4.18, 1.248, 0.028, 0.20, m, 'c_white')
+    for k, m in enumerate(('f_apple', 'f_green', 'f_apple', 'f_orange')):
+        add(fi('ff_greens'), ellipsoid((0.30 + 0.09 * k, 3.98, 0.47), (0.04, 0.04, 0.04), 9), m)
     for k, m in enumerate(('f_lemon', 'f_orange', 'f_lemon')):
         add(fi('ff_citrus'), ellipsoid((0.20 + 0.09 * k, 3.95, 1.605), (0.04, 0.04, 0.038), 9), m)
     for k, m in enumerate(('b_rose', 'b_white')):
@@ -870,7 +881,7 @@ ST = dict(
     HC=(P(2.20, 2.40, 1.55, 40.0, -6.0), P(2.40, 2.75, 1.62, 50.0, 4.0)),
     HB=(P(2.05, 3.05, 1.35, 100.0, -40.0), P(2.20, 3.45, 1.30, 96.0, -34.0)),
     SP=(P(2.35, 3.10, 1.60, 95.0, -50.0), P(2.45, 3.50, 1.58, 90.0, -52.0)),
-    WOW=(P(2.64, 0.30, 1.05, 0.0, 5.0), P(2.64, 0.80, 1.05, 0.0, 6.0)),
+    WOW=(P(2.64, 0.35, 0.80, 0.0, 12.0), P(2.64, 0.85, 0.82, 0.0, 12.0)),
     BT=(P(2.05, 2.10, 1.35, 45.0, -36.0), P(2.10, 2.35, 1.30, 55.0, -36.0)),
     RK=(P(2.05, 0.95, 1.35, 48.0, -35.0), P(2.15, 1.05, 1.30, 54.0, -35.0)),
     WN=(P(1.60, 0.30, 0.95, 0.0, -12.0), P(1.60, 0.55, 0.92, 0.0, -10.0)),
@@ -904,7 +915,7 @@ for _n, _a in (('FR', (2.0, 25, 0.85, 0.15, 8)), ('PA', (1.6, -22, 0.80, 0.0, -8
         th_, pan_ = th_ * 1.4, pan_ * 1.5
     ST[_n] = orbit(ST[_n], d_, th_, f_, dz_, pan_)
 ST['FR'] = (P(0.45, 2.70, 1.62, 6.0, 24.0), P(0.55, 2.85, 1.00, -6.0, 6.0))
-ST['FW'] = (P(0.25, 0.20, 2.30, 35.0, -25.0), P(0.55, 0.12, 2.32, 28.0, -25.0))
+ST['FW'] = (P(0.22, 0.22, 2.30, 37.0, -25.0), P(0.80, 0.10, 2.22, 20.0, -23.0))
 
 
 ST_VFOV = {n: 75.0 for n in ('FR', 'PA', 'AP1', 'AP2', 'HC', 'HB', 'SP', 'BT', 'RK', 'TB')}
@@ -946,7 +957,7 @@ camera = make_camera()
 
 
 # ------------------------------------------------------------------------------------------- lights
-LSKY = (10.0, 10.3, 11.0)
+LSKY = (14.0, 14.3, 15.0)
 LSOUTH = (3.0, 3.0, 3.0)
 LCEIL = (0.90, 0.90, 0.92)
 LLOW = (1.5, 1.48, 1.45)
@@ -991,14 +1002,14 @@ def lights(mats4, vis):
     Ls.append(rect_light((1.70, 3.82, 1.417), (0, 0.50, 0), (0.68, 0, 0), (5.0, 4.9, 4.7)))                # 10 bay LED (-z)
     Ls.append(rect_light((1.70, 3.80, 1.45), (0, 0, 0.50), (0.68, 0, 0), k(LIN, s['flap'])))               # 11 flap inside (+y)
     Ls.append(rect_light((0.05, 3.80, 0.20), (0, 0, 1.60), (0.66, 0, 0), k(LFRIDGE, s['fridge'])))         # 12 fridge (+y)
-    Ls.append(rect_light((2.40, 1.50, 1.70), (0, 2.3, 0), (0.55, 0, 0), k((1.2, 1.2, 1.2), s['drawers'])))  # 13 drawer fill (-z)
+    Ls.append(rect_light((2.50, 1.50, 1.60), (0, 2.3, 0), (0.60, 0, 0), k((2.4, 2.4, 2.4), s['drawers'])))  # 13 drawer fill (-z)
     for (x, y) in DOWNS:                                                                                     # 14-18 downlights
         Ls.append(spot_rect((x, y, H - 0.006), (0, 0, -1), 0.06, LDOWN, 3.0))
     return Ls
 
 
 BLENDER = dict(
-    exposure=-0.30,
+    exposure=-0.42,
     look='AgX - Medium High Contrast',
     separate=['backdrop', 'studio'],
     fill_lights=[1, 2, 3, 4, 5, 13],
