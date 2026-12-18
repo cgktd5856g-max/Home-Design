@@ -136,7 +136,7 @@ def disc(inst, c, r, z0, z1, m, n=28):
 def garment(inst, x, y, z_top, length, width, m):
     """Hanging garment on a rail running along y (east-wall wardrobe): its plane is x-z, seen edge-on from the room."""
     add(inst, tube([(x - width * 0.45, y, z_top - 0.05), (x, y, z_top), (x + width * 0.45, y, z_top - 0.05)], 0.004, 6), 'alu')
-    add(inst, rbox((x, y, z_top - 0.06 - length / 2), (width, 0.04, length), 0.016, 3), m)
+    pillow(inst, (x, y, z_top - 0.05 - length / 2), (width, 0.06, length), 0.0, m)          # soft, puffed cloth shape
 
 
 def stack(inst, cx, cy, z0, size, mats_, n, rng):
@@ -144,7 +144,7 @@ def stack(inst, cx, cy, z0, size, mats_, n, rng):
     for i in range(n):
         sx, sy, sz = size
         jx, jy = rng.uniform(-0.008, 0.008, 2)
-        add(inst, rbox((cx + jx, cy + jy, z + sz / 2), (sx * rng.uniform(0.95, 1.0), sy * rng.uniform(0.95, 1.0), sz), sz * 0.45, 3),
+        add(inst, rbox((cx + jx, cy + jy, z + sz / 2), (sx * rng.uniform(0.95, 1.0), sy * rng.uniform(0.95, 1.0), sz), sz * 0.22, 3),
             mats_[i % len(mats_)])
         z += sz * 0.96
     return z
@@ -268,9 +268,9 @@ def build_shell():
     # north wall with the window
     add(r, box(-0.3, D, -0.25, WX0, D + 0.3, H + 0.12), 'wall')
     add(r, box(WX1, D, -0.25, W + 0.3, D + 0.3, H + 0.12), 'wall')
-    add(r, box(WX0, D, -0.25, WX1, D + 0.3, WZ0), 'wall')
+    add(r, box(WX0, D, -0.25, WX1, D + 0.3, WZ0 - 0.03), 'wall')
     add(r, box(WX0, D, WZ1, WX1, D + 0.3, H + 0.12), 'wall')
-    add(r, box(WX0 - 0.02, D - 0.03, WZ0 - 0.025, WX1 + 0.02, D + 0.16, WZ0), 'sill')
+    add(r, box(WX0 - 0.02, D - 0.03, WZ0 - 0.025, WX1 + 0.02, D + 0.31, WZ0), 'sill')
     fy0, fy1 = D + 0.12, D + 0.16
     xm = (WX0 + WX1) / 2
     for b in (box(WX0, fy0, WZ0, WX0 + 0.05, fy1, WZ1), box(WX1 - 0.05, fy0, WZ0, WX1, fy1, WZ1),
@@ -440,10 +440,10 @@ def build_bed(rng):
                    ny=6 if k < nb - 1 else 8)
     add('duv0', rbox(((BX0 + BX1) / 2, DUV_Y[0] + 0.05, MAT_Z + 0.055), (BX1 - BX0 - 0.02, 0.14, 0.03), 0.013, 3), 'sheet_fold')
     add('duv_roll', tube([(BX0 + 0.03, DUV_Y[0], MAT_Z + 0.04 + 0.10), (BX1 - 0.03, DUV_Y[0], MAT_Z + 0.04 + 0.10)], 0.10, 20), 'linen')
-    pillow('pil1', (0.44, 0.40, 0.69), (0.64, 0.15, 0.44), 1.15, 'pil_white')
-    pillow('pil2', (1.18, 0.40, 0.69), (0.64, 0.15, 0.44), 1.15, 'pil_white')
-    pillow('pil3', (0.56, 0.66, 0.70), (0.42, 0.13, 0.38), 0.85, 'pil_grey')
-    pillow('pil4', (1.06, 0.66, 0.70), (0.42, 0.13, 0.38), 0.85, 'pil_blue')
+    pillow('pil1', (0.44, 0.46, 0.69), (0.64, 0.15, 0.44), 1.15, 'pil_white')
+    pillow('pil2', (1.18, 0.46, 0.69), (0.64, 0.15, 0.44), 1.15, 'pil_white')
+    pillow('pil3', (0.56, 0.72, 0.70), (0.42, 0.13, 0.38), 0.85, 'pil_grey')
+    pillow('pil4', (1.06, 0.72, 0.70), (0.42, 0.13, 0.38), 0.85, 'pil_blue')
     cloth_band('throw', BX0 + 0.01, BX1 - 0.01, 1.62, 1.98, MAT_Z + 0.065, DECK_Z + 0.10, 0.035, 'throw', 7, ('w', 'e'), puff=0.004, ny=8)
     # wall decor over the bed: a sconce and an abstract print (no letters)
     add('sconce', box(0.0, 0.30, 1.30, 0.012, 0.42, 1.42), 'ceramic')
@@ -488,7 +488,7 @@ def build_wardrobe(rng):
     for z in (0.98, 1.38):
         add(sh, box(WRX + 0.02, c0 + 0.009, z, W - 0.02, c1 - t, z + 0.018), 'white_in')
     add('wr_rails', tube([(3.10, a0 + 0.03, 2.10), (3.10, a1 - 0.03, 2.10)], 0.012, 10), 'alu')
-    for k, m in enumerate(('cl_camel', 'cl_white', 'cl_navy', 'cl_sage', 'cl_rose', 'cl_grey', 'cl_black')):
+    for k, m in enumerate(('cl_camel', 'cl_white', 'cl_navy', 'cl_sage', 'cl_rose', 'cl_grey', 'cl_blue')):
         garment('wr_clA', 3.10, a0 + 0.07 + k * 0.088, 2.10, rng.uniform(1.05, 1.30), 0.44, m)
     for k, (y, m) in enumerate(((a0 + 0.14, 'shoe_white'), (a0 + 0.33, 'shoe_tan'), (a0 + 0.52, 'shoe_white'))):
         for dy in (-0.055, 0.055):
@@ -508,7 +508,7 @@ def build_wardrobe(rng):
     add('wr_pull', tube([(3.06, c0 + 0.04, 2.45), (3.06, c1 - 0.04, 2.45)], 0.011, 10), 'alu')
     for y in (c0 + 0.03, c1 - 0.045):
         add('wr_pull', tube([(3.06, y, 2.45), (3.30, y, 2.60)], 0.008, 8), 'alu')
-    for k, m in enumerate(('cl_denim', 'cl_white', 'cl_rust', 'cl_blue', 'cl_sand', 'cl_mint')):
+    for k, m in enumerate(('cl_denim', 'cl_white', 'cl_rose', 'cl_blue', 'cl_sand', 'cl_mint')):
         garment('wr_clC', 3.06, c0 + 0.09 + k * 0.10, 2.45, 0.42, 0.40, m)
     # drawers: four in B, two in C (the upper C drawer opens in the details shot)
     for (q0, q1, n, hgt) in ((b0, b1, 4, 0.218), (c0, c1, 2, 0.436)):
@@ -679,7 +679,7 @@ ST = [
     (B(51), B(57) + 0.15, (look(3.22, 3.95, 1.95, 1.00, 3.70, 0.75, 84), look(3.12, 3.35, 1.65, 0.90, 3.90, 0.75, 82))),  # S7b two people
     (B(58), B(61) + 0.20, (look(0.45, 2.45, 1.40, 0.62, 3.85, 0.25, 82), look(1.00, 2.90, 1.00, 0.55, 3.85, 0.25, 80))),  # S8a bench drawers
     (B(62), B(65) + 0.20, (look(1.95, 2.50, 1.65, 3.40, 2.70, 1.50, 90), look(2.25, 2.72, 1.45, 3.40, 2.60, 1.20, 88))),  # S8b wardrobe details
-    (B(66), DUR, (look(2.62, 3.95, 2.35, 1.40, 0.80, 0.60, 84), look(2.42, 3.55, 2.18, 1.35, 0.70, 0.62, 84))),     # S9 final wide
+    (B(66), DUR, (look(2.62, 3.95, 2.10, 1.40, 0.80, 0.95, 86), look(2.42, 3.55, 1.98, 1.35, 0.70, 0.95, 86))),     # S9 final wide
 ]
 
 
@@ -761,21 +761,24 @@ def lights(mats4, vis):
     a0, a1 = SPANS['fdr']
     Ls.append(rect_light((0.25, 2.25, 0.62), (0, 0.45, 0), (1.1, 0, 0), k(LBOX, ramp(t, a0, a1, 0.1) * 0.8)))     # 7 foot drawer
     f = ramp(t, *SPANS['wr'], 0.12) + ramp(t, *SPANS['wr2'], 0.12)
-    Ls.append(rect_light((WRX + 0.05, 1.0, H - 0.06), (0, 1.9, 0), (0.45, 0, 0), k(LBOX, f * 2.6)))               # 8 wardrobe
+    Ls.append(rect_light((WRX + 0.05, SEC[2][0] + 0.03, H - 0.06), (0, 0.64, 0), (0.45, 0, 0), k(LBOX, f * 2.0)))  # 8 wardrobe C (top)
     a0, a1 = SPANS['bdr']
     Ls.append(rect_light((0.1, 3.35, 0.75), (0, 0.4, 0), (1.05, 0, 0), k(LBOX, ramp(t, a0, a1, 0.1) * 0.7)))      # 9 bench drawers
     Ls.append(sphere_light((2.40, 4.12, 1.11), 0.02, k(LLAMP, ramp(t, SPANS['lamp'], 1e9, 0.06))))               # 10 desk lamp
     a0, a1 = SPANS['door']
     Ls.append(rect_light((DX0, -1.0, H - 0.02), (0, 0.8, 0), (0.8, 0, 0), k(LHALL, ramp(t, a0, a1, 0.05))))       # 11 hall
+    for q0, q1 in SEC[:2]:                                                                                          # 12-13 A, B under the top shelf
+        Ls.append(rect_light((WRX + 0.06, q0 + 0.04, 2.195), (0, q1 - q0 - 0.08, 0), (0.42, 0, 0), k(LBOX, f * 1.6)))
+    Ls.append(rect_light((2.35, 0.95, 0.35), (0, 2.0, 0), (0, 0, 1.9), k(LFILL, f * 1.6)))                         # 14 fill into the open wardrobe
     return Ls
 
 
 BLENDER = dict(
-    exposure=-1.0,
+    exposure=-1.25,
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
-    fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 11],
+    fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
@@ -945,7 +948,7 @@ def timeline():
     SPANS['lift'] = (o0 + 0.05, c1 - 0.05)
     ev(o0 + 0.30, 'lift_hiss', 0.7, 'swish')
     ev(o1, 'lift_top', 0.6, 'clunk')
-    appear('st_duv', 0.28); appear('st_bag', 0.28)
+    appear('st_duv', LIFT_T[0]); appear('st_bag', LIFT_T[0])
     drop('st_box', B(26) + 0.12, B(26) + 0.32, 0.80, 0.04, 0.6, 'thud')
     drop('st_suit', B(26) + 0.40, B(26) + 0.62, 0.85, 0.04, 0.7, 'thud')
     drop('st_roll', B(26) + 0.70, B(26) + 0.88, 0.80, 0.06, 0.45, 'boing')
