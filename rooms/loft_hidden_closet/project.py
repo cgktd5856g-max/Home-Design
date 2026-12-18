@@ -188,7 +188,7 @@ HOLDS = [  # (t0, t1, (start, end))
     (8.40, 9.30, (P(1.85, 1.45, 1.40, 2.0, 2.0, 82.0), P(1.95, 1.05, 1.40, 0.0, 2.0, 82.0))),       # S4 wall builds
     (9.30, 11.95, (P(1.20, 0.55, 1.50, 26.0, -3.0, 82.0), P(1.50, 1.25, 1.45, 12.0, -2.0, 80.0))),  # S5 she vanishes
     (12.15, 14.70, (P(3.15, 0.40, 1.35, -58.0, 10.0, 90.0), P(3.00, 0.80, 1.45, -74.0, 8.0, 88.0))),  # S6 loft frame
-    (14.90, 17.70, (P(1.80, 0.95, 2.72, -46.0, -26.0, 80.0), P(1.75, 1.35, 2.70, -62.0, -24.0, 80.0))),  # S7 bed, crane down to the lights
+    (14.90, 17.70, (P(1.65, 0.95, 2.88, -46.0, -38.0, 80.0), P(1.55, 1.30, 2.88, -62.0, -34.0, 80.0))),  # S7 bed, crane down to the lights
     (17.95, 20.45, (P(2.05, 2.45, 1.05, -88.0, -6.0, 80.0), P(1.80, 2.30, 1.00, -110.0, -8.0, 80.0))),  # S8 desk
     (20.65, 23.05, (P(2.25, 2.55, 1.30, -128.0, -10.0, 80.0), P(2.35, 2.25, 1.40, -158.0, -12.0, 80.0))),  # S9 bookcase, stairs
     (23.25, 25.00, (P(3.25, 1.05, 1.50, -128.0, -40.0, 80.0), P(3.20, 1.10, 1.65, -112.0, -40.0, 80.0))),  # S10a stairs low
@@ -256,7 +256,7 @@ LSTAIR = (1.4, 1.4, 1.42)
 LHB = (110.0, 96.0, 76.0)
 T_ON = 17.00
 T_DLAMP = 19.70
-T_NLED = 40.75
+T_NLED = 40.30
 
 
 def lights(mats4, vis):
@@ -352,13 +352,13 @@ def flap_angle(t):
     """The fold-down desk, degrees down from closed (90 = open, horizontal)."""
     if REST:
         return 90.0
-    if t < 39.25:
+    if t < 38.75:
         return 0.0
-    if t < 39.35:
-        return -2.0 * smooth((t - 39.25) / 0.10)                # the push-latch: a 2-degree press in
-    if t < 40.55:
-        return -2.0 + 92.0 * smoother((t - 39.35) / 1.20)
-    tau = t - 40.55
+    if t < 38.85:
+        return -2.0 * smooth((t - 38.75) / 0.10)                # the push-latch: a 2-degree press in
+    if t < 40.05:
+        return -2.0 + 92.0 * smoother((t - 38.85) / 1.20)
+    tau = t - 40.05
     return 90.0 - 3.0 * math.exp(-tau / 0.07) * abs(math.sin(math.pi * tau / 0.14))
 
 
@@ -610,20 +610,20 @@ def build_timeline(tl):
         tl.drop(f'npdc{k}', b - 0.02, b + 0.16, 0.30, 0.05, 0.0, 'none', parent=lambda t, off=off: (T(*off(t)), True))
         ev(b, f'npd{k}_out', 0.4, 'swish'); ev(d, f'npd{k}_in', 0.7, 'thud')
         ev_add(tl, b + 0.16, f'npdc{k}', 'pluck_step', 0.5, note=5 + 2 * k)
-    tl.drop('nstool', 38.78, 38.98, 0.6, 0.10, 0.6, 'thud'); ev_add(tl, 39.01, 'stool_boing', 'boing', 0.35)
+    tl.drop('nstool', 41.05, 41.25, 0.6, 0.10, 0.6, 'thud'); ev_add(tl, 41.28, 'stool_boing', 'boing', 0.35)
 
     # ================= S14 (38.85-41.85): the fold-down desk (the wow)
     cabf = tl.anims['ncab']
     tl.custom('nflap', lambda t: (M_flap(t) @ cabf(t)[0] if t < 34.0 else M_flap(t), cabf(t)[1]))
-    ev(39.30, 'flap_press', 0.6, 'click')
-    ev_add(tl, 39.36, 'flap_creak', 'creak', 0.45, dur=1.15)
-    ev(40.55, 'flap_down', 0.9, 'thud'); ev_add(tl, 40.57, 'flap_clunk', 'clunk', 0.5)
+    ev(38.80, 'flap_press', 0.6, 'click')
+    ev_add(tl, 38.86, 'flap_creak', 'creak', 0.45, dur=1.15)
+    ev(40.05, 'flap_down', 0.9, 'thud'); ev_add(tl, 40.07, 'flap_clunk', 'clunk', 0.5)
     ev(T_NLED, 'nled', 0.6, 'chime2')
     nled_off = tl.anims['nled_off']
     tl.custom('nled_off', lambda t: (nled_off(t)[0], nled_off(t)[1] and t < T_NLED))
     appear('nled_on', T_NLED)
-    tl.drop('ndesk_c', 41.05, 41.20, 0.30, 0.04, 0.4, 'tick')
-    ev_add(tl, 41.30, 'pencil', 'pip', 0.4)
+    tl.drop('ndesk_c', 40.55, 40.70, 0.30, 0.04, 0.4, 'tick')
+    ev_add(tl, 40.85, 'pencil', 'pip', 0.4)
 
     # ================= S15-S16 (42.05-47.60): she comes back out and sits at the new desk
     mom_timeline(tl)
