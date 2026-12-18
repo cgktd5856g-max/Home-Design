@@ -1,0 +1,14 @@
+.render/kitchen_wall_break/kw_graded_preview.mp4
+  OFF dmed     6.2  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10      0.2  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.2  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   2.73  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      176  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.18  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    25.7  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     50.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second brightness: 0s:192 1s:184 2s:178 3s:175 4s:201 5s:198 6s:200 7s:197 8s:204 9s:193 10s:180 11s:198 12s:198 13s:198 14s:201 15s:188 16s:184 17s:167 18s:161 19s:158 20s:165 21s:164 22s:166 23s:171 24s:177 25s:187 26s:184 27s:182 28s:174 29s:171 30s:169 31s:166 32s:167 33s:163 34s:163 35s:171 36s:165 37s:164 38s:164 39s:138 40s:134 41s:135 42s:146 43s:190 44s:183 45s:179 46s:180 47s:182 48s:182 49s:180
+min second: 134.05812733333332
+near-still stretches (s, starting at): [(1.2000000000000002, 12.8), (0.8, 30.6), (0.6000000000000001, 43.400000000000006), (0.6000000000000001, 8.8), (0.6000000000000001, 8.0)]
+Graded preview: code renderer mapped to Blender (per-channel fit to 5 Blender stills), then grade 1.35,0.02. Blender/preview motion ratio measured 1.1 (18-20 s and 29-31 s).
