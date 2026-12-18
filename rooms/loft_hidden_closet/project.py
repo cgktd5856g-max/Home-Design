@@ -288,7 +288,7 @@ def lights(mats4, vis):
 BLENDER = dict(
     exposure=-0.30,
     shutter=0.3,
-    persistent=True,
+    persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
     fill_lights=[2, 4, 6, 11, 12, 13],
