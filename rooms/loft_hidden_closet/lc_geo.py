@@ -51,7 +51,7 @@ def materials():
     mat('white_cab', col=srgb(245, 244, 241), rough=0.42)
     mat('white_in', col=srgb(237, 236, 233))
     wood_mats(OAK, srgb(214, 184, 146), seed=3.0)
-    mat('steel', col=srgb(92, 92, 96), rough=0.45, f0=0.04)
+    mat('steel', col=srgb(118, 118, 122), rough=0.45, f0=0.04)
     mat('rail_m', col=srgb(206, 207, 209), rough=0.3, f0=0.04)
     mat('winframe', col=srgb(238, 238, 236), rough=0.35)
     mat('sill', col=srgb(242, 241, 238), rough=0.25, f0=0.04, glossy=True)
@@ -62,6 +62,7 @@ def materials():
     mat('pil_white', tex=3, col=srgb(246, 245, 242), rough=0.9, p=(0.05,))
     mat('pil_grey', tex=6, col=srgb(196, 198, 200))
     mat('pil_blue', tex=6, col=srgb(160, 180, 200))
+    mat('pil_terra', tex=6, col=srgb(206, 140, 116))
     mat('teddy', tex=6, col=srgb(206, 188, 166))
     mat('teddy_d', col=srgb(120, 100, 84), rough=0.5)
     mat('ott_top', tex=6, col=srgb(200, 202, 204))
@@ -343,8 +344,10 @@ def build_closet(rng):
         stack('cl_drc2', x0 + 0.13 + i * 0.22, yc, 0.05 + 2 * 0.2325 + 0.03, (0.19, 0.32, 0.04), ['cl_denim', 'cl_navy', 'cl_black'][i:] + ['cl_denim'], 3, rng)
     # 3: accessories tray: belts and sunglasses-like ovals
     for i in range(4):
-        c = np.array([x0 + 0.10 + i * 0.16, yc, 0.05 + 3 * 0.2325 + 0.04])
-        add('cl_drc3', lathe(rprof(0.06, c[2] - 0.012, c[2] + 0.012, 0.01, 3), 18, (c[0], c[1])), ['leather', 'cl_black', 'shoe_tan', 'cl_rose'][i])
+        for j in range(3):
+            c = np.array([x0 + 0.10 + i * 0.16, BACK0 + 0.16 + j * 0.15, 0.05 + 3 * 0.2325 + 0.04])
+            add('cl_drc3', lathe(rprof(0.065, c[2] - 0.02, c[2] + 0.02, 0.012, 3), 18, (c[0], c[1])),
+                ['leather', 'cl_terra', 'cl_teal', 'cl_mustard', 'cl_navy', 'cl_red'][(i + 2 * j) % 6])
     # rails
     for nm, (xa, xb), z in (('cl_railA1', CL_BAYS['A'], 2.05), ('cl_railA2', CL_BAYS['A'], 1.10), ('cl_railB', CL_BAYS['B'], 2.05)):
         add(nm, tube([(xa + 0.004, 4.40, z), (xb - 0.004, 4.40, z)], 0.012, 12, caps=True), 'rail_m')
@@ -447,6 +450,10 @@ def build_loft(rng):
     pillow('pillow0', (0.49, 2.88, MZ1 + 0.12), (0.62, 0.15, 0.36), -0.55, 'pil_white')
     pillow('pillow1', (0.46, 2.74, MZ1 + 0.11), (0.48, 0.13, 0.30), -0.45, 'pil_blue')
     build_teddy()
+    pillow('pillow2', (0.30, 2.60, MZ1 + 0.10), (0.36, 0.12, 0.30), -0.35, 'pil_terra', yaw=0.5)
+    # a small book shelf above the bed (west wall)
+    wood('bshelf', 0.0, 1.55, 2.38, 0.20, 2.45, 2.40)
+    books('bshelf_bk', 0.02, 0.18, 1.60, 2.40, book_spec(np.random.default_rng(5), 14, 0.17, 0.23))
     # wall light above the bed (west wall)
     add('sconce', lathe([(0.0, 0.0), (0.045, 0.0), (0.045, 0.012), (0.0, 0.012)], 20, (0, 0)), 'white_cab')
     add('sconce', tube([(0.006, 2.95, 2.62), (0.10, 2.95, 2.62), (0.13, 2.95, 2.58)], 0.007, 8), 'white_cab')

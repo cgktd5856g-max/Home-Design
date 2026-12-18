@@ -186,7 +186,7 @@ HOLDS = [  # (t0, t1, (start, end))
     (2.95, 5.25, (P(1.05, 2.55, 1.45, -24.0, -2.0, 80.0), P(2.55, 2.60, 1.50, 16.0, -2.0, 80.0))),  # S2 slide east
     (5.50, 8.20, (P(2.10, 2.95, 1.75, -4.0, -55.0, 80.0), P(2.60, 3.10, 1.70, 12.0, -58.0, 80.0))),  # S3 drawers, ottoman
     (8.40, 9.30, (P(1.85, 1.45, 1.40, 2.0, 2.0, 82.0), P(1.95, 1.05, 1.40, 0.0, 2.0, 82.0))),       # S4 wall builds
-    (9.30, 11.95, (P(0.50, 0.60, 1.55, 40.0, -4.0, 82.0), P(0.95, 1.35, 1.48, 26.0, -2.0, 80.0))),  # S5 she vanishes
+    (9.30, 11.95, (P(1.20, 0.55, 1.50, 26.0, -3.0, 82.0), P(1.50, 1.25, 1.45, 12.0, -2.0, 80.0))),  # S5 she vanishes
     (12.15, 14.70, (P(3.15, 0.40, 1.35, -58.0, 10.0, 90.0), P(3.00, 0.80, 1.45, -74.0, 8.0, 88.0))),  # S6 loft frame
     (14.90, 17.70, (P(1.80, 0.95, 2.72, -46.0, -26.0, 80.0), P(1.75, 1.35, 2.70, -62.0, -24.0, 80.0))),  # S7 bed, crane down to the lights
     (17.95, 20.45, (P(2.05, 2.45, 1.05, -88.0, -6.0, 80.0), P(1.80, 2.30, 1.00, -110.0, -8.0, 80.0))),  # S8 desk
@@ -196,10 +196,10 @@ HOLDS = [  # (t0, t1, (start, end))
     (26.80, 28.55, (P(3.12, 1.15, 2.30, -118.0, -45.0, 80.0), P(3.05, 1.12, 2.50, -100.0, -45.0, 80.0))),  # S10c stairs high
     (28.75, 32.75, (P(3.25, 1.95, 1.20, -152.0, -2.0, 78.0), P(2.15, 1.65, 2.55, -88.0, -22.0, 78.0))),  # S11 the boy climbs
     (32.95, 35.65, (P(2.05, 1.95, 1.20, 80.0, -22.0, 80.0), P(2.35, 1.85, 1.60, 100.0, -6.0, 80.0))),      # S12 nook shelves
-    (35.85, 38.65, (P(2.40, 1.30, 1.20, 60.0, -30.0, 80.0), P(2.50, 1.55, 1.15, 90.0, -32.0, 80.0))),     # S13 platform drawers
-    (38.85, 41.85, (P(2.55, 1.10, 1.00, 50.0, -6.0, 80.0), P(2.70, 1.30, 0.95, 72.0, -4.0, 80.0))),     # S14 fold-down desk
+    (35.85, 38.40, (P(2.55, 1.30, 0.95, 62.0, -34.0, 72.0), P(2.65, 1.60, 0.90, 92.0, -36.0, 72.0))),     # S13 platform drawers
+    (38.60, 41.85, (P(2.55, 1.10, 1.00, 50.0, -6.0, 80.0), P(2.70, 1.30, 0.95, 72.0, -4.0, 80.0))),     # S14 fold-down desk
     (42.05, 45.45, (P(1.15, 0.72, 1.85, 20.0, -14.0, 86.0), P(1.30, 0.85, 1.75, 56.0, -12.0, 86.0))),     # S15 she comes back
-    (45.65, 47.60, (P(3.32, 0.12, 2.30, -36.0, -18.0, 100.0), P(3.22, 0.30, 2.15, -28.0, -15.0, 100.0))),  # S16 final wide
+    (45.65, 47.60, (P(3.35, 0.10, 2.40, -46.0, -20.0, 100.0), P(3.12, 0.40, 2.10, -28.0, -13.0, 98.0))),  # S16 final wide
 ]
 
 
@@ -326,12 +326,12 @@ def door_angle(t):
     if t < 10.35:
         return 0.0
     if t < 10.95:
-        return 88.0 * eob((t - 10.35) / 0.60, 0.6)
+        return 108.0 * eob((t - 10.35) / 0.60, 0.6)
     if t < 11.35:
-        return 88.0
+        return 108.0
     if t < 11.70:
         u = (t - 11.35) / 0.35
-        return 88.0 * (1 - u * u)
+        return 108.0 * (1 - u * u)
     if t < 41.92:
         return settle(t - 11.70, 2.0)
     if t < 42.32:
@@ -367,6 +367,17 @@ def M_flap(t):
 
 
 # ------------------------------------------------------------------------------------------- timeline
+def hop_ride(tl, name, off, t_hop, h):
+    """Contents already in a drawer: ride it, and hop once (up h, back down) as it reaches the open position."""
+    def f(t):
+        z = 0.0
+        if t_hop <= t < t_hop + 0.32:
+            u = (t - t_hop) / 0.32
+            z = h * math.sin(math.pi * u) * (1 - 0.4 * u)
+        return T(*off(t)) @ T(0, 0, z), True
+    tl.custom(name, f)
+
+
 def ev_add(tl, t, name, kind, strength=0.5, **kw):
     e = dict(t=round(t, 3), name=name, strength=strength, kind=kind); e.update(kw)
     tl.events.append(e)
@@ -458,8 +469,7 @@ def build_timeline(tl):
         off = (lambda t, a=a, b=b, c=c, d=d: slide_mv(t, a, b, c, d, (0, -0.40, 0), ease_out=lambda u: eob(u, 1.1)))
         base = lambda t, tow=tow: (tow(t)[0] if t < 0.6 else I4, tow(t)[1])
         drawer_rider(f'cl_dr{k}', off, base)
-        tl.drop(f'cl_drc{k}', b - 0.05, b + 0.12, 0.25, 0.05, 0.0, 'none',
-                parent=lambda t, off=off: (T(*off(t)), True))
+        hop_ride(tl, f'cl_drc{k}', off, b, 0.06)
         ev(b, f'cl_dr{k}_out', 0.35, 'swish'); ev(d, f'cl_dr{k}_in', 0.6, 'thud')
         ev_add(tl, b + 0.12, f'cl_drc{k}', 'pluck_step', 0.5, note=4 + 2 * k)
     ott = lambda t: slide_mv(t, 7.00, 7.35, 7.80, 7.98, (0, -0.45, 0), ease_out=lambda u: eob(u, 0.9))
@@ -514,6 +524,9 @@ def build_timeline(tl):
     tl.drop('throw', 15.52, 15.65, 0.4, 0.03, 0.3, 'swish')
     tl.drop('pillow0', 15.70, 15.84, 0.4, 0.06, 0.5, 'thud')
     tl.drop('pillow1', 15.86, 16.00, 0.4, 0.06, 0.4, 'thud')
+    tl.drop('pillow2', 15.98, 16.10, 0.4, 0.06, 0.4, 'thud')
+    tl.fly('bshelf', 15.95, 16.10, (0.4, 0, 0.05), 0.03, 0.4, 'clack')
+    tl.fly('bshelf_bk', 16.40, 16.55, (0.4, 0, 0.05), 0.03, 0.0, 'none'); ev_add(tl, 16.55, 'bshelf_bk', 'riffle', 0.4)
     tl.drop('teddy', 16.18, 16.38, 0.7, 0.18, 0.0, 'none'); ev_add(tl, 16.38, 'teddy', 'boing', 0.7)
     ev(T_ON, 'lights_on', 0.7, 'chime'); ev_add(tl, T_ON + 0.12, 'lights2', 'pluck_step', 0.5, note=10)
 
@@ -564,7 +577,7 @@ def build_timeline(tl):
         off = (lambda t, a=a, b=b, c=c, d=d: slide_mv(t, a, b, c, d, (0.40, 0, 0), ease_out=lambda u: eob(u, 1.1)))
         sf = stair_fn[k]
         tl.custom(f'sdr{k}', lambda t, off=off, sf=sf: (T(*off(t)) @ sf(t)[0], sf(t)[1]))
-        tl.drop(f'sdrc{k}', b - 0.02, b + 0.16, 0.35, 0.06, 0.0, 'none', parent=lambda t, off=off: (T(*off(t)), True))
+        hop_ride(tl, f'sdrc{k}', off, b, 0.07)
         ev(b, f'sdr{k}_out', 0.35, 'swish'); ev(d, f'sdr{k}_in', 0.6, 'thud')
         ev_add(tl, b + 0.16, f'sdrc{k}', 'pluck_step', 0.55, note=3 + 2 * k)
     ev_add(tl, 23.70 + 0.95, 'ball_boing', 'boing', 0.4)
@@ -597,7 +610,7 @@ def build_timeline(tl):
         tl.drop(f'npdc{k}', b - 0.02, b + 0.16, 0.30, 0.05, 0.0, 'none', parent=lambda t, off=off: (T(*off(t)), True))
         ev(b, f'npd{k}_out', 0.4, 'swish'); ev(d, f'npd{k}_in', 0.7, 'thud')
         ev_add(tl, b + 0.16, f'npdc{k}', 'pluck_step', 0.5, note=5 + 2 * k)
-    tl.drop('nstool', 38.15, 38.35, 0.6, 0.10, 0.6, 'thud'); ev_add(tl, 38.38, 'stool_boing', 'boing', 0.35)
+    tl.drop('nstool', 38.78, 38.98, 0.6, 0.10, 0.6, 'thud'); ev_add(tl, 39.01, 'stool_boing', 'boing', 0.35)
 
     # ================= S14 (38.85-41.85): the fold-down desk (the wow)
     cabf = tl.anims['ncab']
@@ -652,7 +665,7 @@ def mom_timeline(tl):
 def boy_timeline(tl):
     global BOY_ACTOR
     fig = BOY
-    wk_pose, wk_at = lc_path(28.75, 29.75, [(3.05, 1.15), (2.85, 0.70), (2.64, 0.32)], fg.walk_pose, 0.45, r=0.10)
+    wk_pose, wk_at = lc_path(28.75, 29.75, [(2.95, 0.95), (2.80, 0.62), (2.64, 0.32)], fg.walk_pose, 0.45, r=0.10)
     # climbing: tread centres and heights
     steps = [(29.75, 2.64, 0.0)] + [(29.75 + 0.30 * k, G.SX1 + G.TR / 2 - G.TR * k, G.RS * k) for k in range(1, 6)] + [(31.55, 0.78, G.LZ1)]
     su, sm = fg.pose_of('step_up'), fg.mirror('step_up')

@@ -78,25 +78,25 @@ Units metres, x = east, y = north, z = up. Room 3.4 × 3.2 m, partition 0.08 m, 
 - **Window**: south wall, x 2.55-3.30, z 0.90-2.50 (east of the stairs).
 - People: the woman (adult, dusty rose, hair bun) and the boy (child, soft blue).
 
-## Shot list (ours 47.6 s, 25 fps; reference times in brackets)
+## Shot list (ours 47.6 s, 25 fps; reference times in brackets; current as of 18 Dec)
 | Station | Time (s) | Camera move | What happens |
 |---|---|---|---|
-| S1 | 0.00-2.70 | push-in on the empty closet carcass, room side | drawer tower slams down at 0.25 s; rails and shelves clack in; garments hop onto the rails [0-3] |
-| S2 | 2.95-5.25 | slide east | folded stacks, shoes, top boxes, bags [3-5] |
-| S3 | 5.50-8.20 | low push-in | drawer tower: three drawers pull out full and close; the ottoman pulls out full and back [5-8] |
-| S4 | 8.40-9.30 | pull back south | the partition rises and the flush door panel drops in: plain white wall [8-9] |
-| S5 | 9.30-12.00 | slow glide, south-east | the woman walks in, presses the panel, it swings open onto the lit closet, she steps in, it shuts: gone [9-11] |
-| S6 | 12.25-14.70 | slide along the loft | posts, deck, rails, headboard [12-14] |
-| S7 | 14.90-17.70 | crane up | mattress, duvet, pillows, the teddy (boing); lights on at 17.0 [14-17] |
-| S8 | 17.95-20.45 | push-in, low | desk, pedestal, shelves, books, lamp, boxes, chair [18-20] |
-| S9 | 20.65-23.05 | orbit | bookcase under the landing fills; pedestal drawers; the stair blocks slide in [20-23] |
-| S10 | 23.25-28.55 | crane up the stairs (side view of the risers) | five riser drawers out, fill and close in a rising run [24-29] |
-| S11 | 28.75-32.75 | follow, crane up | the boy walks in, climbs the stairs (all drawers shut), sits on the bed with the teddy [29-33] |
-| S12 | 32.95-35.65 | push-in | nook shelves land, books ripple in, plant, boxes [34-36] |
-| S13 | 35.85-38.65 | low slide | the platform drawers slide out full and close [36-39] |
-| S14 | 38.85-41.85 | side orbit | the fold-down desk flips down (1.3 s), the peg-board reveal, stool, lamp on [39-43] |
-| S15 | 42.05-45.45 | pan | the hidden door opens, the woman walks out to the nook and sits at the desk [44-46] |
-| S16 | 45.65-47.60 | drifting wide | the finished room: boy on the loft, woman at the desk, closet door flush [46-48] |
+| S1 | 0.00-2.70 | push-in plus a 20° pan on the closet carcass (no partition yet) | drawer tower already falling on frame 1, lands 0.20; rails; three garment rows ripple in from 0.10; shelves, stacks, baskets, rug, top boxes [0-3] |
+| S2 | 2.95-5.25 | 1.5 m slide east, 40° pan | shoe shelves and shoes, bay D stacks, bags, hooks, hat, robe [3-5] |
+| S3 | 5.50-8.20 | high, looking down 55-58°, slide east | four tower drawers out already full (contents hop), the ottoman pulls out full [5-8] |
+| S4 | 8.40-9.30 | pull back south | partition, top panel and flush door drop in: plain wall [8-9] |
+| S5 | 9.30-11.95 | near-frontal on the wall, push-in | the woman walks up, presses, the wall swings 108° onto the lit closet, she steps in, it shuts [9-11] |
+| S6 | 12.15-14.70 | oblique from the window corner | steel posts, beam, deck sections fly in, rails, headboard, sconce [12-14] |
+| S7 | 14.90-17.70 | high over the bed | mattress, duvet, throw, pillows, cushion, book shelf, teddy (boing); lights on at 17.0: headboard LED, sconce, under-deck LED [14-17] |
+| S8 | 17.95-20.45 | low push-in with a 22° pan | desk, pedestal and its drawers, shelves, books, lamp (on 19.7), laptop, chair [18-20] |
+| S9 | 20.65-23.05 | 30° pan | bookcase under the landing fills; the five stair blocks fly in [20-23] |
+| S10a-c | 23.25-28.55 | wide low, close on drawer 3, wide high | five riser drawers out (already full, contents hop), close, a rising run [24-29] |
+| S11 | 28.75-32.75 | crane up and pan 64° | the boy walks in, climbs (all drawers shut), crosses the landing, sits on the bed [29-33] |
+| S12 | 32.95-35.65 | tilt-up reveal, 20° pan | platform, desk cabinet, shelves, books, plant, boxes [34-36] |
+| S13 | 35.85-38.40 | low and tight | platform drawers out full and close [36-39] |
+| S14 | 38.60-41.85 | low side orbit | stool lands; the fold-down desk flips down (1.2 s), the peg-board reveal, LED on, notebook [39-43] |
+| S15 | 42.05-45.45 | 36° pan | the hidden door opens (41.9), the woman walks out to the nook and sits at the desk [44-46] |
+| S16 | 45.65-47.60 | high wide from the window corner, drifting | the finished room: the boy waving on the loft, the woman writing at the desk [46-48] |
 
 ## Changes from the plan
 - The plan puts the closet's partition in place from the start; here the closet fills first with the partition absent
@@ -104,3 +104,9 @@ Units metres, x = east, y = north, z = up. Room 3.4 × 3.2 m, partition 0.08 m, 
   frame 1 and makes the wall's arrival the set-up for the vanishing.
 - The stairs run along the south wall with the risers facing east, so every drawer can pull out over the step below
   (along the west wall the bottom riser would face a wall).
+- The final wide is filmed from the window corner, not with the closet door in frame: from inside a 3.4 m room no single
+  portrait frame holds the boy on the loft, the woman at the desk and the door. The boy and the woman win; the flush
+  door is the backdrop of S5 and S15.
+- Drawers open already full (contents hop as they open) instead of filling empty: reviewers found empty white interiors
+  unreadable on a phone.
+- A headboard LED strip and a terracotta cushion were added so the 17 s lights-on and the bed read from above.
