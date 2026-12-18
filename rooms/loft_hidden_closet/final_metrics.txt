@@ -1,0 +1,32 @@
+Final (Blender 720x1280, 16 spp, encoded 1080x1920, grade 1.35,0.02,0.78), Fri Dec 18 10:35:31 UTC 2026
+out/loft_hidden_closet_long.mp4
+  ok  dmed    10.2  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.51  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera    7.2  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      171  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat      0.2  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    33.5  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  OFF len     47.6  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:175 1:160 2:153 3:144 4:158 5:171 6:169 7:164 8:174 9:201 10:193 11:197 12:193 13:180 14:173 15:169 16:163 17:169 18:159 19:150 20:156 21:164 22:176 23:190 24:190 25:185 26:185 27:184 28:183 29:182 30:170 31:161 32:165 33:167 34:147 35:151 36:164 37:161 38:164 39:145 40:142 41:148 42:186 43:183 44:183 45:184 46:185 47:185
+min 142.5 at 40 s; seconds under 140: []
+black-patch check: frames with >0.5% luma<12: 88 max share 0.0801
+flap_press    38.80   38.792       -8 ms
+flap_creak    38.86   38.792      -68 ms
+flap_down     40.05   40.044       -6 ms
+flap_clunk    40.07   40.044      -26 ms
+nled          40.30   40.293       -7 ms
+ndesk_c       40.70   40.293     -407 ms
+pencil        40.85   41.246     +396 ms
+nstool        41.25   41.246       -4 ms
+stool_boing   41.28   41.246      -34 ms
+door_open2    41.92   41.915       -5 ms
+door_open2s   42.32   41.915     -405 ms
+door_shut2    43.75   43.741       -9 ms
+door_latch2   43.77   43.741      -29 ms
+sit           44.65   44.644       -6 ms
+final         46.10   46.090      -10 ms
+-rw-r--r-- 1 root root 48109049 Dec 18 10:30 out/loft_hidden_closet_long.mp4
+-rw-r--r-- 1 root root 48063148 Dec 18 10:35 out/loft_hidden_closet_long_sfx_only.mp4
+-rw-r--r-- 1 root root    64941 Dec 18 10:35 out/loft_hidden_closet_still.jpg
