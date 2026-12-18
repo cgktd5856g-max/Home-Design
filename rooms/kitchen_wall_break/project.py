@@ -89,7 +89,7 @@ def materials():
     mat('bin_clear', col=srgb(228, 232, 234), rough=0.12, f0=0.05, glossy=True)
     mat('chair_seat', tex=6, col=srgb(150, 172, 150), p=(0.012,))
     mat('lid_wood', tex=2, col=srgb(214, 182, 140), p=(2, 4.0))
-    mat('fig_kw', col=srgb(150, 160, 172), rough=0.6, f0=0.04)
+    mat('fig_kw', col=srgb(226, 168, 176), rough=0.6, f0=0.04)
     mat('hidden', col=srgb(128, 128, 128))
     for nm, c in (('j_lentil', (204, 116, 80)), ('j_pasta', (232, 200, 112)), ('j_rice', (242, 240, 234)),
                   ('j_oat', (226, 212, 180)), ('j_tea', (110, 150, 96)), ('j_pea', (150, 186, 96)),
@@ -918,10 +918,42 @@ ST['FR'] = (P(0.45, 2.70, 1.62, 6.0, 24.0), P(0.55, 2.85, 1.00, -6.0, 6.0))
 ST['FW'] = (P(0.22, 0.22, 2.30, 37.0, -25.0), P(0.80, 0.10, 2.22, 20.0, -23.0))
 
 
-ST_VFOV = {n: 75.0 for n in ('FR', 'PA', 'AP1', 'AP2', 'HC', 'HB', 'SP', 'BT', 'RK', 'TB')}
-HOLDS_T = [(0.00, 3.90, 'HOOK'), (4.15, 8.35, 'FR'), (8.60, 11.70, 'PA'), (11.95, 14.65, 'AP1'), (14.90, 17.45, 'AP2'),
-           (17.70, 20.70, 'HC'), (20.95, 24.45, 'HB'), (24.70, 28.20, 'SP'), (28.45, 32.85, 'WOW'), (33.10, 35.90, 'BT'),
-           (36.15, 38.75, 'RK'), (39.00, 42.70, 'WN'), (42.95, 47.75, 'TB'), (48.00, 50.00, 'FW')]
+ST['FRa'] = (P(0.45, 2.70, 1.62, 6.0, 24.0), P(0.50, 2.80, 1.50, 0.0, 20.0))
+ST['FRb'] = (P(0.95, 2.35, 0.98, -24.0, 8.0), P(0.58, 2.85, 1.05, -6.0, 6.0))
+
+
+def lerp_pose(a, b, u):
+    pa, pb = np.array(a['pos']), np.array(b['pos'])
+    return P(*(pa + (pb - pa) * u), a['yaw'] + (b['yaw'] - a['yaw']) * u, a['pitch'] + (b['pitch'] - a['pitch']) * u)
+
+
+def shifted(p, dz=0.0, dpitch=0.0, dyaw=0.0):
+    x, y, z = p['pos']
+    return P(x, y, z + dz, p['yaw'] + dyaw, p['pitch'] + dpitch)
+
+
+# every storage zone is two angles: the first half of its glide, then a cut to a higher, tighter look-down
+for _n, _s in (('PA', 1), ('AP1', 1), ('AP2', 1), ('HC', -1), ('HB', 1), ('SP', -1), ('BT', 1), ('RK', -1), ('WN', 1)):
+    A, E = ST[_n]
+    M = lerp_pose(A, E, 0.5)
+    ST[_n + 'a'] = (A, M)
+    ST[_n + 'b'] = (shifted(M, 0.28, -10.0, 10.0 * _s), shifted(E, 0.14, -6.0, 4.0 * _s))
+ST_VFOV = {n: 75.0 for n in ('FR', 'PA', 'AP1', 'AP2', 'HC', 'HB', 'SP', 'BT', 'RK', 'TB', 'FRa', 'FRb', 'PAa', 'AP1a', 'AP2a',
+                             'HCa', 'HBa', 'SPa', 'BTa', 'RKa')}
+ST_VFOV.update({n: 62.0 for n in ('PAb', 'AP1b', 'AP2b', 'HCb', 'HBb', 'SPb', 'BTb', 'RKb')})
+ST_VFOV.update(WNb=70.0)
+_H = [(0.00, 3.90, 'HOOK'), (4.15, 8.35, 'FR'), (8.60, 11.70, 'PA'), (11.95, 14.65, 'AP1'), (14.90, 17.45, 'AP2'),
+      (17.70, 20.70, 'HC'), (20.95, 24.45, 'HB'), (24.70, 28.20, 'SP'), (28.45, 32.85, 'WOW'), (33.10, 35.90, 'BT'),
+      (36.15, 38.75, 'RK'), (39.00, 42.70, 'WN'), (42.95, 47.75, 'TB'), (48.00, 50.00, 'FW')]
+HOLDS_T = []
+for _t0, _t1, _n in _H:
+    if _n == 'FR':
+        HOLDS_T += [(4.15, 6.12, 'FRa'), (6.30, 8.35, 'FRb')]
+    elif _n + 'a' in ST:
+        _tm = (_t0 + _t1) / 2
+        HOLDS_T += [(_t0, _tm - 0.09, _n + 'a'), (_tm + 0.09, _t1, _n + 'b')]
+    else:
+        HOLDS_T.append((_t0, _t1, _n))
 
 
 def make_camera():
@@ -966,7 +998,7 @@ LIN = (1.4, 1.4, 1.43)
 LFRIDGE = (1.5, 1.52, 1.6)
 LDOWN = (40.0, 39.0, 37.0)
 DOWNS = ((0.9, 1.2), (0.9, 3.0), (2.5, 1.2), (2.5, 3.0), (1.6, 0.4))
-ON = dict(ffcab=[(4.40, 6.11)], fridge=[(6.40, 7.91)], pantry=[(8.75, 11.36)], flap=[(12.75, 14.26)],
+ON = dict(ffcab=[(4.30, 6.14)], fridge=[(6.35, 8.29)], pantry=[(8.70, 11.64)], flap=[(12.50, 14.59)],
           drawers=[(15.0, 17.3), (20.9, 28.2), (33.1, 38.75)])
 
 
@@ -1434,31 +1466,31 @@ def story_timeline():
     ev(3.00, 'reveal', 0.6, 'chime')
 
     # ================= FR (4.15-8.35): above-fridge flap, baskets; the fridge fills
-    kit.hinge('ff_flap', (0, TY - 0.020, 2.616), 'x', lambda t: -open_close(t, 4.40, 5.95, 100.0, out=0.25, shut=0.16))
-    ev(4.40, 'ffflap_up', 0.5, 'swish'); ev(6.11, 'ffflap_dn', 0.7, 'thud')
-    for k, t1 in enumerate((4.85, 5.10, 5.35, 5.60)):
+    kit.hinge('ff_flap', (0, TY - 0.020, 2.616), 'x', lambda t: -open_close(t, 4.30, 6.00, 100.0, out=0.22, shut=0.14))
+    ev(4.30, 'ffflap_up', 0.5, 'swish'); ev(6.14, 'ffflap_dn', 0.7, 'thud')
+    for k, t1 in enumerate((4.62, 4.94, 5.26, 5.58)):
         fly(f'fbask{k}', t1, (0.0, -0.75, 0.10 + 0.05 * k), 0.45, 'thud', dt=0.22, arc=0.10)
         note(t1, k + 2)
-    fd = kit.hinge('fr_door', (0.022, TY - 0.020, 0), 'z', lambda t: -open_close(t, 6.40, 7.75, 100.0, out=0.26, shut=0.16))
-    ev(6.40, 'fr_open', 0.5, 'swish'); ev(6.45, 'fr_bip', 0.4, 'bip'); ev(7.91, 'fr_shut', 0.8, 'fr_latch')
+    fd = kit.hinge('fr_door', (0.022, TY - 0.020, 0), 'z', lambda t: -open_close(t, 6.35, 8.15, 100.0, out=0.24, shut=0.14))
+    ev(6.35, 'fr_open', 0.5, 'swish'); ev(6.40, 'fr_bip', 0.4, 'bip'); ev(8.29, 'fr_shut', 0.8, 'fr_latch')
     FFN = ['ff_greens', 'ff_milk', 'ff_juice', 'ff_yog', 'ff_cheese', 'ff_straw', 'ff_grape', 'ff_citrus']
     for k, nm in enumerate(FFN):
-        t1 = 6.78 + 0.09 * k
+        t1 = 6.70 + 0.16 * k
         fly(nm, t1, (0.10, -0.55, 0.12), 0.35, 'clink' if k % 2 else 'tick', dt=0.16, arc=0.08)
         note(t1, k % 8, 0.3)
     drop('ff_door_b', 7.55, 0.20, 0.4, 'clink', parent=fd)
 
     # ================= PA (8.6-11.7): the pantry doors open, it fills bottom to top
-    pang = lambda t: open_close(t, 8.75, 11.20, 105.0, out=0.28, shut=0.16)
+    pang = lambda t: open_close(t, 8.70, 11.50, 105.0, out=0.24, shut=0.14)
     kit.hinge('pd_l', (0.762, TY - 0.020, 0), 'z', lambda t: -pang(t))
     kit.hinge('pd_r', (1.658, TY - 0.020, 0), 'z', lambda t: pang(t))
-    kit.appear('pant_led', 8.75, 11.36)
-    ev(8.75, 'pant_open', 0.6, 'swish'); ev(8.80, 'pant_led', 0.4, 'bip'); ev(11.36, 'pant_shut', 0.8, 'thud')
+    kit.appear('pant_led', 8.70, 11.64)
+    ev(8.70, 'pant_open', 0.6, 'swish'); ev(8.75, 'pant_led', 0.4, 'bip'); ev(11.64, 'pant_shut', 0.8, 'thud')
     counts = [3, 4, 3, 5, 4, 3]
     n = 0
     for L, c in enumerate(counts):
         for k in range(c):
-            t1 = 9.05 + 0.32 * L + 0.055 * k
+            t1 = 9.00 + 0.40 * L + 0.07 * k
             nm = f'pa{L}_{k}'
             fly(nm, t1, (0.0, -0.55, 0.10), 0.35, 'tick' if k else 'thud', dt=0.16, arc=0.06)
             if k == 0:
@@ -1466,9 +1498,9 @@ def story_timeline():
             n += 1
 
     # ================= AP1 (11.95-14.65): microwave in the bay, flap up, rice cooker, kettle, toaster
-    fly('micro', 12.25, (0.0, -0.70, 0.18), 0.8, 'clunk', dt=0.24, arc=0.10)
-    kit.hinge('ap_flap', (0, TY - 0.020, 1.978), 'x', lambda t: -open_close(t, 12.75, 14.10, 100.0, out=0.25, shut=0.16))
-    ev(12.75, 'apflap_up', 0.5, 'swish'); ev(14.26, 'apflap_dn', 0.7, 'thud')
+    fly('micro', 12.15, (0.0, -0.70, 0.18), 0.8, 'clunk', dt=0.24, arc=0.10)
+    kit.hinge('ap_flap', (0, TY - 0.020, 1.978), 'x', lambda t: -open_close(t, 12.50, 14.45, 100.0, out=0.22, shut=0.14))
+    ev(12.50, 'apflap_up', 0.5, 'swish'); ev(14.59, 'apflap_dn', 0.7, 'thud')
     fly('ricec', 13.15, (0.0, -0.65, 0.20), 0.5, 'thud', dt=0.20, arc=0.10)
     fly('kettle', 13.40, (0.0, -0.65, 0.20), 0.5, 'clink', dt=0.20, arc=0.10)
     fly('toaster', 13.62, (0.0, -0.65, 0.20), 0.45, 'clack', dt=0.20, arc=0.10)
@@ -1479,8 +1511,8 @@ def story_timeline():
     for k in range(4):
         drop(f'mixb{k}', 15.35 + 0.09 * k, 0.28, 0.4, 'clink', parent=d1)
         note(15.35 + 0.09 * k, 3 + k, 0.35)
-    d0 = kit.drawer('ap_dr0', 16.25, 17.05, (0, -0.42, 0), out=0.22, shut=0.16)
-    ev(16.25, 'apd0_out', 0.5, 'zip', len=0.2); ev(17.21, 'apd0_in', 0.6, 'thud')
+    d0 = kit.drawer('ap_dr0', 16.20, 17.30, (0, -0.42, 0), out=0.22, shut=0.16)
+    ev(16.20, 'apd0_out', 0.5, 'zip', len=0.2); ev(17.44, 'apd0_in', 0.6, 'thud')
     drop('blender', 16.52, 0.30, 0.5, 'clunk', parent=d0); drop('procs', 16.72, 0.30, 0.5, 'thud', parent=d0)
 
     # ================= HC (17.7-20.7): hood light, utensil rail, pot and pan, corner shelves
@@ -1505,8 +1537,8 @@ def story_timeline():
     for k, nm in enumerate(('pans', 'pans2', 'pans3')):
         drop(nm, 21.45 + 0.20 * k, 0.32, 0.6, 'clank', parent=h0)
         note(21.45 + 0.20 * k, k + 1)
-    h1 = kit.drawer('hdr1', [22.60, 27.18], [23.70, 27.83], (-0.45, 0, 0), out=0.22, shut=0.16)
-    ev(22.60, 'hdr1_out', 0.5, 'zip', len=0.2); ev(23.86, 'hdr1_in', 0.7, 'thud')
+    h1 = kit.drawer('hdr1', [22.60, 27.18], [24.20, 27.83], (-0.45, 0, 0), out=0.22, shut=0.16)
+    ev(22.60, 'hdr1_out', 0.5, 'zip', len=0.2); ev(24.34, 'hdr1_in', 0.7, 'thud')
     for k in range(4):
         drop(f'lid{k}', 22.90 + 0.12 * k, 0.28, 0.45, 'clink', parent=h1)
         note(22.90 + 0.12 * k, 5 + k, 0.35)
@@ -1574,24 +1606,24 @@ def story_timeline():
     tl.custom('wow_bowl', wow_bowl)
 
     # ================= BT (33.1-35.9): the narrow bottle pull-out
-    bpf = kit.drawer('bot_po', 33.30, 35.05, (-0.45, 0, 0), out=0.24, shut=0.16)
-    ev(33.30, 'bot_out', 0.5, 'zip', len=0.2); ev(35.21, 'bot_in', 0.7, 'thud')
+    bpf = kit.drawer('bot_po', 33.25, 35.65, (-0.45, 0, 0), out=0.24, shut=0.16)
+    ev(33.25, 'bot_out', 0.5, 'zip', len=0.2); ev(35.79, 'bot_in', 0.7, 'thud')
     for k in range(12):
-        t1 = 33.62 + 0.075 * k
+        t1 = 33.55 + 0.11 * k
         drop(f'bpb{k}', t1, 0.25, 0.35, 'clink' if k % 2 else 'tink', parent=bpf)
         if k % 2 == 0:
             note(t1, k // 2 + 1, 0.35)
 
     # ================= RK (36.15-38.75): the rack pull-out beside the sink
-    rpf = kit.drawer('rack_po', 36.35, 38.05, (-0.45, 0, 0), out=0.24, shut=0.16)
-    ev(36.35, 'rack_out', 0.5, 'zip', len=0.2); ev(38.21, 'rack_in', 0.7, 'thud')
+    rpf = kit.drawer('rack_po', 36.30, 38.50, (-0.45, 0, 0), out=0.24, shut=0.16)
+    ev(36.30, 'rack_out', 0.5, 'zip', len=0.2); ev(38.64, 'rack_in', 0.7, 'thud')
     for k in range(8):
-        t1 = 36.65 + 0.07 * k
+        t1 = 36.60 + 0.12 * k
         drop(f'plate{k}', t1, 0.28, 0.4, 'clink', parent=rpf, dt=0.12)
         if k % 2 == 0:
             note(t1, k // 2 + 2, 0.3)
     for k in range(4):
-        drop(f'cup{k}', 37.30 + 0.08 * k, 0.25, 0.4, 'clink', parent=rpf)
+        drop(f'cup{k}', 37.62 + 0.12 * k, 0.25, 0.4, 'clink', parent=rpf)
 
     # ================= WN (39.0-42.7): the wine cubbies fill
     for k in range(12):
