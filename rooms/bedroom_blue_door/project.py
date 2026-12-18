@@ -74,6 +74,7 @@ def materials():
     mat('floor', tex=1, col=srgb(214, 188, 152), col2=srgb(198, 168, 130), rough=0.4, f0=0.04, glossy=True, p=(0.19, 1.5))
     mat('wall', tex=3, col=srgb(242, 242, 240), p=(0.015,))
     mat('ceiling', col=srgb(248, 248, 247))
+    mat('ground', col=srgb(236, 236, 234), emis=(0.80, 0.80, 0.80))
     mat('white_cab', col=srgb(243, 243, 241), rough=0.45)
     mat('white_in', col=srgb(236, 236, 234))
     mat('plinth', col=srgb(218, 218, 216))
@@ -86,10 +87,12 @@ def materials():
     mat('strut', col=srgb(70, 72, 76), rough=0.35, f0=0.04, glossy=True)
     mat('blackm', col=srgb(40, 40, 42), rough=0.4, f0=0.04, glossy=True)
     mat('sill', col=srgb(244, 244, 242), rough=0.25, f0=0.04, glossy=True)
-    mat('mattress', tex=5, col=srgb(246, 246, 244), p=(0, 0.02))
+    mat('mattress', tex=5, col=srgb(214, 216, 222), p=(0, 0.02))
     mat('linen', tex=3, col=srgb(244, 244, 242), rough=0.9, p=(0.04,))
+    mat('duvet', tex=7, col=srgb(244, 244, 242), col2=srgb(128, 160, 204), p=(1, 0.14))
     mat('sheet_fold', tex=3, col=srgb(236, 238, 240), rough=0.9, p=(0.04,))
     mat('pil_white', tex=3, col=srgb(246, 246, 244), rough=0.9, p=(0.04,))
+    mat('pil_lgrey', tex=3, col=srgb(206, 208, 214), rough=0.9, p=(0.04,))
     mat('pil_grey', tex=6, col=srgb(190, 192, 196))
     mat('pil_blue', tex=6, col=srgb(122, 152, 196))
     mat('throw', tex=5, col=srgb(132, 160, 198), p=(0, 0.012))
@@ -125,7 +128,8 @@ def materials():
     mat('box_sand', tex=3, col=srgb(222, 206, 176), p=(0.05,))
     mat('box_blue', tex=5, col=srgb(132, 160, 192), p=(2, 0.012))
     mat('game_a', col=srgb(206, 120, 96)); mat('game_b', col=srgb(124, 160, 196)); mat('game_c', col=srgb(232, 200, 120))
-    fg.materials(['fig_adult', 'fig_blue'])
+    mat('bd_fig_blue', col=srgb(146, 178, 222), rough=0.48)
+    mat('bd_fig_pink', col=srgb(234, 172, 182), rough=0.48)
 
 
 # ------------------------------------------------------------------------------------------- helpers
@@ -250,7 +254,9 @@ def arch_z(y):
 def build_shell():
     r = 'room'
     add(r, box(-0.3, -1.6, -0.25, W + 0.3, D + 0.3, -0.012), 'subfloor')
-    add(r, box(-0.3, -1.6, H, W + 0.3, D + 0.3, H + 0.12), 'ceiling')
+    add(r, box(-0.3, -1.6, H, W + 0.3, 0.0, H + 0.12), 'ceiling')                                 # hall ceiling (stays)
+    add('ceil', box(-0.3, 0.0, H, W + 0.3, D + 0.3, H + 0.12), 'ceiling')                          # room ceiling (lifts off for the final)
+    add('ground', box(-25, -25, -0.32, 25, 25, -0.27), 'ground')
     add(r, box(-0.3, -0.3, -0.25, 0, D + 0.3, H + 0.12), 'wall')                                   # west
     add(r, box(W, -0.3, -0.25, W + 0.3, D + 0.3, H + 0.12), 'wall')                                # east
     # south wall with the door opening
@@ -266,20 +272,24 @@ def build_shell():
     add(r, box(DX0 - 0.9, -1.75, -0.25, DX1 + 0.9, -1.6, H + 0.12), 'hall')
     add(r, box(DX0 - 0.03, -1.6, -0.012, DX1 + 0.03, -0.14, 0.0), 'floor')
     # north wall with the window
-    add(r, box(-0.3, D, -0.25, WX0, D + 0.3, H + 0.12), 'wall')
-    add(r, box(WX1, D, -0.25, W + 0.3, D + 0.3, H + 0.12), 'wall')
+    CUT = 1.0                                                                                       # section cut for the final
+    add(r, box(-0.3, D, -0.25, WX0, D + 0.3, CUT), 'wall')
+    add(r, box(WX1, D, -0.25, W + 0.3, D + 0.3, CUT), 'wall')
     add(r, box(WX0, D, -0.25, WX1, D + 0.3, WZ0 - 0.03), 'wall')
-    add(r, box(WX0, D, WZ1, WX1, D + 0.3, H + 0.12), 'wall')
+    nw = 'nwall'
+    add(nw, box(-0.3, D, CUT, WX0, D + 0.3, H + 0.12), 'wall')
+    add(nw, box(WX1, D, CUT, W + 0.3, D + 0.3, H + 0.12), 'wall')
+    add(nw, box(WX0, D, WZ1, WX1, D + 0.3, H + 0.12), 'wall')
     add(r, box(WX0 - 0.02, D - 0.03, WZ0 - 0.025, WX1 + 0.02, D + 0.31, WZ0), 'sill')
     fy0, fy1 = D + 0.12, D + 0.16
     xm = (WX0 + WX1) / 2
     for b in (box(WX0, fy0, WZ0, WX0 + 0.05, fy1, WZ1), box(WX1 - 0.05, fy0, WZ0, WX1, fy1, WZ1),
               box(WX0 + 0.05, fy0, WZ1 - 0.05, WX1 - 0.05, fy1, WZ1), box(WX0 + 0.05, fy0, WZ0, WX1 - 0.05, fy1, WZ0 + 0.05),
               box(xm - 0.022, fy0, WZ0 + 0.05, xm + 0.022, fy1, WZ1 - 0.05)):
-        add(r, b, 'white_cab')
+        add(nw, b, 'white_cab')
     for b in (box(WX0, D, WZ0, WX0 + 0.008, fy0, WZ1), box(WX1 - 0.008, D, WZ0, WX1, fy0, WZ1),
               box(WX0 + 0.008, D, WZ1 - 0.008, WX1 - 0.008, fy0, WZ1)):
-        add(r, b, 'sill')                                                                           # reveals
+        add(nw, b, 'sill')                                                                          # reveals
     # skirting
     for b in (box(0, 0, 0, 0.012, D, 0.06), box(W - 0.012, 0, 0, W, D, 0.06), box(0, D - 0.012, 0, W, D, 0.06),
               box(0, 0, 0, DX0 - 0.03, 0.012, 0.06), box(DX1 + 0.03, 0, 0, W, 0.012, 0.06)):
@@ -436,12 +446,12 @@ def build_bed(rng):
     nb = len(DUV_Y) - 1
     for k in range(nb):
         sides = ('w', 'e', 'n') if k == nb - 1 else ('w', 'e')
-        cloth_band(f'duv{k}', BX0 + 0.03, BX1 - 0.03, DUV_Y[k], DUV_Y[k + 1], MAT_Z + 0.04, DECK_Z + 0.04, 0.045, 'linen', 3, sides,
+        cloth_band(f'duv{k}', BX0 + 0.03, BX1 - 0.03, DUV_Y[k], DUV_Y[k + 1], MAT_Z + 0.04, DECK_Z + 0.04, 0.045, 'duvet', 3, sides,
                    ny=6 if k < nb - 1 else 8)
     add('duv0', rbox(((BX0 + BX1) / 2, DUV_Y[0] + 0.05, MAT_Z + 0.055), (BX1 - BX0 - 0.02, 0.14, 0.03), 0.013, 3), 'sheet_fold')
     add('duv_roll', tube([(BX0 + 0.03, DUV_Y[0], MAT_Z + 0.04 + 0.10), (BX1 - 0.03, DUV_Y[0], MAT_Z + 0.04 + 0.10)], 0.10, 20), 'linen')
     pillow('pil1', (0.44, 0.46, 0.69), (0.64, 0.15, 0.44), 1.15, 'pil_white')
-    pillow('pil2', (1.18, 0.46, 0.69), (0.64, 0.15, 0.44), 1.15, 'pil_white')
+    pillow('pil2', (1.18, 0.46, 0.69), (0.64, 0.15, 0.44), 1.15, 'pil_lgrey')
     pillow('pil3', (0.56, 0.72, 0.70), (0.42, 0.13, 0.38), 0.85, 'pil_grey')
     pillow('pil4', (1.06, 0.72, 0.70), (0.42, 0.13, 0.38), 0.85, 'pil_blue')
     cloth_band('throw', BX0 + 0.01, BX1 - 0.01, 1.62, 1.98, MAT_Z + 0.065, DECK_Z + 0.10, 0.035, 'throw', 7, ('w', 'e'), puff=0.004, ny=8)
@@ -645,8 +655,8 @@ def build():
     add('hook_hat', lathe([(0, 1.64), (0.15, 1.64), (0.15, 1.65), (0.08, 1.66), (0.075, 1.74), (0, 1.75)], 24, (3.24, 0.10)), 'bin_blue')
     add('_t', (np.array([[[0, 0, -5.0], [0.001, 0, -5.0], [0, 0.001, -5.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'wall')
     add('door', tube([(DX0 + 0.068, 0.06, 1.04), (DX0 + 0.068, 0.085, 1.04), (DX0 + 0.19, 0.085, 1.04)], 0.009, 10), 'alu')
-    ADULT = fg.figure('adult', 'adult', pose='sit_desk', at=(CHAIR[0], CHAIR[1] + 0.06, 0.0), seat=0.485, mat='fig_adult')
-    TEEN = fg.figure('teen', 'teen', pose=TEEN_SIT, at=(0.30, 4.03, 90.0), seat=BENCH[4] + 0.085, mat='fig_blue')
+    ADULT = fg.figure('adult', 'adult', pose='sit_desk', at=(CHAIR[0], CHAIR[1] + 0.06, 0.0), seat=0.485, mat='bd_fig_blue')
+    TEEN = fg.figure('teen', 'teen', pose=TEEN_SIT, at=(0.30, 4.03, 90.0), seat=BENCH[4] + 0.085, mat='bd_fig_pink')
     add('tbook', box(0.0, -0.11, -0.005, 0.17, 0.11, 0.022), 'bk_terra')
 
 
@@ -672,14 +682,14 @@ ST = [
     (B(14), B(21) - 0.25, (look(3.28, 2.80, 1.55, 1.92, 2.15, 1.50, 84), look(3.25, 1.05, 1.65, 1.92, 0.30, 1.30, 84))),  # S3 bins
     (B(22), B(26) - 0.20, (look(3.30, 0.80, 1.35, 0.75, 1.20, 0.85, 86), look(3.25, 1.55, 2.05, 0.75, 1.05, 0.95, 86))),  # S4a wow: the lift
     (B(26), B(29) + 0.10, (look(1.25, 3.25, 2.05, 0.80, 0.85, 0.15, 82), look(1.60, 2.75, 1.55, 0.70, 0.80, 0.20, 80))),  # S4b into the storage
-    (B(30), B(33) + 0.10, (look(2.15, 3.65, 1.55, 0.80, 2.30, 0.20, 80), look(1.15, 2.95, 0.90, 0.75, 2.35, 0.20, 78))),  # S5 foot drawer
+    (B(30), B(34) - 0.08, (look(2.15, 3.65, 1.55, 0.80, 2.30, 0.20, 80), look(1.40, 3.15, 1.05, 0.80, 2.45, 0.15, 78))),  # S5 foot drawer
     (B(34), B(38) - 0.20, (look(0.34, 0.95, 1.60, 3.00, 1.25, 1.25, 88), look(0.40, 1.65, 1.40, 3.00, 2.05, 1.20, 86))),  # S6a wardrobe through the arch
     (B(38), B(43) + 0.10, (look(1.76, 0.95, 1.50, 3.20, 1.30, 1.00, 86), look(0.55, 1.50, 1.55, 3.10, 1.95, 1.15, 90))),  # S6b close from the arch
     (B(44), B(50) + 0.25, (look(2.62, 1.70, 1.90, 1.25, 4.00, 0.65, 84), look(2.25, 2.55, 1.50, 1.00, 4.05, 0.60, 82))),  # S7a desk + bench
     (B(51), B(57) + 0.15, (look(3.22, 3.95, 1.95, 1.00, 3.70, 0.75, 84), look(3.12, 3.35, 1.65, 0.90, 3.90, 0.75, 82))),  # S7b two people
     (B(58), B(61) + 0.20, (look(0.45, 2.45, 1.40, 0.62, 3.85, 0.25, 82), look(1.00, 2.90, 1.00, 0.55, 3.85, 0.25, 80))),  # S8a bench drawers
     (B(62), B(65) + 0.20, (look(1.95, 2.50, 1.65, 3.40, 2.70, 1.50, 90), look(2.25, 2.72, 1.45, 3.40, 2.60, 1.20, 88))),  # S8b wardrobe details
-    (B(66), DUR, (look(2.62, 3.95, 2.10, 1.40, 0.80, 0.95, 86), look(2.42, 3.55, 1.98, 1.35, 0.70, 0.95, 86))),     # S9 final wide
+    (B(66), DUR, (look(1.88, 6.05, 4.95, 1.68, 1.80, 0.20, 64), look(1.74, 5.70, 4.70, 1.68, 1.75, 0.20, 64))),     # S9 final wide
 ]
 
 
@@ -729,9 +739,11 @@ LSKY = (10.0, 10.6, 11.6)
 LSUN = (80000.0, 68000.0, 50000.0)
 LFILL = (1.9, 1.88, 1.84)
 LCEIL = (0.9, 0.9, 0.9)
-LBOX = (5.0, 4.8, 4.5)
+LBOX = (7.5, 7.2, 6.8)
 LLAMP = (120.0, 100.0, 70.0)
 LHALL = (3.0, 3.0, 2.9)
+LTOP = (1.6, 1.6, 1.58)
+T_CUT = B(66) - 0.12
 LSCR = (0.45, 0.55, 0.75)
 
 
@@ -769,7 +781,8 @@ def lights(mats4, vis):
     Ls.append(rect_light((DX0, -1.0, H - 0.02), (0, 0.8, 0), (0.8, 0, 0), k(LHALL, ramp(t, a0, a1, 0.05))))       # 11 hall
     for q0, q1 in SEC[:2]:                                                                                          # 12-13 A, B under the top shelf
         Ls.append(rect_light((WRX + 0.06, q0 + 0.04, 2.195), (0, q1 - q0 - 0.08, 0), (0.42, 0, 0), k(LBOX, f * 1.6)))
-    Ls.append(rect_light((2.35, 0.95, 0.35), (0, 2.0, 0), (0, 0, 1.9), k(LFILL, f * 1.6)))                         # 14 fill into the open wardrobe
+    Ls.append(rect_light((2.35, 0.95, 0.35), (0, 2.0, 0), (0, 0, 1.9), k(LFILL, f * 3.0)))                         # 14 fill into the open wardrobe
+    Ls.append(rect_light((-0.2, -1.6, H + 0.9), (0, D + 1.8, 0), (W + 0.4, 0, 0), k(LTOP, ramp(t, T_CUT, 1e9, 0.05))))  # 15 top fill (cut-away)
     return Ls
 
 
@@ -778,7 +791,7 @@ BLENDER = dict(
     persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
-    fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14],
+    fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
@@ -1154,6 +1167,9 @@ def timeline():
 
     # ================= S9 (38.1-40): drifting wide, one last soft accent
     ev(B(66) + 0.05, 'final', 0.5, 'chime2')
+    for nm in ('ceil', 'nwall', 'wshelf0', 'wshelf1', 'wshelf2', 'wbooks0', 'wbooks1', 'wbooks2'):
+        base_ = tl.anims.get(nm)
+        tl.custom(nm, lambda t, b=base_: ((b(t) if b else (I4, True))[0], (b(t)[1] if b else True) and t < T_CUT))
     return tl
 
 
@@ -1188,6 +1204,11 @@ def teen_pose(t, tB):
     q['elbow_l'] = 40 + (TEEN_SIT['elbow_l'] - 40) * u
     q['elbow_r'] = 40 + (TEEN_SIT['elbow_r'] - 40) * u
     q['neck'] = 10 + (TEEN_SIT['neck'] - 10) * u
+    tb = B(55) + 0.55                                 # lifts the book up, then draws one knee up to rest it there
+    bump = smooth(c01((t - tb) / 0.3)) * (1 - smooth(c01((t - tb - 0.55) / 0.3)))
+    q['sh_l'] += 28 * bump; q['sh_r'] += 28 * bump; q['spine'] = q.get('spine', 0) - 8 * bump; q['neck'] -= 14 * bump
+    kn = smooth(c01((t - tb - 0.4) / 0.45))
+    q['knee_l'] = TEEN_SIT['knee_l'] + 70 * kn; q['hip_l'] = TEEN_SIT['hip_l'] + 38 * kn
     return q
 
 
