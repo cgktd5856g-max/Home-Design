@@ -89,14 +89,14 @@ def materials():
     mat('castor', col=srgb(70, 72, 76), rough=0.4)
     mat('uph', tex=6, col=srgb(206, 198, 190))
     mat('mattress', tex=5, col=srgb(236, 236, 238), p=(0, 0.02))
-    mat('duv_g', tex=3, col=srgb(242, 206, 210), rough=0.9, p=(0.03,))
-    mat('duv_b', tex=7, col=srgb(246, 246, 246), col2=srgb(120, 170, 222), p=(0, 0.12))
+    mat('duv_g', tex=3, col=srgb(236, 176, 186), rough=0.9, p=(0.03,))
+    mat('duv_b', tex=7, col=srgb(246, 246, 246), col2=srgb(160, 192, 224), p=(0, 0.12))
     mat('pil_white', tex=3, col=srgb(247, 247, 246), rough=0.9, p=(0.04,))
     mat('pil_blush', tex=6, col=srgb(236, 178, 184))
     mat('pil_sky', tex=6, col=srgb(150, 190, 228))
     mat('plush', tex=6, col=srgb(236, 214, 190))
     mat('plush2', tex=6, col=srgb(244, 236, 230))
-    mat('rug', tex=7, col=srgb(240, 236, 228), col2=srgb(126, 170, 214), p=(0, 0.20))
+    mat('rug', tex=7, col=srgb(240, 236, 228), col2=srgb(170, 194, 218), p=(0, 0.12))
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(0.0, 0.0))
     mat('bulb', col=(0, 0, 0), emis=(9.0, 8.2, 6.6))
     mat('shade', col=srgb(246, 242, 236), rough=0.8)
@@ -212,6 +212,17 @@ def plush_bunny(inst, c, m, s=1.0, yaw=0.0):
     add(inst, xform(ellipsoid((0, 0.052 * s, 0.17 * s), (0.008 * s, 0.006 * s, 0.006 * s), 6), T(x, y, z) @ R('z', math.radians(yaw))), 'toy_pink')
 
 
+def placed(fn, inst, M, *a, **kw):
+    """Build a kitprops prop at the origin, then move its triangles into piece `inst` with the 4x4 transform M."""
+    fn('_tmp', (0.0, 0.0, 0.0), *a, **kw)
+    parts = rk.INST.pop('_tmp'); rk.ORDER.remove('_tmp')
+    if inst not in rk.INST:
+        rk.INST[inst] = []; rk.ORDER.append(inst)
+    Rm = M[:3, :3].astype(np.float32); tv = M[:3, 3].astype(np.float32)
+    for P, N, mi in parts:
+        rk.INST[inst].append(((P @ Rm.T + tv).astype(np.float32), (N @ Rm.T).astype(np.float32), mi))
+
+
 def ball(inst, c, r, m):
     add(inst, ellipsoid(c, (r, r, r), 16), m)
 
@@ -285,7 +296,7 @@ def build_platform(rng):
         add(f'back{k}', rbox((x0 + 0.31, D - 0.035, PZ + 0.21), (0.61, 0.065, 0.36), 0.025, 4), 'uph')
     nc = 'niche'
     wood(nc, 0.0, 3.30, PZ, 0.56, D, PZ + 0.025, 'oak')
-    add(nc, box(0.0, 3.30, PZ + 0.025, 0.56, 3.32, 1.20), 'white_cab')                      # front stile (south face)
+    add(nc, box(0.0, 3.30, PZ + 0.025, 0.02, D, 1.175), 'white_cab')                        # west cheek (against the wall)
     wood(nc, 0.0, 3.32, 1.175, 0.56, D, 1.20, 'oak')
     wood(nc, 0.0, 3.32, 0.88, 0.56, D, 0.90, 'oak')
     add(nc, box(0.54, 3.32, PZ + 0.025, 0.56, D, 1.175), 'white_cab')                       # east cheek
@@ -342,14 +353,24 @@ def build_drawers(rng):
         for col in range(3):
             nm = f'sn{k}'
             xx = x0 + pw * (col + 0.5)
-            hh = 0.30 - 0.012 * (row % 2)
-            kp.packet(nm, (xx + rng.uniform(-0.01, 0.01), yy, z0), (pw - 0.012, 0.075, hh), print_=prints[(k * 5) % 6],
-                      palette=pal[(k * 7 + row) % 6], seed=k, yaw=rng.uniform(-6, 6))
+            hh = 0.40 + 0.05 * ((k * 7) % 3) / 2
+            M = T(xx + rng.uniform(-0.012, 0.012), yy, z0) @ R('z', math.radians(rng.uniform(-9, 9))) @ R('x', math.radians(rng.uniform(-16, 4)))
+            placed(kp.packet, nm, M, (pw + 0.01, 0.085, hh), print_=prints[(k * 5) % 6], palette=pal[(k * 7 + row) % 6], seed=k)
             SNACKS.append(nm)
             k += 1
+    for j in range(3):                               # a few more lying across the top, spilling over the rim
+        nm = f'sn{k}'
+        M = (T(x0 + 0.14 + j * 0.21, y0 + 0.18 + 0.17 * (j % 2), z0 + 0.43 + 0.02 * j) @ R('z', math.radians(rng.uniform(-25, 25)))
+             @ R('x', math.radians(-80)))
+        placed(kp.packet, nm, M, (0.20, 0.07, 0.28), print_=prints[(k * 5) % 6], palette=pal[(k * 3) % 6], seed=k)
+        SNACKS.append(nm)
+        k += 1
     # D1a (top): toys. D1b (bottom): folded clothes
     x0, x1, y0, y1, z0 = i1a
     blocks('d1a_blk', x0 + 0.03, y0 + 0.05, z0, rng, 6)
+    blocks('d1a_blk', x0 + 0.03, y0 + 0.24, z0, rng, 6)
+    ball('d1a_ball', (x0 + 0.55, y0 + 0.28, z0 + 0.06), 0.06, 'toy_blue')
+    plush_bunny('d1a_box', (x0 + 0.40, y0 + 0.55, z0), 'plush', 0.9, yaw=170)
     ball('d1a_ball', (x0 + 0.42, y0 + 0.12, z0 + 0.075), 0.075, 'toy_red')
     add('d1a_car', rbox((x0 + 0.20, y0 + 0.40, z0 + 0.045), (0.26, 0.12, 0.07), 0.02, 3), 'toy_blue')
     for dx in (-0.08, 0.08):
@@ -492,10 +513,13 @@ def build_storage(rng):
               prints=['dots', None, 'stripes'])
     kp.folded('s1_drc0', 2.85, 1.07, 0.42 + 0.024, (0.30, 0.22, 0.04), [(250, 206, 96), (160, 196, 150), (246, 246, 244)], 4, rng, axis='y',
               prints=[None, 'geo', None])
-    # shoes in the wardrobe's left bay (under the drawers' neighbour)
+    add('s1', box(2.64, 0.02, 0.38, 3.18, 0.62, 0.40), 'white_in')
+    kp.folded('s1_shoes', 2.88, 0.18, 0.40, (0.32, 0.26, 0.04), [(240, 120, 110), (250, 206, 80), (246, 246, 244)], 6, rng, axis='y')
+    kp.folded('s1_shoes', 2.88, 0.46, 0.40, (0.32, 0.26, 0.04), [(60, 170, 180), (236, 120, 160), (120, 170, 230)], 6, rng, axis='y')
     for j in range(3):
         for sg in (-1, 1):
-            add('s1_shoes', rbox((2.86 + 0.05 * sg, 0.12 + j * 0.17, 0.07), (0.07, 0.15, 0.06), 0.025, 3), ('toy_pink', 'toy_wht', 'toy_blue')[j])
+            add('s1_shoes', rbox((2.76 + 0.05 * sg, 0.12 + j * 0.17, 0.065), (0.07, 0.15, 0.06), 0.025, 3), ('toy_pink', 'toy_wht', 'toy_blue')[j])
+    add('s1_shoes', rbox((3.00, 0.32, 0.17), (0.28, 0.50, 0.28), 0.02, 3), 'bin_sand')
 
 
 # ------------------------------------------------------------------------------------------- blinds
@@ -636,13 +660,13 @@ ST = [
     (15.80, 17.55, (look(1.75, 1.30, 1.45, 0.65, 2.25, 0.20, 82), look(1.95, 0.95, 1.35, 0.80, 2.30, 0.20, 82))),   # S4c all three open, close cascade
     (17.80, 20.45, (look(1.00, 1.15, 1.60, 3.00, 2.70, 1.30, 84), look(1.55, 1.55, 1.50, 3.00, 3.00, 1.05, 80))),   # S5a storage wall arrives, S3 fills
     (20.70, 22.80, (look(1.30, 0.80, 1.20, 2.62, 1.72, 0.70, 80), look(1.50, 1.00, 1.45, 2.62, 1.72, 1.60, 80))),   # S5b pink cubbies, crane up
-    (23.05, 25.85, (look(1.35, 0.55, 1.35, 2.75, 0.60, 0.85, 84), look(1.55, 0.68, 1.20, 2.75, 0.60, 0.75, 82))),   # S5c wardrobe, square on
-    (26.10, 29.85, (look(0.28, 1.55, 1.05, 2.10, 1.95, 0.60, 94), look(0.40, 1.60, 1.05, 2.10, 1.85, 0.55, 92))),   # S6a WOW low profile from the west
+    (23.05, 25.85, (look(1.40, 0.45, 1.25, 2.75, 0.62, 1.20, 84), look(1.62, 0.75, 1.15, 2.75, 0.62, 1.05, 84))),   # S5c wardrobe, square on at chest height
+    (26.10, 29.85, (look(0.30, 1.35, 1.30, 2.05, 1.55, 0.35, 92), look(0.42, 1.45, 1.30, 2.05, 1.55, 0.35, 90))),   # S6a WOW profile from the west
     (30.10, 31.85, (look(1.25, 0.25, 2.30, 2.00, 2.00, 0.30, 84), look(1.95, 0.40, 2.20, 1.90, 2.10, 0.35, 80))),   # S6c high: bed under bed (push in)
-    (32.05, 35.40, (look(2.30, 0.35, 1.45, 0.25, 1.30, 0.55, 84), look(1.60, 1.85, 1.30, 0.20, 0.80, 0.70, 82))),   # S7a desks build (slide + pan)
-    (35.65, 38.60, (look(1.95, 0.20, 1.45, 0.40, 1.35, 0.70, 82), look(1.70, 0.45, 1.30, 0.35, 1.70, 0.65, 78))),   # S7b kids at the desks
-    (38.85, 41.60, (look(1.55, 2.05, 1.50, 0.40, 0.90, 0.70, 82), look(1.60, 1.70, 1.35, 0.35, 0.95, 0.70, 80))),   # S7c from the platform side: wave, ball
-    (41.85, DUR, (look(1.00, 0.15, 2.42, 1.95, 2.90, 0.45, 92), look(1.65, 0.55, 2.15, 1.70, 3.00, 0.50, 88))),     # S8 final drifting wide
+    (32.05, 35.40, (look(2.10, 0.45, 1.35, 0.30, 0.80, 0.45, 84), look(1.60, 1.85, 1.30, 0.20, 0.80, 0.70, 82))),   # S7a desks build (slide + pan)
+    (35.65, 38.10, (look(1.95, 0.20, 1.45, 0.40, 1.35, 0.70, 82), look(1.70, 0.45, 1.30, 0.35, 1.70, 0.65, 78))),   # S7b kids at the desks
+    (38.35, 40.70, (look(2.30, 0.25, 1.85, 0.55, 1.60, 0.60, 86), look(2.25, 0.70, 1.75, 0.50, 1.30, 0.60, 84))),   # S7c high 3/4: wave, ball
+    (40.95, DUR, (look(1.25, 0.15, 1.62, 1.95, 3.00, 0.95, 90), look(1.35, 0.38, 1.55, 1.95, 3.10, 1.00, 88))),     # S8 final drifting 3/4 wide
 ]
 HOOK_T = 0.40
 HOOK_P = look(1.50, 1.05, 1.38, 1.65, 4.00, 1.25, 88)    # frame 1: level at the empty room and the window
@@ -1054,7 +1078,7 @@ def timeline():
 
     # ================= S7 (34.05-41.8): desks build, the kids sit at them
     td = DESK_T
-    drop('rug', td - 0.10, td + 0.08, 0.40, 0.02, 0.55, 'swish', tilt=0.3)
+    drop('rug', 0.50, 0.66, 0.40, 0.02, 0.55, 'swish', tilt=0.3)
     for kk in range(2):
         t1 = td + 0.30 + 0.28 * kk
         sl = slide(f'desk{kk}', t1 - 0.26, t1, (0.85, 0, 0), 0.8, 0.85, 'thud')
@@ -1099,7 +1123,7 @@ def timeline():
     people(tl)
 
     # ================= S8 (42.05-45): drifting wide
-    ev(42.00, 'final', 0.5, 'chime2')
+    ev(41.10, 'final', 0.5, 'chime2')
     return tl
 
 
@@ -1108,7 +1132,8 @@ def lie_M():
     return T((TRX0 + TRX1) / 2 - 0.02, 1.33, 0.36) @ R('z', math.pi) @ R('x', math.pi / 2)
 
 
-LIE_POSE = dict(fg.POSES['stand'], sh_l=10, sh_r=160, sh_r_out=10, elbow_r=60, sh_l_out=18, knee_l=12, hip_l=10, neck=-6)
+LIE_POSE = dict(fg.POSES['stand'], sh_l=150, sh_r=150, sh_l_out=35, sh_r_out=35, elbow_l=50, elbow_r=50, knee_l=55, hip_l=35, knee_r=15, hip_r=8, hip_l_out=12, neck=-14)
+JUMP_POSE = dict(fg.POSES['stand'], sh_l=165, sh_r=165, sh_l_out=25, sh_r_out=25, elbow_l=20, elbow_r=20, hip_l=70, hip_r=50, knee_l=95, knee_r=80, spine=-10, neck=-20)
 BOY_STAND = (1.44, 2.08, 110.0)
 
 
@@ -1143,7 +1168,8 @@ def boy_pose(t):
     if t < h0:
         return fg.lerp_pose(stand, crouch, smooth((t - (h0 - 0.25)) / 0.25))
     if t < h1:
-        return fg.lerp_pose(crouch, LIE_POSE, smooth((t - h0) / (h1 - h0)))
+        u = (t - h0) / (h1 - h0)
+        return fg.lerp_pose(crouch, JUMP_POSE, smooth(u / 0.4)) if u < 0.4 else fg.lerp_pose(JUMP_POSE, LIE_POSE, smooth((u - 0.4) / 0.6))
     if t < o0:
         q = dict(LIE_POSE)
         w = smooth(c01((t - (h1 + 1.0)) / 0.25)) * (1 - smooth(c01((t - (h1 + 1.9)) / 0.25)))   # a happy kick of the feet
