@@ -37,7 +37,8 @@ import textures
 REST = os.environ.get('ROOM_REST') == '1'
 REST_END = os.environ.get('ROOM_END') == '1'
 REST_OPEN = os.environ.get('ROOM_OPEN') == '1'
-BLENDER_RUN = 'bpy' in sys.modules                     # glass panes exist only in Blender (the preview can't see through)
+BLENDER_RUN = 'bpy' in sys.modules
+FL_NOGLASS = os.environ.get('FL_NOGLASS') == '1'           # speed tests                     # glass panes exist only in Blender (the preview can't see through)
 FPS = 25
 I4 = np.eye(4)
 CAPTIONS = []                                          # no on-screen text
@@ -336,13 +337,16 @@ def build_platform(rng):
         knob(d, ((x0 + x1) / 2, PLY0 + 0.005, 0.20), '-y')
         ix0, ix1, iy0, iy1, z0 = x0 + 0.03, x1 - 0.03, PLY0 + 0.035, y1 - 0.018, 0.046
         if k == 0:                                                      # printed cartons lying flat, three rows
-            for row in range(4):
+            for row in range(2):
                 for col in range(4):
                     pal = ['snack', 'fresh', 'berry', 'kids'][(row + col) % 4]
                     kp.boxed(c, (ix0 + 0.095 + col * 0.18, iy0 + 0.10 + row * 0.205, z0), (0.165, 0.19, 0.06),
                              ['geo', 'stripes', 'dots', 'confetti'][(row * 3 + col) % 4], pal, row * 4 + col)
                     kp.boxed(c, (ix0 + 0.095 + col * 0.18, iy0 + 0.10 + row * 0.205, z0 + 0.062), (0.16, 0.185, 0.05),
                              ['waves', 'check', 'geo', 'stripes'][(row + 2 * col) % 4], ['fresh', 'kids', 'snack', 'berry'][(row * 2 + col) % 4], 40 + row * 4 + col)
+            towels = [(236, 232, 224), (170, 196, 214), (214, 172, 160), (190, 206, 176)]
+            for col in range(4):                                        # folded towels in the back half
+                kp.folded(c, ix0 + 0.095 + col * 0.18, iy0 + 0.56, z0, (0.165, 0.36, 0.04), towels[col:] + towels[:col], 4, rng, axis='x')
         elif k == 1:                                                    # rolls in printed wrap + snack packets
             for row in range(2):
                 for col in range(6):
@@ -464,7 +468,7 @@ def build_partition():
     for i in range(0, 6, 2):
         add(wm, box(xs[i], fy0 + 0.005, zm - 0.0175, xs[i + 1], fy1 - 0.005, zm + 0.0175), 'doak_x')
         cells += [(xs[i], xs[i + 1], zi0, zm - 0.0175), (xs[i], xs[i + 1], zm + 0.0175, zi1)]
-    if BLENDER_RUN:
+    if BLENDER_RUN and not FL_NOGLASS:
         for k, (a, b, c, d) in enumerate(cells):
             add(f'pane{k}', box(a, 2.9485, c, b, 2.9515, d), 'glass')
     # a slim sill strip under the window (dark oak, the reference's detail)
@@ -653,7 +657,7 @@ def build_desk(rng):
     add(ch, rbox((cx - 0.215, cy, 0.74), (0.04, 0.42, 0.13), 0.02, 3), 'oak_y')
     # rug: strips that unroll along +x, plus the roll
     x0, x1, y0, y1 = RUG
-    m = kp.print_mat('fl_rug', 'stripes', [(236, 228, 210), (150, 172, 120), (206, 128, 96), (110, 140, 186)], 2, tile=(0.8, 0.8), rough=0.95,
+    m = kp.print_mat('fl_rug', 'stripes', [(236, 230, 216), (176, 190, 158), (214, 170, 148), (160, 180, 204)], 2, tile=(0.8, 0.8), rough=0.95,
                      weave='hessian_230')
     NS = 10
     for i in range(NS):
@@ -690,6 +694,12 @@ def build_people():
     WOMAN = w.build('stand', at=(1.6, 0.5, 60))
     m = fg.Person('man', 'man', look=dict(top=(92, 128, 178), bottom=(196, 176, 140), hair=(46, 36, 30), hair_style='short', print='stripes'))
     MAN = m.build('stand', at=(2.6, 0.8, 0))
+    # a fuller short haircut: the kit's 12 mm shell reads as bald at phone size (built on the head piece, rides it)
+    P_ = np.concatenate([q[0].reshape(-1, 3) for q in rk.INST['man_head'] if q[2] == rk.MATIDX['man_skin']])
+    lo, hi = P_.min(0), P_.max(0)
+    c = (lo + hi) / 2
+    rad = ((hi[0] - lo[0]) / 2 / 1.07, (hi[1] - lo[1]) / 2 / 1.05, (hi[2] - lo[2]) / 2)
+    add('man_head', fg._hair_shell((c[0], c[1] - 0.004, c[2] + 0.006), rad, 52, 118, 1.6, 0.026), 'man_hair')
 
 
 def build():
@@ -740,21 +750,21 @@ def P(x, y, z, yaw, pitch, vf=80.0):
     return dict(pos=(x, y, z), yaw=yaw, pitch=pitch, vf=vf)
 
 
-HOLDS = [  # (t0, t1, (start, end))
-    (0.00, 2.45, (P(2.15, 1.05, 0.55, -2.0, 14.0, 92.0), P(2.10, 1.50, 0.80, -20.0, 22.0, 90.0))),     # S1 hook
-    (2.65, 5.15, (P(2.25, 1.15, 3.15, -2.0, -20.0, 80.0), P(1.95, 1.55, 3.45, -22.0, -30.0, 80.0))),   # S2 high: the deck slams in
-    (5.35, 6.40, (P(2.30, 0.35, 2.35, 10.0, 8.0, 86.0), P(2.10, 0.75, 2.60, -8.0, 6.0, 84.0))),        # S3a the partition flies in
-    (6.55, 8.70, (P(1.70, 1.00, 3.00, 14.0, 2.0, 80.0), P(2.70, 1.10, 3.05, -14.0, 4.0, 80.0))),       # S3b loft bed, glazing
-    (8.85, 10.45, (P(2.45, 1.35, 1.25, -58.0, -8.0, 80.0), P(2.30, 2.30, 1.85, -112.0, -16.0, 80.0))),  # S4a stair blocks
-    (10.60, 13.15, (P(2.20, 1.25, 1.60, -55.0, -34.0, 74.0), P(2.05, 2.25, 1.75, -100.0, -36.0, 74.0))),  # S4b stair drawers
-    (13.35, 15.95, (P(1.60, 1.20, 0.85, 20.0, 8.0, 80.0), P(2.60, 1.75, 0.80, -16.0, 6.0, 80.0))),     # S5a niche, sofa
-    (16.15, 19.35, (P(1.45, 1.60, 1.30, 16.0, -38.0, 76.0), P(2.85, 1.75, 1.20, -16.0, -34.0, 76.0))),  # S5b the drawers (wow)
-    (19.55, 22.65, (P(2.60, 2.45, 0.95, -136.0, 2.0, 80.0), P(2.00, 2.20, 1.05, -170.0, 4.0, 80.0))),   # S6 screen, pouf
-    (22.85, 26.25, (P(1.05, 0.95, 1.25, 60.0, -8.0, 80.0), P(1.45, 1.10, 1.30, 90.0, -12.0, 80.0))),   # S7 desk, woman
-    (26.45, 29.75, (P(1.00, 0.55, 1.55, 26.0, -10.0, 80.0), P(1.25, 0.95, 1.45, -2.0, -8.0, 80.0))),   # S8 the man, sofa
-    (29.95, 31.65, (P(1.75, 1.85, 0.85, 190.0, -12.0, 72.0), P(1.40, 1.70, 0.85, 166.0, -14.0, 72.0))), # S9a cabinet doors
+HOLDS = [  # (t0, t1, (start, end)); t1 = the next t0: hard cuts, except the eased swing into the final wide
+    (0.00, 2.65, (P(0.95, 0.35, 0.75, 32.0, 20.0, 94.0), P(1.20, 0.80, 0.85, 22.0, 24.0, 92.0))),      # S1 hook
+    (2.65, 5.35, (P(2.25, 1.15, 3.15, -2.0, -20.0, 80.0), P(1.95, 1.55, 3.45, -22.0, -30.0, 80.0))),   # S2 high: the deck slams in
+    (5.35, 6.55, (P(3.00, 0.55, 2.40, -22.0, 8.0, 86.0), P(2.80, 0.85, 2.60, -30.0, 6.0, 84.0))),      # S3a the partition flies in (3/4)
+    (6.55, 8.85, (P(1.70, 1.00, 3.00, 14.0, 2.0, 80.0), P(2.70, 1.10, 3.05, -14.0, 4.0, 80.0))),       # S3b loft bed, glazing
+    (8.85, 10.60, (P(2.45, 1.35, 1.25, -58.0, -8.0, 80.0), P(2.30, 2.30, 1.85, -112.0, -16.0, 80.0))),  # S4a stair blocks
+    (10.60, 13.35, (P(2.20, 1.40, 1.70, -58.0, -36.0, 74.0), P(2.05, 2.40, 1.85, -112.0, -38.0, 74.0))),  # S4b stair drawers
+    (13.35, 16.15, (P(1.60, 1.20, 0.85, 20.0, 8.0, 80.0), P(2.60, 1.75, 0.80, -16.0, 6.0, 80.0))),     # S5a niche, sofa
+    (16.15, 19.55, (P(3.20, 1.65, 1.40, -38.0, -34.0, 80.0), P(3.02, 1.95, 1.30, -48.0, -34.0, 80.0))),  # S5b the drawers (wow), thumbnail angle
+    (19.55, 22.85, (P(2.60, 2.45, 0.95, -128.0, 0.0, 80.0), P(2.00, 2.20, 1.05, -170.0, 4.0, 80.0))),   # S6 screen, pouf
+    (22.85, 26.45, (P(1.05, 0.95, 1.25, 60.0, -8.0, 80.0), P(1.45, 1.10, 1.30, 90.0, -12.0, 80.0))),   # S7 desk, woman
+    (26.45, 29.95, (P(1.00, 0.55, 1.55, 26.0, -10.0, 80.0), P(1.25, 0.95, 1.45, -2.0, -8.0, 80.0))),   # S8 the man, sofa
+    (29.95, 31.85, (P(1.75, 1.85, 0.85, 190.0, -12.0, 72.0), P(1.40, 1.70, 0.85, 166.0, -14.0, 72.0))), # S9a cabinet doors
     (31.85, 33.55, (P(1.55, 0.35, 1.60, -60.0, 0.0, 76.0), P(1.35, 0.75, 1.65, -92.0, 0.0, 76.0))),    # S9b photo wall
-    (33.75, 36.00, (P(1.05, 0.15, 2.15, 14.0, -4.0, 92.0), P(1.15, 0.40, 1.95, 10.0, -2.0, 90.0))),    # S10 final wide
+    (33.85, 36.00, (P(0.75, 0.12, 2.30, 32.0, -6.0, 100.0), P(0.90, 0.35, 2.10, 28.0, -4.0, 98.0))),    # S10 final wide (echoes frame 1)
 ]
 DUR = 36.0
 if REST and os.environ.get('FL_TEST'):                # extra probe poses: FL_TEST="x,y,z,yaw,pitch,vf;..."
@@ -792,6 +802,9 @@ def hold_camera_v(holds, lift=2.0, final_lift=3.0, rest=False):
     return camera
 
 
+if not REST:                                          # 0.2 s whip swings between shots (they measure as motion; cuts don't)
+    HOLDS = [(t0, (t1 - 0.2 if i + 1 < len(HOLDS) and abs(HOLDS[i + 1][0] - t1) < 1e-6 else t1), st)
+             for i, (t0, t1, st) in enumerate(HOLDS)]
 camera = hold_camera_v(HOLDS, rest=REST)
 
 
@@ -800,7 +813,7 @@ LSKY = (9.0, 9.5, 10.4)
 LSUN = (60000.0, 56000.0, 49000.0)
 LCEIL = (1.4, 1.4, 1.42)
 LFRONT = (1.3, 1.3, 1.32)
-LNOOK = (3.0, 3.0, 3.05)
+LNOOK = (4.4, 4.4, 4.48)
 LNLED = (60.0, 52.0, 40.0)
 LLOFT = (2.6, 2.6, 2.62)
 LSCON = (300.0, 250.0, 190.0)
@@ -812,9 +825,9 @@ LDRAW = (2.4, 2.4, 2.42)
 LMC = (2.0, 2.0, 2.02)
 LSDR = (2.0, 2.0, 2.02)
 SUN_FAR, SUN_GAIN = 40.0, 3.5
-T_NLED = 14.45
+T_NLED = 13.90
 T_LAMP = 23.95
-T_PROJ = 21.95
+T_PROJ = 21.60
 T_SCON = 7.10
 
 
@@ -855,7 +868,7 @@ BLENDER = dict(
     shutter=0.3,
     persistent=True,
     look='AgX - Medium High Contrast',
-    separate=['backdrop'],
+    separate=['backdrop', 'ground'],
     fill_lights=[2, 3, 4, 6, 8, 11, 12, 13, 14],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-6.0, 11.0, -5.0, 9.0)},
@@ -865,6 +878,8 @@ BLENDER = dict(
     transparent_bounces=4,
 )
 
+if os.environ.get('FL_NOBEVEL') == '1':                # speed tests
+    BLENDER.pop('geo_bevel')
 
 # ------------------------------------------------------------------------------------------- motion helpers
 def smoother(u):
@@ -978,7 +993,7 @@ class Actor:
 
 FLP = dict(
     fl_type=dict(fg.POSES['sit_desk'], sh_l=50, sh_r=54, elbow_l=80, elbow_r=76, neck=16, spine=10),
-    fl_lounge=dict(fg.POSES['sit'], spine=-12, neck=-4, sh_r=18, sh_r_out=74, elbow_r=22, sh_l=34, sh_l_out=8, elbow_l=46,
+    fl_lounge=dict(fg.POSES['sit'], spine=-12, neck=-4, sh_r=12, sh_r_out=52, elbow_r=58, sh_l=30, sh_l_out=4, elbow_l=72,
                    hip_l_out=6, hip_r_out=8),
 )
 
@@ -1016,11 +1031,11 @@ def M_mdoor(k, t):
 def screen_s(t):
     if REST:
         return 1.0
-    if t < 20.45:
+    if t < 20.35:
         return 0.02
-    if t < 21.45:
-        return 0.02 + 0.98 * smoother((t - 20.45) / 1.0)
-    tau = t - 21.45
+    if t < 21.15:
+        return 0.02 + 0.98 * smoother((t - 20.35) / 0.8)
+    tau = t - 21.15
     return 1.0 - 0.012 * math.exp(-tau / 0.08) * abs(math.sin(math.pi * tau / 0.16))
 
 
@@ -1064,7 +1079,7 @@ def build_timeline(tl):
         tl.custom(name, lambda t: (fn(t)[0], fn(t)[1] and t < t_off))
 
     # ================= S1 (0.00-2.55): the hook. The platform slams down close; steel posts and beam
-    plat = tl.drop('plat', 0.04, 0.28, 1.6, 0.05, 0.0, 'none'); ev_add(tl, 0.28, 'plat', 'deep', 1.0)
+    plat = tl.drop('plat', 0.04, 0.28, 2.4, 0.05, 0.0, 'none'); ev_add(tl, 0.28, 'plat', 'deep', 1.0)
     ev_add(tl, 0.32, 'plat_boing', 'boing', 0.35)
     for k in range(3):
         ride(f'pd{k}', plat); ride(f'pdc{k}', plat)
@@ -1106,7 +1121,7 @@ def build_timeline(tl):
     tl.fly('lmull', 7.94, 8.08, (0, -0.7, 0.05), 0.03, 0.6, 'clack')
     for k in range(6):
         t1 = 8.14 + 0.05 * k
-        if BLENDER_RUN:
+        if BLENDER_RUN and not FL_NOGLASS:
             tl.fly(f'pane{k}', t1 - 0.12, t1, (0, -0.5, 0), 0.02, 0.0, 'none')
         ev_add(tl, t1, f'pane{k}', 'tink', 0.35)
     tl.drop('gable', 8.44, 8.62, 0.7, 0.03, 0.0, 'none'); ev_add(tl, 8.62, 'gable', 'clunk', 0.7)
@@ -1139,7 +1154,7 @@ def build_timeline(tl):
     for j, nm in enumerate(('nbk0', 'nbk1', 'nbk2', 'nbk3')):
         t1 = 13.80 + 0.12 * j
         tl.fly(nm, t1 - 0.14, t1, (0, -0.4, 0.05), 0.03, 0.0, 'none'); ev_add(tl, t1, nm, 'riffle', 0.4)
-    tl.drop('nvase', 14.20, 14.34, 0.3, 0.05, 0.4, 'clink')
+    tl.drop('nvase', 14.05, 14.34, 0.3, 0.05, 0.4, 'clink')
     tl.drop('nbox', 14.28, 14.40, 0.3, 0.04, 0.35, 'tick')
     tl.fly('nframe', 14.32, 14.44, (0, -0.3, 0.05), 0.03, 0.3, 'tick')
     tl.drop('nplant', 14.38, 14.50, 0.3, 0.05, 0.35, 'tick')
@@ -1155,8 +1170,8 @@ def build_timeline(tl):
 
     # ================= S5b (16.25-19.45): the wow. Three deep drawers slide out one after another, full; then shut
     for k in range(3):
-        a = 16.40 + 0.55 * k
-        b, c, d = a + 0.42, 18.70 + 0.16 * k, 18.90 + 0.16 * k
+        a = 16.30 + 0.45 * k
+        b, c, d = a + 0.42, 18.85 + 0.16 * k, 19.05 + 0.16 * k
         off = (lambda t, a=a, b=b, c=c, d=d: slide_mv(t, a, b, c, d, (0, -PD_OUT, 0), ease_out=lambda u: eob(u, 0.9)))
         tl.custom(f'pd{k}', lambda t, off=off: (T(*off(t)) @ plat(t)[0], plat(t)[1]))
 
@@ -1171,7 +1186,7 @@ def build_timeline(tl):
         ev(b, f'pd{k}_out', 0.5, 'thud')
         ev_add(tl, b + 0.10, f'pdc{k}', 'pluck_step', 0.6, note=5 + 2 * k)
         ev(d, f'pd{k}_in', 0.75, 'thud')
-    ev_add(tl, 17.95, 'wow_chime', 'chime2', 0.5)
+    ev_add(tl, 17.75, 'wow_chime', 'chime2', 0.5)
 
     # ================= S6 (19.65-22.75): the media cabinet, the screen rolls down, the projector, the picture
     mc = tl.fly('mcab', 19.75, 19.96, (0, 0.9, 0.08), 0.03, 0.9, 'thud')
@@ -1187,9 +1202,9 @@ def build_timeline(tl):
         return about((0, 0, st), S(1, 1, s)), t >= 20.26
     tl.custom('screen', scr)
     tl.custom('sbar', lambda t: (T(0, 0, -(1 - screen_s(t)) * (SCR[3] - SCR[2])) @ (hs(t)[0] if t < 20.3 else I4), t >= 20.26 and hs(t)[1]))
-    ev_add(tl, 20.45, 'screen_hum', 'hum', 0.5, dur=1.0)
-    ev(21.45, 'screen_down', 0.5, 'clunk')
-    tl.fly('proj', 21.55, 21.72, (0, 0.5, 0.05), 0.03, 0.4, 'tick')
+    ev_add(tl, 20.35, 'screen_hum', 'hum', 0.5, dur=0.8)
+    ev(21.15, 'screen_down', 0.5, 'clunk')
+    tl.fly('proj', 21.25, 21.42, (0, 0.5, 0.05), 0.03, 0.4, 'tick')
     tl.drop('pouf', 20.10, 20.30, 0.9, 0.12, 0.0, 'none'); ev_add(tl, 20.30, 'pouf', 'boing', 0.6); ev(20.32, 'pouf_t', 0.5, 'thud')
     tl.drop('basket', 21.80, 21.96, 0.6, 0.06, 0.5, 'thud')
     tl.drop('bthrow', 21.98, 22.12, 0.4, 0.04, 0.0, 'none'); ev_add(tl, 22.12, 'bthrow', 'swish', 0.4)

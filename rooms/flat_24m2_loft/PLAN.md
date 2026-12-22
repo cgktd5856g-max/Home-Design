@@ -55,20 +55,27 @@
 - Photo wall: abstract prints on the west wall above the bottom of the stairs (y 0.4-1.8).
 - Rug (striped, colourful) in the middle of the floor. Woman at the desk (purple top), man on the sofa (blue top).
 
-## Shot list (36.0 s, 25 fps; times are ours, reference beats within ±1.5 s)
+## Shot list (36.0 s, 25 fps; times are ours, reference beats within ±1.5 s; 0.2 s whip swings join the shots)
 | # | Time | Camera (glide) | What happens |
 |---|---|---|---|
-| S1 | 0.00-2.55 | low in the room, looking NNE up at the double height and the sunlit window; slow push-in, tilt up | frame 1 empty tall room with slatted sun; platform slams down close (lands 0.28 s); steel posts, beam |
-| S2 | 2.75-5.25 | crane up from 1.4 to 2.5 m, facing the loft | joists, loft deck boards slam, landing deck |
-| S3 | 5.45-8.65 | in front of the loft at 2.4 m, sliding east | partition flies in (fascia, pier, loft front), the arch corners; loft bed builds through the opening (headboard, mattress, duvet, pillows); dark-oak window frame, mullions, glass panes slot in; gable trim |
-| S4a | 8.85-10.65 | from the east at 1.3 m looking west at the stairs, sliding north | nine stair blocks fly in one after another (rising plucks) |
-| S4b | 10.85-13.25 | closer and lower on the stair drawers, rising | four drawers pull out, fill (shoes, toys, boxes, folded clothes) and close |
-| S5a | 13.45-16.05 | low (0.75 m) south of the nook, looking north, push-in | shelf niche, books, vase, LED on; olive sofa lands, back cushions drop, pillows boing |
-| S5b | 16.25-19.45 | very low (0.55 m) and close, sliding east along the platform front | **wow**: three deep drawers slide out one after another, full of printed packets, cartons and jars; then shut in a cascade |
-| S6 | 19.65-22.75 | from the nook over the sofa back, looking south | media cabinet lands; projector screen housing; the screen rolls down; projector; the image fades on |
-| S7 | 22.95-26.35 | from the west looking east at the window desk, push-in | stone-top desk, pedestal, drawer reveal, lamp, plant, laptop, chair rolls in; rug unrolls; the woman walks in and sits |
-| S8 | 26.55-29.85 | from the south-east, the reference thumbnail angle | the man walks to the sofa, steps up and drops onto it (boing), arm on the back cushion |
-| S9 | 30.05-33.65 | from the north-east looking south-west | media cabinet doors pop open full and shut; photo wall prints land one by one |
-| S10 | 33.85-36.00 | final drifting wide from the south-east corner: loft above, sofa below | lights settle, a soft final chime |
+| S1 | 0.00-2.45 | low in the south-west corner looking NE up the double height, the sunlit window and blinds on the right; push-in, tilt up | frame 1 empty tall room with slatted sun on the floor; platform slams down (lands 0.28 s); steel posts, beam, joists |
+| S2 | 2.65-5.15 | high (3.2-3.5 m) looking down at the loft zone, drifting NW | three loft deck panels slam in, the cupboard under the landing, the landing deck |
+| S3a | 5.35-6.35 | 3/4 from the south-east at 2.4 m | the partition flies in: pier, east jamb, arched fascia, the loft front with its gable |
+| S3b | 6.55-8.65 | facing the loft front at 3 m, sliding east with a pan | loft bed builds through the opening (headboard, base, mattress, duvet, throw, pillows, sconce, book shelf); dark-oak frame, mullions, glass panes; gable trim |
+| S4a | 8.85-10.40 | from the east at 1.3-1.9 m, panning 54° up the run | eight stair blocks drop in one after another (rising plucks) |
+| S4b | 10.60-13.15 | higher, looking down on the stair drawers, panning | four drawers pull out and fill (shoes, toys, printed boxes, folded clothes) and close in a cascade |
+| S5a | 13.35-15.95 | low (0.8 m) south of the nook, slide and pan | walnut shelf niche, books, vase, plant, LED on; olive sofa lands, cushions drop, printed pillows boing |
+| S5b | 16.15-19.35 | 1.3 m, looking down 30° over the platform, gentle slide | **wow**: three deep drawers slide out one after another, packed with printed cartons, rolls, tubs and jars; all three held open, then shut in a cascade |
+| S6 | 19.55-22.65 | from the north-east looking SSW, pan | pouf lands (boing), media cabinet, screen housing, the screen rolls down, projector, the picture comes on, basket and throw |
+| S7 | 22.85-26.25 | from the west looking east at the window desk, pan | stone-top desk, drawer reveal, lamp (on), plant, laptop, mug, books, chair rolls in, rug unrolls; the woman walks in and sits to type |
+| S8 | 26.45-29.75 | from the south-west, the reference thumbnail's side | the man walks to the sofa, steps up and drops onto it (boing), arm along the back cushion |
+| S9a | 29.95-31.65 | low, looking south at the media cabinet, pan | three cabinet doors pop open full (games, books, tubs) and shut |
+| S9b | 31.85-33.55 | from the south-east, panning along the west wall | six framed abstract prints fly onto the photo wall |
+| S10 | 33.85-36.00 | final drifting wide from the south-west, high: loft above, sofa below, desk at the right | a soft final chime; echoes the frame-1 angle |
+
+Changes from the reference beat sheet (and why): the partition's "arch" is the rounded-corner nook opening plus a
+house-shaped gable on the loft front; the reference's "window frames" beat is the loft glazing; the wall cabinets are a
+floating media cabinet under the projector screen; a pouf and a basket were added to the screen shot so it has
+landings and colour.
 
 Storage reveals (10): stair drawers ×4, sofa drawers ×3, desk drawer ×1, media cabinet ×2.
