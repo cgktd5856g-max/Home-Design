@@ -27,3 +27,8 @@ final         34.10   34.093       -7 ms
 == sizes
 -rw-r--r-- 1 root root 47294434 Dec 22 21:24 out/flat_24m2_loft_long.mp4
 -rw-r--r-- 1 root root 47265115 Dec 22 21:29 out/flat_24m2_loft_long_sfx_only.mp4
+
+== after a local brightness lift over 29.4-32.2 s (ffmpeg eq gamma ramp up to 1.16, crf 17, audio copied)
+  dmed 8.1  s10 0.37  calm 0.4  camera 5.2  fb 2.4  lum 171  sat 0.24  warm 39.9  len 36.0
+  per-second min 146 (second 30: 132 -> 146, second 31: 141 -> 154)
+  sizes: long 42963274 B, sfx_only 42933955 B
