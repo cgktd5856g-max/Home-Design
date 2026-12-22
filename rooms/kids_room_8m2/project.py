@@ -40,7 +40,7 @@ NOKIT = os.environ.get('KR_NOKIT') == '1'        # skip Poly Haven (offline test
 
 W, D, H = 2.6, 3.1, 2.7
 FPS = 25
-DUR = 17.0 if REST else 50.0
+DUR = 19.0 if REST else 50.0
 BPM = 112.0
 BEAT = 60.0 / BPM
 CAPTIONS = []                                    # no on-screen text
@@ -94,7 +94,7 @@ def materials():
     mat('alu', col=srgb(206, 208, 212), rough=0.3, metal=1)
     mat('chrome', col=srgb(220, 222, 226), rough=0.15, metal=1)
     mat('marble', tex=11, col=srgb(240, 240, 238), col2=srgb(170, 172, 176), rough=0.2, f0=0.05, glossy=True, p=(1.0,))
-    mat('chalk', tex=3, col=srgb(58, 90, 74), rough=0.95, p=(0.05,))
+    mat('chalk', tex=3, col=srgb(66, 102, 84), rough=0.95, p=(0.05,))
     mat('chalk_line', col=srgb(242, 242, 236), rough=1.0)
     mat('slat', col=srgb(246, 246, 244), rough=0.5)
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(1.0, 0.0))
@@ -163,7 +163,7 @@ def pillow(inst, c, size, tilt, m, yaw=0.0):
         V = np.zeros((n, n, 3))
         for i, u in enumerate(us):
             for j, v in enumerate(us):
-                th = t0 * 0.5 * max(0.0, (1 - abs(u) ** 3.5) * (1 - abs(v) ** 3.5)) ** 0.55 + 0.004
+                th = t0 * 0.5 * max(0.0, (1 - abs(u) ** 3.5) * (1 - abs(v) ** 3.5)) ** 0.55
                 corner = 1 - 0.06 * (abs(u) * abs(v)) ** 3
                 V[i, j] = (u * hw * corner, sg * th, v * hh * corner)
         add(inst, xform(grid_tris(V), T(*c) @ R('z', yaw) @ R('x', tilt)), m)
@@ -667,9 +667,10 @@ def build_chalk():
             nm = f'ch_{k:03d}'
             dirv = (b - a) / (d + 1e-9)
             nrm = np.array([-dirv[1], dirv[0]]) * 0.0055
-            e0, e1 = a - dirv * 0.004, b + dirv * 0.004
-            V = np.array([[[XB + 0.0012, *(e0 - nrm)], [XB + 0.0012, *(e0 + nrm)]],
-                          [[XB + 0.0012, *(e1 - nrm)], [XB + 0.0012, *(e1 + nrm)]]], float)
+            e0, e1 = a - dirv * 0.002, b + dirv * 0.002
+            xo = XB + 0.0010 + 0.0005 * (k % 3)
+            V = np.array([[[xo, *(e0 - nrm)], [xo, *(e0 + nrm)]],
+                          [[xo, *(e1 - nrm)], [xo, *(e1 + nrm)]]], float)
             Nn = np.zeros_like(V); Nn[..., 0] = 1.0
             add(nm, grid_tris(V, Nn), 'chalk_line')
             STROKES.append((nm, tt, tt + d / rate, (tuple(a), tuple(b))))
@@ -742,8 +743,7 @@ def looks():
     ph.texture('ceiling', 'white_plaster_02', tile=1.6, tint=rk.MATS[rk.MATIDX['ceiling']][1:4], detail=0.12, normal=0.25)
     ph.texture('marble', 'marble_01', tile=0.8, tint=srgb(238, 238, 236), tint_amount=0.5, rough=0.6)
     ph.texture('chalk', 'brushed_concrete_04', tile=0.9, tint=rk.MATS[rk.MATIDX['chalk']][1:4], detail=0.35, normal=0.2, rough=1.2)
-    ph.image('duvet', textures.make_print('stripes', 3, [(246, 246, 242), (178, 198, 162), (246, 246, 242), (236, 214, 150)]),
-             tile=(0.6, 0.6), rough=0.9, sheen=0.35, normal_from='rough_linen')
+    ph.shade('duvet', sheen=0.35)
     for m_, tex, tile in (('mattress', 'cotton_jersey', 0.15), ('sheet', 'rough_linen', 0.22), ('throw', 'knitted_fleece', 0.2),
                           ('pil_white', 'rough_linen', 0.2), ('pil_yellow', 'rough_linen', 0.2), ('pil_pink', 'rough_linen', 0.2),
                           ('rug_w', 'knitted_fleece', 0.25), ('rug_y', 'knitted_fleece', 0.25), ('rug_roll', 'knitted_fleece', 0.25),
@@ -796,26 +796,34 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
     return P(x, y, z, math.degrees(math.atan2(dx, dy)), math.degrees(math.atan2(dz, math.hypot(dx, dy))), vf)
 
 
+def orb(tx, ty, tz, r, a, z, vf=84.0):
+    """Camera r metres from the target (horizontal), looking along yaw a (degrees) at it, at height z."""
+    ar = math.radians(a)
+    return look(tx - r * math.sin(ar), ty - r * math.cos(ar), z, tx, ty, tz, vf)
+
+
 ST = [
-    (0.00, 2.25, (look(0.80, 0.28, 1.62, 2.05, 1.45, 0.28, 84), look(0.95, 0.60, 1.50, 2.05, 1.55, 0.30, 82))),      # S1 hook: frame, boards
-    (2.45, 4.70, (look(0.55, 1.65, 1.40, 1.85, 1.05, 0.22, 80), look(0.70, 1.05, 1.45, 1.90, 1.35, 0.25, 78))),      # S2 drawers, mattress
-    (4.95, 8.25, (look(1.05, 0.10, 1.85, 2.05, 1.45, 0.45, 84), look(1.20, 0.30, 1.72, 2.05, 1.55, 0.50, 82))),      # S3 bedding
-    (8.45, 11.55, (look(0.55, 1.35, 0.85, 1.35, 0.25, 0.12, 82), look(0.62, 1.05, 0.75, 1.35, 0.25, 0.12, 80))),     # S4 step
-    (11.75, 14.55, (look(1.45, 0.65, 1.75, 2.05, 2.25, 1.05, 84), look(1.55, 0.95, 1.65, 2.05, 2.25, 1.05, 82))),    # S5a cubbies
-    (14.75, 17.45, (look(1.30, 1.20, 1.95, 2.05, 2.30, 0.95, 72), look(1.40, 1.45, 1.85, 2.05, 2.32, 1.00, 70))),    # S5b closer
-    (17.65, 19.85, (look(1.15, 1.00, 1.50, 1.05, 2.90, 1.00, 78), look(1.00, 1.35, 1.45, 0.95, 2.90, 0.98, 76))),    # S6a desk wall
-    (20.05, 22.00, (look(0.35, 1.75, 1.75, 0.95, 2.85, 0.80, 74), look(0.55, 1.95, 1.70, 1.00, 2.85, 0.80, 72))),    # S6b desk top
-    (22.20, 25.85, (look(2.15, 1.05, 1.65, 0.45, 2.05, 0.75, 84), look(2.05, 1.35, 1.55, 0.55, 2.30, 0.75, 82))),    # S7 girl in
-    (26.05, 28.15, (look(1.40, 2.10, 1.65, 0.40, 0.60, 0.95, 84), look(1.35, 1.85, 1.55, 0.45, 0.70, 0.95, 82))),    # S8 wardrobe
-    (28.35, 34.30, (look(1.80, 1.00, 1.48, 0.60, 0.92, 1.05, 84), look(1.62, 0.82, 1.38, 0.60, 0.90, 1.00, 82))),    # S9 WOW
-    (34.55, 37.85, (look(0.80, 1.75, 1.30, 1.65, 0.80, 0.10, 72), look(0.85, 1.85, 1.30, 1.65, 1.35, 0.10, 70))),    # S10a drawers A, B
-    (38.05, 40.55, (look(0.85, 0.95, 1.70, 1.70, 1.95, 0.20, 74), look(0.95, 1.15, 1.65, 1.70, 1.98, 0.20, 72))),    # S10b drawer C
-    (40.75, 44.20, (look(1.55, 1.75, 1.55, 0.30, 0.55, 1.05, 84), look(1.45, 1.55, 1.45, 0.30, 0.60, 1.00, 82))),    # S11 wardrobe fill
-    (44.40, 47.60, (look(1.15, 0.55, 2.25, 0.85, 1.75, 0.00, 80), look(1.10, 0.80, 2.20, 0.85, 1.80, 0.00, 78))),    # S12 rug, lights
-    (47.80, DUR, (look(1.05, 0.14, 2.22, 1.10, 2.85, 0.70, 84), look(1.05, 0.32, 2.15, 1.10, 2.85, 0.72, 84))),      # S13 final wide
+    (0.00, 2.25, (orb(2.05, 1.20, 0.25, 1.55, 45, 1.65, 84), orb(2.05, 1.25, 0.28, 1.50, 72, 1.45, 80))),        # S1 hook: frame, boards
+    (2.45, 4.70, (orb(1.75, 1.30, 0.30, 1.20, 122, 1.35, 80), orb(1.80, 1.30, 0.35, 1.15, 82, 1.40, 78))),       # S2 drawers, mattress
+    (4.95, 6.55, (orb(2.05, 1.25, 0.55, 1.25, 18, 1.85, 82), orb(2.05, 1.35, 0.55, 1.15, 46, 1.65, 80))),        # S3a duvet, pillows
+    (6.75, 8.25, (orb(2.05, 1.85, 0.70, 1.00, 72, 1.50, 76), orb(2.05, 1.90, 0.70, 0.95, 102, 1.45, 74))),       # S3b plush, throw
+    (8.45, 11.55, (orb(1.35, 0.25, 0.15, 0.95, 133, 0.95, 80), orb(1.35, 0.25, 0.15, 0.90, 165, 0.80, 78))),     # S4 step
+    (11.75, 14.55, (orb(2.05, 2.35, 1.05, 1.40, 14, 1.70, 82), orb(2.05, 2.35, 1.05, 1.30, 42, 1.65, 80))),      # S5a cubbies
+    (14.75, 17.45, (orb(2.05, 2.35, 1.15, 0.95, 52, 1.90, 72), orb(2.05, 2.35, 1.15, 0.90, 20, 1.75, 70))),      # S5b closer
+    (17.65, 19.85, (orb(1.05, 2.90, 1.00, 1.80, -12, 1.50, 78), orb(1.05, 2.90, 1.00, 1.70, 16, 1.45, 76))),     # S6a desk wall
+    (20.05, 22.00, (orb(0.75, 2.85, 0.80, 0.95, 30, 1.70, 74), orb(0.75, 2.85, 0.80, 0.95, -6, 1.70, 72))),      # S6b desk top
+    (22.20, 25.85, (orb(0.50, 2.10, 0.80, 1.60, -58, 1.60, 84), orb(0.55, 2.15, 0.80, 1.55, -82, 1.55, 82))),    # S7 girl in
+    (26.05, 28.15, (orb(0.45, 0.70, 0.95, 1.60, -150, 1.65, 84), orb(0.45, 0.70, 0.95, 1.55, -128, 1.55, 82))),  # S8 wardrobe
+    (28.35, 34.30, (look(1.85, 1.05, 1.50, 0.60, 0.92, 1.05, 84), look(1.55, 0.82, 1.36, 0.60, 0.90, 1.00, 80))),  # S9 WOW
+    (34.55, 37.85, (orb(1.60, 1.05, 0.15, 1.00, 150, 1.30, 74), orb(1.60, 1.25, 0.15, 1.00, 118, 1.30, 72))),    # S10a drawers A, B
+    (38.05, 40.55, (orb(1.60, 1.95, 0.20, 0.95, 70, 1.65, 74), orb(1.60, 1.95, 0.20, 0.95, 40, 1.65, 72))),      # S10b drawer C
+    (40.75, 44.20, (orb(0.30, 0.40, 1.00, 1.45, -124, 1.55, 82), orb(0.30, 0.40, 1.00, 1.40, -146, 1.50, 80))),  # S11 wardrobe fill
+    (44.40, 45.90, (look(1.30, 0.70, 2.20, 0.90, 1.70, 0.00, 78), look(1.00, 0.78, 2.25, 0.85, 1.75, 0.00, 76))),  # S12a rug
+    (46.05, 47.60, (look(1.05, 0.55, 2.00, 0.95, 2.60, 1.30, 80), look(1.35, 0.75, 1.90, 1.00, 2.60, 1.45, 78))),  # S12b lights on
+    (47.80, DUR, (look(0.95, 0.14, 2.22, 1.15, 2.85, 0.70, 84), look(1.15, 0.40, 2.10, 1.05, 2.85, 0.72, 84))),    # S13 final wide
 ]
 HOOK_T = 0.45
-HOOK_P = look(0.80, 0.28, 1.62, 2.10, 1.60, 1.35, 84)
+HOOK_P = look(0.95, 0.10, 1.65, 2.20, 1.40, 1.35, 84)
 
 
 def _pose(a, b, s):
@@ -901,8 +909,8 @@ def lights(mats4, vis):
     Ls.append(rect_light((-1.5, DOOR_Y[0] - 0.6, H - 0.02), (0, DOOR_Y[1] - DOOR_Y[0] + 1.2, 0), (1.2, 0, 0), LHALL))  # 12 hall
     a = ramp(t, *SPANS['cub'], 0.15)
     Ls.append(rect_light((PX0 + 0.1, 1.70, 1.75), (0.9, 0, 0), (0, 0.5, -0.45), k(LFILL, 1.6 * a)))               # 13 cubby fill (toward +y, down)
-    a = ramp(t, *SPANS['wr2'], 0.12) + ramp(t, *SPANS['wr1'], 0.12)
-    Ls.append(rect_light((1.25, 0.15, 0.3), (0, 0, 1.7), (0, 1.0, 0), k(LFILL, 0.8 * min(1.0, a))))               # 14 fill into the open wardrobe (-x)
+    a = ramp(t, 26.0, 44.5, 0.3)
+    Ls.append(rect_light((1.45, 0.10, 0.3), (0, 0, 1.8), (0, 1.3, 0), k(LFILL, 1.4 * a)))               # 14 fill into the open wardrobe (-x)
     return Ls
 
 
