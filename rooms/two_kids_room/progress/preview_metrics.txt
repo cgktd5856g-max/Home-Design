@@ -1,14 +1,13 @@
 .render/two_kids_room/tk_graded_preview.mp4
-  ok  dmed     8.7  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  dmed     8.5  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
   OFF s10     0.31  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
-  OFF calm     3.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
-  ok  camera   7.03  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  calm     1.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   7.04  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
   ok  fb       0.2  target -0.4       first clear movement in seconds
   ok  lum      167  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
   ok  sat     0.21  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
-  ok  warm    35.8  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  warm    35.9  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   ok  len     45.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
-brightness per second: 0:165 1:171 2:177 3:178 4:175 5:176 6:170 7:179 8:175 9:184 10:163 11:163 12:160 13:161 14:162 15:162 16:160 17:165 18:159 19:162 20:160 21:165 22:161 23:156 24:149 25:156 26:166 27:168 28:165 29:167 30:169 31:171 32:175 33:165 34:161 35:161 36:160 37:157 38:164 39:165 40:166 41:176 42:175 43:175 44:175
-min 148.7 at 24 s; seconds under 140: []
-near-still stretches (s, starting at): [(3.8000000000000003, 41.0)]
-Note: the final wide (41-45 s) measured 3.8 s near-still here; its drift is now a slide + 25 degree pan (re-preview running).
+brightness per second: 0:165 1:171 2:177 3:178 4:175 5:176 6:170 7:179 8:175 9:184 10:163 11:163 12:160 13:161 14:162 15:162 16:160 17:165 18:159 19:162 20:160 21:165 22:161 23:158 24:151 25:157 26:166 27:169 28:165 29:166 30:169 31:171 32:175 33:165 34:161 35:161 36:160 37:157 38:164 39:165 40:166 41:176 42:174 43:172 44:172
+min 150.6 at 24 s; seconds under 140: []
+near-still stretches (s, starting at): [(0.8, 44.0)]

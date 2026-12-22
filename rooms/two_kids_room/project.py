@@ -628,8 +628,8 @@ def build():
     BOY = fg.Person('boy', 'boy', look=BOY_LOOK).build('stand', at=BOY_STAND)
     if ph is not None and KIT:
         kit_looks()
-        ph.model('n_plant', 'potted_plant_04', at=(0.28, 3.42, PZ + 0.025), height=0.26, yaw=30)
-        ph.model('s3_plant', 'potted_plant_01', at=(2.88, 3.50, 1.04), height=0.36, yaw=-20)
+        ph.model('n_plant', 'potted_plant_04', at=(0.28, 3.42, PZ + 0.025), height=0.26, yaw=30)    # one alpha-leaf plant only (speed)
+        add('s3_plant', lathe([(0, 1.04), (0.06, 1.04), (0.075, 1.12), (0.06, 1.24), (0.035, 1.30), (0.04, 1.33), (0, 1.33)], 24, (2.88, 3.50)), 'ceramic')
         ph.model('d1a_duck', 'rubber_duck_toy', at=(0.62, 2.62, D1A[2] + 0.04), height=0.08, yaw=200)
         ph.model('s3_bask', 'wicker_basket_01', at=(2.90, 2.92, PZ + 0.02), height=0.22, yaw=90)
         ph.model('apple0', 'food_apple_01', at=(0.42, 0.62, DESK_Z), height=0.075)
@@ -771,7 +771,7 @@ def lights(mats4, vis):
 
 BLENDER = dict(
     exposure=-1.15,
-    persistent=True,
+    persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
     fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 14],
@@ -779,10 +779,13 @@ BLENDER = dict(
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
     shutter=0.5,
-    geo_bevel=0.004,
     geo_bevel_skip=('girl_', 'boy_', 'room', 'ground', 'backdrop', 'bl_', 'ceil'),
-    transparent_bounces=4,
+    transparent_bounces=2,
 )
+if os.environ.get('TK_TB'):
+    BLENDER['transparent_bounces'] = int(os.environ['TK_TB'])
+if os.environ.get('TK_NOBEVEL') == '1':
+    BLENDER.pop('geo_bevel', None)
 
 
 # ------------------------------------------------------------------------------------------- timeline
