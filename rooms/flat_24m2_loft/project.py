@@ -690,7 +690,7 @@ MAN = None
 
 def build_people():
     global WOMAN, MAN
-    w = fg.Person('woman', 'woman', look=dict(top=(214, 120, 104), bottom=(236, 234, 228), hair=(58, 40, 32), hair_style='long'))
+    w = fg.Person('woman', 'woman', look=dict(top=(214, 120, 104), bottom=(236, 234, 228), hair=(124, 86, 58), hair_style='bun'))
     WOMAN = w.build('stand', at=(1.6, 0.5, 60))
     m = fg.Person('man', 'man', look=dict(top=(92, 128, 178), bottom=(196, 176, 140), hair=(46, 36, 30), hair_style='short', print='stripes'))
     MAN = m.build('stand', at=(2.6, 0.8, 0))
@@ -827,7 +827,7 @@ LSDR = (2.0, 2.0, 2.02)
 SUN_FAR, SUN_GAIN = 40.0, 3.5
 T_NLED = 13.90
 T_LAMP = 23.95
-T_PROJ = 21.60
+T_PROJ = 21.05
 T_SCON = 7.10
 
 
@@ -992,8 +992,8 @@ class Actor:
 
 
 FLP = dict(
-    fl_type=dict(fg.POSES['sit_desk'], sh_l=50, sh_r=54, elbow_l=80, elbow_r=76, neck=16, spine=10),
-    fl_lounge=dict(fg.POSES['sit'], spine=-12, neck=-4, sh_r=12, sh_r_out=52, elbow_r=58, sh_l=30, sh_l_out=4, elbow_l=72,
+    fl_type=dict(fg.POSES['sit_desk'], sh_l=50, sh_r=54, elbow_l=80, elbow_r=76, neck=12, spine=10, neck_turn=22),
+    fl_lounge=dict(fg.POSES['sit'], spine=-14, neck=-6, sh_r=-22, sh_r_out=40, elbow_r=110, sh_l=32, sh_l_out=6, elbow_l=78,
                    hip_l_out=6, hip_r_out=8),
 )
 
@@ -1031,11 +1031,11 @@ def M_mdoor(k, t):
 def screen_s(t):
     if REST:
         return 1.0
-    if t < 20.35:
+    if t < 20.30:
         return 0.02
-    if t < 21.15:
-        return 0.02 + 0.98 * smoother((t - 20.35) / 0.8)
-    tau = t - 21.15
+    if t < 20.75:
+        return 0.02 + 0.98 * smoother((t - 20.30) / 0.45)
+    tau = t - 20.75
     return 1.0 - 0.012 * math.exp(-tau / 0.08) * abs(math.sin(math.pi * tau / 0.16))
 
 
@@ -1202,12 +1202,12 @@ def build_timeline(tl):
         return about((0, 0, st), S(1, 1, s)), t >= 20.26
     tl.custom('screen', scr)
     tl.custom('sbar', lambda t: (T(0, 0, -(1 - screen_s(t)) * (SCR[3] - SCR[2])) @ (hs(t)[0] if t < 20.3 else I4), t >= 20.26 and hs(t)[1]))
-    ev_add(tl, 20.35, 'screen_hum', 'hum', 0.5, dur=0.8)
-    ev(21.15, 'screen_down', 0.5, 'clunk')
-    tl.fly('proj', 21.25, 21.42, (0, 0.5, 0.05), 0.03, 0.4, 'tick')
+    ev_add(tl, 20.30, 'screen_hum', 'hum', 0.5, dur=0.45)
+    ev(20.75, 'screen_down', 0.5, 'clunk')
+    tl.fly('proj', 20.82, 20.96, (0, 0.5, 0.05), 0.03, 0.4, 'tick')
     tl.drop('pouf', 20.10, 20.30, 0.9, 0.12, 0.0, 'none'); ev_add(tl, 20.30, 'pouf', 'boing', 0.6); ev(20.32, 'pouf_t', 0.5, 'thud')
-    tl.drop('basket', 21.80, 21.96, 0.6, 0.06, 0.5, 'thud')
-    tl.drop('bthrow', 21.98, 22.12, 0.4, 0.04, 0.0, 'none'); ev_add(tl, 22.12, 'bthrow', 'swish', 0.4)
+    tl.drop('basket', 21.40, 21.56, 0.6, 0.06, 0.5, 'thud')
+    tl.drop('bthrow', 21.62, 21.76, 0.4, 0.04, 0.0, 'none'); ev_add(tl, 21.76, 'bthrow', 'swish', 0.4)
     appear('scrimg', T_PROJ)
     ev(T_PROJ, 'picture', 0.6, 'chime2')
 
@@ -1256,9 +1256,9 @@ def build_timeline(tl):
         ev(31.48 + 0.14 * k, f'mdoor{k}_shut', 0.6, 'thud')
         ev_add(tl, 30.62 + 0.14 * k, f'mcc{k}_n', 'pluck_step', 0.5, note=6 + 2 * k)
     for k in range(6):
-        t1 = 32.10 + 0.20 * k
-        tl.fly(f'photo{k}', t1 - 0.16, t1, (0.6, 0, 0.04), 0.03, 0.0, 'none')
-        ev_add(tl, t1, f'photo{k}', 'clack', 0.5)
+        t1 = 32.05 + 0.15 * k
+        tl.fly(f'photo{k}', t1 - 0.14, t1, (0.6, 0, 0.04), 0.03, 0.0, 'none')
+        ev_add(tl, t1, f'photo{k}', 'tick', 0.55)
         ev_add(tl, t1 + 0.02, f'photo{k}_n', 'pluck_step', 0.4, note=4 + k)
 
     # ================= S10 (33.85-36.00): the final drifting wide
