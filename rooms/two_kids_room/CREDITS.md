@@ -18,3 +18,4 @@ Every asset below is from Poly Haven (https://polyhaven.com) under CC0 (public d
 | rubber_duck_toy | model | Plat251 | https://polyhaven.com/a/rubber_duck_toy |
 | white_plaster_02 | texture | Rob Tuytel | https://polyhaven.com/a/white_plaster_02 |
 | wicker_basket_01 | model | Kuutti Siitonen | https://polyhaven.com/a/wicker_basket_01 |
+| wicker_basket_02 | model | Kuutti Siitonen | https://polyhaven.com/a/wicker_basket_02 |

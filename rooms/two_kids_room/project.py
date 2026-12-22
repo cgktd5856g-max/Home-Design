@@ -497,8 +497,19 @@ def build_storage(rng):
     cols = [(240, 160, 180), (120, 170, 222), (250, 210, 110), (246, 246, 244), (160, 196, 150), (226, 104, 90), (200, 190, 230),
             (90, 120, 170), (244, 200, 200), (140, 200, 210), (236, 236, 236), (250, 176, 120), (180, 210, 240), (220, 130, 160)]
     for j, yy in enumerate(np.linspace(y0 + 0.08, y1 - 0.08, 14)):
-        kp.tee('s1_hang', 2.91, float(yy), 2.10, cols[j], axis='x', print_=('stripes', None, 'dots', None, 'motif', None, 'geo')[j % 7],
-               seed=j, length=0.56 + 0.08 * (j % 3), width=0.42)
+        kp.tee('_tmp', 2.91, float(yy), 2.10, cols[j], axis='x', print_=('stripes', None, 'dots', None, 'motif', None, 'geo')[j % 7],
+               seed=j, length=0.54 + 0.05 * ((j * 5) % 4), width=0.42)
+        parts = rk.INST.pop('_tmp'); rk.ORDER.remove('_tmp')
+        Mt = about((2.91, float(yy), 1.8), S(1.0, 2.3, 1.0))
+        Rm, tv = Mt[:3, :3].astype(np.float32), Mt[:3, 3].astype(np.float32)
+        rk.INST.setdefault('s1_hang', [])
+        if 's1_hang' not in rk.ORDER:
+            rk.ORDER.append('s1_hang')
+        for P_, N_, mi in parts:
+            P2 = P_ @ Rm.T + tv
+            dz = 2.10 - 0.05 - P2[..., 2]                                  # a little shoulder curve: the sides fall away
+            P2[..., 2] -= 0.03 * np.clip(np.abs(P2[..., 0] - 2.91) / 0.21, 0, 1) ** 2 * (dz < 0.12)
+            rk.INST['s1_hang'].append((P2.astype(np.float32), N_, mi))
     for j in range(3):
         kp.folded('s1_fold', 2.92, 0.22 + j * 0.40, 2.18, (0.34, 0.36, 0.045), [cols[(j * 3 + i) % len(cols)] for i in range(5)], 5, rng,
                   axis='y')
@@ -516,10 +527,14 @@ def build_storage(rng):
     add('s1', box(2.64, 0.02, 0.38, 3.18, 0.62, 0.40), 'white_in')
     kp.folded('s1_shoes', 2.88, 0.18, 0.40, (0.32, 0.26, 0.04), [(240, 120, 110), (250, 206, 80), (246, 246, 244)], 6, rng, axis='y')
     kp.folded('s1_shoes', 2.88, 0.46, 0.40, (0.32, 0.26, 0.04), [(60, 170, 180), (236, 120, 160), (120, 170, 230)], 6, rng, axis='y')
-    for j in range(3):
-        for sg in (-1, 1):
-            add('s1_shoes', rbox((2.76 + 0.05 * sg, 0.12 + j * 0.17, 0.065), (0.07, 0.15, 0.06), 0.025, 3), ('toy_pink', 'toy_wht', 'toy_blue')[j])
-    add('s1_shoes', rbox((3.00, 0.32, 0.17), (0.28, 0.50, 0.28), 0.02, 3), 'bin_sand')
+    for j in range(2):                                                               # shoe boxes, two stacks of three
+        for i in range(3):
+            kp.boxed('s1_shoes', (2.77, 0.15 + 0.29 * j, 0.03 + 0.112 * i), (0.27, 0.25, 0.105), print_=('dots', 'geo', 'stripes')[(i + j) % 3],
+                     palette=('pastel', 'fresh', 'berry')[(i + 2 * j) % 3], seed=90 + 3 * j + i, yaw=90)
+    if ph is not None and KIT:
+        ph.model('s1_bask', 'wicker_basket_02', at=(3.04, 0.32, 0.03), size=0.27, yaw=90)
+    else:
+        add('s1_bask', rbox((3.04, 0.32, 0.15), (0.26, 0.26, 0.24), 0.02, 3), 'bin_sand')
 
 
 # ------------------------------------------------------------------------------------------- blinds
@@ -1060,6 +1075,7 @@ def timeline():
     slide('s1_hang', o + 0.22, o + 0.55, (0, 0.0, 0.0) + np.array([0, -0.9, 0.0]), 1.0, 0.5, 'zip')
     from_camera('s1_fold', o + 0.80, o + 0.98, cam_pos(o + 0.9), 0.3, 0.4, 'tick')
     drop('s1_shoes', o + 0.95, o + 1.10, 0.30, 0.06, 0.35, 'tick')
+    drop('s1_bask', o + 1.05, o + 1.20, 0.30, 0.06, 0.3, 'pip')
     od, cd = S1_DR
     dd = drawer_fn(od, cd, (-0.40, 0, 0), out=0.28)
     for kk in range(2):
@@ -1132,53 +1148,61 @@ def lie_M():
     return T((TRX0 + TRX1) / 2 - 0.02, 1.33, 0.36) @ R('z', math.pi) @ R('x', math.pi / 2)
 
 
-LIE_POSE = dict(fg.POSES['stand'], sh_l=150, sh_r=150, sh_l_out=35, sh_r_out=35, elbow_l=50, elbow_r=50, knee_l=55, hip_l=35, knee_r=15, hip_r=8, hip_l_out=12, neck=-14)
+LIE_POSE = dict(fg.POSES['stand'], sh_l=165, sh_r=165, sh_l_out=50, sh_r_out=50, elbow_l=140, elbow_r=140, knee_l=60, hip_l=40, knee_r=8, hip_r=4, neck=-18)
 JUMP_POSE = dict(fg.POSES['stand'], sh_l=165, sh_r=165, sh_l_out=25, sh_r_out=25, elbow_l=20, elbow_r=20, hip_l=70, hip_r=50, knee_l=95, knee_r=80, spine=-10, neck=-20)
 BOY_STAND = (1.44, 2.08, 110.0)
 
 
+WALK_T = (27.60, 28.35)                           # he walks in from the south along the trundle
+SIT_T = (28.35, 28.80)                            # turns and sits on its edge
+LIEB_T = (28.85, 29.70)                           # swings his legs up and lies back, hands behind his head
+SIT_AT = (1.74, 0.98, -90.0)
+WALK_KEYS = [(WALK_T[0], (1.45, 0.22, 0.0)), (WALK_T[1], (1.45, 0.98, 0.0))]
+_WALK = None
+
+
+def _walk():
+    global _WALK
+    if _WALK is None:
+        _WALK = fg.walk(WALK_KEYS, BOY)
+    return _WALK
+
+
+def boy_sit_pose():
+    return dict(BOY.sit_pose(0.37), sh_l=20, sh_r=20, elbow_l=30, elbow_r=30)
+
+
 def boy_M(t):
-    """Standing beside the trundle -> a jump with a half turn onto his back -> lying -> back on his feet."""
-    Ms = BOY.root(fg.POSES['stand'], BOY_STAND)
+    """Walks in, sits on the trundle's edge, lies back (head on the pillow, to the north)."""
+    pose_fn, at_fn = _walk()
+    if t < SIT_T[0]:
+        return BOY.root(pose_fn(t), at_fn(t))
+    Ms = BOY.root(fg.POSES['stand'], WALK_KEYS[-1][1])
+    Mt = BOY.root(boy_sit_pose(), SIT_AT, seat=0.37)
     Ml = lie_M()
-    h0, h1 = HOP_T
-    o0, o1 = HOP_OFF
-    if t < h0 or t >= o1:
-        return Ms
-    if t >= h1 and t < o0:
-        tau = t - h1
-        return T(0, 0, 0.05 * math.exp(-tau / 0.12) * abs(math.sin(math.pi * tau / 0.16))) @ Ml
-    u = c01((t - h0) / (h1 - h0)) if t < o0 else 1 - c01((t - o0) / (o1 - o0))
-    e = smooth(u)
-    p0, p1 = Ms[:3, 3], Ml[:3, 3]
-    p = p0 + (p1 - p0) * e
-    p[2] += 0.32 * math.sin(math.pi * u)
-    y0 = -math.radians(BOY_STAND[2])
-    yaw = y0 + (-math.pi - y0) * e
-    return T(*p) @ R('z', yaw) @ R('x', math.pi / 2 * e)
+    if t < SIT_T[1]:
+        e = smooth((t - SIT_T[0]) / (SIT_T[1] - SIT_T[0]))
+        p = Ms[:3, 3] + (Mt[:3, 3] - Ms[:3, 3]) * e
+        return T(*p) @ R('z', math.radians(90) * e)
+    if t < LIEB_T[0]:
+        return Mt
+    e = smooth(c01((t - LIEB_T[0]) / (LIEB_T[1] - LIEB_T[0])))
+    p = Mt[:3, 3] + (Ml[:3, 3] - Mt[:3, 3]) * e
+    return T(*p) @ R('z', math.pi / 2 + math.pi / 2 * e) @ R('x', math.pi / 2 * e)
 
 
 def boy_pose(t):
-    h0, h1 = HOP_T
-    o0, o1 = HOP_OFF
-    stand = fg.POSES['stand']
-    crouch = dict(stand, hip_l=40, hip_r=40, knee_l=60, knee_r=60, ankle_l=20, ankle_r=20, spine=14, sh_l=40, sh_r=40)
-    if t < h0 - 0.25:
-        return stand
-    if t < h0:
-        return fg.lerp_pose(stand, crouch, smooth((t - (h0 - 0.25)) / 0.25))
-    if t < h1:
-        u = (t - h0) / (h1 - h0)
-        return fg.lerp_pose(crouch, JUMP_POSE, smooth(u / 0.4)) if u < 0.4 else fg.lerp_pose(JUMP_POSE, LIE_POSE, smooth((u - 0.4) / 0.6))
-    if t < o0:
-        q = dict(LIE_POSE)
-        w = smooth(c01((t - (h1 + 1.0)) / 0.25)) * (1 - smooth(c01((t - (h1 + 1.9)) / 0.25)))   # a happy kick of the feet
-        q['hip_l'] = 10 + 28 * w * (0.5 + 0.5 * math.sin(2 * math.pi * 3.0 * t))
-        q['knee_l'] = 12 + 30 * w
-        return q
-    if t < o1:
-        return fg.lerp_pose(LIE_POSE, stand, smooth((t - o0) / (o1 - o0)))
-    return stand
+    pose_fn, _ = _walk()
+    if t < SIT_T[0]:
+        return pose_fn(t)
+    if t < SIT_T[1]:
+        return fg.lerp_pose(fg.POSES['stand'], boy_sit_pose(), smooth((t - SIT_T[0]) / (SIT_T[1] - SIT_T[0])))
+    if t < LIEB_T[0]:
+        return boy_sit_pose()
+    q = fg.lerp_pose(boy_sit_pose(), LIE_POSE, smooth(c01((t - LIEB_T[0]) / (LIEB_T[1] - LIEB_T[0]))))
+    if t > LIEB_T[1] + 0.6:                       # a lazy foot tap
+        q['ankle_r'] = 12 * math.sin(2 * math.pi * 1.2 * (t - LIEB_T[1]))
+    return q
 
 
 GIRL_SIT = dict(fg.POSES['sit_knees'], sh_l=70, sh_r=70, elbow_l=40, elbow_r=40)
@@ -1233,7 +1257,7 @@ def people(tl):
     tl.ev(t_in + 0.2, 'girl_in', 0.4, 'tick'); tl.ev(t_desk + 0.2, 'girl_desk', 0.4, 'tick')
     tl.ev(29.10, 'girl_wave', 0.45, 'bip')
     # the boy: beside the trundle (26.5), jumps on (28.45), hops off (31.75), at desk A (37.7-)
-    b_in = 27.75
+    b_in = WALK_T[0]
     b_desk = KIDS_T
 
     def b_vis(t):
@@ -1248,9 +1272,11 @@ def people(tl):
         return BOY.root(b_pose(t), (CHAIRS[0][0] - 0.02, CHAIRS[0][1], -90.0), seat=seat_b)
     BOY.animate(tl, pose=b_pose, M=b_M, visible=b_vis)
     tl.ev(b_in + 0.2, 'boy_in', 0.4, 'tick'); tl.ev(b_desk + 0.2, 'boy_desk', 0.4, 'tick')
-    tl.ev(HOP_T[0] + 0.05, 'boy_jump', 0.5, 'boing')
-    tl.ev(HOP_T[1], 'boy_land', 0.6, 'bwomp')
-    tl.ev(HOP_OFF[1], 'boy_off', 0.4, 'tick')
+    for kk in range(4):
+        tl.ev(WALK_T[0] + 0.1 + 0.19 * kk, f'boy_step{kk}', 0.22, 'pip')
+    tl.ev(SIT_T[1], 'boy_sit', 0.45, 'tick')
+    tl.ev(LIEB_T[1] - 0.1, 'boy_lie', 0.5, 'swish')
+    tl.ev(LIEB_T[1] + 0.05, 'boy_comfy', 0.45, 'boing')
     tl.ev(39.30, 'boy_wave', 0.4, 'bip')
 
 
