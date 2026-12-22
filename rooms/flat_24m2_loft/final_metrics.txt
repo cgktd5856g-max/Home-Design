@@ -1,0 +1,29 @@
+== hh_metrics (grade 1.35,0.02,0.92)
+out/flat_24m2_loft_long.mp4
+  ok  dmed     8.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.37  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera    5.2  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       2.4  target -0.4       first clear movement in seconds
+  ok  lum      170  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.24  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    39.9  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     36.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== per second
+per-second brightness: 0s:190 1s:185 2s:175 3s:164 4s:160 5s:167 6s:175 7s:175 8s:175 9s:188 10s:190 11s:190 12s:193 13s:182 14s:167 15s:157 16s:170 17s:174 18s:178 19s:188 20s:173 21s:158 22s:161 23s:158 24s:154 25s:151 26s:159 27s:168 28s:165 29s:160 30s:132 31s:141 32s:180 33s:171 34s:165 35s:165
+min second: 131.77186972222222
+near-still stretches (s, starting at): [(0.4, 12.600000000000001), (0.2, 16.400000000000002), (0.2, 0.2)]
+== black-patch check (luma under 12 over 0.5% of a frame)
+frames: 900 black-patch frames: [368] count 1
+== qa
+photo2_n      32.37   32.646     +276 ms
+photo3        32.50   32.646     +146 ms
+photo3_n      32.52   32.646     +126 ms
+photo4        32.65   32.646       -4 ms
+photo4_n      32.67   32.646      -24 ms
+photo5        32.80   32.795       -5 ms
+photo5_n      32.82   32.795      -25 ms
+final         34.10   34.093       -7 ms
+== sizes
+-rw-r--r-- 1 root root 47294434 Dec 22 21:24 out/flat_24m2_loft_long.mp4
+-rw-r--r-- 1 root root 47265115 Dec 22 21:29 out/flat_24m2_loft_long_sfx_only.mp4
