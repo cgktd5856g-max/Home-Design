@@ -90,7 +90,7 @@ def materials():
     mat('white_in', col=srgb(238, 238, 236))
     mat('hall', col=srgb(242, 242, 240))
     wood_mats('oak', srgb(*OAK), seed=4.0)
-    mat('steel', col=srgb(118, 124, 130), rough=0.38, f0=0.06, glossy=True)
+    mat('steel', col=srgb(84, 88, 94), rough=0.38, f0=0.06, glossy=True)
     mat('alu', col=srgb(206, 208, 212), rough=0.3, metal=1)
     mat('chrome', col=srgb(220, 222, 226), rough=0.15, metal=1)
     mat('marble', tex=11, col=srgb(240, 240, 238), col2=srgb(170, 172, 176), rough=0.2, f0=0.05, glossy=True, p=(1.0,))
@@ -803,20 +803,20 @@ def orb(tx, ty, tz, r, a, z, vf=84.0):
 
 
 ST = [
-    (0.00, 2.25, (orb(2.05, 1.20, 0.25, 1.55, 45, 1.65, 84), orb(2.05, 1.25, 0.28, 1.50, 72, 1.45, 80))),        # S1 hook: frame, boards
-    (2.45, 4.40, (look(0.55, 2.05, 0.55, 1.45, 0.55, 0.30, 80), look(0.80, 1.85, 0.75, 1.55, 0.75, 0.45, 80))),       # S2 drawers, mattress
+    (0.00, 2.25, (orb(2.05, 1.15, 0.22, 1.35, 42, 1.40, 84), orb(2.05, 1.25, 0.28, 1.50, 72, 1.45, 80))),        # S1 hook: frame, boards
+    (2.45, 4.40, (look(0.50, 2.00, 0.80, 1.50, 1.30, 0.22, 80), look(0.55, 1.45, 0.88, 1.50, 1.65, 0.30, 78))),       # S2 drawers, mattress
     (4.60, 6.55, (orb(2.05, 1.25, 0.55, 1.25, 12, 1.85, 82), orb(2.05, 1.35, 0.55, 1.15, 46, 1.65, 80))),        # S3a duvet, pillows
     (6.75, 8.25, (orb(2.05, 1.85, 0.70, 1.00, 72, 1.50, 76), orb(2.05, 1.90, 0.70, 0.95, 102, 1.45, 74))),       # S3b plush, throw
-    (8.45, 11.55, (orb(1.35, 0.25, 0.12, 0.80, 126, 0.85, 76), orb(1.30, 0.25, 0.10, 0.68, 168, 0.70, 72))),     # S4 step
+    (8.45, 11.55, (orb(1.30, 0.25, 0.10, 0.80, 126, 1.05, 74), orb(1.15, 0.25, 0.06, 0.62, 160, 1.00, 70))),     # S4 step
     (11.75, 14.55, (orb(2.05, 2.35, 1.05, 1.40, 14, 1.70, 82), orb(2.05, 2.35, 1.05, 1.30, 42, 1.65, 80))),      # S5a cubbies
-    (14.75, 17.45, (orb(2.05, 2.35, 1.20, 0.78, 34, 1.28, 70), orb(2.05, 2.35, 1.25, 0.72, 2, 1.30, 68))),      # S5b closer
+    (14.75, 17.45, (orb(2.05, 2.35, 1.20, 0.80, 42, 1.30, 72), orb(2.10, 2.35, 1.30, 0.75, -12, 1.45, 70))),      # S5b closer
     (17.65, 19.85, (orb(1.05, 2.90, 1.00, 1.80, -12, 1.50, 78), orb(1.05, 2.90, 1.00, 1.70, 16, 1.45, 76))),     # S6a desk wall
-    (20.05, 22.00, (orb(0.65, 2.85, 0.80, 0.85, 24, 1.35, 72), orb(0.65, 2.85, 0.80, 0.80, -8, 1.30, 70))),      # S6b desk top
+    (20.05, 22.00, (orb(0.75, 2.80, 0.75, 1.00, 22, 1.60, 80), orb(0.75, 2.80, 0.78, 0.90, -10, 1.50, 76))),      # S6b desk top
     (22.20, 25.85, (orb(0.45, 2.05, 0.80, 1.60, -50, 1.60, 84), orb(0.55, 2.10, 0.80, 1.45, -76, 1.55, 80))),    # S7 girl in
     (26.05, 28.15, (orb(0.45, 0.70, 0.95, 1.60, -150, 1.65, 84), orb(0.45, 0.70, 0.95, 1.55, -128, 1.55, 82))),  # S8 wardrobe
     (28.35, 31.62, (look(1.85, 1.05, 1.50, 0.60, 0.92, 1.05, 84), look(1.60, 0.86, 1.38, 0.60, 0.90, 1.02, 80))),    # S9a WOW drawing
-    (31.72, 34.30, (look(1.62, 2.00, 1.85, 0.50, 0.75, 1.00, 84), look(1.40, 1.70, 1.62, 0.35, 0.85, 1.05, 78))),    # S9b the door opens  # S9 WOW
-    (34.55, 37.85, (orb(1.55, 0.95, 0.12, 0.88, 142, 0.98, 70), orb(1.55, 1.30, 0.12, 0.85, 112, 0.95, 68))),    # S10a drawers A, B
+    (31.72, 34.30, (look(1.78, 1.88, 1.55, 0.50, 0.72, 1.10, 84), look(1.48, 1.62, 1.45, 0.30, 0.85, 1.10, 80))),    # S9b the door opens  # S9 WOW
+    (34.55, 37.85, (orb(1.20, 0.80, 0.12, 0.82, 150, 1.20, 70), orb(1.25, 1.35, 0.12, 0.80, 120, 1.15, 70))),    # S10a drawers A, B
     (38.05, 40.55, (look(1.15, 1.50, 1.45, 1.30, 1.95, 0.15, 70), look(1.10, 1.80, 1.40, 1.30, 1.95, 0.15, 68))),      # S10b drawer C
     (40.75, 44.20, (orb(0.30, 0.32, 1.00, 1.40, -100, 1.40, 78), orb(0.30, 0.35, 1.00, 1.25, -122, 1.35, 76))),  # S11 wardrobe fill
     (44.40, 46.10, (look(1.35, 0.95, 1.55, 0.90, 1.70, 0.00, 76), look(1.10, 0.80, 2.25, 0.85, 1.75, 0.00, 76))),  # S12a rug
@@ -824,7 +824,7 @@ ST = [
     (47.80, DUR, (look(0.95, 0.12, 2.38, 1.15, 2.70, 0.40, 84), look(1.15, 0.36, 2.26, 1.05, 2.70, 0.45, 84))),    # S13 final wide
 ]
 HOOK_T = 0.45
-HOOK_P = look(0.95, 0.10, 1.65, 2.20, 1.40, 1.75, 84)
+HOOK_P = look(1.15, 0.18, 1.40, 2.30, 1.40, 1.85, 84)
 
 
 def _pose(a, b, s):
@@ -909,14 +909,14 @@ def lights(mats4, vis):
     Ls.append(rect_light((1.20, 1.45, H - 0.025), (0, 0.2, 0), (0.2, 0, 0), k(LDISC, 2.0 * ramp(t, SPANS['disc'], 1e9, 0.08))))  # 11 ceiling disc
     Ls.append(rect_light((-1.5, DOOR_Y[0] - 0.6, H - 0.02), (0, DOOR_Y[1] - DOOR_Y[0] + 1.2, 0), (1.2, 0, 0), LHALL))  # 12 hall
     a = ramp(t, *SPANS['cub'], 0.15)
-    Ls.append(rect_light((PX0 + 0.1, 1.70, 1.75), (0.9, 0, 0), (0, 0.5, -0.45), k(LFILL, 1.6 * a)))               # 13 cubby fill (toward +y, down)
+    Ls.append(rect_light((PX0 + 0.1, 1.70, 1.75), (0.9, 0, 0), (0, 0.5, -0.45), k(LFILL, 2.6 * a)))               # 13 cubby fill (toward +y, down)
     a = ramp(t, 26.0, 44.5, 0.3)
-    Ls.append(rect_light((1.45, 0.10, 0.3), (0, 0, 1.8), (0, 1.3, 0), k(LFILL, 1.4 * a)))               # 14 fill into the open wardrobe (-x)
+    Ls.append(rect_light((1.45, 0.10, 0.3), (0, 0, 1.8), (0, 1.3, 0), k(LFILL, 2.2 * a)))               # 14 fill into the open wardrobe (-x)
     return Ls
 
 
 BLENDER = dict(
-    exposure=-1.22,
+    exposure=-1.18,
     persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
@@ -972,7 +972,7 @@ def kr_swing(spans, ang, t_pop=None, dur_open=0.32, dur_shut=0.22, ease=None):
 
 # girl: the drawing stance, IK keyframes for the right hand (precomputed once)
 G_DRAW = (0.86, 1.22, -134.0)
-G_BACK = (1.25, 1.25, -120.0)
+G_BACK = (1.30, 0.95, -100.0)
 G_SIDE = (0.40, 2.08, 90.0)
 _IK = None
 
@@ -1252,17 +1252,17 @@ def timeline():
     appear('blind_cord', tb0)
     ev(tb0 + 0.02, 'blind_down', 0.5, 'zip'); tl.events[-1]['len'] = 0.36
     ev(tb0 + 0.06 * BLIND_G, 'blind_end', 0.45, 'click')
-    from_camera('tw_books0', 20.10, 20.28, cam_pos(20.2), 0.30, 0.4, 'riffle')
-    from_camera('tw_books1', 20.35, 20.52, cam_pos(20.45), 0.30, 0.4, 'riffle')
-    drop('tw_basket', 20.55, 20.72, 0.30, 0.05, 0.35, 'tick')
-    drop('tw_vase', 20.75, 20.92, 0.30, 0.05, 0.35, 'tink')
-    ch = tl.slide('chair', 20.85, 21.20, (0, -0.7, 0), 0.6, 0.6, 'thud')
-    ev(21.20, 'chair_scrape', 0.4, 'scrape'); tl.events[-1]['len'] = 0.32
-    drop('lamp', 21.25, 21.42, 0.35, 0.05, 0.4, 'tink')
-    drop('dplant', 21.42, 21.58, 0.30, 0.05, 0.35, 'tick')
-    drop('cup', 21.55, 21.70, 0.25, 0.06, 0.3, 'clink')
-    drop('apple', 21.66, 21.80, 0.30, 0.20, 0.3, 'pip')
-    drop('notebook', 21.74, 21.86, 0.25, 0.03, 0.3, 'tick')
+    drop('tw_basket', 18.12, 18.28, 0.30, 0.05, 0.35, 'tick')
+    from_camera('tw_books0', 19.56, 19.72, cam_pos(19.65), 0.30, 0.4, 'riffle')
+    from_camera('tw_books1', 19.70, 19.84, cam_pos(19.78), 0.30, 0.4, 'riffle')
+    drop('tw_vase', 19.30, 19.46, 0.30, 0.05, 0.35, 'tink')
+    ch = tl.slide('chair', 20.20, 20.52, (0, -0.7, 0), 0.6, 0.6, 'thud')
+    ev(20.52, 'chair_scrape', 0.4, 'scrape'); tl.events[-1]['len'] = 0.32
+    drop('lamp', 20.72, 20.90, 0.35, 0.05, 0.4, 'tink')
+    drop('dplant', 20.95, 21.12, 0.30, 0.05, 0.35, 'tick')
+    drop('cup', 21.15, 21.30, 0.25, 0.06, 0.3, 'clink')
+    drop('apple', 21.32, 21.46, 0.30, 0.20, 0.3, 'pip')
+    drop('notebook', 21.48, 21.60, 0.25, 0.03, 0.3, 'tick')
     tl.custom('chair', lambda t: (T(0, SCOOT * smooth((t - T_SCOOT[0]) / (T_SCOOT[1] - T_SCOOT[0])) if T_SCOOT[0] <= t < T_UP[0] or t >= T_DESK else 0, 0) @ ch(t)[0], ch(t)[1]))
     # ================= S7 (22.2-25.85): the girl walks in, sits, writes; the lamp comes on
     setup_walks()
