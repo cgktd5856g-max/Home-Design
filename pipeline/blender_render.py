@@ -28,6 +28,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import textures
+import polyhaven as ph
 
 
 NO_BEVEL = False
@@ -128,6 +129,8 @@ class Materials:
         N, L = nt.nodes, nt.links
         out = next(n for n in N if n.type == 'OUTPUT_MATERIAL')
         bsdf = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+        if ph.blender_material(m, name, col, rough):          # realism kit: Poly Haven PBR set or a generated print
+            return m
         normal_in = None                         # socket that wants the final normal (for bevel chaining)
 
         # emission-only materials (LEDs, screens, window view)
@@ -291,6 +294,7 @@ class Materials:
                 L.new(bv.outputs['Normal'], normal_in)
             else:
                 L.new(bv.outputs['Normal'], bsdf.inputs['Normal'])
+        ph.blender_shade(m, name)
         return m
 
 
@@ -315,6 +319,8 @@ def make_mesh(name, Pt, Nt, Mi, mats):
     faces, Nl, Mi = faces[keep], Nt[keep].reshape(-1, 3), Mi[keep]
     me = bpy.data.meshes.new(name)
     me.from_pydata(verts.tolist(), [], faces.tolist())
+    g_of = np.array([(lambda gk: -1 if gk is None else gk)(ph.TEXTURES.get(m_.name, {}).get('grain')) for m_ in mats])
+    ph.box_uv(me, verts, faces, g_of[Mi])        # UVs in metres (rest pose) for the realism kit's textures
     used = sorted(set(Mi.tolist()))
     for k in used:
         me.materials.append(mats[k])
@@ -444,7 +450,13 @@ def main():
         parts = rk.INST[name]
         Pt = np.concatenate([q[0] for q in parts]); Nt = np.concatenate([q[1] for q in parts])
         Mi = np.concatenate([np.full(len(q[0]), q[2]) for q in parts])
-        groups = [(name, ~np.isin(Mi, list(sep_ids)))] + [(f'{name}__{n}', Mi == rk.MATIDX[n]) for n in sep_names if n in rk.MATIDX]
+        drop_ids = list(sep_ids)
+        dm = ph.drop_mats(name)                  # realism kit: proxies (or the replaced geometry) give way to the model
+        if dm is True:
+            drop_ids = list(set(Mi.tolist()))
+        else:
+            drop_ids += [rk.MATIDX[m] for m in dm]
+        groups = [(name, ~np.isin(Mi, drop_ids))] + [(f'{name}__{n}', Mi == rk.MATIDX[n]) for n in sep_names if n in rk.MATIDX]
         Ms = np.array([s[0][name] for s in states])
         vis = np.array([s[1][name] > 0 for s in states])
         for oname, sel in groups:
@@ -454,10 +466,21 @@ def main():
             obj = bpy.data.objects.new(oname, me)
             coll.objects.link(obj)
             obj.rotation_mode = 'QUATERNION'
+            gb = BL.get('geo_bevel')             # realism kit: rounded edges on box-like pieces (geometry, cheap to render)
+            if gb and oname == name and not any(name.startswith(k) for k in BL.get('geo_bevel_skip', ())):
+                bm_ = obj.modifiers.new('bevel', 'BEVEL')
+                bm_.width = gb; bm_.segments = 2; bm_.limit_method = 'ANGLE'; bm_.angle_limit = math.radians(50)
+                try:
+                    bm_.harden_normals = False
+                except Exception:
+                    pass
             if oname != name:                    # separated emitter (window view): camera + reflections only
                 obj.visible_diffuse = False; obj.visible_shadow = False
                 obj.visible_transmission = False; obj.visible_volume_scatter = False
             key_transform(obj, Ms, vis, nfr)
+        for spec in ph.MODELS.get(name, []):
+            for obj in ph.blender_model(spec, coll):
+                key_transform(obj, Ms, vis, nfr)
     print(f'meshes + animation: {time.time() - t_start:.1f}s', flush=True)
 
     # camera
@@ -546,7 +569,7 @@ def main():
     except Exception:
         pass
     mb, db, gb = (int(v) for v in opt(args, '--bounces', '6,3,3').split(','))
-    cy.max_bounces = mb; cy.diffuse_bounces = db; cy.glossy_bounces = gb; cy.transmission_bounces = 4; cy.transparent_max_bounces = 8
+    cy.max_bounces = mb; cy.diffuse_bounces = db; cy.glossy_bounces = gb; cy.transmission_bounces = 4; cy.transparent_max_bounces = int(BL.get('transparent_bounces', 8))
     cy.sample_clamp_indirect = 6.0
     cy.caustics_reflective = False; cy.caustics_refractive = False; cy.blur_glossy = 1.0
     sc.render.use_persistent_data = bool(BL.get('persistent', True))   # False avoids rare black-floor frames in long runs

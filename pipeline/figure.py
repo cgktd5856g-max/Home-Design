@@ -417,3 +417,238 @@ def figure(inst, kind='adult', pose='stand', M=None, at=None, floor=0.0, seat=No
     """Build a stand-in person as pieces <inst>_<segment>, at rest in `pose`. Returns the Figure (call .animate later).
     kind 'adult' (about 1.68 m), 'teen' (about 1.58 m) or 'child' (about 1.15 m); mat defaults to fig_adult / fig_child (see COLOURS)."""
     return Figure(inst, kind, mat).build(pose, M=M, at=at, floor=floor, seat=seat)
+
+
+# ------------------------------------------------------------------------------------------- people (realism kit)
+# Kinds 'woman', 'man', 'boy' and 'girl' read as people in a render, not mannequins: human proportions, a sculpted
+# head with hair (long, bun, pony or short), skin, and clothes as separate materials (top, trousers, shoes) with a
+# fabric texture in Blender. Same segments, poses, walk and sit API as the mannequins, so existing timelines just work.
+#     mom = fg.figure('mom', 'woman', pose='stand', at=(2.0, 2.5, 0))
+#     kid = fg.figure('kid', 'boy', at=(1.0, 1.0, 90), look=dict(top=(226, 92, 72), print='motif'))
+# look keys (sRGB 0..255): skin, top, bottom, shoes, sole, hair, hair_style ('long' | 'bun' | 'pony' | 'short'),
+# sleeves ('short' | 'long'), print (a textures.PRINT_KINDS name for an all-over print on the top, or None),
+# fabric (True: Poly Haven cotton and denim textures on the clothes in Blender).
+def _scaled(base, k, kg=None, head=1.0, **over):
+    """A PROPS entry scaled from `base`: lengths by k, radii by kg (default k), the head by head."""
+    kg = k if kg is None else kg
+    out = {}
+    for key, v in PROPS[base].items():
+        if key in ('girth', 'tz'):
+            out[key] = v * (kg if key == 'girth' else k)
+        elif key == 'head':
+            out[key] = tuple(x * head for x in v)
+        elif key.startswith('r_') or key == 'hand' or key == 'foot':
+            out[key] = tuple(x * kg for x in v) if isinstance(v, tuple) else v * kg
+        elif key == 'sh':
+            out[key] = (v[0] * kg, v[1] * k)
+        else:
+            out[key] = v * k
+    out.update(over)
+    return out
+
+
+PROPS['woman'] = _scaled('adult', 0.985, 0.92, head=0.97, sh=(0.160, 0.336))           # about 1.65 m
+PROPS['man'] = _scaled('adult', 1.06, 1.07, head=1.0)                                  # about 1.78 m
+PROPS['boy'] = _scaled('child', 1.06, 1.0, head=0.97)                                  # about 1.21 m (seven or eight)
+PROPS['girl'] = _scaled('child', 1.05, 0.96, head=0.97)                                # about 1.20 m
+
+PERSON_KINDS = ('woman', 'man', 'boy', 'girl')
+LOOKS = {
+    'woman': dict(skin=(234, 196, 172), top=(124, 92, 158), bottom=(232, 230, 226), shoes=(240, 240, 238), sole=(250, 250, 250),
+                  hair=(40, 30, 26), hair_style='long', sleeves='long', print=None, fabric=True),
+    'man': dict(skin=(214, 170, 140), top=(70, 92, 128), bottom=(198, 182, 156), shoes=(242, 242, 240), sole=(250, 250, 250),
+                hair=(44, 34, 28), hair_style='short', sleeves='short', print=None, fabric=True),
+    'boy': dict(skin=(236, 200, 176), top=(222, 104, 84), bottom=(62, 78, 116), shoes=(240, 242, 246), sole=(250, 250, 250),
+                hair=(86, 60, 42), hair_style='short', sleeves='short', print='stripes', fabric=True),
+    'girl': dict(skin=(232, 192, 166), top=(250, 206, 96), bottom=(110, 136, 176), shoes=(236, 150, 160), sole=(250, 250, 250),
+                 hair=(70, 46, 32), hair_style='pony', sleeves='short', print='dots', fabric=True),
+}
+ROLES = ('skin', 'top', 'bottom', 'shoes', 'sole', 'hair')
+# the people's torso: squarer shoulders that cover the shoulder joints (the mannequin's TORSO stays as it was)
+TORSO_PERSON = [(0.0, -0.06), (0.10, -0.055), (0.130, -0.03), (0.135, 0.02), (0.142, 0.08), (0.158, 0.15), (0.176, 0.22),
+                (0.192, 0.28), (0.198, 0.315), (0.186, 0.348), (0.150, 0.375), (0.095, 0.398), (0.0, 0.41)]
+
+
+def _hair_shell(c, rad, front, back, p, thick, n_az=44, n_pol=18):
+    """Sculpted hair: a shell over the skull ellipsoid (centre c, radii rad) from the crown down to a hairline at polar
+    angle `front` degrees over the forehead and `back` at the nape (sides in between, shaped by p), `thick` metres of
+    volume on top, thinning to the hairline so it sits on the skin there."""
+    c, rad = np.array(c, float), np.array(rad, float)
+    V = np.zeros((n_az, n_pol, 3)); Nn = np.zeros_like(V)
+    for i in range(n_az):
+        ph = 2 * math.pi * i / n_az                       # 0 = front (+y)
+        tmax = math.radians(back + (front - back) * ((1 + math.cos(ph)) / 2) ** p)
+        for j in range(n_pol):
+            u = j / (n_pol - 1)
+            th = tmax * u
+            d = np.array([math.sin(th) * math.sin(ph), math.sin(th) * math.cos(ph), math.cos(th)])
+            t = thick * (1 - u ** 3) + 0.0012
+            q = d * rad
+            nn = d / rad; nn /= np.linalg.norm(nn)
+            V[i, j] = c + q + nn * t; Nn[i, j] = nn
+    V = V[:, ::-1]; Nn = Nn[:, ::-1]
+    return rk.grid_tris(V, Nn, closed_u=True)
+
+
+class Person(Figure):
+    """A person (kind in PERSON_KINDS): same segments and API as Figure, several materials per segment."""
+    def __init__(self, inst, kind='woman', look=None):
+        assert kind in PERSON_KINDS, f'kind must be one of {PERSON_KINDS}'
+        self.look = dict(LOOKS[kind], **(look or {}))
+        self.mats = {r: f'{inst}_{r}' for r in ROLES}
+        for r in ROLES:
+            if self.mats[r] not in rk.MATIDX:
+                rough = dict(skin=0.5, hair=0.42, sole=0.6, shoes=0.45).get(r, 0.85)
+                rk.mat(self.mats[r], col=rk.srgb(*self.look[r]), rough=rough, f0=0.04 if r in ('skin', 'hair', 'shoes') else 0.0)
+        self._kit(inst)
+        super().__init__(inst, kind, mat=self.mats['skin'])
+
+    def _kit(self, inst):
+        """Blender-only shading: skin subsurface, hair strands, fabric weave on the clothes (skipped offline)."""
+        try:
+            import polyhaven as ph
+        except Exception:
+            return
+        ph.shade(self.mats['skin'], sheen=0.25, rough=0.5)       # subsurface cost 14 s a frame at 720x1280
+        ph.shade(self.mats['hair'], hair=True, rough=0.38)
+        ph.shade(self.mats['shoes'], sheen=0.2)
+        if not self.look.get('fabric', True):
+            return
+        lin = lambda c: rk.srgb(*c)
+        try:
+            pr = self.look.get('print')
+            if pr:
+                import textures
+                path = textures.make_print(pr, seed=sum(map(ord, inst)) % 97, palette=[tuple(self.look['top']), (250, 250, 248), (60, 120, 190), (255, 205, 90)])
+                ph.image(self.mats['top'], path, tile=(0.16, 0.16), sheen=0.4, normal_from='cotton_jersey', rough=0.85)
+            else:
+                ph.texture(self.mats['top'], 'cotton_jersey', tile=0.10, tint=lin(self.look['top']), rough=1.1, normal=0.9, detail=0.5)
+            b = self.look['bottom']
+            ph.texture(self.mats['bottom'], 'denim_fabric' if (b[2] > b[0] + 15 and max(b) < 200) else 'cotton_jersey',
+                       tile=0.12, tint=lin(self.look['bottom']), normal=0.9, detail=0.45)
+        except Exception as e:                       # offline: plain colours (the preview never needs the textures)
+            print(f'figure {inst}: fabric textures skipped ({e})')
+
+    def _meshes(self):
+        p, lk = self.p, self.look
+        g, tz = p['girth'], p['tz']
+        woman = self.kind in ('woman', 'girl')
+        parts = {s: [] for s in SEGS}
+
+        def put(seg, role, PN):
+            parts[seg].append((PN, role))
+
+        def ball(c, r, n=12):
+            return ellipsoid(c, (r, r, r), n)
+
+        def limb(z0, L, radii, n=18):
+            k = len(radii) - 1
+            return tube([(0, 0, z0 - L * i / k) for i in range(k + 1)], list(radii), n)
+
+        # pelvis + torso: trousers and top, a soft hem where the top overlaps the waistband
+        pel = [(r * g * (1.04 if woman else 1.0), z * tz) for r, z in PELVIS]
+        put('pelvis', 'bottom', xform(lathe(pel, 36), S(1, DEPTH_PELVIS, 1)))
+        tor = [(r * g * (0.97 if woman else 1.05 if self.kind == 'man' else 1.0), z * tz) for r, z in TORSO_PERSON]
+        put('torso', 'top', xform(lathe(tor, 36), S(1, DEPTH_TORSO, 1)))
+        sx_, sz_ = p['sh']
+        for sx in (-1, 1):                           # shoulder yokes: cover the top of each arm where it meets the torso
+            put('torso', 'top', ellipsoid((sx * sx_ * 0.96, -0.004, sz_ - 0.036), (0.060 * g, 0.054 * g, 0.050 * g), 14))
+        hem_r = PELVIS[-2][0] * g * 1.08
+        put('torso', 'top', xform(lathe([(hem_r * 0.92, -0.075 * tz), (hem_r * 1.03, -0.06 * tz), (hem_r * 1.02, 0.0), (hem_r * 0.9, 0.02 * tz)], 36),
+                                  S(1, DEPTH_TORSO * 1.12, 1)))
+        if self.kind == 'woman':
+            put('torso', 'top', ellipsoid((0, 0.058 * g, 0.235 * tz), (0.105 * g, 0.045 * g, 0.055 * tz), 14))   # soft bust line
+
+        # head: neck, skull, nose and ears in skin; hair as sculpted shells
+        hx, hy, hz = p['head']
+        zc = p['neck'] + 0.6 * hz
+        put('head', 'skin', tube([(0, 0, -0.03 * tz), (0, 0.004, p['neck'] + 0.03)], p['r_neck'] * (1.22 if woman else 1.38), 16))
+        put('head', 'skin', ellipsoid((0, 0.010 * g, zc + 0.012 * hz), (hx, hy, hz * 0.94), 20))
+        put('head', 'skin', xform(ellipsoid((0, 0.010 * g + hy * 0.93, zc - 0.16 * hz), (hx * 0.085, hy * 0.11, hz * 0.15), 10),
+                                  about((0, 0.010 * g + hy * 0.93, zc - 0.16 * hz), R('x', -0.35))))        # nose
+        for sx in (-1, 1):
+            put('head', 'skin', ellipsoid((sx * hx * 0.97, -0.004, zc - 0.05 * hz), (hx * 0.10, hy * 0.17, hz * 0.24), 10))
+        style = lk.get('hair_style', 'short')
+        sk_c, sk_r = (0, 0.010 * g, zc + 0.012 * hz), (hx, hy, hz * 0.94)
+        if style == 'short':
+            put('head', 'hair', _hair_shell(sk_c, sk_r, 48, 112, 1.5, 0.012))
+        else:
+            put('head', 'hair', _hair_shell(sk_c, sk_r, 42, 128, 1.1, 0.013))
+        if style == 'long':                          # side curtains over the ears, and the length down the back
+            for sx in (-1, 1):
+                put('head', 'hair', ellipsoid((sx * hx * 0.86, -hy * 0.22, zc - 0.40 * hz), (hx * 0.26, hy * 0.62, hz * 0.85), 14))
+            for zf, w, d in ((-0.25, 1.0, 0.62), (-0.75, 1.03, 0.52), (-1.25, 1.0, 0.42)):
+                put('head', 'hair', ellipsoid((0, -hy * 0.42, zc + zf * hz), (hx * w, hy * d, hz * 0.62), 16))
+            put('head', 'hair', ellipsoid((0, -hy * 0.48, zc - 1.65 * hz), (hx * 0.92, hy * 0.32, hz * 0.42), 14))
+        elif style == 'bun':
+            put('head', 'hair', ellipsoid((0, -0.80 * hy, zc + 0.95 * hz), (hx * 0.52, hy * 0.48, hz * 0.42), 14))
+        elif style == 'pony':
+            put('head', 'hair', ellipsoid((0, -0.95 * hy, zc + 0.35 * hz), (hx * 0.32, hy * 0.30, hz * 0.30), 12))
+            put('head', 'hair', tube([(0, -1.05 * hy, zc + 0.3 * hz), (0, -1.18 * hy, zc - 0.3 * hz), (0, -1.12 * hy, zc - 1.0 * hz)],
+                                     [hx * 0.28, hx * 0.30, hx * 0.12], 14))
+
+        hw, hd, hl = p['hand']
+        long_sl = lk.get('sleeves', 'short') == 'long'
+        for side, sg in (('l', -1.0), ('r', 1.0)):
+            U, Fo = p['upper'], p['fore']
+            ru, rf = p['r_upper'], p['r_fore']
+            put(f'uarm_{side}', 'top', ball((0, -0.004, -0.022), p['r_sh'] * 0.8, 14))
+            if long_sl:
+                put(f'uarm_{side}', 'top', limb(-0.022, U - 0.022, [r * 1.18 for r in ru]))
+                put(f'uarm_{side}', 'top', ball((0, 0, -U), p['r_elbow'] * 1.18))
+                put(f'farm_{side}', 'top', limb(0, Fo * 0.9, [r * 1.2 for r in rf]))
+                put(f'farm_{side}', 'top', tube([(0, 0, -Fo * 0.86), (0, 0, -Fo * 0.93)], rf[-1] * 1.32, 18))    # cuff
+                put(f'farm_{side}', 'skin', limb(-Fo * 0.8, Fo * 0.2, [rf[-2], rf[-1]]))
+            else:
+                put(f'uarm_{side}', 'top', limb(-0.022, U * 0.5 - 0.022, [ru[0] * 1.14, ru[1] * 1.2, ru[2] * 1.26]))   # short sleeve
+                put(f'uarm_{side}', 'skin', limb(-U * 0.4, U * 0.6, ru[2:]))
+                put(f'uarm_{side}', 'skin', ball((0, 0, -U), p['r_elbow']))
+                put(f'farm_{side}', 'skin', limb(0, Fo, rf))
+            put(f'farm_{side}', 'skin', ball((0, 0, -Fo), p['r_wrist']))
+            put(f'farm_{side}', 'skin', ellipsoid((0, 0.004, -Fo - hl * 0.92), (hw, hd, hl), 12))
+            tc = np.array([-sg * hw * 0.45, hd * 0.85, -Fo - hl * 0.55])
+            put(f'farm_{side}', 'skin', xform(ellipsoid(tc, (hw * 0.6, hw * 0.6, hl * 0.42), 8), about(tc, R('x', 0.45))))
+            # legs: trousers over thigh and shin, a slightly flared hem, shoes
+            Th, Sh = p['thigh'], p['shin']
+            put(f'thigh_{side}', 'bottom', ball((0, 0, 0), p['r_hip'] * 1.08, 14))
+            put(f'thigh_{side}', 'bottom', limb(0, Th, [r * 1.1 for r in p['r_thigh']]))
+            put(f'thigh_{side}', 'bottom', ball((0, 0, -Th), p['r_knee'] * 1.12))
+            rs = list(p['r_shin'])
+            put(f'shin_{side}', 'bottom', limb(0, Sh * 0.97, [rs[0] * 1.12, rs[1] * 1.12, rs[2] * 1.1, rs[3] * 1.12, rs[3] * 1.22]))
+            put(f'shin_{side}', 'skin', ball((0, 0, -Sh), p['r_ankle']))
+            fw, fl, fh, heel = p['foot']
+            sh_ = fh * 0.38
+            put(f'foot_{side}', 'sole', rk.rbox((0, fl / 2 - heel, -p['ankle'] + sh_ / 2), (fw * 1.04, fl * 1.02, sh_), sh_ * 0.45, 5))
+            z0, z1 = -p['ankle'] + sh_ * 0.7, -p['ankle'] * 0.15
+            put(f'foot_{side}', 'shoes', ellipsoid((0, fl * 0.13, (z0 + z1) / 2), (fw * 0.5, fl * 0.47, (z1 - z0) / 2 + 0.004), 14))
+        self.parts = parts
+        return {s: (np.concatenate([q[0][0] for q in parts[s]]), np.concatenate([q[0][1] for q in parts[s]])) for s in SEGS}
+
+    def build(self, pose='stand', M=None, at=None, floor=0.0, seat=None):
+        if M is None:
+            M = self.root(pose, at or (0.0, 0.0, 0.0), floor, seat)
+        self.build_pose, self.build_root = pose_of(pose), M
+        self.build_at, self.build_floor, self.build_seat = at, floor, seat
+        self.bind = self.fk(pose, M)
+        self.bind_inv = {s: np.linalg.inv(m) for s, m in self.bind.items()}
+        for s in SEGS:
+            for PN, role in self.parts[s]:
+                rk.add(f'{self.inst}_{s}', xform(PN, self.bind[s]), self.mats[role])
+        return self
+
+
+def person(inst, kind='woman', pose='stand', M=None, at=None, floor=0.0, seat=None, look=None):
+    """Build a person (kind in PERSON_KINDS) as pieces <inst>_<segment>. Same API as figure(); look = see LOOKS."""
+    return Person(inst, kind, look).build(pose, M=M, at=at, floor=floor, seat=seat)
+
+
+_figure_mannequin = figure
+
+
+def figure(inst, kind='adult', pose='stand', M=None, at=None, floor=0.0, seat=None, mat=None, look=None):
+    """Build a stand-in person as pieces <inst>_<segment>, at rest in `pose`. Returns the Figure (call .animate later).
+    Mannequins: kind 'adult' (about 1.68 m), 'teen' (about 1.58 m) or 'child' (about 1.15 m); mat defaults to fig_adult /
+    fig_child (see COLOURS). People (realism kit): kind 'woman', 'man', 'boy' or 'girl', styled with look (see LOOKS)."""
+    if kind in PERSON_KINDS:
+        return person(inst, kind, pose, M=M, at=at, floor=floor, seat=seat, look=look)
+    return _figure_mannequin(inst, kind, pose, M=M, at=at, floor=floor, seat=seat, mat=mat)

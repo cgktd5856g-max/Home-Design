@@ -31,6 +31,7 @@ import figure as fg
 import lc_geo as G
 
 REST = os.environ.get('ROOM_REST') == '1'
+REALKIT = os.environ.get('REALKIT') == '1'           # the realism kit's look (see realkit.py); off = the delivered video
 REST_END = os.environ.get('ROOM_END') == '1'
 FPS = 25
 DUR = (17.0 + (len(os.environ['LC_TEST'].split(';')) if os.environ.get('LC_TEST') else 0)) if REST else 47.6
@@ -163,6 +164,9 @@ BOY_SIT = (0.30, 2.02, 90.0)
 
 def build():
     rng = np.random.default_rng(23)
+    if REALKIT:
+        import realkit
+        realkit.patch_geo(G)
     G.build_all(rng)
     rk.add('clock', rk.box(-2.0, -2.0, -2.9, -1.99, -1.99, -2.89), 'studio')        # carries t to lights()
     # items on the open desk flap (built at the open position)
@@ -170,6 +174,10 @@ def build():
     rk.add('ndesk_c', rk.box(3.32, 1.80, 0.785, 3.50, 2.06, 0.79), 'bk_white')
     rk.add('ndesk_c', rk.tube([(3.36, 2.14, 0.776), (3.50, 2.22, 0.776)], 0.004, 6), 'toy_yellow')
     global MOM, BOY
+    if REALKIT:
+        realkit.looks(G)
+        MOM, BOY = realkit.people()
+        return
     MOM = LcWoman('mom', 'adult', mat='lc_rose').build('stand', at=(2.0, 2.5, 0))
     rk.mat('lc_boyblue', col=rk.srgb(112, 146, 190), rough=0.48, f0=0.04)
     BOY = fg.Figure('boy', 'child', mat='lc_boyblue').build('stand', at=(2.6, 1.0, 0))
@@ -296,6 +304,8 @@ BLENDER = dict(
     bake_rect={'backdrop': (-4.0, 8.0, -3.0, 7.0)},
     bake_px={'backdrop': 0.008, 'floor': 0.0015},
 )
+if REALKIT:
+    BLENDER.update(geo_bevel=0.004, geo_bevel_skip=('mom_', 'boy_', 'room', 'floor'), transparent_bounces=4)
 
 
 # ------------------------------------------------------------------------------------------- motion helpers

@@ -252,6 +252,51 @@ t = 0.5, 1.5, …; add `ROOM_NIGHT=1` for the night version.
 - Contacts are approximate: place the figure clear of furniture and check with a probe still.
 - A step-up foot rises about 0.2 m for an adult and 0.13 m for a child.
 
+
+### Realism kit (Dec 2026): real textures, real plants, people, props
+
+Opt-in pieces that make a render look like a real interior render instead of toy boxes. A room that never calls
+them renders exactly as before. Worked example: `rooms/loft_hidden_closet/realkit.py` (switched on with `REALKIT=1`);
+demo scene: `rooms/realism_kit/kit_demo.py`. Setup extra: `uv pip install --python /root/bpyenv/bin/python
+opencv-python-headless scipy` (the prints are drawn with OpenCV inside Blender).
+
+**`pipeline/polyhaven.py`** (CC0 assets from api.polyhaven.com; cached in `.render/assets/`, never committed)
+- Find assets: `python3 pipeline/polyhaven.py search models plants`, `... search textures wood oak`.
+- In `build()`, after the room's own materials:
+  - `ph.texture('floor', 'laminate_floor_02', rot=90, tint=rk.srgb(222, 200, 168), tint_amount=0.75)`: a roomkit
+    material renders with the Poly Haven diffuse, roughness and normal maps. `tile` = metres per repeat (default: the
+    asset's real size); `tint` keeps the photo's detail at your colour; `detail` 0..1 flattens a blotchy scan (0.18
+    for a clean painted plaster wall); `grain=0/1/2` makes wood grain follow x/y/z (use it on `oak_x/y/z`).
+  - `ph.model('plant', 'potted_plant_04', at=(x, y, z), height=0.6, yaw=20)`: a model as a new piece. The preview
+    and hh_metrics see a bounding-box proxy; Blender renders the model with the piece's animation (drop, slide,
+    appear all work). `mode='ride'` rides an existing piece (fruit on a desk item); `mode='replace'` swaps an existing
+    piece's own geometry for the model in Blender only (the loft's procedural plants).
+  - `ph.image(mat, png, tile=(w, h), centre=(u, v))`: any image on a material (the kit's prints).
+  - `ph.shade(mat, subsurface=, sheen=, hair=, glass=)`: skin, cloth sheen, hair strands, thin clear glass.
+  - `ph.credits('rooms/<slug>')`: writes `CREDITS.md` with every asset id used. Do it in every kit room.
+- Good ids so far: floor `laminate_floor_02`; wood `oak_veneer_01` (tile 0.9); walls `white_plaster_02`
+  (detail 0.18); fabric `cotton_jersey`, `denim_fabric`, `rough_linen`, `knitted_fleece`, `hessian_230`,
+  `brown_leather`; plants `potted_plant_01`, `potted_plant_04`; food `food_apple_01`. Avoid `stretch_poplin` and
+  `wool_boucle` (printed patterns) for plain fabric.
+- Every mesh gets box-projected UVs in metres at its rest pose, so textures stick to moving pieces.
+- `BLENDER['geo_bevel'] = 0.004` rounds every hard edge of box-like pieces with a Bevel modifier (edge highlights,
+  almost free to render); `geo_bevel_skip` lists piece-name prefixes to leave alone (people, the room shell).
+
+**People** (`pipeline/figure.py`): new kinds `'woman'` (1.66 m), `'man'` (1.77 m), `'boy'` and `'girl'` (1.20 m).
+- `fg.figure('mom', 'woman', at=(x, y, yaw), look=dict(top=(124, 92, 158), hair_style='long'))` or
+  `fg.Person('mom', 'woman', look=...).build(...)`. Same segments, poses, walk, sit and `animate` as the mannequins,
+  so existing timelines (and project Actors) just work; the old kinds are unchanged.
+- `look` (sRGB): `skin`, `top`, `bottom`, `shoes`, `sole`, `hair`, `hair_style` (`long`, `bun`, `pony`, `short`),
+  `sleeves` (`short`, `long`), `print` (a print kind for the top), `fabric` (Poly Haven weave on the clothes).
+- Faceless by design (a small nose only); hair, skin and clothes carry the read at phone size.
+
+**Props with no text** (`pipeline/kitprops.py`, prints in `pipeline/textures.py`):
+- `kp.packet` (snack packet), `kp.boxed` (carton), `kp.can`, `kp.jar` (glass with pasta, beans, candy, rice, coffee or
+  lentils), `kp.folded` (stack with fold rolls), `kp.tee` (hanging T-shirt facing the room), `kp.books` (spines with
+  plain bands). Each adds to a piece name you choose, so put it on an existing piece to make it ride that piece.
+- `textures.make_print(kind, seed, palette)`: seamless abstract prints, `confetti`, `waves`, `geo`, `stripes`, `dots`,
+  `leaves`, `check`, `spine`, `motif`, `melange`; palettes in `textures.PALETTES`. Shapes only: no letters or numbers.
+
 ---
 
 ## 7. The creative formula (from the research; see research/report.md)

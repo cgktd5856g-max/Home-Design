@@ -3,6 +3,8 @@
 All colours are linear RGB. Images are returned as (rows, cols, 3) float32 with row 0 at the BOTTOM
 (Blender's image origin), sampled over a rectangle of the material's rest-space plane.
 """
+import math
+
 import numpy as np
 
 U = np.uint32
@@ -187,3 +189,126 @@ def bake(tex, rec, rect, axes, fixed, res):
     if tex == 16:
         return night(P, rec), None
     raise ValueError(f'no baker for tex {tex}')
+
+
+# ------------------------------------------------------------------------------------------- realism kit: prints
+# Colourful abstract printed patterns for packaging, clothes and book spines. No letters or numbers, ever: only
+# shapes. Images tile seamlessly (every shape is drawn wrapped around the edges). Saved as sRGB PNGs in
+# .render/assets/gen/ and put on a material with polyhaven.image(mat, path, tile=...).
+PRINT_KINDS = ('confetti', 'waves', 'geo', 'stripes', 'dots', 'leaves', 'check', 'spine', 'motif', 'melange')
+
+PALETTES = {
+    'snack': [(236, 92, 72), (252, 196, 60), (64, 160, 210), (250, 246, 236), (120, 190, 110)],
+    'berry': [(206, 60, 110), (250, 170, 190), (120, 60, 150), (250, 244, 240), (255, 205, 90)],
+    'fresh': [(70, 170, 130), (250, 245, 235), (255, 200, 80), (60, 120, 190), (240, 120, 90)],
+    'pastel': [(170, 200, 230), (240, 190, 190), (200, 225, 190), (250, 238, 200), (250, 250, 248)],
+    'navy': [(40, 60, 110), (240, 240, 236), (220, 90, 80), (120, 160, 210)],
+    'earth': [(196, 120, 90), (236, 222, 200), (120, 140, 100), (70, 80, 90), (230, 180, 100)],
+    'kids': [(250, 120, 100), (90, 170, 230), (255, 210, 70), (130, 200, 130), (250, 250, 250)],
+    'mono': [(230, 230, 228), (60, 62, 68), (160, 162, 166)],
+}
+
+
+def _wrap_draw(img, fn, x, y, px):
+    for dx in (-px, 0, px):
+        for dy in (-px, 0, px):
+            fn(img, x + dx, y + dy)
+
+
+def make_print(kind, seed=0, palette='snack', px=512, bg=None, path=None):
+    """Draw a seamless abstract print. kind in PRINT_KINDS; palette is a PALETTES name or a list of sRGB tuples
+    (the first colour is the background unless bg is given). Returns the path of the PNG (cached by its arguments)."""
+    import cv2
+    import os
+    pal = PALETTES.get(palette, palette) if isinstance(palette, str) else palette
+    pal = [tuple(int(c) for c in p) for p in pal]
+    key = f'{kind}_{palette if isinstance(palette, str) else "c" + str(abs(hash(tuple(pal))) % 10**8)}_{seed}_{px}' + (f'_{bg[0]}-{bg[1]}-{bg[2]}' if bg else '')
+    if path is None:
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '.render', 'assets', 'gen')
+        os.makedirs(root, exist_ok=True)
+        path = os.path.abspath(os.path.join(root, key + '.png'))
+    if os.path.exists(path):
+        return path
+    rng = np.random.default_rng(seed)
+    back = tuple(bg) if bg else pal[0]
+    fg_ = [c for c in pal if c != back] or pal
+    S = 4                                                 # draw at 4x for clean anti-aliased edges
+    W = px * S
+    img = np.zeros((W, W, 3), np.uint8); img[:] = back
+    pick = lambda: fg_[int(rng.integers(len(fg_)))]
+    bgr = lambda c: (int(c[2]), int(c[1]), int(c[0]))
+    img[:] = bgr(back)
+    if kind == 'confetti':
+        for _ in range(70):
+            x, y = rng.uniform(0, W, 2); r = rng.uniform(0.02, 0.07) * W; c = bgr(pick())
+            a = rng.uniform(0, 180); e = rng.uniform(0.55, 1.0)  # round blobs only: crossing bars can read as letters
+            _wrap_draw(img, lambda im, X, Y, r=r, a=a, e=e, c=c: cv2.ellipse(im, (int(X), int(Y)), (int(r), int(r * e)), a, 0, 360, c, -1, cv2.LINE_AA), x, y, W)
+    elif kind == 'waves':
+        n = int(rng.integers(4, 7)); xs = np.arange(W)
+        for i in range(n):
+            amp, ph, fr = rng.uniform(0.03, 0.08) * W, rng.uniform(0, 6.28), int(rng.integers(1, 4))
+            yc = (i + 0.5) / n * W; th = rng.uniform(0.04, 0.09) * W; c = bgr(pick())
+            ys = yc + amp * np.sin(2 * np.pi * fr * xs / W + ph)
+            for dy in (-W, 0, W):
+                top = np.stack([xs, ys - th / 2 + dy], 1); bot = np.stack([xs[::-1], ys[::-1] + th / 2 + dy], 1)
+                cv2.fillPoly(img, [np.concatenate([top, bot]).astype(np.int32)], c, cv2.LINE_AA)
+    elif kind == 'geo':
+        for _ in range(40):
+            x, y = rng.uniform(0, W, 2); r = rng.uniform(0.04, 0.10) * W; c = bgr(pick()); k = int(rng.integers(3))
+            a0 = rng.uniform(0, 6.28)
+            def shape(im, X, Y, r=r, c=c, k=k, a0=a0):
+                if k == 0:
+                    pts = np.array([(X + r * math.cos(a0 + j * 2.094), Y + r * math.sin(a0 + j * 2.094)) for j in range(3)])
+                    cv2.fillPoly(im, [pts.astype(np.int32)], c, cv2.LINE_AA)
+                elif k == 1:
+                    cv2.ellipse(im, (int(X), int(Y)), (int(r), int(r)), math.degrees(a0), 0, 180, c, -1, cv2.LINE_AA)
+                else:
+                    cv2.circle(im, (int(X), int(Y)), int(r * 0.8), c, int(r * 0.25), cv2.LINE_AA)
+            _wrap_draw(img, shape, x, y, W)
+    elif kind == 'stripes':
+        n = int(rng.choice([4, 6, 8])); seq = [pick() for _ in range(n)]; ws = rng.uniform(0.5, 1.5, n); ws = ws / ws.sum() * W
+        x0 = 0.0
+        for c, w in zip(seq, ws):                          # diagonal stripes that wrap
+            for d in (-W, 0, W):
+                pts = np.array([(x0 + d, 0), (x0 + w + d, 0), (x0 + w + d + W, W), (x0 + d + W, W)])
+                for e in (-W, 0):
+                    cv2.fillPoly(img, [(pts + (e, 0)).astype(np.int32)], bgr(c), cv2.LINE_AA)
+            x0 += w
+    elif kind == 'dots':
+        n = int(rng.choice([6, 8])); r = W / n * rng.uniform(0.18, 0.3); c = bgr(pick())
+        for i in range(n):
+            for j in range(n):
+                X = (i + 0.5 * (j % 2)) * W / n; Y = (j + 0.5) * W / n
+                _wrap_draw(img, lambda im, X, Y: cv2.circle(im, (int(X), int(Y)), int(r), c, -1, cv2.LINE_AA), X, Y, W)
+    elif kind == 'leaves':
+        for _ in range(36):
+            x, y = rng.uniform(0, W, 2); L = rng.uniform(0.06, 0.13) * W; a = rng.uniform(0, 180); c = bgr(pick())
+            _wrap_draw(img, lambda im, X, Y, L=L, a=a, c=c: cv2.ellipse(im, (int(X), int(Y)), (int(L), int(L * 0.38)), a, 0, 360, c, -1, cv2.LINE_AA), x, y, W)
+    elif kind == 'check':
+        n = int(rng.choice([4, 6, 8])); c1, c2 = bgr(pick()), bgr(pick()); w = W // n
+        for i in range(n):
+            img[:, i * w:i * w + w // 3] = (np.array(img[:, i * w:i * w + w // 3], float) * 0.4 + np.array(c1) * 0.6).astype(np.uint8)
+            img[i * w:i * w + w // 3, :] = (np.array(img[i * w:i * w + w // 3, :], float) * 0.4 + np.array(c2) * 0.6).astype(np.uint8)
+    elif kind == 'spine':                                  # a book spine: plain cloth with one or two bands, no text
+        c = bgr(pick())
+        for k in range(int(rng.integers(1, 3))):
+            y = rng.uniform(0.08, 0.3) * W if k == 0 else rng.uniform(0.7, 0.9) * W
+            h = rng.uniform(0.02, 0.06) * W
+            img[int(y):int(y + h)] = c
+    elif kind == 'motif':                                  # one bold abstract graphic in the middle (a T-shirt print)
+        cx = cy = W / 2; r = W * 0.22
+        c1, c2, c3 = bgr(pick()), bgr(pick()), bgr(pick())
+        cv2.circle(img, (int(cx), int(cy)), int(r), c1, -1, cv2.LINE_AA)
+        cv2.ellipse(img, (int(cx), int(cy + r * 0.15)), (int(r * 1.25), int(r * 0.45)), 0, 0, 180, c2, -1, cv2.LINE_AA)
+        xs = np.linspace(cx - r * 1.3, cx + r * 1.3, 200)
+        ys = cy - r * 0.6 + r * 0.12 * np.sin(np.linspace(0, 4 * np.pi, 200))
+        cv2.polylines(img, [np.stack([xs, ys], 1).astype(np.int32)], False, c3, int(W * 0.018), cv2.LINE_AA)
+    elif kind == 'melange':                                # heathered cotton: fine random speckle of two tones
+        n = rng.normal(0, 1, (W // 4, W // 4))
+        c2 = np.array(bgr(pick()), float)
+        k = np.clip(n * 0.25 + 0.15, 0, 1)[..., None]
+        small = (np.array(bgr(back), float) * (1 - k) + c2 * k).astype(np.uint8)
+        img = cv2.resize(small, (W, W), interpolation=cv2.INTER_NEAREST)
+    im = cv2.resize(img, (px, px), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(path, im)
+    return path
