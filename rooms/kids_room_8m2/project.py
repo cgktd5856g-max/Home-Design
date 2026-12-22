@@ -40,7 +40,7 @@ NOKIT = os.environ.get('KR_NOKIT') == '1'        # skip Poly Haven (offline test
 
 W, D, H = 2.6, 3.1, 2.7
 FPS = 25
-DUR = 20.0 if REST else 50.0
+DUR = 19.0 if REST else 50.0
 BPM = 112.0
 BEAT = 60.0 / BPM
 CAPTIONS = []                                    # no on-screen text
@@ -97,7 +97,7 @@ def materials():
     mat('chalk', tex=3, col=srgb(66, 102, 84), rough=0.95, p=(0.05,))
     mat('chalk_line', col=srgb(242, 242, 236), rough=1.0)
     mat('slat', col=srgb(246, 246, 244), rough=0.5)
-    mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(1.0, 0.0))
+    mat('backdrop', tex=9, emis=(1.75, 1.75, 1.75), p=(1.0, 0.0))
     mat('mattress', tex=5, col=srgb(236, 236, 238), p=(0, 0.02))
     mat('sheet', tex=3, col=srgb(246, 246, 244), rough=0.9, p=(0.03,))
     mat('duvet', tex=7, col=srgb(246, 246, 242), col2=srgb(178, 198, 162), p=(0, 0.11))
@@ -109,6 +109,7 @@ def materials():
     mat('plush_in', col=srgb(240, 180, 186))
     mat('rug_w', tex=6, col=srgb(248, 247, 242))
     mat('rug_y', tex=6, col=srgb(246, 196, 64))
+    mat('rug_edge', tex=6, col=srgb(150, 172, 132))
     mat('rug_roll', tex=6, col=srgb(244, 242, 236))
     mat('cushion', tex=6, col=srgb(246, 204, 88))
     mat('pouf', tex=5, col=srgb(178, 198, 162), p=(2, 0.012))
@@ -122,7 +123,7 @@ def materials():
                   ('toy_green', (120, 186, 110)), ('toy_orange', (246, 150, 70)), ('toy_purple', (150, 112, 190)),
                   ('toy_pink', (240, 160, 180)), ('toy_white', (246, 246, 244))):
         mat(nm, col=srgb(*c), rough=0.35, f0=0.04, glossy=True)
-    for nm, c in (('bin_sage', (160, 188, 150)), ('bin_sand', (230, 204, 158)), ('bin_pink', (238, 176, 176)),
+    for nm, c in (('bin_sage', (160, 188, 150)), ('bin_sand', (246, 206, 96)), ('bin_pink', (238, 176, 176)),
                   ('bin_blue', (140, 176, 214)), ('bin_white', (240, 238, 232))):
         mat(nm, tex=5, col=srgb(*c), p=(2, 0.012))
     for nm, c in (('cl_white', (244, 244, 242)), ('cl_pink', (240, 170, 180)), ('cl_yellow', (250, 210, 100)),
@@ -345,8 +346,9 @@ def build_platform(rng):
                   T(sx0, (sy0 + sy1) / 2, 0.15) @ R('y', -math.pi / 2)), 'knob')
     # slippers that drop into the step drawer
     for k, (yy, m) in enumerate(((0.16, 'shoe_pink'), (0.30, 'shoe_pink'))):
-        add(f'slip{k}', ellipsoid((sx0 + 0.13, yy, 0.05), (0.09, 0.045, 0.02), 12), m)
-        add(f'slip{k}', ellipsoid((sx0 + 0.13, yy, 0.034), (0.095, 0.05, 0.006), 12), 'shoe_sole')
+        add(f'slip{k}', rbox((sx0 + 0.13, yy, 0.040), (0.20, 0.075, 0.018), 0.008, 3), 'shoe_sole')
+        add(f'slip{k}', xform(ellipsoid((0, 0, 0), (0.065, 0.042, 0.034), 14), T(sx0 + 0.08, yy, 0.05) @ S(1, 1, 1)), m)
+        add(f'slip{k}', ellipsoid((sx0 + 0.035, yy, 0.068), (0.016, 0.016, 0.014), 10), 'toy_white')
 
 
 def build_drawer_fill(rng):
@@ -437,7 +439,7 @@ def build_cubbies(rng):
             CUBS.append((xa, xa + ws, za, zb))
     yb = y0 + 0.03                                                                 # front of the cubby contents
     # bottom row: bins (sage, sand, pink), each with something peeking out
-    for k, m in enumerate(('bin_sage', 'bin_sand', 'bin_pink')):
+    for k, m in enumerate(('bin_blue', 'bin_sand', 'bin_pink')):
         xa, xb, za, zb = CUBS[k]
         add(f'cb_bin{k}', rbox(((xa + xb) / 2, (y0 + y1) / 2 + 0.01, za + 0.11), (xb - xa - 0.04, 0.24, 0.22), 0.02, 3), m)
         add(f'cb_bin{k}', rbox(((xa + xb) / 2 - 0.03, (y0 + y1) / 2 + 0.02, za + 0.245), (0.12, 0.10, 0.06), 0.025, 3),
@@ -513,6 +515,10 @@ def build_desk(rng):
         p0 = (1.10 + 0.012 * math.cos(a), 2.95 + 0.012 * math.sin(a), zt + 0.02)
         add('cup', tube([p0, (p0[0] + 0.02 * math.cos(a), p0[1] + 0.02 * math.sin(a), zt + 0.17)], 0.005, 6), m)
     add('notebook', box(0.62, 2.62, zt, 0.88, 2.80, zt + 0.012), 'toy_purple')
+    kp.boxed('crayons', (0.98, 2.70, zt), (0.12, 0.08, 0.05), 'confetti', 'kids', seed=9, yaw=15)
+    for i_, (m_, hh) in enumerate((('toy_blue', 0.03), ('toy_yellow', 0.025), ('toy_red', 0.028))):
+        z_ = zt + sum(h_ for _, h_ in (('', 0.03), ('', 0.025), ('', 0.028))[:i_])
+        add('deskbooks', box(0.30 - 0.01 * i_, 2.86, z_, 0.52 + 0.01 * i_, 3.05, z_ + hh), m_)
     add('notebook', box(0.625, 2.625, zt + 0.012, 0.875, 2.795, zt + 0.016), 'paper')
     # chair: oak seat and back, a yellow cushion, pale steel legs (rest = pulled out, before the scoot)
     cx, cy = CHAIR
@@ -608,10 +614,16 @@ def build_wardrobe(rng):
     build_chalk()
 
 
+GARMENT_COL = {'cl_pink': (240, 170, 180), 'cl_yellow': (250, 210, 100), 'cl_mint': (170, 214, 196), 'cl_blue': (120, 160, 210),
+               'cl_purple': (160, 120, 196), 'cl_red': (220, 96, 84), 'cl_white': (244, 244, 242)}
+GARMENT_PRINT = {'cl_pink': 'dots', 'cl_yellow': 'stripes', 'cl_mint': 'leaves', 'cl_blue': None, 'cl_purple': 'dots',
+                 'cl_red': None, 'cl_white': 'stripes'}
+
+
 def garment(inst, x, y, z_top, length, width, m):
-    """A kid's garment on a hanger on a rail along y, edge-on to the room (shoulders along x)."""
-    add(inst, tube([(x - width * 0.45, y, z_top - 0.05), (x, y, z_top), (x + width * 0.45, y, z_top - 0.05)], 0.004, 6), 'alu')
-    pillow(inst, (x, y, z_top - 0.05 - length / 2), (width, 0.05, length), 0.0, m)
+    """A kid's T-shirt or dress on a hanger, on a rail along y (shoulders along x, facing along y)."""
+    kp.tee(inst, x, y, z_top, GARMENT_COL[m], axis='x', print_=GARMENT_PRINT[m], seed=int(y * 100) % 7,
+           length=length, width=width * 0.95)
 
 
 def _circle(c, r, a0, a1, n):
@@ -691,7 +703,7 @@ def build_rug():
     """Flower rug as RUG_BANDS strips along x (they appear behind the unrolling roll). A polar mesh, white petals with a
     raised yellow centre."""
     cx, cy = RUG_C
-    na, nr = 120, 9
+    na, nr = 120, 18
     x_lo = cx - RUG_R
     bw = 2 * RUG_R / RUG_BANDS
     for ring in range(nr):
@@ -704,7 +716,7 @@ def build_rug():
                 pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
             centre = f1 <= 0.34
             z = 0.014 if centre else 0.009
-            m = 'rug_y' if centre else 'rug_w'
+            m = 'rug_y' if centre else ('rug_edge' if ring >= nr - 1 else 'rug_w')
             xm = sum(p[0] for p in pts) / 4
             band = min(RUG_BANDS - 1, max(0, int((xm - x_lo) / bw)))
             P = [[(*pts[0], z), (*pts[1], z), (*pts[2], z)], [(*pts[0], z), (*pts[2], z), (*pts[3], z)]]
@@ -712,7 +724,7 @@ def build_rug():
     # edges: the outer rim and the centre's raised rim
     for k in range(na):
         a0, a1 = 2 * math.pi * k / na, 2 * math.pi * (k + 1) / na
-        for f, z0, z1, m in ((1.0, 0.0, 0.009, 'rug_w'), (0.34, 0.009, 0.014, 'rug_y')):
+        for f, z0, z1, m in ((1.0, 0.0, 0.009, 'rug_edge'), (0.34, 0.009, 0.014, 'rug_y')):
             p0 = (cx + rug_r(a0) * f * math.cos(a0), cy + rug_r(a0) * f * math.sin(a0))
             p1 = (cx + rug_r(a1) * f * math.cos(a1), cy + rug_r(a1) * f * math.sin(a1))
             xm = (p0[0] + p1[0]) / 2
@@ -737,7 +749,7 @@ def looks():
     oak = srgb(*OAK)
     ph.texture('floor', 'laminate_floor_02', rot=90, tint=srgb(214, 182, 142), tint_amount=0.75, rough=0.9)
     for i, ax in enumerate('xyz'):
-        ph.texture(f'oak_{ax}', 'oak_veneer_01', tile=0.9, tint=oak, tint_amount=0.85, grain=i, rough=0.85, normal=0.6)
+        ph.texture(f'oak_{ax}', 'oak_veneer_01', tile=0.55, tint=oak, tint_amount=0.85, grain=i, rough=0.85, normal=0.6)
     for wm in ('wall', 'hall'):
         ph.texture(wm, 'white_plaster_02', tile=1.6, tint=rk.MATS[rk.MATIDX[wm]][1:4], detail=0.18, normal=0.35)
     ph.texture('ceiling', 'white_plaster_02', tile=1.6, tint=rk.MATS[rk.MATIDX['ceiling']][1:4], detail=0.12, normal=0.25)
@@ -746,7 +758,7 @@ def looks():
     ph.shade('duvet', sheen=0.35)
     for m_, tex, tile in (('mattress', 'cotton_jersey', 0.15), ('sheet', 'rough_linen', 0.22), ('throw', 'knitted_fleece', 0.2),
                           ('pil_white', 'rough_linen', 0.2), ('pil_yellow', 'rough_linen', 0.2), ('pil_pink', 'rough_linen', 0.2),
-                          ('rug_w', 'knitted_fleece', 0.25), ('rug_y', 'knitted_fleece', 0.25), ('rug_roll', 'knitted_fleece', 0.25),
+                          ('rug_w', 'knitted_fleece', 0.25), ('rug_y', 'knitted_fleece', 0.25), ('rug_edge', 'knitted_fleece', 0.25), ('rug_roll', 'knitted_fleece', 0.25),
                           ('cushion', 'rough_linen', 0.2), ('pouf', 'knitted_fleece', 0.2), ('plush', 'knitted_fleece', 0.12),
                           ('hat', 'hessian_230', 0.12)):
         ph.texture(m_, tex, tile=tile, tint=rk.MATS[rk.MATIDX[m_]][1:4], detail=0.5, normal=0.8)
@@ -815,16 +827,15 @@ ST = [
     (22.20, 25.85, (orb(0.45, 2.05, 0.80, 1.60, -50, 1.60, 84), orb(0.55, 2.10, 0.80, 1.45, -76, 1.55, 80))),    # S7 girl in
     (26.05, 28.15, (orb(0.45, 0.70, 0.95, 1.60, -150, 1.65, 84), orb(0.45, 0.70, 0.95, 1.55, -128, 1.55, 82))),  # S8 wardrobe
     (28.35, 31.62, (look(1.85, 1.05, 1.50, 0.60, 0.92, 1.05, 84), look(1.60, 0.86, 1.38, 0.60, 0.90, 1.02, 80))),    # S9a WOW drawing
-    (31.72, 34.30, (look(1.78, 1.88, 1.55, 0.50, 0.72, 1.10, 84), look(1.48, 1.62, 1.45, 0.30, 0.85, 1.10, 80))),    # S9b the door opens  # S9 WOW
+    (31.72, 34.30, (look(1.80, 1.85, 1.58, 0.50, 0.72, 1.10, 84), look(1.72, 1.42, 1.50, 0.35, 0.85, 1.05, 80))),    # S9b the door opens  # S9 WOW
     (34.55, 37.85, (orb(1.20, 0.80, 0.12, 0.82, 150, 1.20, 70), orb(1.25, 1.35, 0.12, 0.80, 120, 1.15, 70))),    # S10a drawers A, B
     (38.05, 40.55, (look(1.15, 1.50, 1.45, 1.30, 1.95, 0.15, 70), look(1.10, 1.80, 1.40, 1.30, 1.95, 0.15, 68))),      # S10b drawer C
     (40.75, 44.20, (orb(0.30, 0.32, 1.00, 1.40, -100, 1.40, 78), orb(0.30, 0.35, 1.00, 1.25, -122, 1.35, 76))),  # S11 wardrobe fill
-    (44.40, 46.10, (look(1.35, 0.95, 1.55, 0.90, 1.70, 0.00, 76), look(1.10, 0.80, 2.25, 0.85, 1.75, 0.00, 76))),  # S12a rug
-    (46.25, 47.60, (look(1.05, 0.55, 2.00, 0.95, 2.60, 1.30, 80), look(1.35, 0.75, 1.90, 1.00, 2.60, 1.45, 78))),  # S12b lights on
-    (47.80, DUR, (look(0.95, 0.12, 2.38, 1.15, 2.70, 0.40, 84), look(1.15, 0.36, 2.26, 1.05, 2.70, 0.45, 84))),    # S13 final wide
+    (44.40, 47.70, (look(1.30, 0.45, 1.70, 0.90, 1.75, 0.05, 80), look(1.00, 0.20, 2.28, 1.12, 2.60, 0.72, 84))),  # S12 rug, lights
+    (47.75, DUR, (look(0.98, 0.18, 2.32, 1.14, 2.70, 0.80, 84), look(1.15, 0.38, 2.24, 1.05, 2.70, 0.84, 84))),    # S13 final wide
 ]
 HOOK_T = 0.45
-HOOK_P = look(1.15, 0.18, 1.40, 2.30, 1.40, 1.85, 84)
+HOOK_P = look(1.05, 0.12, 1.55, 2.30, 1.60, 2.15, 84)
 
 
 def _pose(a, b, s):
@@ -901,7 +912,7 @@ def lights(mats4, vis):
     f = max(ramp(t, *SPANS['drA'], 0.1), ramp(t, *SPANS['drB'], 0.1), ramp(t, *SPANS['drC'], 0.1), ramp(t, *SPANS['step'], 0.1))
     Ls.append(rect_light((0.62, 0.4, 0.75), (0, 1.9, 0), (0.55, 0, 0), k(LBOX, 0.35 + 0.65 * f)))                  # 6 over the open drawers (down)
     a = ramp(t, *SPANS['wr2'], 0.12)
-    Ls.append(rect_light((0.05, D2[0] + 0.02, 2.24), (0, D2[1] - D2[0] - 0.06, 0), (0.48, 0, 0), k(LBOX, a * 1.5)))   # 7 wardrobe 2 LED
+    Ls.append(rect_light((0.05, D2[0] + 0.02, 2.24), (0, D2[1] - D2[0] - 0.06, 0), (0.48, 0, 0), k(LBOX, a * 2.6)))   # 7 wardrobe 2 LED
     a = ramp(t, *SPANS['wr1'], 0.12)
     Ls.append(rect_light((0.05, D1[0] + 0.04, 2.24), (0, D1[1] - D1[0] - 0.06, 0), (0.48, 0, 0), k(LBOX, a * 2.6)))   # 8 wardrobe 1 LED
     Ls.append(rect_light((0.05, DESK[1] + 0.05, DESK[4] - 0.05), (0, 0.3, 0), (1.4, 0, 0), k(LBOX, 0.4 * ramp(t, SPANS['desk'], 1e9, 0.1))))  # 9 desk glow
@@ -909,7 +920,7 @@ def lights(mats4, vis):
     Ls.append(rect_light((1.20, 1.45, H - 0.025), (0, 0.2, 0), (0.2, 0, 0), k(LDISC, 2.0 * ramp(t, SPANS['disc'], 1e9, 0.08))))  # 11 ceiling disc
     Ls.append(rect_light((-1.5, DOOR_Y[0] - 0.6, H - 0.02), (0, DOOR_Y[1] - DOOR_Y[0] + 1.2, 0), (1.2, 0, 0), LHALL))  # 12 hall
     a = ramp(t, *SPANS['cub'], 0.15)
-    Ls.append(rect_light((PX0 + 0.1, 1.70, 1.75), (0.9, 0, 0), (0, 0.5, -0.45), k(LFILL, 2.6 * a)))               # 13 cubby fill (toward +y, down)
+    Ls.append(rect_light((PX0 + 0.1, 1.70, 1.75), (0.9, 0, 0), (0, 0.5, -0.45), k(LFILL, 3.6 * a)))               # 13 cubby fill (toward +y, down)
     a = ramp(t, 26.0, 44.5, 0.3)
     Ls.append(rect_light((1.45, 0.10, 0.3), (0, 0, 1.8), (0, 1.3, 0), k(LFILL, 2.2 * a)))               # 14 fill into the open wardrobe (-x)
     return Ls
@@ -972,7 +983,7 @@ def kr_swing(spans, ang, t_pop=None, dur_open=0.32, dur_shut=0.22, ease=None):
 
 # girl: the drawing stance, IK keyframes for the right hand (precomputed once)
 G_DRAW = (0.86, 1.22, -134.0)
-G_BACK = (1.30, 0.95, -100.0)
+G_BACK = (0.90, 1.62, -150.0)
 G_SIDE = (0.40, 2.08, 90.0)
 _IK = None
 
@@ -1140,8 +1151,8 @@ def setup_walks():
 
 
 # ------------------------------------------------------------------------------------------- timeline
-WD1_T = [(26.55, 26.80), (41.00, 43.65)]
-WD2_T = [(26.65, 26.95), (31.80, 40.70)]
+WD1_T = [(41.00, 43.65)]
+WD2_T = [(31.80, 40.70)]
 WR_IN = (26.05, 26.40)
 DRA = (34.85, 36.35)
 DRB = (36.55, 37.65)
@@ -1263,6 +1274,8 @@ def timeline():
     drop('cup', 21.15, 21.30, 0.25, 0.06, 0.3, 'clink')
     drop('apple', 21.32, 21.46, 0.30, 0.20, 0.3, 'pip')
     drop('notebook', 21.48, 21.60, 0.25, 0.03, 0.3, 'tick')
+    drop('crayons', 21.62, 21.74, 0.25, 0.08, 0.3, 'pip')
+    drop('deskbooks', 20.58, 20.70, 0.30, 0.03, 0.35, 'riffle')
     tl.custom('chair', lambda t: (T(0, SCOOT * smooth((t - T_SCOOT[0]) / (T_SCOOT[1] - T_SCOOT[0])) if T_SCOOT[0] <= t < T_UP[0] or t >= T_DESK else 0, 0) @ ch(t)[0], ch(t)[1]))
     # ================= S7 (22.2-25.85): the girl walks in, sits, writes; the lamp comes on
     setup_walks()
@@ -1293,7 +1306,7 @@ def timeline():
         return T(0.55 * (1 - eob(u, 0.6)), 0, 0) if u < 1 else T(0, 0, 0.0)
     ev(WR_IN[1], 'wardrobe', 1.0, 'deep')
     tl.custom('wr', lambda t: (wr_off(t), True) if wr_off(t) is not None else (I4, False))
-    a1, a2 = kr_swing(WD1_T, -math.radians(92), t_pop=WD1_T[0][0]), kr_swing(WD2_T, -math.radians(92), t_pop=WD2_T[0][0],
+    a1, a2 = kr_swing(WD1_T, -math.radians(92)), kr_swing(WD2_T, -math.radians(92),
                                                                          dur_open=1.25, ease=lambda u: smooth(u) * (1 + 0.03 * math.sin(math.pi * u)))
     h1, h2 = np.array([0.598, D1[0] - 0.002, 0.0]), np.array([XB + 0.002, D2[0] - 0.002, 0.0])
 
@@ -1301,20 +1314,15 @@ def timeline():
         if wr_off(t) is None or t < t_pop:
             return I4, False
         M = about(hinge, R('z', ang(t)))
-        if t < t_pop + 0.16:                                    # pops in open, slightly big
-            u = (t - t_pop) / 0.16
-            s_ = 1.10 - 0.10 * eoc(u)
-            M = T(0, 0, 0.12 * (1 - eoc(u))) @ M @ about(hinge + np.array([0, 0, 1.1]), S(s_, s_, s_))
         return wr_off(t) @ M, True
-    tl.custom('wd1', lambda t: door(t, a1, h1, WD1_T[0][0]))
-    tl.custom('wd2', lambda t: door(t, a2, h2, WD2_T[0][0]))
-    ev(WD1_T[0][0] + 0.16, 'wd1_pop', 0.35, 'pip'); ev(WD2_T[0][0] + 0.16, 'wd2_pop', 0.35, 'pip')
-    ev(WD1_T[0][1] + 0.22, 'wd1_shut', 0.8, 'thud'); ev(WD2_T[0][1] + 0.22, 'wd2_shut', 0.9, 'thud')
-    ev(WD2_T[0][1] + 0.26, 'wd2_latch', 0.5, 'click')
+    tl.custom('wd1', lambda t: door(t, a1, h1, WR_IN[0]))
+    tl.custom('wd2', lambda t: door(t, a2, h2, WR_IN[0]))
+    ev(WR_IN[1] + 0.10, 'wr_latch', 0.5, 'click')
+    ev(26.95, 'wr_boing', 0.4, 'boing')
     # ================= S9 (28.35-34.3): WOW: chalk drawing, step back, the chalkboard door swings open
     for (nm, t0, t1, _) in STROKES:
         tm = (t0 + t1) / 2
-        tl.custom(nm, lambda t, tm=tm: (door(t, a2, h2, WD2_T[0][0])[0], t >= tm and wr_off(t) is not None))
+        tl.custom(nm, lambda t, tm=tm: (door(t, a2, h2, WR_IN[0])[0], t >= tm and wr_off(t) is not None))
     gi = 0
     tprev = -1
     for (nm, t0, t1, _) in STROKES:                             # one scratch per stroke start
@@ -1325,10 +1333,10 @@ def timeline():
         if e['kind'] == 'kr_chalk':
             e['dur'] = 0.22
     ev(T_STEP[0] + 0.15, 'step_back', 0.3, 'pip')
-    o2 = WD2_T[1][0]
+    o2 = WD2_T[0][0]
     ev(o2 + 0.05, 'door_creak', 0.55, 'creak'); tl.events[-1]['dur'] = 1.0
     ev(o2 + 1.25, 'door_open', 0.6, 'chime2')
-    SPANS['wr2'] = (o2 + 0.25, WD2_T[1][1] + 0.2)
+    SPANS['wr2'] = (o2 + 0.25, WD2_T[0][1] + 0.2)
     for nm in ('wr_cl2', 'wr_box2', 'wr_bins2', 'wr_cl3_0', 'wr_cl3_1', 'wr_cl3_2'):
         tl.custom(nm, lambda t: (wr_off(t) if wr_off(t) is not None else I4, t >= o2 - 0.2))
     drop('wr_hat', 33.12, 33.30, 0.40, 0.15, 0.5, 'boing')
@@ -1347,8 +1355,8 @@ def timeline():
         ride(nm, f_, drf[kk])
     ev(40.30, 'drawers_done', 0.35, 'bip')
     # ================= S11 (40.75-44.2): the wardrobe fills
-    SPANS['wr1'] = (WD1_T[1][0] + 0.1, WD1_T[1][1] + 0.2)
-    ev(WD1_T[1][0] + 0.08, 'wd1_open', 0.55, 'swish')
+    SPANS['wr1'] = (WD1_T[0][0] + 0.1, WD1_T[0][1] + 0.2)
+    ev(WD1_T[0][0] + 0.08, 'wd1_open', 0.55, 'swish')
     for kk in range(3):
         for sfx, t1 in (('', 41.30 + 0.32 * kk), ('b', 41.46 + 0.32 * kk)):
             drop(f'wr_st{kk}{sfx}', t1 - 0.16, t1, 0.28, 0.05, 0.35, 'tick')
@@ -1356,8 +1364,8 @@ def timeline():
     ev(42.36, 'shoes2', 0.3, 'pip')
     ev(42.60, 'shoes3', 0.3, 'bip')
     from_camera('wr_box1', 43.00, 43.18, cam_pos(43.1), 0.30, 0.5, 'thud')
-    ev(WD1_T[1][1] + 0.22, 'wd1_shut2', 0.85, 'thud'); ev(WD2_T[1][1] + 0.22, 'wd2_shut2', 0.95, 'thud')
-    ev(WD1_T[1][1] + 0.26, 'wd1_latch2', 0.5, 'click')
+    ev(WD1_T[0][1] + 0.22, 'wd1_shut2', 0.85, 'thud'); ev(WD2_T[0][1] + 0.22, 'wd2_shut2', 0.95, 'thud')
+    ev(WD1_T[0][1] + 0.26, 'wd1_latch2', 0.5, 'click')
     # ================= S12 (44.4-47.6): the rug unrolls; a pouf; lights on
     x_lo, x_hi = RUG_C[0] - RUG_R, RUG_C[0] + RUG_R
     bw = (x_hi - x_lo) / RUG_BANDS
