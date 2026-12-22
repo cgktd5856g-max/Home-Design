@@ -89,7 +89,7 @@ def materials():
     mat('castor', col=srgb(70, 72, 76), rough=0.4)
     mat('uph', tex=6, col=srgb(206, 198, 190))
     mat('mattress', tex=5, col=srgb(236, 236, 238), p=(0, 0.02))
-    mat('duv_g', tex=7, col=srgb(246, 244, 242), col2=srgb(232, 164, 172), p=(1, 0.12))
+    mat('duv_g', tex=3, col=srgb(242, 206, 210), rough=0.9, p=(0.03,))
     mat('duv_b', tex=7, col=srgb(246, 246, 246), col2=srgb(120, 170, 222), p=(0, 0.12))
     mat('pil_white', tex=3, col=srgb(247, 247, 246), rough=0.9, p=(0.04,))
     mat('pil_blush', tex=6, col=srgb(236, 178, 184))
@@ -626,26 +626,26 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 
 ST = [
-    (0.00, 1.85, (look(1.45, 0.75, 1.45, 1.55, 3.00, 0.60, 86), look(1.10, 1.05, 1.55, 1.90, 3.60, 0.90, 84))),     # S1a hook: the platform lands
+    (0.00, 1.85, (look(1.50, 1.10, 1.38, 1.55, 3.00, 0.55, 88), look(1.10, 1.15, 1.55, 1.90, 3.60, 0.85, 84))),     # S1a hook: the platform slams close to the lens
     (2.10, 3.75, (look(2.45, 1.55, 1.70, 1.30, 3.45, 0.65, 82), look(1.95, 2.05, 1.55, 0.70, 3.60, 0.65, 80))),     # S1b the girl's bed makes itself
     (3.95, 5.70, (look(0.55, 0.30, 1.45, 2.05, 1.55, 0.20, 84), look(0.95, 0.45, 1.35, 2.20, 1.75, 0.20, 80))),     # S2a the trundle builds
     (5.90, 7.60, (look(2.45, 0.30, 1.40, 2.05, 1.20, 0.20, 84), look(2.40, 0.95, 1.30, 1.70, 2.90, 0.20, 82))),     # S2b it rolls away under the platform
-    (7.85, 10.45, (look(0.85, 2.30, 1.62, 1.80, 4.00, 1.75, 80), look(2.10, 2.55, 1.35, 1.55, 4.00, 0.85, 82))),    # S3 the blinds (pan)
-    (10.70, 13.45, (look(0.40, 1.20, 1.75, 1.18, 2.45, 0.30, 74), look(1.70, 1.15, 1.70, 1.15, 2.50, 0.30, 74))),   # S4a the deep snack drawer (orbit)
+    (7.85, 9.85, (look(0.85, 2.30, 1.62, 1.80, 4.00, 1.75, 80), look(2.10, 2.55, 1.35, 1.55, 4.00, 0.85, 82))),     # S3 the blinds (pan)
+    (10.10, 13.45, (look(0.40, 1.20, 1.75, 1.18, 2.45, 0.30, 74), look(1.70, 1.15, 1.70, 1.15, 2.50, 0.30, 74))),   # S4a the deep snack drawer (orbit)
     (13.70, 15.55, (look(0.70, 0.90, 1.85, 0.42, 2.35, 0.18, 76), look(1.25, 1.00, 1.70, 0.45, 2.30, 0.15, 76))),   # S4b toy + clothes drawers (high)
     (15.80, 17.55, (look(1.75, 1.30, 1.45, 0.65, 2.25, 0.20, 82), look(1.95, 0.95, 1.35, 0.80, 2.30, 0.20, 82))),   # S4c all three open, close cascade
-    (17.80, 20.45, (look(1.00, 1.15, 1.60, 3.00, 2.70, 1.30, 84), look(1.75, 2.00, 1.40, 3.00, 2.95, 1.05, 80))),   # S5a storage wall arrives, S3 fills
+    (17.80, 20.45, (look(1.00, 1.15, 1.60, 3.00, 2.70, 1.30, 84), look(1.55, 1.55, 1.50, 3.00, 3.00, 1.05, 80))),   # S5a storage wall arrives, S3 fills
     (20.70, 22.80, (look(1.30, 0.80, 1.20, 2.62, 1.72, 0.70, 80), look(1.50, 1.00, 1.45, 2.62, 1.72, 1.60, 80))),   # S5b pink cubbies, crane up
-    (23.05, 25.85, (look(1.35, 0.55, 1.60, 2.75, 0.60, 1.30, 84), look(1.55, 0.68, 1.40, 2.75, 0.60, 1.05, 82))),   # S5c wardrobe, square on
-    (26.10, 29.85, (look(0.28, 1.40, 0.95, 2.10, 1.70, 0.50, 94), look(0.40, 1.55, 1.00, 2.10, 1.72, 0.52, 92))),   # S6a WOW low profile from the west
-    (30.10, 33.80, (look(1.25, 0.25, 2.30, 2.00, 2.00, 0.30, 84), look(2.30, 0.30, 2.25, 1.80, 2.10, 0.35, 82))),   # S6c high orbit: bed under bed
-    (34.05, 37.40, (look(2.30, 0.35, 1.45, 0.25, 1.30, 0.55, 84), look(1.60, 1.85, 1.30, 0.20, 0.80, 0.70, 82))),   # S7a desks build (slide + pan)
-    (37.65, 39.70, (look(1.95, 0.20, 1.45, 0.40, 1.35, 0.70, 82), look(1.70, 0.45, 1.30, 0.35, 1.70, 0.65, 78))),   # S7b kids at the desks
-    (39.95, 41.80, (look(1.55, 2.05, 1.50, 0.40, 0.90, 0.70, 82), look(1.30, 1.20, 1.05, 0.30, 0.95, 0.60, 80))),   # S7c from the platform side: drawer, wave, ball
-    (42.05, DUR, (look(1.00, 0.15, 2.42, 1.95, 2.90, 0.45, 92), look(1.65, 0.55, 2.15, 1.70, 3.00, 0.50, 88))),     # S8 final drifting wide
+    (23.05, 25.85, (look(1.35, 0.55, 1.35, 2.75, 0.60, 0.85, 84), look(1.55, 0.68, 1.20, 2.75, 0.60, 0.75, 82))),   # S5c wardrobe, square on
+    (26.10, 29.85, (look(0.28, 1.55, 1.05, 2.10, 1.95, 0.60, 94), look(0.40, 1.60, 1.05, 2.10, 1.85, 0.55, 92))),   # S6a WOW low profile from the west
+    (30.10, 31.85, (look(1.25, 0.25, 2.30, 2.00, 2.00, 0.30, 84), look(1.95, 0.40, 2.20, 1.90, 2.10, 0.35, 80))),   # S6c high: bed under bed (push in)
+    (32.05, 35.40, (look(2.30, 0.35, 1.45, 0.25, 1.30, 0.55, 84), look(1.60, 1.85, 1.30, 0.20, 0.80, 0.70, 82))),   # S7a desks build (slide + pan)
+    (35.65, 38.60, (look(1.95, 0.20, 1.45, 0.40, 1.35, 0.70, 82), look(1.70, 0.45, 1.30, 0.35, 1.70, 0.65, 78))),   # S7b kids at the desks
+    (38.85, 41.60, (look(1.55, 2.05, 1.50, 0.40, 0.90, 0.70, 82), look(1.60, 1.70, 1.35, 0.35, 0.95, 0.70, 80))),   # S7c from the platform side: wave, ball
+    (41.85, DUR, (look(1.00, 0.15, 2.42, 1.95, 2.90, 0.45, 92), look(1.65, 0.55, 2.15, 1.70, 3.00, 0.50, 88))),     # S8 final drifting wide
 ]
 HOOK_T = 0.40
-HOOK_P = look(1.45, 0.70, 1.45, 1.65, 4.00, 1.30, 86)    # frame 1: level at the empty room and the window
+HOOK_P = look(1.50, 1.05, 1.38, 1.65, 4.00, 1.25, 88)    # frame 1: level at the empty room and the window
 
 
 def _pose(a, b, s):
@@ -710,8 +710,8 @@ def lights(mats4, vis):
     sc = np.array([(WX0 + WX1) / 2, D + 0.15, (WZ0 + WZ1) / 2 + 0.1]) - SUN_DIR * 3.0
     Ls.append(spot_rect(tuple(sc), tuple(SUN_DIR), 0.07, LSUN, 0.0))                                               # 1 sun
     Ls.append(rect_light((0.3, 0.01, 0.4), (0, 0, 1.9), (2.4, 0, 0), LFILL))                                        # 2 fill +y (south wall)
-    Ls.append(rect_light((0.006, 0.3, 0.5), (0, 3.4, 0), (0, 0, 1.8), LFILL))                                       # 3 fill +x (west wall)
-    Ls.append(rect_light((2.58, 0.2, 0.5), (0, 0, 1.8), (0, 1.9, 0), k(LFILL, 1.0 + 0.8 * ramp(t, 33.9, 1e9, 0.3))))                                # 4 fill -x (front of the storage)
+    Ls.append(rect_light((0.006, 0.3, 0.5), (0, 3.4, 0), (0, 0, 1.8), k(LFILL, 1.0 + 1.6 * ramp(t, SPANS['s1'][0] - 0.2, SPANS['s1'][1], 0.3))))   # 3 fill +x (west wall)
+    Ls.append(rect_light((2.58, 0.2, 0.5), (0, 0, 1.8), (0, 1.9, 0), k(LFILL, 1.0 + 0.8 * ramp(t, 31.95, 1e9, 0.3))))                                # 4 fill -x (front of the storage)
     Ls.append(rect_light((0.3, 0.3, H - 0.01), (0, 3.4, 0), (2.6, 0, 0), LCEIL))                                    # 5 ceiling fill
     a0, a1 = SPANS['dr']
     Ls.append(rect_light((0.05, 1.35, 1.25), (0, 0.75, 0), (1.45, 0, 0), k(LBOX, ramp(t, a0, a1, 0.15) * 0.55)))     # 6 over the open drawers
@@ -725,7 +725,7 @@ def lights(mats4, vis):
     Ls.append(sphere_light((0.34, DESK_B[1] - 0.14, DESK_Z + 0.36), 0.02, k(LLAMP, ramp(t, SPANS['lamp'] + 0.15, 1e9, 0.06))))  # 11 lamp B
     a0, a1 = SPANS['tr']
     Ls.append(rect_light((1.60, 0.45, 1.90), (0, 1.80, 0), (0.92, 0, 0), k(LBOX, ramp(t, a0, a1, 0.15) * 0.35)))     # 12 over the trundle
-    Ls.append(rect_light((0.6, 0.1, 2.3), (0, 2.0, 0), (0.9, 0, 0), k(LFILL, 0.6 + 1.2 * ramp(t, 33.9, 1e9, 0.3))))                                 # 13 fill down over the desks
+    Ls.append(rect_light((0.6, 0.1, 2.3), (0, 2.0, 0), (0.9, 0, 0), k(LFILL, 0.6 + 1.2 * ramp(t, 31.95, 1e9, 0.3))))                                 # 13 fill down over the desks
     Ls.append(rect_light((1.58, 2.25, PZ - 0.06), (0, 1.65, 0), (0.96, 0, 0), k(LBOX, ramp(t, a0, a1, 0.15) * 0.45)))  # 14 inside the trundle bay
     return Ls
 
@@ -751,8 +751,8 @@ I4 = np.eye(4)
 
 # beat sheet (seconds)
 TR_ROLLIN = (6.05, 6.95)                          # the trundle rolls away under the platform
-BL_T = (8.05, 8.40, 9.10, 9.35, 9.65)             # headrail in, lowering starts, bottom rail lands, tilt starts, tilt ends
-D2_T = (10.85, 13.40)                             # deep drawer open / close (re-opens with the others: D2_T2)
+BL_T = (7.95, 8.20, 8.75, 8.90, 9.15)             # headrail in, lowering starts, bottom rail lands, tilt starts, tilt ends
+D2_T = (10.35, 13.40)                             # deep drawer open / close (re-opens with the others: D2_T2)
 D2_T2 = (16.00, 17.10)
 D1A_T = (13.80, 16.70)
 D1B_T = (14.75, 16.90)
@@ -762,14 +762,14 @@ S2_FILL0 = 20.85
 S2_OPEN = (22.05, 24.05)
 S1_OPEN = (23.00, 25.55)
 S1_DR = (24.35, 25.20)
-TR_OUT = (26.75, 27.95)                           # WOW: the trundle rolls out
-HOP_T = (28.40, 29.05)                            # the boy jumps onto it
-HOP_OFF = (31.75, 32.15)
+TR_OUT = (26.35, 27.55)                           # WOW: the trundle rolls out
+HOP_T = (28.15, 28.80)                            # the boy jumps onto it
+HOP_OFF = (33.00, 33.40)
 TR_BACK = (32.35, 33.25)
-DESK_T = 34.00
-KIDS_T = 37.70
-LAMP_T = 38.45
-DDR_T = (39.05, 40.10)
+DESK_T = 32.05
+KIDS_T = 35.75
+LAMP_T = 36.50
+DDR_T = (37.10, 38.30)
 
 
 def tr_off(t):
@@ -896,16 +896,16 @@ def timeline():
         t1 = 0.42 + 0.10 * kk
         drop(f'fl{5 - kk}', t1 - 0.14, t1, 0.30, 0.03, 0.40, 'clack' if kk % 2 == 0 else 'tick')
     # fronts: the drawers land on the platform face (they then ride their drawer functions)
-    fr_t = {'d1b': 1.18, 'd1a': 1.32, 'd2': 1.46}
+    fr_t = {'d1b': 0.98, 'd1a': 1.08, 'd2': 1.18}
     base_fr = {nm: from_camera(nm, t1 - 0.20, t1, cam_pos(t1), 0.30, 0.55, 'clack') for nm, t1 in fr_t.items()}
     for kk in range(3):
-        slide(f'back{kk}', 1.70 + 0.14 * kk, 1.88 + 0.14 * kk, (0, -0.45, 0.0), 0.9, 0.45, ('boing', 'tick', 'pip')[kk])
-    slide('niche', 2.05, 2.25, (0.0, -0.45, 0.0), 0.9, 0.55, 'clack')
-    drop('g_mat', 2.30, 2.52, 0.75, 0.06, 0.85, 'thud')
-    drop('g_duv', 2.70, 2.90, 0.40, 0.05, 0.45, 'swish', tilt=0.2)
-    drop('g_pil1', 2.98, 3.14, 0.45, 0.10, 0.40, 'tick')
-    drop('g_pil2', 3.12, 3.28, 0.45, 0.10, 0.40, 'boing')
-    drop('g_bunny', 3.28, 3.44, 0.40, 0.12, 0.35, 'pip')
+        slide(f'back{kk}', 1.20 + 0.10 * kk, 1.36 + 0.10 * kk, (0, -0.45, 0.0), 0.9, 0.45, ('boing', 'tick', 'pip')[kk])
+    drop('g_mat', 1.42, 1.62, 0.75, 0.06, 0.85, 'thud')
+    drop('g_duv', 1.74, 1.92, 0.40, 0.05, 0.45, 'swish', tilt=0.2)
+    slide('niche', 2.15, 2.35, (0.0, -0.45, 0.0), 0.9, 0.55, 'clack')
+    drop('g_pil1', 2.50, 2.66, 0.45, 0.10, 0.40, 'tick')
+    drop('g_pil2', 2.70, 2.86, 0.45, 0.10, 0.40, 'boing')
+    drop('g_bunny', 3.10, 3.26, 0.40, 0.12, 0.35, 'pip')
     drop('niche_bk', 3.36, 3.50, 0.25, 0.04, 0.3, 'riffle')
     drop('niche_lamp', 3.46, 3.60, 0.30, 0.05, 0.3, 'tink')
     drop('n_plant', 3.54, 3.68, 0.30, 0.05, 0.3, 'pip')
@@ -988,9 +988,18 @@ def timeline():
     s1b = slide('s1', S1_ARR - 0.30, S1_ARR, (-0.95, 0, 0), 0.8, 0.85, 'thud')
     s3b = tl.anims['s3']
     so, sc_ = S3_OPEN
-    for kk, (a, b) in enumerate(S3_DOORS):
-        hy, sg = (a, 1) if kk == 0 else (b, -1)
-        tl.custom(f's3d{kk}', door_fn(hy, sg, so + 0.04 * kk, sc_ + 0.06 * kk, base=s3b))
+    def flap(t, kk, base=s3b):
+        M0, v = base(t)
+        o_, c_ = so + 0.05 * kk, sc_ + 0.06 * kk
+        ang = 0.0
+        if t >= o_:
+            ang = math.radians(82) * eob(c01((t - o_) / 0.34), 1.0)
+        if t >= c_:
+            u = c01((t - c_) / 0.24)
+            ang = math.radians(82) * (1 - u * u)
+        return M0 @ about((2.608, 0.0, H - 0.02), R('y', ang)), v
+    for kk in range(2):
+        tl.custom(f's3d{kk}', lambda t, kk=kk: flap(t, kk))
     ev(so + 0.10, 's3_open', 0.55, 'swish')
     ev(sc_ + 0.26, 's3_shut', 0.85, 'thud')
     SPANS['s3'] = (so, sc_ + 0.3)
@@ -1015,7 +1024,7 @@ def timeline():
     ev(c + 0.26, 's2_shut', 0.8, 'thud')
     SPANS['s2'] = (o, c + 0.3)
     for kk in range(3):
-        t1 = o + 0.40 + 0.14 * kk
+        t1 = o + 0.22 + 0.10 * kk
         from_camera(f's2_up{kk}', t1 - 0.18, t1, cam_pos(t1), 0.30, 0.4, ('clink', 'tick', 'tick')[kk])
     o, c = S1_OPEN
     for kk, (a, b) in enumerate(S1_DOORS):
@@ -1083,14 +1092,14 @@ def timeline():
     appear('dlamp1_on', LAMP_T + 0.15)
     ev(LAMP_T, 'lamp_on', 0.5, 'chime')
     ev(DDR_T[0] + 0.10, 'ddr_open', 0.5, 'swish'); ev(DDR_T[1] - 0.10 + 0.22, 'ddr_shut', 0.7, 'thud')
-    drop('ball_rug', 40.55, 40.80, 0.60, 0.30, 0.5, 'boing')
-    ev(40.80 + 0.20, 'ball_b2', 0.35, 'boing')
+    drop('ball_rug', 40.05, 40.30, 0.60, 0.30, 0.5, 'boing')
+    ev(40.30 + 0.20, 'ball_b2', 0.35, 'boing')
 
     # ================= the kids
     people(tl)
 
     # ================= S8 (42.05-45): drifting wide
-    ev(42.20, 'final', 0.5, 'chime2')
+    ev(42.00, 'final', 0.5, 'chime2')
     return tl
 
 
@@ -1153,7 +1162,7 @@ GIRL_AT = (1.95, 2.34, 200.0)
 def girl_pose(t):
     """Hugging her knees on the platform's edge, right above the trundle bay; she waves down at the boy."""
     q = dict(GIRL_SIT)
-    w = smooth(c01((t - 29.30) / 0.25)) * (1 - smooth(c01((t - 30.50) / 0.25)))
+    w = smooth(c01((t - 28.95) / 0.25)) * (1 - smooth(c01((t - 30.40) / 0.25)))
     if w > 0:
         q = fg.lerp_pose(q, dict(q, sh_r=20, sh_r_out=78, sh_r_rot=85, elbow_r=105 + 20 * math.sin(2 * math.pi * 3 * t), neck=24,
                                  neck_turn=-25), w)
@@ -1180,35 +1189,35 @@ def people(tl):
     # the girl on the platform edge (26.3-33.9), then at desk B (37.95-)
     gsit = GIRL_AT
     seat_b = 0.41
-    t_in = 26.30
+    t_in = 26.15
     t_desk = KIDS_T + 0.25
 
     def g_vis(t):
-        return (t_in <= t < 33.95) or t >= t_desk
+        return (t_in <= t < 31.95) or t >= t_desk
 
     def g_pose(t):
-        return girl_pose(t) if t < 34 else desk_pose(t, 0.3)
+        return girl_pose(t) if t < 32 else desk_pose(t, 0.3)
 
     def g_M(t):
-        if t < 34:
+        if t < 32:
             return GIRL.root(girl_pose(t), gsit, seat=PZ)
         q = desk_pose(t, 0.3)
         return GIRL.root(q, (CHAIRS[1][0] - 0.02, CHAIRS[1][1], -90.0), seat=seat_b)
     GIRL.animate(tl, pose=g_pose, M=g_M, visible=g_vis)
     tl.ev(t_in + 0.2, 'girl_in', 0.4, 'tick'); tl.ev(t_desk + 0.2, 'girl_desk', 0.4, 'tick')
-    tl.ev(29.45, 'girl_wave', 0.45, 'bip')
+    tl.ev(29.10, 'girl_wave', 0.45, 'bip')
     # the boy: beside the trundle (26.5), jumps on (28.45), hops off (31.75), at desk A (37.7-)
-    b_in = 26.50
+    b_in = 27.75
     b_desk = KIDS_T
 
     def b_vis(t):
-        return (b_in <= t < 33.95) or t >= b_desk
+        return (b_in <= t < 31.95) or t >= b_desk
 
     def b_pose(t):
-        return boy_pose(t) if t < 34 else desk_pose(t, 0.0, wave_t=40.15)
+        return boy_pose(t) if t < 32 else desk_pose(t, 0.0, wave_t=39.20)
 
     def b_M(t):
-        if t < 34:
+        if t < 32:
             return boy_M(t)
         return BOY.root(b_pose(t), (CHAIRS[0][0] - 0.02, CHAIRS[0][1], -90.0), seat=seat_b)
     BOY.animate(tl, pose=b_pose, M=b_M, visible=b_vis)
@@ -1216,7 +1225,7 @@ def people(tl):
     tl.ev(HOP_T[0] + 0.05, 'boy_jump', 0.5, 'boing')
     tl.ev(HOP_T[1], 'boy_land', 0.6, 'bwomp')
     tl.ev(HOP_OFF[1], 'boy_off', 0.4, 'tick')
-    tl.ev(40.25, 'boy_wave', 0.4, 'bip')
+    tl.ev(39.30, 'boy_wave', 0.4, 'bip')
 
 
 def music_cfg():

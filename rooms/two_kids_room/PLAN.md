@@ -54,8 +54,8 @@ About 3.0 m wide × 3.8 m deep × 2.7 m high.
 ### Decisions (judgment, noted for the coordinator)
 - Wow = the caption's "a bed that hides another bed": the trundle builds in the aisle at 4-6 s, rolls away under the
   platform (a tease), and at 26.8 s rolls back out; the boy jumps onto it and lies down while the girl, hugging her
-  knees on the platform above, waves. It rolls back in at 32.4 s. Side shot from the west, then a high shot from the
-  south-west showing bed under bed.
+  knees on the platform above, waves. It stays out to the end, so the final wide shows both beds (gate 1 review: rolling it back
+  undid the payoff). One low profile shot from the west, then a high orbit from the south-west showing bed under bed.
 - Both beds build in 1-7 s (platform bed, then the trundle), matching "both beds build".
 - The deep-drawer beat shows the snack drawer alone first (the thumbnail angle), then the toy and clothes drawers,
   then all three open at once before they close in a cascade.
@@ -63,7 +63,7 @@ About 3.0 m wide × 3.8 m deep × 2.7 m high.
 ### Shot list (45.0 s)
 | Time (s) | Station | What happens |
 |---|---|---|
-| 0.00-3.70 | S1 hook, south, push-in | empty room with a sunbeam; the platform slams down at 0.30; floor strips slap far to near; drawer fronts land; back cushions; niche; mattress, duvet, pillows, bunny, books, lamp, plant |
+| 0.00-3.75 | S1a/S1b hook, then the bed from the south-east | empty room with a sunbeam; the platform slams down at 0.30; floor strips slap far to near; drawer fronts land; back cushions; niche; mattress, duvet, pillows, bunny, books, lamp, plant |
 | 3.95-7.60 | S2 aisle, from the south-west | trundle frame, mattress, duvet, pillow, plush; it rolls away under the platform (rumble, clunk) |
 | 7.85-10.45 | S3 window | headrail clicks in, the blind drops (ratchet), lands, slats tilt open: slatted sun across the bed |
 | 10.70-13.45 | S4a thumbnail angle | the deep drawer slides out; 12 printed snack packets drop in edge to edge; it shuts |
@@ -71,8 +71,8 @@ About 3.0 m wide × 3.8 m deep × 2.7 m high.
 | 17.80-20.45 | S5a from the platform | S3 slides in along the east wall, S2 and S1 slide in; S3 opens and fills (boxes, books, basket, toys, plant) |
 | 20.70-22.80 | S5b crane up | pink packaged goods cascade into six cubbies on a rising pluck; upper doors open on cans, jars and boxes |
 | 23.05-25.85 | S5c wardrobe from the south-west | doors open; tees zip in; folded stacks; shoes; the drawer of clothes; shut |
-| 26.10-30.55 | S6a WOW, side shot from the west | girl on the platform edge; boy beside the bay; the trundle rolls out; he jumps on and lies down; she waves |
-| 30.80-33.80 | S6b high, south-west | bed under bed; he hops off; the trundle rolls back in |
+| 26.10-29.85 | S6a WOW, low profile from the west | girl hugging her knees on the platform edge; boy beside the bay; the trundle rolls out across the frame; he jumps on (0.65 s, landing bounce) and lies down; she waves |
+| 30.10-33.80 | S6c high orbit, south-west | bed under bed; he hops off; the trundle stays out |
 | 34.05-37.40 | S7a desks build, from the east | rug, two desks, shelves, books, lamps, cups, notebooks, apple, art, chairs roll in |
 | 37.65-41.80 | S7b kids at the desks | boy and girl sit; lamps on; her desk drawer opens; he waves; a ball bounces on the rug |
 | 42.05-45.00 | S8 final drifting wide, high | the finished room |
