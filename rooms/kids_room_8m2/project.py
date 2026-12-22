@@ -40,7 +40,8 @@ NOKIT = os.environ.get('KR_NOKIT') == '1'        # skip Poly Haven (offline test
 
 W, D, H = 2.6, 3.1, 2.7
 FPS = 25
-DUR = 19.0 if REST else 50.0
+DUR = 19.0 if REST else 46.0
+OLD_DUR = 50.0
 BPM = 112.0
 BEAT = 60.0 / BPM
 CAPTIONS = []                                    # no on-screen text
@@ -356,19 +357,23 @@ def build_drawer_fill(rng):
     x0 = PX0 + 0.04                       # inside the box, front part (visible when the drawer is out 0.55)
     zf = 0.082
     y0, y1 = DRW[0]
-    for k, (dx, dy, m) in enumerate(((0.06, 0.08, 'toy_red'), (0.14, 0.10, 'toy_yellow'), (0.08, 0.17, 'toy_blue'),
-                                     (0.20, 0.06, 'toy_green'), (0.16, 0.20, 'toy_orange'), (0.05, 0.25, 'toy_purple'))):
-        add('dA_blocks', rbox((x0 + dx, y0 + dy, zf + 0.03), (0.06, 0.06, 0.06), 0.008, 3), m)
-    ball('dA_ball', (x0 + 0.34, y0 + 0.13, zf + 0.075), 0.075, 'toy_red')
-    add('dA_ball', ellipsoid((x0 + 0.34, y0 + 0.13, zf + 0.075), (0.0755, 0.012, 0.0755), 16), 'toy_white')
+    tcols = ['toy_red', 'toy_yellow', 'toy_blue', 'toy_green', 'toy_orange', 'toy_purple', 'toy_pink']
+    k = 0
+    for ix in range(7):                                   # a full layer of blocks across the drawer
+        for iy in range(7):
+            add('dA_blocks', rbox((x0 + 0.04 + 0.072 * ix, y0 + 0.07 + 0.068 * iy, zf + 0.032), (0.064, 0.062, 0.062), 0.008, 3),
+                tcols[(ix * 3 + iy * 2) % 7])
+    ball('dA_ball', (x0 + 0.34, y0 + 0.13, zf + 0.135), 0.075, 'toy_red')
+    add('dA_ball', ellipsoid((x0 + 0.34, y0 + 0.13, zf + 0.135), (0.0755, 0.012, 0.0755), 16), 'toy_white')
+    ball('dA_ball', (x0 + 0.12, y0 + 0.30, zf + 0.12), 0.055, 'toy_blue')
     # a plush (simple rounded body and head, no face)
-    pc = np.array([x0 + 0.16, y0 + 0.40, zf + 0.06])
+    pc = np.array([x0 + 0.16, y0 + 0.40, zf + 0.12])
     add('dA_plush', ellipsoid(pc, (0.07, 0.06, 0.06), 14), 'plush')
     add('dA_plush', ellipsoid(pc + (0.08, 0, 0.03), (0.05, 0.05, 0.05), 14), 'plush')
     for sy in (-1, 1):
         add('dA_plush', ellipsoid(pc + (0.10, sy * 0.025, 0.09), (0.014, 0.01, 0.04), 10), 'plush_in')
     # a toy truck: a body, a cab and four wheels
-    tc = np.array([x0 + 0.40, y0 + 0.36, zf])
+    tc = np.array([x0 + 0.40, y0 + 0.36, zf + 0.062])
     add('dA_truck', rbox(tc + (0, 0, 0.05), (0.18, 0.09, 0.05), 0.01, 3), 'toy_yellow')
     add('dA_truck', rbox(tc + (0.05, 0, 0.095), (0.07, 0.085, 0.05), 0.01, 3), 'toy_blue')
     for wx in (-0.06, 0.06):
@@ -379,16 +384,19 @@ def build_drawer_fill(rng):
     cols = [[(240, 170, 180), (244, 244, 242), (120, 160, 210)], [(250, 210, 100), (170, 214, 196), (160, 120, 196)],
             [(92, 120, 160), (222, 200, 164), (220, 96, 84)]]
     for k in range(3):
-        kp.folded(f'dB_st{k}', x0 + 0.16 + 0.0 * k, y0 + 0.10 + 0.16 * k, zf, (0.26, 0.15, 0.035), cols[k], 4, rng, axis='y',
-                  prints=['dots', None, 'stripes'])
+        for j in range(2):
+            kp.folded(f'dB_st{k}', x0 + 0.15 + 0.29 * j, y0 + 0.11 + 0.16 * k, zf, (0.27, 0.15, 0.035), cols[(k + j) % 3], 5, rng,
+                      axis='y', prints=['dots', None, 'stripes'])
     # C: snack packets and cartons
     y0, y1 = DRW[2]
     pal = ['snack', 'fresh', 'berry', 'kids']
-    for k in range(4):
-        kp.packet(f'dC_pk{k}', (x0 + 0.08 + 0.13 * (k % 2), y0 + 0.10 + 0.12 * k, zf), (0.12, 0.05, 0.17), ['confetti', 'waves', 'dots', 'geo'][k],
-                  pal[k], seed=k + 1, yaw=90 + 8 * (k - 1.5))
-    kp.boxed('dC_bx0', (x0 + 0.36, y0 + 0.14, zf), (0.12, 0.07, 0.16), 'stripes', 'fresh', seed=2, yaw=90)
-    kp.boxed('dC_bx1', (x0 + 0.38, y0 + 0.34, zf), (0.10, 0.07, 0.13), 'check', 'kids', seed=4, yaw=80)
+    for k in range(4):                                    # four rows (each drops as one), three packets per row
+        for j in range(3):
+            kp.packet(f'dC_pk{k}', (x0 + 0.06 + 0.085 * k, y0 + 0.10 + 0.145 * j, zf), (0.13, 0.06, 0.17), ['confetti', 'waves', 'dots', 'geo'][(k + j) % 4],
+                      pal[(k + j) % 4], seed=k * 3 + j + 1, yaw=90 + 6 * (j - 1))
+    kp.boxed('dC_bx0', (x0 + 0.43, y0 + 0.13, zf), (0.12, 0.07, 0.16), 'stripes', 'fresh', seed=2, yaw=90)
+    kp.boxed('dC_bx0', (x0 + 0.43, y0 + 0.30, zf), (0.12, 0.07, 0.16), 'waves', 'berry', seed=5, yaw=90)
+    kp.boxed('dC_bx1', (x0 + 0.52, y0 + 0.22, zf), (0.10, 0.07, 0.13), 'check', 'kids', seed=4, yaw=80)
 
 
 # ------------------------------------------------------------------------------------------- bed and bedding
@@ -491,8 +499,10 @@ def build_desk(rng):
     wbox(tw, tx0 + 0.02, ty0, 0.0, tx1 - 0.02, ty1 - 0.014, 1.42)                  # closed lower part (behind the cubbies)
     for k, z in enumerate((1.80,)):
         wbox(tw, tx0 + 0.02, ty0, z - 0.02, tx1 - 0.02, ty1 - 0.014, z)
-    kp.books('tw_books0', tx0 + 0.04, ty0 + 0.20, 1.42, 12, rng, along='x', depth=0.22, h=(0.20, 0.30))
-    kp.books('tw_books1', tx0 + 0.04, ty0 + 0.20, 1.80, 8, rng, along='x', depth=0.22, h=(0.18, 0.28))
+    kp.books('tw_books0', tx0 + 0.03, ty0 + 0.20, 1.42, 17, rng, along='x', depth=0.22, h=(0.20, 0.30))
+    kp.books('tw_books1', tx0 + 0.03, ty0 + 0.20, 1.80, 18, rng, along='x', depth=0.22, h=(0.18, 0.28))
+    kp.boxed('tw_books1', (tx0 + 0.30, ty0 + 0.28, tz), (0.44, 0.30, 0.20), 'dots', 'pastel', seed=12, yaw=0)
+    kp.boxed('tw_books1', (tx0 + 0.78, ty0 + 0.28, tz), (0.40, 0.30, 0.18), 'check', 'earth', seed=13, yaw=0)
     if not NOKIT:
         ph.model('tw_basket', 'wicker_basket_01', at=(tx1 - 0.25, ty0 + 0.30, 1.42), size=0.36, yaw=0)
         ph.model('tw_vase', 'ceramic_vase_03', at=(tx1 - 0.28, ty0 + 0.30, 1.80), height=0.30, yaw=0)
@@ -591,26 +601,32 @@ def build_wardrobe(rng):
     add('wd2', box(xb1 + 0.003, ya + fw + 0.03, zb0 + fw + 0.012, xb1 + 0.012, ya + fw + 0.05, zb0 + fw + 0.022), 'chalk_line')
     # interior, door 2 section (revealed by the wow): hanging clothes, a top-shelf box, two bins
     gx = 0.30
-    for k, (yy, m, L) in enumerate(((0.69, 'cl_pink', 0.48), (0.77, 'cl_yellow', 0.40), (0.85, 'cl_mint', 0.52), (0.93, 'cl_blue', 0.44))):
-        garment('wr_cl2', gx, yy, 1.70, L, 0.40, m)
-    for k, (yy, m, L) in enumerate(((1.01, 'cl_purple', 0.50), (1.08, 'cl_red', 0.42), (1.15, 'cl_white', 0.46))):
-        garment(f'wr_cl3_{k}', gx, yy, 1.70, L, 0.40, m)                            # zip in during the fill beat
+    gcols = ['cl_pink', 'cl_yellow', 'cl_mint', 'cl_blue', 'cl_purple', 'cl_red', 'cl_white']
+    ys = np.linspace(0.660, 1.165, 13)
+    for k, yy in enumerate(ys):
+        nm = 'wr_cl2' if k < 10 else f'wr_cl3_{k - 10}'
+        garment(nm, gx + 0.01 * ((k % 3) - 1), yy, 1.70, (0.44, 0.52, 0.40, 0.48)[k % 4], 0.40, gcols[k % 7])
+    add('wr', box(x0 + 0.014, 0.620, 0.60, x1 - 0.045, y1 - t, 0.618), 'white_in')               # low shelf under the rail
+    kp.folded('wr_bins2', 0.30, 0.76, 0.618, (0.32, 0.22, 0.035), [(250, 210, 100), (120, 160, 210), (240, 170, 180)], 6, rng, axis='y', prints=[None, 'dots'])
+    kp.folded('wr_bins2', 0.30, 1.04, 0.618, (0.32, 0.24, 0.035), [(170, 214, 196), (244, 244, 242), (160, 120, 196)], 6, rng, axis='y', prints=['stripes', None])
     kp.boxed('wr_box2', (0.30, 0.90, 1.88), (0.30, 0.46, 0.16), 'dots', 'pastel', seed=6, yaw=0)
-    add('wr_bins2', rbox((0.30, 0.76, 0.06 + 0.12), (0.40, 0.22, 0.24), 0.02, 3), 'bin_blue')
-    add('wr_bins2', rbox((0.30, 1.03, 0.06 + 0.12), (0.40, 0.26, 0.24), 0.02, 3), 'bin_white')
-    add('wr_bins2', rbox((0.27, 1.03, 0.06 + 0.26), (0.18, 0.16, 0.06), 0.025, 3), 'toy_red')
+    add('wr_bins2', rbox((0.30, 0.76, 0.06 + 0.13), (0.42, 0.24, 0.26), 0.02, 3), 'bin_blue')
+    add('wr_bins2', rbox((0.30, 1.04, 0.06 + 0.13), (0.42, 0.26, 0.26), 0.02, 3), 'bin_sand')
+    add('wr_bins2', rbox((0.27, 0.76, 0.06 + 0.28), (0.20, 0.16, 0.07), 0.03, 3), 'toy_red')
+    add('wr_bins2', rbox((0.30, 1.03, 0.06 + 0.28), (0.24, 0.18, 0.07), 0.03, 3), 'cl_purple')
+    kp.boxed('wr_bins2', (0.30, 0.90, 0.39), (0.36, 0.26, 0.18), 'geo', 'pastel', seed=11, yaw=0)
     add('wr_hat', lathe([(0, 1.88), (0.13, 1.88), (0.13, 1.888), (0.075, 1.90), (0.07, 1.98), (0, 1.99)], 24, (0.34, 0.70)), 'hat')
     # interior, door 1 section: folded stacks on the shelves, shoes on the floor
     cols = [[(244, 244, 242), (240, 170, 180)], [(120, 160, 210), (250, 210, 100)], [(170, 214, 196), (160, 120, 196)],
             [(222, 200, 164), (92, 120, 160)]]
     for k, z in enumerate((0.50, 0.92, 1.34)):
-        kp.folded(f'wr_st{k}', 0.32, 0.18, z, (0.30, 0.22, 0.04), cols[k], 4, rng, axis='y', prints=[None, 'dots'])
-        kp.folded(f'wr_st{k}b', 0.32, 0.43, z, (0.30, 0.22, 0.04), cols[k + 1], 3, rng, axis='y')
+        kp.folded(f'wr_st{k}', 0.32, 0.17, z, (0.32, 0.24, 0.035), cols[k], 8, rng, axis='y', prints=[None, 'dots'])
+        kp.folded(f'wr_st{k}b', 0.32, 0.44, z, (0.32, 0.24, 0.035), cols[k + 1], 7, rng, axis='y', prints=['stripes', None])
     for k, (yy, m) in enumerate(((0.15, 'shoe_white'), (0.36, 'shoe_pink'))):
         for dy in (-0.04, 0.04):
             add('wr_shoes', ellipsoid((0.38, yy + dy, 0.10), (0.09, 0.035, 0.035), 12), m)
             add('wr_shoes', ellipsoid((0.38, yy + dy, 0.068), (0.095, 0.038, 0.008), 12), 'shoe_sole')
-    kp.boxed('wr_box1', (0.30, 0.30, 1.76), (0.30, 0.40, 0.18), 'geo', 'kids', seed=3, yaw=0)
+    kp.boxed('wr_box1', (0.30, 0.30, 1.76), (0.34, 0.48, 0.22), 'geo', 'kids', seed=3, yaw=0)
     build_chalk()
 
 
@@ -742,6 +758,26 @@ GIRL_LOOK = dict(top=(132, 86, 176), bottom=(62, 72, 104), shoes=(246, 246, 244)
                  sleeves='short', print=None)
 
 
+def kr_hair(g):
+    """A fringe over the forehead and a full ponytail with a pink tie, added to the girl's head piece (head-local
+    coordinates: z up from the neck base, +y = the way she faces)."""
+    p = g.p
+    hx, hy, hz = p['head']
+    gg = p['girth']
+    zc = p['neck'] + 0.6 * hz
+    yf = 0.010 * gg
+    M = g.bind['head']
+    parts = [
+        (ellipsoid((0, yf + hy * 0.62, zc + 0.42 * hz), (hx * 0.92, hy * 0.42, hz * 0.30), 16), 'girl_hair'),        # fringe
+        (ellipsoid((0, yf + hy * 0.30, zc + 0.62 * hz), (hx * 1.03, hy * 0.80, hz * 0.42), 16), 'girl_hair'),        # crown volume
+        (tube([(0, -1.02 * hy, zc + 0.42 * hz), (0, -1.28 * hy, zc - 0.25 * hz), (0, -1.30 * hy, zc - 0.95 * hz),
+               (0, -1.18 * hy, zc - 1.55 * hz)], [hx * 0.40, hx * 0.44, hx * 0.36, hx * 0.12], 16), 'girl_hair'),     # ponytail
+        (ellipsoid((0, -1.04 * hy, zc + 0.40 * hz), (hx * 0.30, hy * 0.22, hz * 0.16), 12), 'toy_pink'),            # hair tie
+    ]
+    for PN, m in parts:
+        add('girl_head', xform(PN, M), m)
+
+
 def looks():
     """Realism kit: Poly Haven textures on the room's materials (Blender only; the preview keeps roomkit colours)."""
     if NOKIT:
@@ -795,6 +831,7 @@ def build():
     add('_t', (np.array([[[0, 0, -5.0], [0.001, 0, -5.0], [0, 0.001, -5.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'wall')
     GIRL = fg.Person('girl', 'girl', look=GIRL_LOOK)
     GIRL.build(GIRL.sit_pose(SEAT_Z, base='sit_desk'), at=(CHAIR[0], CHAIR[1] + SCOOT, 0.0), seat=SEAT_Z)
+    kr_hair(GIRL)
     looks()
 
 
@@ -831,8 +868,8 @@ ST = [
     (34.55, 37.85, (orb(1.20, 0.80, 0.12, 0.82, 150, 1.20, 70), orb(1.25, 1.35, 0.12, 0.80, 120, 1.15, 70))),    # S10a drawers A, B
     (38.05, 40.55, (look(1.15, 1.50, 1.45, 1.30, 1.95, 0.15, 70), look(1.10, 1.80, 1.40, 1.30, 1.95, 0.15, 68))),      # S10b drawer C
     (40.75, 44.20, (orb(0.30, 0.32, 1.00, 1.40, -100, 1.40, 78), orb(0.30, 0.35, 1.00, 1.25, -122, 1.35, 76))),  # S11 wardrobe fill
-    (44.40, 47.70, (look(1.30, 0.45, 1.70, 0.90, 1.75, 0.05, 80), look(1.00, 0.20, 2.28, 1.12, 2.60, 0.72, 84))),  # S12 rug, lights
-    (47.75, DUR, (look(0.98, 0.18, 2.32, 1.14, 2.70, 0.80, 84), look(1.15, 0.38, 2.24, 1.05, 2.70, 0.84, 84))),    # S13 final wide
+    (44.40, 47.70, (look(1.30, 0.45, 1.70, 0.90, 1.75, 0.05, 80), look(1.10, 0.12, 1.80, 1.00, 2.70, 0.80, 84))),  # S12 rug, lights
+    (47.75, OLD_DUR, (look(1.05, 0.14, 1.48, 0.95, 3.00, 0.92, 84), look(1.00, 0.50, 1.44, 0.95, 3.00, 0.90, 82))),    # S13 final wide
 ]
 HOOK_T = 0.45
 HOOK_P = look(1.05, 0.12, 1.55, 2.30, 1.60, 2.15, 84)
@@ -844,7 +881,7 @@ def _pose(a, b, s):
     return c
 
 
-def camera(t):
+def camera_old(t):
     if REST and REST_CAM:                # ROOM_CAM="x,y,z,tx,ty,tz;..." probe candidate poses at t = 0.5, 1.5, ...
         q = [float(v) for v in REST_CAM.split(';')[min(int(t), REST_CAM.count(';'))].split(',')]
         c = look(*q[:6], q[6] if len(q) > 6 else 84); c['vfov'] = c.pop('vf')
@@ -873,6 +910,35 @@ def camera(t):
             c['vfov'] = A['vfov'] + (Bc['vfov'] - A['vfov']) * u
             return c
     return _pose(*ST[-1][2], 1.0)
+
+
+
+# time warp: the timeline is authored on a 50 s clock (old); the video plays some sections faster (new clock, 46 s)
+WARP_SPEED = [(0.0, 1.0), (4.6, 1.30), (8.45, 1.50), (11.55, 1.15), (17.45, 1.10), (22.2, 1.0), (34.3, 1.10), (44.2, 1.0)]
+
+
+def _knots():
+    ko, kn = [0.0], [0.0]
+    for i, (t0, sp) in enumerate(WARP_SPEED):
+        t1 = WARP_SPEED[i + 1][0] if i + 1 < len(WARP_SPEED) else OLD_DUR
+        ko.append(t1); kn.append(kn[-1] + (t1 - t0) / sp)
+    return np.array(ko), np.array(kn)
+
+
+KO, KN = _knots()
+
+
+def warp(t_new):
+    """new-clock time -> old-clock time"""
+    return float(np.interp(t_new, KN, KO, right=KO[-1] + (t_new - KN[-1])))
+
+
+def unwarp(t_old):
+    return float(np.interp(t_old, KO, KN, right=KN[-1] + (t_old - KO[-1])))
+
+
+def camera(t):
+    return camera_old(t if REST else warp(t))
 
 
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
@@ -1170,7 +1236,7 @@ def timeline():
         return tl
     cen, ev = tl.cen, tl.ev
     drop, fly, slide, from_camera = tl.drop, tl.fly, tl.slide, tl.from_camera
-    cam_pos = lambda t: np.array(camera(t)['pos'])
+    cam_pos = lambda t: np.array(camera_old(t)['pos'])
 
     def appear(name, t_on, t_off=None):
         tl.custom(name, lambda t: (I4, t >= t_on and (t_off is None or t < t_off)))
@@ -1400,6 +1466,10 @@ def timeline():
     ev(46.55, 'lights_on', 0.6, 'chime')
     # ================= S13 (47.8-50): the drifting wide
     ev(47.85, 'final', 0.5, 'chime2')
+    for nm, f in list(tl.anims.items()):                   # play the old clock at the new speed
+        tl.anims[nm] = (lambda t, f=f: f(warp(t)))
+    for e in tl.events:
+        e['t'] = round(unwarp(e['t']), 3)
     return tl
 
 

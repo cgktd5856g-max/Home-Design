@@ -1,4 +1,4 @@
-<!-- id: R5 | one_line: Replica of the reference channel's #4 Short (8 m² children's room, "warm and bright", 5.7M views, 53 s): a steel platform frame becomes a bed with drawers, a desk and bookshelves build, a child draws on a chalkboard door that then opens, platform drawers and a wardrobe fill, and it ends on a wide with a sunflower rug. About 50 s, built with the realism kit. -->
+<!-- id: R5 | one_line: Replica of the reference channel's #4 Short (8 m² children's room, "warm and bright", 5.7M views, 53 s): a steel platform frame becomes a bed with drawers, a desk and bookshelves build, a child draws on a chalkboard door that then opens, platform drawers and a wardrobe fill, and it ends on a wide with a sunflower rug. About 46 s, built with the realism kit. -->
 
 ## R5 The 8 m² Kids' Room (replica of the reference's #4)
 
