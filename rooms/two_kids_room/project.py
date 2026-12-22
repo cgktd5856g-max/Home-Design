@@ -74,7 +74,7 @@ def B(n):
 
 # ------------------------------------------------------------------------------------------- materials
 def materials():
-    mat('subfloor', tex=3, col=srgb(104, 102, 100), p=(0.10,))
+    mat('subfloor', tex=3, col=srgb(150, 148, 146), p=(0.06,))
     mat('floor', tex=1, col=srgb(222, 198, 164), col2=srgb(204, 178, 142), rough=0.4, f0=0.04, glossy=True, p=(0.19, 1.5))
     mat('wall', tex=3, col=srgb(244, 244, 243), p=(0.012,))
     mat('ceiling', col=srgb(249, 249, 248))
@@ -84,7 +84,7 @@ def materials():
     mat('plinth', col=srgb(222, 222, 220))
     wood_mats('oak', srgb(216, 188, 152), seed=3.0)
     mat('marble', tex=11, col=srgb(240, 240, 238), col2=srgb(196, 198, 202), rough=0.25, f0=0.04, glossy=True, p=(0.5,))
-    mat('slat', col=srgb(238, 238, 236), rough=0.35, f0=0.04, glossy=True)
+    mat('slat', col=srgb(196, 202, 210), rough=0.35, f0=0.04, glossy=True)
     mat('alu', col=srgb(206, 208, 212), rough=0.3, metal=1)
     mat('castor', col=srgb(70, 72, 76), rough=0.4)
     mat('uph', tex=6, col=srgb(206, 198, 190))
@@ -359,8 +359,8 @@ def build_drawers(rng):
     add('d1a_car', rbox((x0 + 0.22, y0 + 0.40, z0 + 0.10), (0.13, 0.11, 0.05), 0.02, 3), 'toy_yel')
     add('d1a_box', rbox((x0 + 0.52, y0 + 0.43, z0 + 0.06), (0.16, 0.22, 0.12), 0.01, 3), 'bin_rose')
     x0, x1, y0, y1, z0 = i1b
-    for j, (cols, prs) in enumerate((([(240, 150, 170), (250, 250, 248)], ['dots', None]), ([(120, 170, 222), (246, 246, 244)], ['stripes', None]),
-                                     ([(250, 206, 96), (160, 196, 150)], [None, 'motif']), ([(236, 236, 240), (230, 120, 100)], [None, 'geo']))):
+    for j, (cols, prs) in enumerate((([(240, 120, 110), (250, 206, 80)], ['dots', None]), ([(60, 170, 180), (120, 170, 230)], ['stripes', None]),
+                                     ([(250, 200, 60), (120, 200, 150)], [None, 'motif']), ([(236, 120, 160), (90, 140, 210)], [None, 'geo']))):
         kp.folded(f'd1b_f{j}', x0 + 0.17 + (j % 2) * 0.33, y0 + 0.18 + (j // 2) * 0.34, z0, (0.30, 0.28, 0.04), cols, 4, rng,
                   prints=prs)
 
@@ -442,13 +442,15 @@ def build_storage(rng):
             S2_CELLS.append((f's2c{row}{col}', ya, yb, za, zb))
     pinks = [[(242, 168, 196), (252, 228, 236), (214, 96, 150), (255, 255, 255)],
              [(236, 150, 186), (250, 214, 226), (180, 110, 190), (255, 250, 250)],
-             [(248, 186, 206), (255, 238, 242), (226, 120, 160), (140, 196, 230)]]
+             [(248, 186, 206), (255, 238, 242), (226, 120, 160), (140, 196, 230)],
+             [(176, 222, 204), (240, 250, 246), (90, 170, 150), (255, 255, 255)],
+             [(250, 248, 246), (240, 180, 200), (200, 120, 170), (255, 225, 120)]]
     for k, (nm, ya, yb, za, zb) in enumerate(S2_CELLS):
         w = (yb - ya - 0.02) / 2
         for i in range(2):
             for j in range(2):
                 kp.boxed(nm, (2.92, ya + 0.01 + w * (i + 0.5), za + j * 0.185), (w - 0.006, 0.40, 0.18), print_='motif',
-                         palette=pinks[(k + i + j) % 3], seed=20 + k * 4 + i * 2 + j, yaw=90)
+                         palette=pinks[(k * 3 + i * 2 + j) % 5], seed=20 + k * 4 + i * 2 + j, yaw=90)
     for k, (a, b) in enumerate(S2_DOORS):
         door_leaf(f's2d{k}', a, b, 1.34, H - 0.02)
     for k, zz in enumerate((1.34, 1.80, 2.24)):
@@ -624,7 +626,7 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 
 ST = [
-    (0.00, 1.85, (look(1.55, 0.25, 1.62, 1.60, 3.00, 0.75, 86), look(1.10, 0.80, 1.50, 1.75, 3.10, 0.70, 84))),     # S1a hook: the platform lands
+    (0.00, 1.85, (look(1.45, 0.75, 1.45, 1.55, 3.00, 0.60, 86), look(1.10, 1.05, 1.55, 1.90, 3.60, 0.90, 84))),     # S1a hook: the platform lands
     (2.10, 3.75, (look(2.45, 1.55, 1.70, 1.30, 3.45, 0.65, 82), look(1.95, 2.05, 1.55, 0.70, 3.60, 0.65, 80))),     # S1b the girl's bed makes itself
     (3.95, 5.70, (look(0.55, 0.30, 1.45, 2.05, 1.55, 0.20, 84), look(0.95, 0.45, 1.35, 2.20, 1.75, 0.20, 80))),     # S2a the trundle builds
     (5.90, 7.60, (look(2.45, 0.30, 1.40, 2.05, 1.20, 0.20, 84), look(2.40, 0.95, 1.30, 1.70, 2.90, 0.20, 82))),     # S2b it rolls away under the platform
@@ -632,19 +634,18 @@ ST = [
     (10.70, 13.45, (look(0.40, 1.20, 1.75, 1.18, 2.45, 0.30, 74), look(1.70, 1.15, 1.70, 1.15, 2.50, 0.30, 74))),   # S4a the deep snack drawer (orbit)
     (13.70, 15.55, (look(0.70, 0.90, 1.85, 0.42, 2.35, 0.18, 76), look(1.25, 1.00, 1.70, 0.45, 2.30, 0.15, 76))),   # S4b toy + clothes drawers (high)
     (15.80, 17.55, (look(1.75, 1.30, 1.45, 0.65, 2.25, 0.20, 82), look(1.95, 0.95, 1.35, 0.80, 2.30, 0.20, 82))),   # S4c all three open, close cascade
-    (17.80, 20.45, (look(1.00, 1.15, 1.60, 3.00, 2.70, 1.30, 84), look(1.30, 1.70, 1.62, 3.00, 3.40, 1.45, 82))),   # S5a storage wall arrives, S3 fills
+    (17.80, 20.45, (look(1.00, 1.15, 1.60, 3.00, 2.70, 1.30, 84), look(1.75, 2.00, 1.40, 3.00, 2.95, 1.05, 80))),   # S5a storage wall arrives, S3 fills
     (20.70, 22.80, (look(1.30, 0.80, 1.20, 2.62, 1.72, 0.70, 80), look(1.50, 1.00, 1.45, 2.62, 1.72, 1.60, 80))),   # S5b pink cubbies, crane up
-    (23.05, 25.85, (look(1.30, 0.22, 1.65, 2.75, 0.75, 1.35, 84), look(1.45, 0.35, 1.45, 2.75, 0.70, 1.10, 82))),   # S5c wardrobe from the south-west
-    (26.10, 28.30, (look(0.30, 0.55, 1.30, 1.95, 1.70, 0.35, 88), look(0.35, 0.80, 1.25, 2.05, 1.20, 0.30, 88))),   # S6a WOW side shot: it rolls out (pan with it)
-    (28.50, 30.55, (look(0.40, 1.05, 1.40, 2.00, 1.60, 0.40, 84), look(0.75, 0.70, 1.55, 2.05, 1.75, 0.35, 82))),   # S6b he jumps on, she waves
-    (30.80, 33.80, (look(1.25, 0.25, 2.30, 2.00, 2.00, 0.30, 84), look(2.30, 0.30, 2.25, 1.80, 2.10, 0.35, 82))),   # S6c high orbit: bed under bed, back in
-    (34.05, 37.40, (look(2.25, 0.55, 1.50, 0.20, 1.30, 0.75, 84), look(2.00, 1.40, 1.40, 0.20, 0.90, 0.70, 82))),   # S7a desks build (pan)
+    (23.05, 25.85, (look(1.35, 0.55, 1.60, 2.75, 0.60, 1.30, 84), look(1.55, 0.68, 1.40, 2.75, 0.60, 1.05, 82))),   # S5c wardrobe, square on
+    (26.10, 29.85, (look(0.28, 1.40, 0.95, 2.10, 1.70, 0.50, 94), look(0.40, 1.55, 1.00, 2.10, 1.72, 0.52, 92))),   # S6a WOW low profile from the west
+    (30.10, 33.80, (look(1.25, 0.25, 2.30, 2.00, 2.00, 0.30, 84), look(2.30, 0.30, 2.25, 1.80, 2.10, 0.35, 82))),   # S6c high orbit: bed under bed
+    (34.05, 37.40, (look(2.30, 0.35, 1.45, 0.25, 1.30, 0.55, 84), look(1.60, 1.85, 1.30, 0.20, 0.80, 0.70, 82))),   # S7a desks build (slide + pan)
     (37.65, 39.70, (look(1.95, 0.20, 1.45, 0.40, 1.35, 0.70, 82), look(1.70, 0.45, 1.30, 0.35, 1.70, 0.65, 78))),   # S7b kids at the desks
-    (39.95, 41.80, (look(1.60, 2.05, 1.45, 0.40, 0.90, 0.70, 80), look(1.75, 1.55, 1.30, 0.40, 0.75, 0.65, 80))),   # S7c from the platform side: drawer, wave, ball
+    (39.95, 41.80, (look(1.55, 2.05, 1.50, 0.40, 0.90, 0.70, 82), look(1.30, 1.20, 1.05, 0.30, 0.95, 0.60, 80))),   # S7c from the platform side: drawer, wave, ball
     (42.05, DUR, (look(1.00, 0.15, 2.42, 1.95, 2.90, 0.45, 92), look(1.65, 0.55, 2.15, 1.70, 3.00, 0.50, 88))),     # S8 final drifting wide
 ]
 HOOK_T = 0.40
-HOOK_P = look(1.55, 0.20, 1.62, 1.60, 4.00, 1.45, 86)    # frame 1: level at the empty room and the window
+HOOK_P = look(1.45, 0.70, 1.45, 1.65, 4.00, 1.30, 86)    # frame 1: level at the empty room and the window
 
 
 def _pose(a, b, s):
@@ -686,7 +687,7 @@ def camera(t):
 
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
 LSKY = (10.0, 10.6, 11.6)
-LSUN = (165000.0, 143000.0, 110000.0)
+LSUN = (240000.0, 200000.0, 140000.0)
 LFILL = (1.9, 1.88, 1.84)
 LCEIL = (0.9, 0.9, 0.9)
 LBOX = (7.5, 7.3, 7.0)
@@ -710,21 +711,21 @@ def lights(mats4, vis):
     Ls.append(spot_rect(tuple(sc), tuple(SUN_DIR), 0.07, LSUN, 0.0))                                               # 1 sun
     Ls.append(rect_light((0.3, 0.01, 0.4), (0, 0, 1.9), (2.4, 0, 0), LFILL))                                        # 2 fill +y (south wall)
     Ls.append(rect_light((0.006, 0.3, 0.5), (0, 3.4, 0), (0, 0, 1.8), LFILL))                                       # 3 fill +x (west wall)
-    Ls.append(rect_light((2.58, 0.2, 0.5), (0, 0, 1.8), (0, 1.9, 0), k(LFILL, 0.8)))                                # 4 fill -x (front of the storage)
+    Ls.append(rect_light((2.58, 0.2, 0.5), (0, 0, 1.8), (0, 1.9, 0), k(LFILL, 1.0 + 0.8 * ramp(t, 33.9, 1e9, 0.3))))                                # 4 fill -x (front of the storage)
     Ls.append(rect_light((0.3, 0.3, H - 0.01), (0, 3.4, 0), (2.6, 0, 0), LCEIL))                                    # 5 ceiling fill
     a0, a1 = SPANS['dr']
     Ls.append(rect_light((0.05, 1.35, 1.25), (0, 0.75, 0), (1.45, 0, 0), k(LBOX, ramp(t, a0, a1, 0.15) * 0.55)))     # 6 over the open drawers
     a0, a1 = SPANS['s3']
-    Ls.append(rect_light((2.64, 2.25, H - 0.06), (0, 1.70, 0), (0.5, 0, 0), k(LBOX, ramp(t, a0, a1, 0.12) * 1.6)))   # 7 inside S3 (top)
+    Ls.append(rect_light((2.64, 2.25, H - 0.06), (0, 1.70, 0), (0.5, 0, 0), k(LBOX, ramp(t, a0, a1, 0.12) * 3.0)))   # 7 inside S3 (top)
     a0, a1 = SPANS['s2']
-    Ls.append(rect_light((2.64, 1.28, H - 0.06), (0, 0.88, 0), (0.5, 0, 0), k(LBOX, ramp(t, a0, a1, 0.12) * 1.6)))   # 8 inside S2 (top)
+    Ls.append(rect_light((2.64, 1.28, H - 0.06), (0, 0.88, 0), (0.5, 0, 0), k(LBOX, ramp(t, a0, a1, 0.12) * 3.0)))   # 8 inside S2 (top)
     a0, a1 = SPANS['s1']
-    Ls.append(rect_light((2.64, 0.04, 2.15), (0, 1.17, 0), (0.5, 0, 0), k(LBOX, ramp(t, a0, a1, 0.12) * 1.6)))       # 9 inside S1 (under the shelf)
+    Ls.append(rect_light((2.64, 0.04, 2.15), (0, 1.17, 0), (0.5, 0, 0), k(LBOX, ramp(t, a0, a1, 0.12) * 2.0)))       # 9 inside S1 (under the shelf)
     Ls.append(sphere_light((0.34, DESK_A[1] - 0.14, DESK_Z + 0.36), 0.02, k(LLAMP, ramp(t, SPANS['lamp'], 1e9, 0.06))))   # 10 desk lamp A
     Ls.append(sphere_light((0.34, DESK_B[1] - 0.14, DESK_Z + 0.36), 0.02, k(LLAMP, ramp(t, SPANS['lamp'] + 0.15, 1e9, 0.06))))  # 11 lamp B
     a0, a1 = SPANS['tr']
     Ls.append(rect_light((1.60, 0.45, 1.90), (0, 1.80, 0), (0.92, 0, 0), k(LBOX, ramp(t, a0, a1, 0.15) * 0.35)))     # 12 over the trundle
-    Ls.append(rect_light((0.6, 0.1, 2.3), (0, 2.0, 0), (0.9, 0, 0), k(LFILL, 0.6)))                                 # 13 fill down over the desks
+    Ls.append(rect_light((0.6, 0.1, 2.3), (0, 2.0, 0), (0.9, 0, 0), k(LFILL, 0.6 + 1.2 * ramp(t, 33.9, 1e9, 0.3))))                                 # 13 fill down over the desks
     Ls.append(rect_light((1.58, 2.25, PZ - 0.06), (0, 1.65, 0), (0.96, 0, 0), k(LBOX, ramp(t, a0, a1, 0.15) * 0.45)))  # 14 inside the trundle bay
     return Ls
 
@@ -759,13 +760,13 @@ S3_ARR, S2_ARR, S1_ARR = 17.95, 18.40, 18.70
 S3_OPEN = (19.00, 20.30)
 S2_FILL0 = 20.85
 S2_OPEN = (22.05, 24.05)
-S1_OPEN = (23.20, 25.55)
+S1_OPEN = (23.00, 25.55)
 S1_DR = (24.35, 25.20)
 TR_OUT = (26.75, 27.95)                           # WOW: the trundle rolls out
-HOP_T = (28.45, 28.95)                            # the boy jumps onto it
+HOP_T = (28.40, 29.05)                            # the boy jumps onto it
 HOP_OFF = (31.75, 32.15)
 TR_BACK = (32.35, 33.25)
-DESK_T = 34.20
+DESK_T = 34.00
 KIDS_T = 37.70
 LAMP_T = 38.45
 DDR_T = (39.05, 40.10)
@@ -785,19 +786,15 @@ def tr_off(t):
         return TR_IN
     if t < TR_OUT[1]:
         return roll(*TR_OUT, TR_IN, 0.0)
-    if t < TR_BACK[0]:
-        tau = t - TR_OUT[1]
-        return -0.012 * math.exp(-tau / 0.10) * math.sin(2 * math.pi * tau / 0.22)
-    if t < TR_BACK[1]:
-        return roll(*TR_BACK, 0.0, TR_IN)
-    return TR_IN
+    tau = t - TR_OUT[1]
+    return -0.012 * math.exp(-tau / 0.10) * math.sin(2 * math.pi * tau / 0.22)
 
 
 def blind_state(i, t):
     """Slat i: (z offset from its deployed height, tilt in radians)."""
     zf = SL_TOP - i * SL_P
     if REST:
-        return 0.0, math.radians(18)
+        return 0.0, math.radians(26)
     h0, l0, l1, k0, k1 = BL_T
     stack = WZ1 - 0.065 - i * 0.0042
     zbf = SL_BOT
@@ -815,7 +812,7 @@ def blind_state(i, t):
         tilt = math.radians(78)
         if t >= k0:
             v = smooth(c01((t - k0) / (k1 - k0)))
-            tilt = math.radians(78 + (18 - 78) * v)
+            tilt = math.radians(78 + (26 - 78) * v)
     if t >= l1 and t < l1 + 0.3:
         tau = t - l1
         z += 0.004 * math.exp(-tau / 0.06) * math.sin(2 * math.pi * tau / 0.12)
@@ -848,7 +845,7 @@ def timeline():
         for nm in ('dlamp0_on', 'dlamp1_on'):
             tl.custom(nm, lambda t: (I4, True))
         for nm in ('tr_frame', 'tr_mat', 'tr_duv', 'tr_pil', 'tr_bear'):
-            tl.custom(nm, lambda t: (T(0, 0 if os.environ.get('ROOM_TROUT') else TR_IN, 0), True))
+            tl.custom(nm, lambda t: (T(0, TR_IN if os.environ.get('ROOM_TRIN') else 0, 0), True))
         return tl
 
     def appear(name, t_on, t_off=None):
@@ -1027,7 +1024,7 @@ def timeline():
     ev(o + 0.10, 's1_open', 0.55, 'swish')
     ev(c + 0.26, 's1_shut', 0.9, 'thud'); ev(c + 0.33, 's1_shut2', 0.6, 'thud')
     SPANS['s1'] = (o, c + 0.35)
-    slide('s1_hang', o + 0.35, o + 0.72, (0, 0.0, 0.0) + np.array([0, -0.9, 0.0]), 1.0, 0.5, 'zip')
+    slide('s1_hang', o + 0.22, o + 0.55, (0, 0.0, 0.0) + np.array([0, -0.9, 0.0]), 1.0, 0.5, 'zip')
     from_camera('s1_fold', o + 0.80, o + 0.98, cam_pos(o + 0.9), 0.3, 0.4, 'tick')
     drop('s1_shoes', o + 0.95, o + 1.10, 0.30, 0.06, 0.35, 'tick')
     od, cd = S1_DR
@@ -1044,9 +1041,7 @@ def timeline():
     ev(TR_OUT[0] + 0.05, 'wow_click', 0.6, 'click')
     ev(TR_OUT[1], 'wow_rumble', 0.75, 'rumble'); tl.events[-1]['len'] = TR_OUT[1] - TR_OUT[0] - 0.1
     ev(TR_OUT[1] + 0.02, 'wow_clunk', 0.9, 'clunk')
-    ev(TR_BACK[1] - 0.05, 'back_rumble', 0.6, 'rumble'); tl.events[-1]['len'] = TR_BACK[1] - TR_BACK[0] - 0.1
-    ev(TR_BACK[1] + 0.02, 'back_clunk', 0.85, 'clunk')
-    SPANS['tr'] = (TR_OUT[0] + 0.3, TR_BACK[0] + 0.3)
+    SPANS['tr'] = (TR_OUT[0] + 0.3, 1e9)
 
     # ================= S7 (34.05-41.8): desks build, the kids sit at them
     td = DESK_T
@@ -1105,7 +1100,7 @@ def lie_M():
 
 
 LIE_POSE = dict(fg.POSES['stand'], sh_l=10, sh_r=160, sh_r_out=10, elbow_r=60, sh_l_out=18, knee_l=12, hip_l=10, neck=-6)
-BOY_STAND = (1.36, 2.00, 110.0)
+BOY_STAND = (1.44, 2.08, 110.0)
 
 
 def boy_M(t):
@@ -1117,7 +1112,8 @@ def boy_M(t):
     if t < h0 or t >= o1:
         return Ms
     if t >= h1 and t < o0:
-        return Ml
+        tau = t - h1
+        return T(0, 0, 0.05 * math.exp(-tau / 0.12) * abs(math.sin(math.pi * tau / 0.16))) @ Ml
     u = c01((t - h0) / (h1 - h0)) if t < o0 else 1 - c01((t - o0) / (o1 - o0))
     e = smooth(u)
     p0, p1 = Ms[:3, 3], Ml[:3, 3]
@@ -1151,7 +1147,7 @@ def boy_pose(t):
 
 
 GIRL_SIT = dict(fg.POSES['sit_knees'], sh_l=70, sh_r=70, elbow_l=40, elbow_r=40)
-GIRL_AT = (1.98, 2.52, 200.0)
+GIRL_AT = (1.95, 2.34, 200.0)
 
 
 def girl_pose(t):
