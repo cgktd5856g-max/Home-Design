@@ -1,0 +1,48 @@
+# final metrics, Wed Dec 23 03:08:18 UTC 2026
+out/kids_room_8m2_long.mp4
+  OFF dmed     7.4  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.34  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.72  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      173  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.25  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    37.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     46.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+
+per-second brightness: 0s:182 1s:187 2s:187 3s:189 4s:196 5s:200 6s:197 7s:194 8s:198 9s:197 10s:179 11s:182 12s:164 13s:151 14s:162 15s:170 16s:173 17s:170 18s:167 19s:172 20s:169 21s:166 22s:171 23s:186 24s:179 25s:165 26s:160 27s:157 28s:165 29s:164 30s:152 31s:165 32s:184 33s:186 34s:174 35s:168 36s:165 37s:177 38s:159 39s:160 40s:170 41s:164 42s:162 43s:159 44s:161 45s:164
+min second: 151.15546622222217
+near-still stretches (s, starting at): [(1.0, 21.6), (0.6000000000000001, 45.2), (0.4, 23.200000000000003), (0.4, 8.6), (0.4, 3.2)]
+
+black-patch check (share of pixels with luma < 12, frames over 0.5%):
+frames over 0.5%: 44 [np.int64(326), np.int64(327), np.int64(328), np.int64(329), np.int64(330), np.int64(331), np.int64(332), np.int64(333), np.int64(334), np.int64(335), np.int64(336), np.int64(337), np.int64(338), np.int64(339), np.int64(340), np.int64(341), np.int64(342), np.int64(343), np.int64(344), np.int64(345), np.int64(346), np.int64(347), np.int64(348), np.int64(349), np.int64(350), np.int64(351), np.int64(352), np.int64(353), np.int64(354), np.int64(355), np.int64(356), np.int64(357), np.int64(358), np.int64(359), np.int64(360), np.int64(361), np.int64(362), np.int64(363), np.int64(364), np.int64(365)] max share 0.0140
+
+dC_pk3        35.45   35.444       -6 ms
+dC_bx0        35.63   35.624       -7 ms
+dC_bx1        35.80   35.789       -6 ms
+dr2_shut      36.60   36.597       -7 ms
+drawers_done  36.63   36.597      -34 ms
+wd2_shut2     37.20   37.190       -5 ms
+wd1_open      37.34   37.275      -65 ms
+wr_st0        37.54   37.535       -5 ms
+wr_st0b       37.69   37.679       -7 ms
+wr_st1        37.83   37.824       -7 ms
+wr_st1b       37.98   37.969       -8 ms
+wr_st2        38.12   38.113       -9 ms
+wr_st2b       38.27   38.263       -5 ms
+shoes2        38.50   38.498       -6 ms
+wr_shoes      38.58   38.572       -5 ms
+shoes3        38.72   38.717       -5 ms
+wr_box1       39.25   39.241       -9 ms
+wd1_shut2     39.88   39.869       -8 ms
+wd1_latch2    39.91   39.869      -44 ms
+roll_land     40.68   40.673       -4 ms
+unroll        40.73   40.772      +45 ms
+rug_flat      41.68   41.670       -7 ms
+pouf          42.03   42.024       -3 ms
+lights_on     42.53   42.518       -9 ms
+final         43.83   43.820       -7 ms
+
+ls: cannot access 'out/kids_room_8m2_still.jpg': No such file or directory
+-rw-r--r-- 1 root root 63246300 Dec 23 03:03 out/kids_room_8m2_long.mp4
+-rw-r--r-- 1 root root 63207675 Dec 23 03:08 out/kids_room_8m2_long_sfx_only.mp4
