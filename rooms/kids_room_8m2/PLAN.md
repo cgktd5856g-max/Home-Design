@@ -61,7 +61,8 @@ About 2.6 m wide × 3.1 m deep × 2.7 m high.
   and steps back to (1.10, 1.52) before it opens. Door 1 arc stays x < 1.18 (step starts at 1.20). Drawers open 0.55
   to x 0.95; the rug starts at y 1.17 and sits 0.06 below the drawer bottoms.
 
-### Shot list (ours, 50.0 s, 25 fps, 112 BPM)
+### Shot list (ours, authored on a 50.0 s clock, 25 fps, 112 BPM)
+The final plays this on a 46.0 s clock through a time warp in project.py; REPORT.md has the final times.
 | Time (s) | Shot | What happens |
 |---|---|---|
 | 0.00–2.25 | S1 hook, close, tilting down | Empty white room with the sage trim; the steel platform frame slams down at 0.28; three deck boards, the fascia, drawer A slides in |
