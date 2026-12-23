@@ -13,7 +13,7 @@ button), 'boing' (cartoon bounce) and 'hum' (a motor; the event's 'dur' sets its
 notes), 'roll' (a soft castor roll), 'clink' (ceramic plates and cups), 'ratchet' (three quick wooden knocks), 'pluck' (a pitched note:
 event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; event key 'len' = seconds ending at t)
 'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur'), 'att_latch' (a two-note latch, the attic video's sound logo),
-'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale), 'fr_latch' (a magnetic latch,
+'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale), 'kr_chalk' (a chalk scratch; 'dur'), 'fr_latch' (a magnetic latch,
 tk-CLUNK), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one) and 'kw_crack' (plaster cracking).
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out, and "mute": [[t0, t1], ...],
 stretches where drums and music fall silent (0.12 s fade out, 0.08 s back in) while the sound effects play on.
@@ -323,6 +323,14 @@ def att_latch():
     return out * 0.8
 
 
+def kr_chalk(length=0.22):
+    """kids' room: a short chalk scratch on a board, band-passed noise with a fast stroke flutter (two little strokes)."""
+    r = np.random.default_rng(23); n = int(length * SR); t = t_arr(n)
+    env = np.sin(np.pi * np.clip(t / length, 0, 1)) ** 0.7 * (0.65 + 0.35 * np.sin(2 * np.pi * 31 * t))
+    nz = bp(r.standard_normal(n), 1800, 6500, 2)
+    return nz * env * 0.55
+
+
 def reverb(x, secs=1.6, mix=0.18):
     n = int(secs * SR); t = t_arr(n)
     ir = lp(rng.standard_normal(n) * np.exp(-t / (secs / 5.5)), 6000)
@@ -461,6 +469,8 @@ def build(cfg, sfx_only=False):
             add(sfx, creak(s.get('dur', 1.7)), t, g)
         elif k == 'att_latch':
             add(sfx, att_latch(), t, g)
+        elif k == 'kr_chalk':                  # kids' room: chalk scratch (event key 'dur' = seconds)
+            add(sfx, kr_chalk(s.get('dur', 0.22)), t, g)
         elif k == 'pluck_step':
             add(sfx, pluck(s.get('note', 72), 0.4), t, g)
             add(sfx, whoosh(0.12, up=True), t - 0.12, g * 0.25)
@@ -592,6 +602,8 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='kw_crack', gain=0.45 + 0.4 * a)
         elif k == 'fr_crunch':
             sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
+        elif k == 'kr_chalk':
+            sfx = dict(kind='kr_chalk', gain=0.30 + 0.3 * a, dur=e.get('dur', 0.22))
         elif k == 'pluck_step':
             scale = [0, 2, 4, 7, 9]
             nt = int(e.get('note', 0))
