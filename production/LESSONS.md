@@ -194,6 +194,9 @@ looks better.
 
 - **Edit PLAN.md one section at a time** (sofa, 14 Dec): splicing several sections in one edit once deleted the shot list. Diff before committing.
 - **Measure per-second brightness as grey luma** (the same as hh_metrics), not the RGB mean, which reads about 6 lower in green or blue shots. A deep shadow in open storage can trip the black-patch check: look at the flagged frame before re-rendering.
+- Realism kit (Poly Haven textures, people with hair and clothes, printed props) costs about 46-50 s a frame at 720x1280 on a slow host: budget 12-17 h per 36-46 s video and stagger the starts.
+- A coordinator check against the reference thumbnail (fetch i.ytimg.com/vi/<id>/hqdefault.jpg) caught the most "silly" moments: straight T-pose arms, a mid-air horizontal jump, helmet-like hair from behind, empty storage bays. Ask for natural poses and packed storage before the final render.
+- At crf 17, a 46 s 1080x1920 kit render came out at 63 MB. Re-encode the video once at crf 19 (about 41 MB) and copy each audio track in.
 
 ## Results so far
 
@@ -221,3 +224,6 @@ Fill in the views after posting (7 days).
 | R2 Loft With a Hidden Closet (replica of the reference's #2, 47.6 s) | 10.2 / 1.0 s / 7.03 / 0.2 s / 171 / 0.20 / 33.5: all in range; every second 143 or brighter (grey luma) | 6.5 / 7 | | |
 | R1 Kitchen, the Wall Breaks Open (replica of the reference's #1, 50.0 s) | 7.3 / 1.2 s / 5.31 / 0.2 s / 179 / 0.17 / 24.2: just misses motion (7.3) and clear-change share (0.35), the reference itself measured 7.6 / 0.39; every second 140 or brighter; 0 black frames | 6 / 6 | | |
 | R3 Bedroom With the Blue Door (replica of the reference's #3, 40.0 s) | 11.7 / 0.4 s / 8.24 / 0.2 s / 173 / 0.21 / 25.6: all in range; every second 140 or brighter; one glitched frame replaced | 6 / 5.5 before the fix round | | |
+| R4 The 24 m² Loft Flat (replica of the reference's #5, 36.0 s, realism kit) | 8.1 / 0.4 s / 5.2 / 2.4 s / 171 / 0.24 / 39.9: misses only fb (a small drawer unit lands at 0.2 s; the steel frame at 1-2 s); every second 139 or brighter | 6 / 6 | | |
+| R6 The Two-Kids Room (replica of "Genius Two-Kids Room", 45.0 s, realism kit) | 8.6 / 1.8 s / 6.52 / 0.2 s / 175 / 0.20 / 33.0: all in range; every second 151 or brighter; 48 s a frame | 6.5 / 6.5 | | |
+| R5 The 8 m² Kids' Room (replica of the reference's #4, 46.0 s, realism kit) | 7.4 / 1.0 s / 5.73 / 0.2 s / 173 / 0.25 / 37.4: just misses motion (7.4) and clear changes (0.34); every second 143 or brighter; re-encoded at crf 19 (63 to 41 MB) | 6 / 6 | | |
