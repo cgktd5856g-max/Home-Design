@@ -1,0 +1,37 @@
+# Final metrics: out/two_kids_room_long.mp4 (Wed Dec 23 00:06:30 UTC 2026)
+/home/user/Home-Design/out/two_kids_room_long.mp4
+  ok  dmed     8.6  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.43  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  OFF calm     2.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.43  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      175  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat      0.2  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    33.0  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     45.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:171 1:177 2:187 3:189 4:184 5:184 6:175 7:185 8:182 9:197 10:172 11:167 12:164 13:169 14:171 15:171 16:168 17:173 18:165 19:168 20:163 21:169 22:171 23:166 24:155 25:159 26:174 27:178 28:174 29:175 30:178 31:179 32:187 33:178 34:172 35:173 36:173 37:169 38:177 39:179 40:179 41:184 42:181 43:180 44:181
+min 154.6 at 24 s; seconds under 140: []
+near-still stretches (s, starting at): [(1.6, 43.2), (1.2000000000000002, 26.8), (0.4, 26.200000000000003), (0.2, 17.8)]
+## black-patch check (share of pixels with luma < 12, max over frames; keep under 0.5%)
+max share 0.966 % ; frames over 0.5%: [np.int64(157), np.int64(453), np.int64(494), np.int64(495), np.int64(496), np.int64(497), np.int64(498), np.int64(499), np.int64(500), np.int64(501), np.int64(502), np.int64(503), np.int64(504), np.int64(505), np.int64(506), np.int64(507), np.int64(508), np.int64(509), np.int64(510), np.int64(511), np.int64(549), np.int64(551), np.int64(589), np.int64(590), np.int64(592), np.int64(593), np.int64(594), np.int64(595), np.int64(596), np.int64(597), np.int64(598), np.int64(599), np.int64(600), np.int64(601), np.int64(602), np.int64(603), np.int64(604), np.int64(605), np.int64(606), np.int64(607)]
+## qa.py
+dnote0        34.57   34.666      +96 ms
+dnote1        34.67   34.666       -4 ms
+apple0        34.81   34.806       -4 ms
+chair0        35.00   34.806     -194 ms
+art           35.05   34.806     -244 ms
+chair1        35.30   34.806     -494 ms
+boy_desk      35.95   35.943       -7 ms
+girl_desk     36.20   36.193       -7 ms
+lamp_on       36.50   36.492       -8 ms
+ddr_open      37.20   36.492     -708 ms
+ddr_shut      38.42   38.413       -7 ms
+boy_wave      39.30   39.296       -4 ms
+ball_rug      40.30   40.293       -7 ms
+ball_b2       40.50   40.293     -207 ms
+final         41.10   41.092       -8 ms
+## render timing
+frame 1125/1125 44.8s  avg 48.2s  eta 0 min
+flagged frames re-rendered: 0
+-rw-r--r-- 1 root root 58131635 Dec 23 00:01 /home/user/Home-Design/out/two_kids_room_long.mp4
+-rw-r--r-- 1 root root 58042158 Dec 23 00:06 /home/user/Home-Design/out/two_kids_room_long_sfx_only.mp4
