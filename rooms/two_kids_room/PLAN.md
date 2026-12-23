@@ -65,14 +65,14 @@ About 3.0 m wide × 3.8 m deep × 2.7 m high.
 |---|---|---|
 | 0.00-3.75 | S1a/S1b hook, then the bed from the south-east | empty room with a sunbeam; the platform slams down at 0.30; floor strips slap far to near; drawer fronts land; back cushions; niche; mattress, duvet, pillows, bunny, books, lamp, plant |
 | 3.95-7.60 | S2 aisle, from the south-west | trundle frame, mattress, duvet, pillow, plush; it rolls away under the platform (rumble, clunk) |
-| 7.85-10.45 | S3 window | headrail clicks in, the blind drops (ratchet), lands, slats tilt open: slatted sun across the bed |
-| 10.70-13.45 | S4a thumbnail angle | the deep drawer slides out; 12 printed snack packets drop in edge to edge; it shuts |
-| 13.70-17.55 | S4b high from the south | toy drawer and clothes drawer fill; the snack drawer re-opens: all three open; close cascade |
-| 17.80-20.45 | S5a from the platform | S3 slides in along the east wall, S2 and S1 slide in; S3 opens and fills (boxes, books, basket, toys, plant) |
-| 20.70-22.80 | S5b crane up | pink packaged goods cascade into six cubbies on a rising pluck; upper doors open on cans, jars and boxes |
-| 23.05-25.85 | S5c wardrobe from the south-west | doors open; tees zip in; folded stacks; shoes; the drawer of clothes; shut |
-| 26.10-29.85 | S6a WOW, low profile from the west | girl hugging her knees on the platform edge; boy beside the bay; the trundle rolls out across the frame; he jumps on (0.65 s, landing bounce) and lies down; she waves |
-| 30.10-33.80 | S6c high orbit, south-west | bed under bed; he hops off; the trundle stays out |
-| 34.05-37.40 | S7a desks build, from the east | rug, two desks, shelves, books, lamps, cups, notebooks, apple, art, chairs roll in |
-| 37.65-41.80 | S7b kids at the desks | boy and girl sit; lamps on; her desk drawer opens; he waves; a ball bounces on the rug |
-| 42.05-45.00 | S8 final drifting wide, high | the finished room |
+| 7.85-9.85 | S3 window | headrail clicks in, the blind drops (ratchet), lands, slats tilt open: slatted sun across the bed |
+| 10.10-13.45 | S4a thumbnail orbit | the deep drawer slides out; printed snack packets drop in edge to edge; it shuts |
+| 13.70-17.55 | S4b/S4c toy and clothes drawers | toy drawer and clothes drawer fill; the snack drawer re-opens: all three open; close cascade |
+| 17.80-20.45 | S5a from the platform | the east cabinets slide in; S3 opens and fills (boxes, books, basket, toys, vase) |
+| 20.70-22.80 | S5b crane up | pink packaged goods cascade into six cubbies; upper doors open on cans, jars and boxes |
+| 23.05-25.85 | S5c wardrobe | doors open; tees on hangers zip in; folded stacks; the lower shelf, shoe boxes and a woven basket fill edge to edge; drawers |
+| 26.10-29.85 | S6a WOW, low profile from the west | girl sits on the platform edge; the trundle rolls out across the frame; the boy walks over, sits on its edge and lies back with his hands behind his head; she waves |
+| 30.10-31.85 | S6c high, south-west | bed under bed; the trundle stays out |
+| 32.05-35.40 | S7a desks build | rug, two desks, shelves, books, lamps, cups, notebooks, apple, art, chairs roll in |
+| 35.65-40.70 | S7b/S7c kids at the desks | boy and girl sit; lamps on; her desk drawer opens; he waves; a ball bounces on the rug |
+| 40.95-45.00 | S8 final drifting wide | the finished room; a gentle push-in over the last 2.8 s (added in the edit) |
