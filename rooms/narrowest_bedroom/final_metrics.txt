@@ -1,0 +1,47 @@
+# final metrics, Thu Dec 24 21:08:46 UTC 2026
+out/narrowest_bedroom_long.mp4
+  OFF dmed     7.1  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.37  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   4.99  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       2.0  target -0.4       first clear movement in seconds
+  ok  lum      173  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  OFF sat     0.16  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    21.7  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+
+brightness per second: 0:194 1:195 2:174 3:165 4:173 5:183 6:179 7:187 8:190 9:187 10:183 11:175 12:171 13:161 14:146 15:180 16:163 17:157 18:158 19:160 20:159 21:168 22:166 23:172 24:175 25:169 26:170 27:172 28:178 29:174 30:179 31:184 32:183 33:178 34:192 35:168 36:154 37:169 38:168 39:166
+min 145.8 at 14 s; seconds under 140: []
+
+black-patch check (share of pixels with luma < 12, frames over 0.5%):
+frames over 0.5%: 82 [np.int64(53), np.int64(54), np.int64(55), np.int64(56), np.int64(57), np.int64(58), np.int64(59), np.int64(60), np.int64(61), np.int64(62), np.int64(63), np.int64(64), np.int64(65), np.int64(66), np.int64(67), np.int64(68), np.int64(69), np.int64(70), np.int64(71), np.int64(72), np.int64(73), np.int64(74), np.int64(75), np.int64(76), np.int64(77), np.int64(78), np.int64(79), np.int64(80), np.int64(81), np.int64(82), np.int64(83), np.int64(84), np.int64(85), np.int64(86), np.int64(87), np.int64(88), np.int64(91), np.int64(92), np.int64(93), np.int64(94)] max share 0.0179
+
+sd0_open      31.10   30.795     -305 ms
+sd0_f0        31.40   31.533     +133 ms
+sd1_open      31.50   31.533      +33 ms
+sd0_f1        31.54   31.533       -7 ms
+sd0_f2        31.68   31.613      -67 ms
+sd1_b         31.80   31.613     -187 ms
+sd0_shut      32.67   32.666       -4 ms
+cush          32.68   32.666      -14 ms
+sd1_shut      32.92   32.915       -5 ms
+spil0         32.95   32.915      -35 ms
+spil1         33.10   33.095       -5 ms
+spil2         33.28   33.274       -6 ms
+splant        33.50   33.439      -61 ms
+w_climb0      33.87   33.863       -5 ms
+w_climb1      34.08   34.073       -5 ms
+w_climb2      34.29   34.282       -6 ms
+w_climb3      34.50   34.492       -6 ms
+w_climb4      34.71   34.701       -7 ms
+w_climb5      34.92   34.911       -7 ms
+w_climb6      35.13   35.120       -8 ms
+lights_on     36.00   35.993       -7 ms
+lights_on2    36.12   35.993     -127 ms
+final         37.10   37.096       -4 ms
+w_lie         37.70   37.849     +149 ms
+w_comfy       37.85   37.849       -1 ms
+
+-rw-r--r-- 1 root root 35211467 Dec 24 21:01 out/narrowest_bedroom_long.mp4
+-rw-r--r-- 1 root root 35172920 Dec 24 21:08 out/narrowest_bedroom_long_sfx_only.mp4
+-rw-r--r-- 1 root root   180155 Dec 24 21:08 out/narrowest_bedroom_still.jpg
