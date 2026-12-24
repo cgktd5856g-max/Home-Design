@@ -1,0 +1,48 @@
+# final metrics, Thu Dec 24 19:44:51 UTC 2026
+out/four_kids_one_room_long.mp4
+  ok  dmed     9.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.46  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   8.06  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      162  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.25  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    38.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+
+per-second brightness: 0s:169 1s:167 2s:166 3s:169 4s:168 5s:166 6s:167 7s:165 8s:150 9s:172 10s:174 11s:177 12s:176 13s:176 14s:174 15s:174 16s:160 17s:154 18s:149 19s:146 20s:140 21s:126 22s:133 23s:152 24s:170 25s:172 26s:173 27s:173 28s:178 29s:174 30s:176 31s:152 32s:152 33s:163 34s:153 35s:137 36s:154 37s:146 38s:165 39s:164
+min second: 126.40333255555556
+near-still stretches (s, starting at): [(1.8, 38.0), (0.6000000000000001, 37.2), (0.6000000000000001, 16.6), (0.4, 36.2), (0.4, 9.8)]
+
+black-patch check (share of pixels with luma < 12, frames over 0.5%):
+frames over 0.5%: 0 [] max share 0.0042
+
+wld0_pop      29.24   29.234       -6 ms
+eld0_open     29.36   29.413      +53 ms
+wld1_pop      29.42   29.413       -7 ms
+eld1_open     29.54   29.593      +53 ms
+eld0_pop      29.60   29.593       -7 ms
+eld1_pop      29.78   29.772       -8 ms
+wld0_shut     30.57   30.561       -9 ms
+wld1_shut     30.67   30.675       +5 ms
+eld0_shut     30.69   30.675      -15 ms
+ball_rug      30.70   30.675      -25 ms
+eld1_shut     30.79   30.675     -115 ms
+ball_b2       30.90   31.015     +115 ms
+b1_step0      31.70   31.693       -7 ms
+b1_step1      31.94   31.932       -8 ms
+b1_step2      32.18   32.172       -8 ms
+b1_step3      32.42   32.411       -9 ms
+b1_sit        32.84   32.835       -5 ms
+g1_sit        33.50   33.494       -6 ms
+g1_flop       33.89   33.883       -7 ms
+b2_sit        35.25   35.245       -5 ms
+b2_scoot      35.55   35.330     -220 ms
+g2_open       36.67   36.662       -8 ms
+g2_swish      36.80   36.662     -138 ms
+g2_wow        37.10   37.091       -9 ms
+final         38.05   38.044       -6 ms
+
+-rw-r--r-- 1 root root 37447327 Dec 24 19:43 out/four_kids_one_room_long.mp4
+-rw-r--r-- 1 root root 37390410 Dec 24 19:44 out/four_kids_one_room_long_sfx_only.mp4
+-rw-r--r-- 1 root root   186722 Dec 24 19:44 out/four_kids_one_room_still.jpg
