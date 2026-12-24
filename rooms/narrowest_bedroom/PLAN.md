@@ -73,3 +73,15 @@ The plan's layout is kept. The numbers changed where the plan's pieces would hav
 | 30.20-33.40 | Window end from the aisle | Window seat lands, marble top, drawers of blankets and books, cushion, pillows, plant |
 | 33.60-36.80 | Stairs and loft from the aisle | She climbs the stairs and lies back on the loft; pendant and LED strips come on (36.4) |
 | 37.00-40.00 | Final drifting wide from the door end | The finished room, her up in the loft |
+
+### Changes after the reviews and the coordinator check (24 Dec)
+- **Hook.** The camera starts in the doorway and makes a quick push-in with a lens punch. A dusty-blue runner rug slaps down in the foreground as stair column C slams in from higher.
+  - Her pose: arms raised in a V with bent elbows, hands upright against both walls (gaps under 5 mm, no clipping), and her head turned toward one hand.
+  - A small knee-dip push in the first 0.3 s.
+- **Loft.** Both open corners hang from pale steel rods instead of oak posts, which blocked the wardrobe and window-seat shots.
+- **Bed and cubbies.** The bed beat is shorter, and a cubby-bin beat at bin height (13.6-14.8 s) takes the freed time. The bins have knits peeking out.
+- **Wow.**
+  - The camera starts wide on the flat wall from up the aisle and pushes in as U2 glides out.
+  - She steps back out of the shot, then takes the jacket and hangs it on a wall hook beside the wardrobe, so it never covers U1.
+- **Climb.** It is filmed side-on with the camera following her. The first step is slower, so there is no leap. She turns and sits with her knees up, filmed 3/4 from behind (no frontal close-up of her face), while the lights come on at 36.0 s. In the final wide she lies back.
+- **Look.** Finer, calmer oak grain; mostly solid-colour clothes; shoes side-on; a brighter window with the blinds a little more open; a shorter motion-blur shutter (0.35).

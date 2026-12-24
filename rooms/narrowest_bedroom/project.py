@@ -675,12 +675,12 @@ ST = [
     (15.00, 18.40, (look(1.25, 3.05, 1.30, 0.20, 2.05, 0.90, 80), look(1.30, 2.70, 1.25, 0.15, 2.15, 0.95, 78)), True),  # 5 desk A
     (18.60, 21.00, (look(1.20, 3.75, 1.30, 0.55, 2.10, 0.95, 80), look(1.18, 3.05, 1.05, 0.70, 1.85, 0.62, 74)), False), # 6 desk B (window end, push to the drawer)
     (21.20, 23.00, (look(1.20, 3.40, 1.55, 1.10, 0.40, 1.15, 80), look(1.15, 2.95, 1.50, 1.15, 0.40, 1.15, 80)), False), # 7 aisle south
-    (23.20, 24.95, (look(1.30, 3.05, 1.45, 1.00, 0.90, 1.15, 72), look(1.15, 2.45, 1.32, 0.92, 0.88, 1.20, 70)), False), # 8 WOW A (wide on the flat wall, push in as it glides)
-    (25.10, 27.00, (look(0.74, 2.40, 1.35, 1.05, 0.95, 1.45, 74), look(0.76, 2.15, 1.35, 1.02, 0.90, 1.40, 72)), False), # 8b push in: she takes the jacket
-    (27.20, 30.00, (look(1.00, 2.20, 1.15, 0.90, 0.40, 0.95, 74), look(0.98, 1.95, 1.20, 0.90, 0.40, 1.00, 72)), False), # 9 WOW B (closer)
+    (23.20, 24.95, (look(1.30, 3.05, 1.45, 1.00, 0.90, 1.15, 72), look(0.95, 2.60, 1.32, 0.90, 0.88, 1.20, 64)), False), # 8 WOW A (wide on the flat wall, push in as it glides)
+    (25.10, 27.00, (look(0.74, 2.80, 1.35, 1.05, 0.95, 1.45, 72), look(0.76, 2.55, 1.35, 1.02, 0.90, 1.40, 70)), False), # 8b push in: she takes the jacket
+    (27.20, 30.00, (look(0.72, 2.50, 1.25, 0.90, 0.40, 0.95, 66), look(0.74, 2.25, 1.25, 0.90, 0.40, 1.00, 64)), False), # 9 WOW B (closer)
     (30.20, 33.40, (look(1.48, 2.85, 1.20, 1.00, 4.40, 0.50, 80), look(1.42, 3.15, 1.10, 0.95, 4.40, 0.50, 78)), True),  # 10 window seat
     (33.60, 35.30, (look(1.06, 1.20, 1.60, 0.30, 0.30, 1.10, 98), look(1.04, 1.21, 2.10, 0.35, 1.20, 2.00, 96)), False), # 11 climb (crane up)
-    (35.50, 36.80, (look(0.72, 0.95, 2.45, 0.50, 2.40, 1.95, 84), look(0.76, 1.08, 2.50, 0.52, 2.70, 1.90, 82)), False), # 11b on the loft; lights on
+    (35.50, 36.80, (look(1.45, 3.30, 2.60, 0.50, 2.55, 2.00, 80), look(1.42, 3.10, 2.62, 0.50, 2.50, 2.00, 78)), False), # 11b on the loft, 3/4 rear; lights on
     (37.00, DUR, (look(0.74, 0.08, 2.05, 0.76, 4.40, 1.35, 86), look(0.80, 0.62, 1.88, 0.78, 4.40, 1.28, 82)), True),    # 12 final wide
 ]
 
@@ -1028,8 +1028,8 @@ def timeline():
 
 
 # ------------------------------------------------------------------------------------------- the woman
-ARMS = dict(fg.POSES['stand'], sh_l=8, sh_r=8, sh_l_out=95, sh_r_out=95, elbow_l=14, elbow_r=14, neck=-4, neck_turn=12, spine_side=3,
-            knee_l=9, hip_l=5)
+ARMS = dict(fg.POSES['stand'], sh_l=0, sh_r=0, sh_l_out=88.6, sh_r_out=88.6, elbow_l=26, elbow_r=26, sh_l_rot=85, sh_r_rot=85, neck=-3,
+            neck_turn=-20, spine_side=2, knee_l=9, hip_l=5)
 A0 = (0.80, 2.05, 180.0)
 IDLE_AT = (1.30, 2.48, 215.0)
 SIT_AT = (0.86, 2.15, 270.0)
@@ -1146,10 +1146,13 @@ KNEEL = dict(fg.POSES['crouch'], spine=55, neck=-30, sh_l=90, sh_r=90, elbow_l=1
 
 def woman_state(t):
     w = WOMAN
-    if t < 0.15:
-        return ARMS, w.root(ARMS, A0)
+    if t < 0.30:                                     # a tiny push against the walls (knees dip, hands stay put)
+        q = dict(ARMS); b = math.sin(math.pi * t / 0.30)
+        q['knee_l'] += 6 * b; q['knee_r'] = q.get('knee_r', 0) + 6 * b; q['hip_l'] += 3 * b; q['hip_r'] = q.get('hip_r', 0) + 3 * b
+        q['sh_l_out'] -= 1.2 * b; q['sh_r_out'] -= 1.2 * b
+        return q, w.root(q, A0)
     if t < 0.82:
-        q = fg.lerp_pose(ARMS, idle_pose(t), smooth((t - 0.15) / 0.45))
+        q = fg.lerp_pose(ARMS, idle_pose(t), smooth((t - 0.30) / 0.45))
         return q, w.root(q, A0)
     if t < 1.95:
         pf, af = _walk('w1', WALK1)
