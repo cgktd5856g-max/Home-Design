@@ -1,0 +1,89 @@
+# final metrics, Thu Dec 24 16:37:36 UTC 2026
+out/secret_stair_den_long.mp4
+  ok  dmed     8.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.37  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera    6.2  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      170  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.19  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    28.7  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+
+brightness per second: 0:177 1:175 2:175 3:188 4:193 5:185 6:175 7:164 8:180 9:184 10:167 11:182 12:160 13:149 14:145 15:151 16:155 17:157 18:154 19:165 20:174 21:185 22:177 23:177 24:176 25:160 26:156 27:163 28:173 29:172 30:168 31:172 32:172 33:170 34:169 35:168 36:165 37:172 38:172 39:167
+min 145.4 at 14 s; seconds under 140: []
+
+ 0s med  12.9 clear 0.6 ############
+ 1s med   7.8 clear 0.2 #######
+ 2s med   8.2 clear 0.0 ########
+ 3s med   7.1 clear 0.4 #######
+ 4s med   9.0 clear 0.4 #########
+ 5s med   7.0 clear 0.0 ######
+ 6s med   7.2 clear 0.2 #######
+ 7s med   8.0 clear 0.2 ########
+ 8s med  11.2 clear 0.6 ###########
+ 9s med  14.0 clear 0.6 ##############
+10s med  14.2 clear 0.6 ##############
+11s med  18.5 clear 1.0 ##################
+12s med  27.2 clear 1.0 ###########################
+13s med  10.0 clear 0.4 #########
+14s med   8.4 clear 0.2 ########
+15s med  11.3 clear 0.8 ###########
+16s med   8.0 clear 0.2 #######
+17s med   9.4 clear 0.4 #########
+18s med   7.7 clear 0.2 #######
+19s med  12.6 clear 0.8 ############
+20s med   7.6 clear 0.4 #######
+21s med   7.4 clear 0.4 #######
+22s med   9.5 clear 0.4 #########
+23s med   7.7 clear 0.2 #######
+24s med  11.1 clear 0.6 ###########
+25s med  12.4 clear 1.0 ############
+26s med  10.7 clear 1.0 ##########
+27s med  10.7 clear 1.0 ##########
+28s med  10.3 clear 0.8 ##########
+29s med   9.8 clear 0.4 #########
+30s med   4.4 clear 0.0 ####
+31s med   4.2 clear 0.2 ####
+32s med   4.6 clear 0.4 ####
+33s med   5.3 clear 0.0 #####
+34s med   5.6 clear 0.2 #####
+35s med   7.2 clear 0.4 #######
+36s med   7.5 clear 0.4 #######
+37s med  12.3 clear 1.0 ############
+38s med  12.4 clear 1.0 ############
+
+black-patch check (share of pixels with luma < 12, frames over 0.5%):
+frames over 0.5%: 0 [] max share 0.0035
+
+games3_note   25.54   25.502      -38 ms
+games3_rf     25.56   25.502      -58 ms
+games4_note   25.72   25.712       -8 ms
+games4_rf     25.74   25.712      -28 ms
+cans0_clink   25.79   25.712      -78 ms
+cans1_clink   25.95   25.946       -4 ms
+cub_bask      26.00   25.946      -54 ms
+duck          26.14   26.136       -4 ms
+post_c        26.28   26.255      -25 ms
+fl_hang       26.65   26.764     +114 ms
+fr_shut       26.77   26.764       -6 ms
+fl_on         27.10   27.093       -7 ms
+bean          28.00   27.996       -4 ms
+stool         28.35   28.356       +6 ms
+bowl          28.65   28.510     -140 ms
+snk           28.95   28.944       -6 ms
+boy_sit       29.50   29.548      +48 ms
+sit_bwomp     29.55   29.548       -2 ms
+ctrl_pop      29.80   29.698     -102 ms
+cush3         29.95   30.067     +117 ms
+mum_back      31.45   31.444       -6 ms
+mum_look      33.15   33.145       -5 ms
+mum_shrug     34.40   34.392       -8 ms
+boy_wave      35.55   35.544       -6 ms
+final         36.85   36.841       -9 ms
+
+-rw-r--r-- 1 root root 36227014 Dec 24 16:32 out/secret_stair_den_long.mp4
+-rw-r--r-- 1 root root 36170387 Dec 24 16:37 out/secret_stair_den_long_sfx_only.mp4
+-rw-r--r-- 1 root root   196374 Dec 24 16:37 out/secret_stair_den_still.jpg
+
+frame 1000/1000 38.4s  avg 39.5s  eta 0 min
