@@ -93,7 +93,7 @@ def materials():
     mat('seat_fab', tex=6, col=srgb(150, 172, 196))
     mat('runner', tex=7, col=srgb(150, 172, 196), col2=srgb(240, 238, 232), p=(1, 0.10))
     mat('rug', tex=7, col=srgb(242, 238, 230), col2=srgb(160, 180, 202), p=(1, 0.14))
-    mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(0.0, 0.0))
+    mat('backdrop', tex=9, emis=(1.75, 1.75, 1.75), p=(0.0, 0.0))
     mat('bulb', col=(0, 0, 0), emis=(9.0, 8.2, 6.6))
     mat('led', col=(0, 0, 0), emis=(6.0, 5.4, 4.4))
     mat('led_off', col=srgb(236, 236, 234))
@@ -123,7 +123,7 @@ def kit_looks():
     ph.texture('floor', 'laminate_floor_02', rot=90, tint=srgb(224, 202, 170), tint_amount=0.75, rough=0.9)
     oak = srgb(218, 190, 154)
     for i, ax in enumerate('xyz'):
-        ph.texture(f'oak_{ax}', 'oak_veneer_01', tile=0.9, tint=oak, tint_amount=0.85, grain=i, rough=0.85, normal=0.6)
+        ph.texture(f'oak_{ax}', 'oak_veneer_01', tile=0.40, tint=oak, tint_amount=0.93, grain=i, rough=0.85, normal=0.4)
     ph.texture('wall', 'white_plaster_02', tile=1.6, tint=rk.MATS[rk.MATIDX['wall']][1:4], detail=0.18, normal=0.3)
     ph.texture('marble', 'marble_01', tile=0.8, tint=srgb(242, 242, 240), tint_amount=0.6, rough=0.6, detail=0.6)
     for m, tex, tile in (('mattress', 'cotton_jersey', 0.15), ('pil_white', 'rough_linen', 0.2), ('pil_blue', 'rough_linen', 0.2),
@@ -312,7 +312,7 @@ def build_shell():
     top, bot = WZ1 - 0.075, WZ0 + 0.05
     for i in range(NSL):
         z = top - i * (top - bot) / (NSL - 1)
-        add(r, xform(box(xa + 0.004, -0.016, -0.0015, xb - 0.004, 0.016, 0.0015), T(0, yb, z) @ R('x', math.radians(28))), 'slat')
+        add(r, xform(box(xa + 0.004, -0.016, -0.0015, xb - 0.004, 0.016, 0.0015), T(0, yb, z) @ R('x', math.radians(16))), 'slat')
     add(r, rbox(((xa + xb) / 2, yb, bot - 0.025), (xb - xa - 0.006, 0.038, 0.014), 0.005, 3), 'slat')
     # skirting on the open walls
     for b in (box(0.0, 3.705, 0.0, 0.012, SEAT_Y, 0.06), box(W - 0.012, 1.17, 0.0, W, SEAT_Y, 0.06)):
@@ -389,8 +389,8 @@ def build_loft(rng):
     d = 'deck'
     wood(d, 0.0, LY0, LZ - 0.09, LX1, LY1, LZ, 'oak')
     wood('post1', LX1 - 0.06, LY1 - 0.06, 0.0, LX1, LY1, LZ - 0.09, 'oak')
-    add('post0', tube([(LX1 - 0.03, LY0 + 0.04, LZ), (LX1 - 0.03, LY0 + 0.04, H)], 0.011, 10), 'blackm')     # steel hanger rod (the south corner hangs)
-    add('post0', lathe(rprof(0.03, H - 0.012, H, 0.003, 3), 16, (LX1 - 0.03, LY0 + 0.04)), 'blackm')
+    add('post0', tube([(LX1 - 0.03, LY0 + 0.04, LZ), (LX1 - 0.03, LY0 + 0.04, H)], 0.009, 10), 'white_cab')     # steel hanger rod (the south corner hangs)
+    add('post0', lathe(rprof(0.03, H - 0.012, H, 0.003, 3), 16, (LX1 - 0.03, LY0 + 0.04)), 'white_cab')
     # slatted guard rail: east edge (y 1.62..LY1) and north edge
     g = 'grail'
     wood(g, LX1 - 0.03, 1.62, LZ + 0.40, LX1, LY1, LZ + 0.44, 'oak')
@@ -490,7 +490,9 @@ def build_desk(rng):
             if row == 2 and col == 1:
                 kp.books(nm, 0.06, ya + 0.02, z, 9, rng, along='y', depth=0.30, h=(0.20, 0.30))
             else:
-                add(nm, rbox((0.24, (ya + yb) / 2, z + 0.16), (0.36, yb - ya - 0.03, 0.32), 0.02, 3), bins[k])
+                add(nm, rbox((0.24, (ya + yb) / 2, z + 0.15), (0.36, yb - ya - 0.03, 0.30), 0.006, 3), bins[k])
+                for i2, cm in enumerate((('c_teal', 'c_yel'), ('c_pink', 'c_wht'), ('c_navy', 'c_red'), ('c_grn', 'c_tan'), ('c_blue', 'c_pink'))[k % 5]):
+                    add(nm, tube([(0.10 + 0.13 * i2, ya + 0.04, z + 0.31), (0.10 + 0.13 * i2, yb - 0.04, z + 0.31)], 0.035, 12), cm)
                 add(nm, box(0.42, (ya + yb) / 2 - 0.05, z + 0.24, 0.425, (ya + yb) / 2 + 0.05, z + 0.26), 'leather')
             k += 1
     # floating oak shelves on the east wall (y 3.05..3.75): books, baskets, a vase
@@ -526,6 +528,8 @@ def build_wardrobes(rng):
     add(s, box(WDX, 1.14, 0.0, W, 1.16, 2.47), 'white_cab')                               # north end panel
     add(s, box(WDX, 0.04, 0.0, W, 0.06, 2.47), 'white_cab')                               # south end panel
     add(s, box(WDX + 0.02, 0.06, 0.0, W, 1.14, 0.012), 'plinth')
+    add(s, box(W - 0.012, 1.80, 1.80, W, 1.84, 1.86), 'oak_z')
+    add(s, tube([(W - 0.012, 1.82, 1.83), (W - 0.05, 1.82, 1.83), (W - 0.06, 1.82, 1.85)], 0.006, 8), 'alu')
     for k, (ya, yb) in enumerate((U1Y, U2Y)):
         u = f'u{k + 1}'
         add(u, box(WDX, ya + 0.002, 0.02, WDX + 0.02, yb - 0.002, 2.45), 'white_cab')     # flush front
@@ -540,7 +544,7 @@ def build_wardrobes(rng):
     for z in (2.30, 1.24):
         add('u2', tube([(WDX + 0.02, yc, z), (W - 0.02, yc, z)], 0.011, 10), 'alu')
     top_cols = [(226, 128, 118), (246, 244, 240), (150, 172, 196), (240, 196, 80), (110, 170, 120), (232, 150, 170)]
-    prints = ['stripes', None, 'dots', None, 'motif', None]
+    prints = [None, None, 'stripes', None, None, None]
     xs = np.linspace(WDX + 0.10, W - 0.16, 6)
     Mr = R('z', math.radians(25))
     for j, xx in enumerate(xs):
@@ -550,10 +554,10 @@ def build_wardrobes(rng):
     tee_into('jacket', Mr, WD_JACKET[0], yc, 2.30, (92, 120, 164), print_=None, length=0.68, width=0.40)
     low_cols = [(60, 74, 110), (196, 182, 160), (90, 138, 200), (176, 124, 84), (150, 152, 158), (246, 244, 240), (214, 92, 80)]
     for j, xx in enumerate(np.linspace(WDX + 0.09, W - 0.09, 7)):
-        tee_into('u2_low', Mr, xx, yc, 1.24, low_cols[j], print_=('stripes', None, None, 'check', None, None, 'dots')[j], seed=10 + j,
+        tee_into('u2_low', Mr, xx, yc, 1.24, low_cols[j], print_=(None, None, None, 'stripes', None, None, None)[j], seed=10 + j,
                  length=0.52 + 0.06 * (j % 3), width=0.34)
     for j, m in enumerate(('c_wht', 'leather', 'c_navy')):
-        shoe_pair('u2_shoe', WDX + 0.12 + j * 0.15, yc - 0.10 + 0.20 * (j % 2), 0.05, m, yaw=0, L=0.24)
+        shoe_pair('u2_shoe', (WDX + W) / 2, yc - 0.17 + 0.17 * j, 0.05, m, yaw=90, L=0.24)
     # U1: five shelves of folded stacks (fold rolls to the north), shoes and a shoe box below
     ya, yb = U1Y
     yc = (ya + yb) / 2
@@ -570,7 +574,7 @@ def build_wardrobes(rng):
                       prints=([None, 'stripes', None] if k % 2 else [None, None, 'dots']))
         placed(fold, f'u1_f{k}', T((WDX + W) / 2, yc, z) @ R('z', math.pi))
     for j, m in enumerate(('c_pink', 'c_wht')):
-        shoe_pair('u1_shoe', WDX + 0.14 + j * 0.20, yc + 0.08, 0.05, m, yaw=0, L=0.24)
+        shoe_pair('u1_shoe', (WDX + W) / 2, yc + 0.06 + 0.13 * j, 0.05, m, yaw=90, L=0.24)
     kp.boxed('u1_shoe', ((WDX + W) / 2, yc - 0.12, 0.05), (0.36, 0.20, 0.13), print_='stripes', palette='pastel', seed=95, yaw=0)
 
 
@@ -674,7 +678,7 @@ ST = [
     (25.10, 27.00, (look(1.05, 2.30, 1.22, 1.00, 0.85, 1.35, 72), look(1.02, 2.05, 1.25, 0.95, 0.85, 1.30, 70)), False), # 8b push in: she takes the jacket
     (27.20, 30.00, (look(1.00, 2.20, 1.15, 0.90, 0.40, 0.95, 74), look(0.98, 1.95, 1.20, 0.90, 0.40, 1.00, 72)), False), # 9 WOW B (closer)
     (30.20, 33.40, (look(1.48, 2.85, 1.20, 1.00, 4.40, 0.50, 80), look(1.42, 3.15, 1.10, 0.95, 4.40, 0.50, 78)), True),  # 10 window seat
-    (33.60, 35.30, (look(1.05, 1.20, 1.55, 0.30, 0.25, 1.05, 90), look(1.03, 1.21, 2.05, 0.35, 1.30, 2.10, 88)), False), # 11 climb (crane up)
+    (33.60, 35.30, (look(1.06, 1.20, 1.60, 0.30, 0.30, 1.10, 98), look(1.04, 1.21, 2.10, 0.35, 1.20, 2.00, 96)), False), # 11 climb (crane up)
     (35.50, 36.80, (look(0.72, 0.95, 2.45, 0.50, 2.40, 1.95, 84), look(0.76, 1.08, 2.50, 0.52, 2.70, 1.90, 82)), False), # 11b on the loft; lights on
     (37.00, DUR, (look(0.74, 0.08, 2.05, 0.76, 4.40, 1.35, 86), look(0.78, 0.35, 1.95, 0.78, 4.40, 1.30, 84)), True),    # 12 final wide
 ]
@@ -714,7 +718,7 @@ def camera(t):
 
 
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
-LSKY = (10.0, 10.6, 11.6)
+LSKY = (12.5, 13.2, 14.4)
 LSUN = (240000.0, 200000.0, 140000.0)
 LFILL = (1.9, 1.88, 1.84)
 LBOX = (7.5, 7.3, 7.0)
@@ -764,7 +768,7 @@ BLENDER = dict(
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
-    shutter=0.5,
+    shutter=0.35,
     geo_bevel=0.004,
     geo_bevel_skip=('w_', 'room', 'ground', 'backdrop', 'ceil', 'u2_', 'u1_f', 'jacket', 'mat', 'duv', 'pil', 'spil', 'cush'),
     transparent_bounces=2,
@@ -1050,6 +1054,8 @@ KNEEL_T = 35.35
 SIT_BED_T = (35.45, 36.00)
 SIT_BED = (0.50, 2.70, 180.0)
 JACKET_T = (25.50, 30.10)
+HOOK_T = (26.50, 26.80)                          # she hangs the jacket on a wall hook beside the wardrobe
+JACKET_HOOK = (W - 0.05, 1.82, 1.80)
 LIE_POSE = dict(fg.POSES['stand'], sh_l=160, sh_r=160, sh_l_out=50, sh_r_out=50, elbow_l=140, elbow_r=140, knee_l=55, hip_l=38,
                 knee_r=8, hip_r=4, neck=-16, neck_turn=-20)
 
@@ -1176,8 +1182,8 @@ def woman_state(t):
         q = fg.lerp_pose(pf(t), HOLD, 0.6)
         return q, w.root(q, af(t))
     if t < WALK5[0][0]:
-        q = fg.track([(26.75, HOLD), (30.10, HOLD), (30.40, idle_pose(30.4))])(t)
-        if t > 30.4:
+        q = fg.track([(26.75, HOLD), (27.15, idle_pose(27.15))])(t)
+        if t > 27.15:
             q = idle_pose(t)
         return q, w.root(q, WATCH_AT)
     if t < WALK5[-1][0]:
@@ -1198,8 +1204,8 @@ def woman_state(t):
         return q, M
     # she turns round and sits on the mattress facing the room, then lies back (head on the pillows)
     Mk = w.root(KNEEL, (0.45, 1.95, 0.0), floor=MZ)
-    sitq = dict(fg.POSES['sit_floor'], sh_l=24, sh_r=24, elbow_l=30, elbow_r=30, neck=6)
-    Msit = w.root(sitq, SIT_BED, seat=MZ)
+    sitq = dict(fg.POSES['sit_knees'], neck=4, neck_turn=8)
+    Msit = w.root(sitq, SIT_BED, seat=MZ + 0.04)
     if t < SIT_BED_T[1]:
         e = smooth(c01((t - SIT_BED_T[0]) / (SIT_BED_T[1] - SIT_BED_T[0])))
         q = fg.lerp_pose(KNEEL, sitq, e)
@@ -1246,8 +1252,11 @@ def people(tl, u2b, shell):
             return base, shell(t)[1]
         if h0 is None:
             h0 = hand_pos(tg)
-        d = hand_pos(t) - h0
-        return T(*d) @ u2b(tg), t < JACKET_T[1]
+        P0 = np.array([WD_JACKET[0], WD_JACKET[1], 2.30])
+        e = smooth(c01((t - HOOK_T[0]) / (HOOK_T[1] - HOOK_T[0])))
+        q0 = P0 + np.array([-WD_OUT, 0, 0]) + (hand_pos(min(t, HOOK_T[1])) - h0)
+        Q = q0 + (np.array(JACKET_HOOK) - q0) * e
+        return T(*Q) @ R('z', math.radians(-25) * e) @ T(*(-P0)), True
     tl.custom('jacket', jacket)
     for k in range(4):
         tl.ev(0.95 + 0.18 * k, f'w_step{k}', 0.2, 'pip')
