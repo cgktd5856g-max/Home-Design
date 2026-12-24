@@ -68,24 +68,27 @@ plus a 4-section wardrobe and a 4-seat desk need about 2.9 m of each side wall. 
   so the last shot looks in through the front wall, which is hidden for it (a dollhouse view, camera just outside
   the room) so all four kids in their spots are in frame.
 
-### Shot list (40.0 s, 120 BPM)
+### Shot list (40.0 s, 120 BPM; as tuned after review gates 1 and 2)
 | Time (s) | Shot | Camera | What lands |
 |---|---|---|---|
-| 0.00-1.30 | Hook | eye level from the front, kids mid-frame; pan left with the slam | four kids in the bare room; the blue high-bed frame slams down (0.30); the kids step back and look up |
-| 1.55-3.95 | West beds make themselves | 3/4 from the aisle, slide | mattress, blue duvet, pillow, blue scallop bumper, bed shelf; the low bed slides in under the deck, sage mattress, duvet, bumper |
-| 4.20-6.90 | Blue storage stair | side-on from the aisle, low orbit | four step blocks stack; four stepped drawers slide out packed (shoes, cars, blocks, plush) and close |
-| 7.15-8.95 | Reading nook under the high bed | low, pushing in under the deck | wall shelf, books, plush, a night light clicks on |
-| 9.20-11.50 | East beds, faster | 3/4 from the aisle | butter high-bed frame slams, mattress, duvet, pillow, bumper; blush low bed slides in, mattress, duvet, bumper |
-| 11.75-13.70 | Butter storage stair | side-on, orbit | steps stack; four drawers out packed; close |
-| 13.95-16.05 | Window | crane up at the back wall | blinds drop and tilt open (slatted sun); nightstand; pillows and plush toys drop on each bed |
-| 16.30-18.55 | Desk run | slide along the east wall | desk slams in; four colour-coded chairs slide in one after another |
-| 18.80-20.90 | Desk shelves | high, looking down | two shelves, books with plain spines, four colour boxes |
-| 21.15-23.05 | Desk detail | close slide | pencil cups, a drawer of pencils, four lamps click on in turn |
-| 23.30-25.75 | Lockers arrive and open | square-on from the aisle | the locker run slides in; four doors swing open in sequence |
-| 26.00-28.45 | Lockers fill | closer, slide | each section's hanging clothes, folded stacks and shoe boxes in that kid's colour; doors shut in a cascade |
-| 28.70-31.00 | Low-bed drawers | low, at the back | sage and blush drawers slide out packed and shut; the striped rug unrolls |
-| 31.20-32.75 | Claim 1 | side-on to the stair | boy 1 climbs his blue stair and sits on his high bed |
-| 32.95-34.30 | Claim 2 | 3/4 low | girl 1 sits on her blush bed and flops back |
-| 34.50-35.80 | Claim 3 | side | boy 2 sits down at the desk |
-| 36.00-37.35 | Claim 4 | 3/4 | girl 2 opens her butter locker |
-| 37.55-40.00 | Final | dollhouse view through the hidden front wall, slow push-in | all four kids in their spots |
+| 0.00-1.30 | Hook | adult eye height, looking down at the four kids grouped in the bare room; push in and pan left | the blue high-bed frame flies in from beside the lens over the kids (0.30), its mattress (0.66) and duvet (0.96); the kids step back and turn to look |
+| 1.55-2.55 | West high bed | high, over the bed | pillow, blue scallop bumper, cushion, bear |
+| 2.75-3.95 | West low bed | low, toward the north wall | the sage low bed slides in under the deck, mattress, duvet, bumper, pillow |
+| 4.20-6.90 | Blue storage stair | side-on from the aisle, orbit | four step layers stack; four stepped drawers slide out packed (shoes, cars and blocks, plush, socks) and close |
+| 7.15-8.95 | Reading nook under the high bed | low push-in under the deck | shelves, books, bear, duck; the night light clicks on |
+| 9.20-10.45 | East high bed | high, mirrored | the butter frame slams, mattress, duvet, pillow, bumper, cushion, bear |
+| 10.65-11.60 | East low bed | low | the blush low bed slides in, mattress, duvet, bumper, pillow |
+| 11.80-13.20 | Butter storage stair | high, looking down (a different angle from the blue stair), faster | layers stack; drawers out packed in a fast cascade; close |
+| 13.40-16.05 | Window | pan and crane at the back wall | blinds drop and tilt open (slatted sun); marble-topped nightstand, books, lamp, plant; cushions and plush on both low beds |
+| 16.30-17.30 | Desk run | high, looking down at the desk | the rug drops; the desk run slams in |
+| 17.50-18.55 | Chairs | low, side-on | four colour-coded chairs roll in one after another |
+| 18.80-20.90 | Desk shelves | high pan | two shelves, books, four open colour bins with toys |
+| 21.15-23.05 | Desk detail | close slide | lamps, pencil cups, notebooks; two drawers of pencils; four lamps click on |
+| 23.30-25.75 | Lockers arrive and open | square-on | the locker run slides in, top bins drop; four doors swing open in sequence, each section filling as it opens (six tees, two folded stacks) |
+| 26.00-28.45 | Lockers detail | closer slide | shoes and shoe boxes drop in each section; the doors shut in a cascade |
+| 28.70-31.00 | Low-bed drawers | low pan, west to east | sage and blush drawers slide out packed and shut; a ball bounces in |
+| 31.20-32.75 | Claim 1 | side-on to the stair | boy 1 climbs his blue stair and sits on his bed's end |
+| 32.95-34.20 | Claim 2 | low, from the foot end | girl 1 sits on her blush bed and flops back |
+| 34.40-36.00 | Claim 3 | from the north, 3/4 | boy 2 pulls out his sage chair, sits and scoots in, turning his head to the room |
+| 36.20-37.80 | Claim 4 | 3/4, full body | girl 2 opens her butter locker onto packed clothes |
+| 38.00-40.00 | Final | dollhouse view through the hidden front wall, drifting out | all four kids in their spots |

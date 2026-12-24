@@ -327,7 +327,7 @@ def build_shell():
               box(WX0 + 0.008, D, WZ1 - 0.008, WX1 - 0.008, fy0, WZ1)):
         add(r, b, 'white_in')
     add('backdrop', box(-10, D + 4.0, -5, 14, D + 4.05, 9), 'backdrop')
-    add(r, box(0, -0.0, -0.012, W, D, 0.0), 'floor')
+    add(r, box(0, -0.3, -0.012, W, D, 0.0), 'floor')
     add('ceil', lathe(rprof(0.24, H - 0.04, H, 0.014, 4), 40, (W / 2, 2.3)), 'ceramic')
     add('swall', box(JD + 0.002, 0.0, 0.0, DESK_X - 0.002, 0.012, 0.07), 'white_cab')             # skirting (front wall)
 
@@ -357,6 +357,8 @@ def build_corner(side, rng):
         add(dn, box(SD + 0.022, (ya + yb) / 2 - min(0.09, (yb - ya) * 0.3), zbb - 0.05, SD + 0.032,
                     (ya + yb) / 2 + min(0.09, (yb - ya) * 0.3), zbb - 0.035), 'oak_y')
         add(dn, box(0.05, ya + 0.01, za + 0.004, SD, yb - 0.01, za + 0.016), 'white_in')
+        if j < 3:
+            add(dn, box(0.062, ya + 0.022, za + 0.088, SD - 0.002, yb - 0.022, za + 0.096), 'white_in')
         for bb in (box(0.05, ya + 0.01, za + 0.016, SD, ya + 0.022, zbb - 0.03), box(0.05, yb - 0.022, za + 0.016, SD, yb - 0.01, zbb - 0.03),
                    box(0.05, ya + 0.022, za + 0.016, 0.062, yb - 0.022, zbb - 0.03)):
             add(dn, bb, 'white_in')
@@ -364,7 +366,7 @@ def build_corner(side, rng):
     def inner(j):
         y0 = ST_Y0 + ST_TD * j
         zb = ST_Z[j] - 0.26 + (0.02 if j == 0 else 0.002)
-        return y0 + 0.046, HB_Y0 - 0.046, zb + 0.022
+        return y0 + 0.046, HB_Y0 - 0.046, zb + 0.022 + (0.08 if j < 3 else 0.0)
     ya, yb, z = inner(0)                                                                         # D0: shoes in pairs
     k = 0
     for yy in np.arange(ya + 0.05, yb - 0.04, 0.11):
@@ -394,7 +396,10 @@ def build_corner(side, rng):
     # --- high bed: oak deck on wall ledgers, an aisle beam with a corner post, a short south guard
     hb = f'{p}hb'
     wood(hb, 0.0, HB_Y0, DECK_Z - 0.10, DECK_X - 0.03, D, DECK_Z, 'oak')                        # deck
-    wood(hb, DECK_X - 0.03, HB_Y0, DECK_Z - 0.20, DECK_X + 0.02, D, DECK_Z + 0.42, 'oak')       # aisle beam / guard
+    wood(hb, DECK_X - 0.03, HB_Y0, DECK_Z - 0.20, DECK_X + 0.02, D, DECK_Z + 0.06, 'oak')       # aisle beam
+    wood(hb, DECK_X - 0.03, HB_Y0, DECK_Z + 0.34, DECK_X + 0.02, D, DECK_Z + 0.42, 'oak')       # top rail
+    for yy in np.linspace(HB_Y0 + 0.01, D - 0.05, 5):
+        wood(hb, DECK_X - 0.025, yy, DECK_Z + 0.06, DECK_X + 0.015, yy + 0.04, DECK_Z + 0.34, 'oak')
     wood(hb, 0.72, HB_Y0, DECK_Z, DECK_X - 0.03, HB_Y0 + 0.035, DECK_Z + 0.36, 'oak')            # short south guard
     add(f'{p}hm', rbox((0.465, (HB_Y0 + 0.06 + D - 0.04) / 2, DECK_Z + 0.08), (0.86, D - 0.04 - HB_Y0 - 0.06, 0.16), 0.05, 5), 'mattress')
     duvet(f'{p}hd', 0.03, DECK_X - 0.05, HB_Y0 + 0.07, D - 0.42, MAT_HB + 0.02, DECK_Z + 0.04, f'duv_{hi}', 4 + (side == 'e'), ('s',))
@@ -443,13 +448,13 @@ def build_nook(rng):
     """The reading nook under the west deck: an oak wall shelf of books and a plush, a wall light."""
     wood('nsh', 0.0, HB_Y0 + 0.08, 0.80, 0.20, LB_Y0 - 0.08, 0.822, 'oak')
     wood('nsh', 0.0, HB_Y0 + 0.08, 0.40, 0.20, LB_Y0 - 0.08, 0.422, 'oak')
-    kp.books('_tmp', 0.0, HB_Y0 + 0.10, 0.822, 11, rng, along='y', depth=0.17, h=(0.15, 0.22))
+    kp.books('_tmp', 0.0, HB_Y0 + 0.10, 0.822, 17, rng, along='y', depth=0.17, h=(0.15, 0.22))
     move_tmp('nbk', about((0.09, (HB_Y0 + LB_Y0) / 2, 0.0), R('z', math.pi)))
-    kp.books('_tmp', 0.0, HB_Y0 + 0.10, 0.422, 8, rng, along='y', depth=0.17, h=(0.15, 0.22))
+    kp.books('_tmp', 0.0, HB_Y0 + 0.22, 0.422, 12, rng, along='y', depth=0.17, h=(0.15, 0.22))
     move_tmp('nbk2', about((0.09, (HB_Y0 + LB_Y0) / 2, 0.0), R('z', math.pi)))
     plush_bear('npl', (0.10, LB_Y0 - 0.22, 0.422), 'plush3', 0.9, yaw=90)
     add('nlamp', lathe([(0, 1.06), (0.05, 1.06), (0.055, 1.10), (0.0, 1.13)], 22, (0.02, (HB_Y0 + LB_Y0) / 2)), 'shade')
-    add('nlamp_on', ellipsoid((0.045, (HB_Y0 + LB_Y0) / 2, 1.07), (0.02, 0.03, 0.015), 8), 'bulb')
+    add('nlamp_on', ellipsoid((0.05, (HB_Y0 + LB_Y0) / 2, 1.07), (0.03, 0.045, 0.022), 10), 'bulb')
 
 
 # ------------------------------------------------------------------------------------------- lockers (west, front)
@@ -462,12 +467,12 @@ DESK_KIDS = ('butter', 'blush', 'blue', 'sage')       # boy 2 takes the north se
 def build_lockers(rng):
     kids = LOCK_KIDS
     c = 'lk'
-    y0, y1 = LOCK[0][0] - 0.02, LOCK[-1][1]
-    add(c, box(0.0, y0, 0.0, JD, y0 + 0.02, H - 0.005), 'white_cab')
-    add(c, box(0.0, y1 - 0.02, 0.0, JD, y1, H - 0.005), 'white_cab')
-    add(c, box(0.0, y0 + 0.02, H - 0.025, JD, y1 - 0.02, H - 0.005), 'white_cab')
-    add(c, box(0.0, y0 + 0.02, 0.0, JD, y1 - 0.02, 0.04), 'plinth')
-    add(c, box(0.0, y0 + 0.02, 0.04, 0.02, y1 - 0.02, H - 0.025), 'white_in')
+    y0, y1 = LOCK[0][0] - 0.016, LOCK[-1][1]
+    add(c, box(0.004, y0, 0.0, JD, y0 + 0.02, H - 0.012), 'white_cab')
+    add(c, box(0.004, y1 - 0.02, 0.0, JD, y1, H - 0.012), 'white_cab')
+    add(c, box(0.004, y0 + 0.02, H - 0.025, JD, y1 - 0.02, H - 0.012), 'white_cab')
+    add(c, box(0.004, y0 + 0.02, 0.0, JD, y1 - 0.02, 0.04), 'plinth')
+    add(c, box(0.004, y0 + 0.02, 0.04, 0.02, y1 - 0.02, H - 0.025), 'white_in')
     for k, (a, b) in enumerate(LOCK):
         if k < 3:
             add(c, box(0.02, b - 0.009, 0.04, JD, b + 0.009, H - 0.025), 'white_cab')               # dividers
@@ -482,15 +487,15 @@ def build_lockers(rng):
         # contents, in this kid's colours
         fam = [KD[kid], KC[kid], (248, 248, 246), tuple(int(0.6 * v + 0.4 * 248) for v in KC[kid]), (196, 200, 208), (90, 104, 140)]
         hn = f'lkh{k}'
-        for i, xx in enumerate((0.40, 0.31, 0.22, 0.13)):                                         # tees facing the room, one behind another
-            kp.tee('_tmp', 0.0, 0.0, LK_RAIL, fam[i], axis='y', print_=(None, 'stripes', 'dots', None)[i] if i < 3 else None,
-                   seed=k * 7 + i, length=(0.52, 0.62, 0.56, 0.66)[i], width=0.40)
-            move_tmp(hn, T(xx, (a + b) / 2 + rng.uniform(-0.02, 0.02), 0.0) @ R('z', math.radians(rng.uniform(-8, 8))))
+        for i, xx in enumerate((0.43, 0.36, 0.29, 0.22, 0.15, 0.08)):                             # tees facing the room, fanned
+            kp.tee('_tmp', 0.0, 0.0, LK_RAIL, fam[i % 6], axis='y', print_=(None, 'stripes', None, 'dots', None, None)[i],
+                   seed=k * 7 + i, length=(0.50, 0.60, 0.55, 0.64, 0.58, 0.66)[i], width=0.38)
+            move_tmp(hn, T(xx, (a + b) / 2 + (0.035 if i % 2 else -0.035), 0.0) @ R('z', math.radians((-16, 14, -10, 18, -6, 10)[i])))
         flip = about((0.30, (a + b) / 2, 0.0), R('z', math.pi))                               # folds face the room (+x)
-        kp.folded('_tmp', 0.30, (a + b) / 2, 1.08, (0.36, 0.38, 0.042), [fam[j % 6] for j in (0, 2, 1, 4, 3, 5)], 6, rng, axis='y',
+        kp.folded('_tmp', 0.30, (a + b) / 2, 1.08, (0.36, 0.38, 0.042), [fam[j % 6] for j in (0, 2, 1, 4, 3, 5, 0, 2)], 8, rng, axis='y',
                   prints=[None, 'stripes', None, None, 'dots', None])
         move_tmp(f'lkf{k}', flip)
-        kp.folded('_tmp', 0.30, (a + b) / 2, 0.57, (0.34, 0.36, 0.042), [fam[j % 6] for j in (2, 5, 0, 3, 1)], 5, rng, axis='y')
+        kp.folded('_tmp', 0.30, (a + b) / 2, 0.57, (0.34, 0.36, 0.042), [fam[j % 6] for j in (2, 5, 0, 3, 1, 4, 2)], 7, rng, axis='y')
         move_tmp(f'lkf{k}', flip)
         for j in range(2):
             shoe(f'lks{k}', 0.26 + 0.02 * j, (a + b) / 2 - 0.05 + 0.10 * j, 0.04, f'toy_{kid}' if j == 0 else 'toy_wht', yaw=-90)
@@ -557,7 +562,10 @@ def build_desk(rng):
     kp.books('_tmp', W - 0.24, 1.50, 1.444, 7, rng, along='y', depth=0.20, h=(0.17, 0.24))
     move_tmp('wbk1', np.eye(4))
     for k, yc in enumerate(SEATS):
-        add(f'wbx{k}', rbox((W - 0.13, 0.42 + 0.36 * k, 1.444 + 0.10), (0.22, 0.30, 0.20), 0.015, 3), f'bin_{kids[k]}')
+        add(f'wbx{k}', rbox((W - 0.13, 0.42 + 0.36 * k, 1.444 + 0.08), (0.22, 0.30, 0.16), 0.015, 3), f'bin_{kids[k]}')
+        ball(f'wbx{k}', (W - 0.15, 0.36 + 0.36 * k, 1.444 + 0.18), 0.045, ('toy_red', 'toy_yel', 'toy_grn', f'toy_{kids[k]}')[k])
+        blocks(f'wbx{k}', W - 0.20, 0.44 + 0.36 * k, 1.444 + 0.16, rng, 3)
+        add(f'wbx{k}', xform(tube([(0, 0, 0), (0, 0, 0.12)], 0.006, 6), T(W - 0.08, 0.52 + 0.36 * k, 1.444 + 0.14)), 'toy_red')
 
 
 # ------------------------------------------------------------------------------------------- window blinds, nightstand, rug
@@ -600,7 +608,7 @@ KID_LOOK = dict(
     g2=('girl', dict(top=(248, 210, 100), bottom=(100, 130, 178), shoes=(240, 240, 242), hair=(140, 74, 42), hair_style='pony',
                      sleeves='short', print=None, skin=(204, 156, 124))),
 )
-HOOK_AT = dict(b1=(1.36, 2.22, 166.0), g1=(1.74, 2.40, 188.0), b2=(2.12, 2.26, 172.0), g2=(2.50, 2.12, 196.0))
+HOOK_AT = dict(b1=(1.30, 2.58, 160.0), g1=(1.70, 2.74, 194.0), b2=(2.08, 2.52, 176.0), g2=(1.66, 2.30, 188.0))
 
 
 def build():
@@ -657,24 +665,27 @@ def lookm(x, y, z, tx_, ty, tz, vf=84.0):
 
 
 ST = [
-    (0.00, 1.30, (look(2.25, 0.40, 1.20, 1.55, 3.60, 1.05, 86), look(1.95, 0.80, 1.34, 0.70, 3.60, 1.12, 82))),     # S0 hook
-    (1.55, 3.95, (look(2.05, 2.05, 1.80, 0.40, 3.80, 0.95, 74), look(1.75, 2.45, 1.62, 0.30, 4.00, 0.75, 74))),     # S1 west beds
+    (0.00, 1.30, (look(2.45, 0.85, 1.60, 1.35, 3.30, 1.00, 84), look(2.15, 1.20, 1.55, 0.70, 3.50, 1.10, 82))),     # S0 hook
+    (1.55, 2.55, (look(2.20, 1.85, 1.95, 0.50, 3.70, 1.35, 72), look(1.85, 2.30, 1.90, 0.40, 3.90, 1.30, 72))),     # S1a west high bed
+    (2.75, 3.95, (look(2.05, 2.75, 1.05, 0.60, 4.05, 0.35, 78), look(1.75, 3.05, 0.95, 0.30, 4.15, 0.35, 78))),     # S1b west low bed
     (4.20, 6.90, (look(2.30, 1.80, 1.10, 0.30, 2.45, 0.50, 78), look(2.15, 2.85, 1.25, 0.30, 2.35, 0.45, 78))),     # S2 blue stair
-    (7.15, 8.95, (look(1.60, 3.20, 0.92, 0.05, 3.30, 0.68, 76), look(1.35, 3.28, 0.86, 0.05, 3.30, 0.66, 76))),     # S3 nook
-    (9.20, 11.50, (lookm(2.05, 2.05, 1.80, 0.40, 3.80, 0.95, 74), lookm(1.75, 2.45, 1.62, 0.30, 4.00, 0.75, 74))),  # S4 east beds
-    (11.75, 13.70, (lookm(2.30, 1.80, 1.10, 0.30, 2.45, 0.50, 78), lookm(2.15, 2.85, 1.25, 0.30, 2.35, 0.45, 78))),  # S5 butter stair
-    (13.95, 16.05, (look(2.00, 2.35, 1.20, 2.00, 4.60, 1.00, 82), look(2.00, 2.85, 1.85, 2.00, 4.60, 0.70, 80))),    # S6 window
-    (16.30, 18.55, (look(2.30, 2.25, 1.50, 3.75, 0.75, 0.60, 76), look(2.60, 1.95, 1.40, 3.80, 0.85, 0.60, 76))),    # S7 desk + chairs
+    (7.15, 8.95, (look(1.75, 3.15, 0.98, 0.05, 3.30, 0.68, 76), look(1.15, 3.30, 0.84, 0.05, 3.30, 0.66, 74))),     # S3 nook
+    (9.20, 10.45, (lookm(2.20, 1.85, 1.95, 0.50, 3.70, 1.35, 72), lookm(1.85, 2.30, 1.90, 0.40, 3.90, 1.30, 72))),  # S4a east high bed
+    (10.65, 11.60, (lookm(2.05, 2.75, 1.05, 0.60, 4.05, 0.35, 78), lookm(1.75, 3.05, 0.95, 0.30, 4.15, 0.35, 78))),  # S4b east low bed
+    (11.80, 13.20, (lookm(1.85, 1.95, 2.15, 0.55, 2.45, 0.40, 70), lookm(1.70, 2.75, 2.10, 0.55, 2.35, 0.40, 70))),  # S5 butter stair (high, looking down)
+    (13.40, 16.05, (look(1.55, 2.40, 1.25, 1.20, 4.60, 0.70, 80), look(2.45, 2.85, 1.85, 2.90, 4.60, 0.70, 80))),    # S6 window
+    (16.30, 17.30, (look(2.30, 1.55, 1.95, 3.75, 0.95, 0.50, 76), look(2.50, 1.10, 1.85, 3.75, 0.85, 0.50, 76))),    # S7a desk slams in
+    (17.50, 18.55, (look(2.35, 2.35, 1.05, 3.30, 0.90, 0.40, 80), look(2.55, 1.95, 1.00, 3.30, 0.60, 0.40, 80))),    # S7b chairs roll in
     (18.80, 20.90, (look(2.55, 1.55, 1.95, 3.90, 0.65, 1.30, 72), look(2.55, 0.85, 1.90, 3.90, 1.15, 1.30, 72))),    # S8 shelves
     (21.15, 23.05, (look(2.80, 0.35, 1.20, 3.80, 1.15, 0.72, 70), look(2.80, 0.95, 1.15, 3.80, 1.55, 0.72, 70))),    # S9 desk detail
     (23.30, 25.75, (look(2.70, 1.20, 1.45, 0.25, 0.90, 1.20, 84), look(2.45, 0.80, 1.40, 0.25, 1.05, 1.15, 84))),    # S10 lockers open
     (26.00, 28.45, (look(1.95, 0.45, 1.50, 0.25, 0.85, 1.30, 76), look(1.95, 1.35, 1.45, 0.25, 1.00, 1.30, 76))),    # S11 lockers fill
     (28.70, 31.00, (look(2.25, 2.80, 0.85, 1.00, 3.95, 0.12, 86), look(1.75, 2.85, 0.80, 3.00, 3.95, 0.12, 86))),    # S12 low-bed drawers (pan west to east)
     (31.20, 32.75, (look(2.45, 2.35, 1.45, 0.45, 2.45, 1.00, 80), look(2.30, 2.15, 1.42, 0.45, 2.60, 1.10, 80))),    # W1 boy 1 climbs
-    (32.95, 34.30, (look(1.55, 2.55, 1.00, 2.75, 4.00, 0.55, 80), look(1.75, 2.75, 0.95, 2.75, 4.00, 0.50, 80))),    # W2 girl 1 flops
-    (34.50, 35.80, (look(2.25, 0.50, 1.35, 3.30, 1.75, 0.75, 76), look(2.40, 0.78, 1.30, 3.30, 1.75, 0.75, 76))),    # W3 boy 2 sits
-    (36.00, 37.35, (look(2.25, 1.75, 1.40, 0.55, 0.90, 1.05, 78), look(2.05, 1.50, 1.35, 0.55, 0.95, 1.05, 78))),    # W4 girl 2 opens
-    (37.55, DUR, (look(1.85, -1.10, 2.00, 2.00, 2.80, 0.45, 90), look(2.15, -0.55, 1.85, 2.00, 2.80, 0.40, 90))),     # F final dollhouse wide
+    (32.95, 34.20, (look(1.55, 3.10, 0.90, 2.75, 3.95, 0.50, 80), look(1.80, 3.25, 0.82, 2.80, 4.00, 0.45, 78))),    # W2 girl 1 flops
+    (34.40, 36.00, (look(2.70, 2.55, 1.35, 3.10, 1.45, 0.80, 76), look(2.62, 2.40, 1.28, 3.15, 1.50, 0.78, 76))),    # W3 boy 2 sits
+    (36.20, 37.80, (look(2.15, 2.00, 1.45, 0.55, 1.40, 1.10, 80), look(1.95, 1.80, 1.40, 0.55, 1.45, 1.10, 80))),    # W4 girl 2 opens
+    (38.00, DUR, (look(2.00, -0.15, 1.85, 2.00, 2.90, 0.15, 100), look(2.00, -0.45, 2.00, 2.00, 2.90, 0.25, 100))),    # F final dollhouse wide (drifts out)
 ]
 FINAL_T = ST[-1][0]
 
@@ -698,7 +709,7 @@ def camera(t):
     for i, (t0, t1, (a, b)) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
-            s = math.sin(math.pi * u / 2) if i == len(ST) - 1 else u
+            s = u if i == len(ST) - 1 else 0.55 * u + 0.45 * (1 - (1 - u) ** 3)   # leave each whip fast, then drift
             return _pose(a, b, s)
         n0 = ST[i + 1][0]
         if t < n0:
@@ -741,23 +752,24 @@ def lights(mats4, vis):
     Ls.append(rect_light((2.7, 0.3, 0.3), (0, 0, 1.9), (0, 4.0, 0), kf(LFILL, 0.7)))                               # 3 mid-room fill -x (lights the west side)
     Ls.append(rect_light((1.3, 0.3, 0.3), (0, 4.0, 0), (0, 0, 1.9), kf(LFILL, 0.7)))                               # 4 mid-room fill +x (lights the east side)
     Ls.append(rect_light((0.6, 0.5, H - 0.01), (0, 3.6, 0), (2.8, 0, 0), LCEIL))                                    # 5 ceiling fill
-    Ls.append(rect_light((0.06, HB_Y0 + 0.08, DECK_Z - 0.105), (0, D - HB_Y0 - 0.16, 0), (DECK_X - 0.14, 0, 0), kf(LBOX, 0.45)))   # 6 under the west deck
-    Ls.append(rect_light((W - DECK_X + 0.08, HB_Y0 + 0.08, DECK_Z - 0.105), (0, D - HB_Y0 - 0.16, 0), (DECK_X - 0.14, 0, 0), kf(LBOX, 0.45)))  # 7 east deck
+    Ls.append(rect_light((0.06, HB_Y0 + 0.08, DECK_Z - 0.105), (0, D - HB_Y0 - 0.16, 0), (DECK_X - 0.14, 0, 0), kf(LBOX, 0.70)))   # 6 under the west deck
+    Ls.append(rect_light((W - DECK_X + 0.08, HB_Y0 + 0.08, DECK_Z - 0.105), (0, D - HB_Y0 - 0.16, 0), (DECK_X - 0.14, 0, 0), kf(LBOX, 0.70)))  # 7 east deck
     a0, a1 = SPANS['sw']
     Ls.append(rect_light((1.05, ST_Y0, 1.45), (0, HB_Y0 - ST_Y0, 0), (0.6, 0, 0), kf(LBOX, 0.5 * max(rest, ramp(t, a0, a1, 0.15)))))   # 8 over the blue stair drawers
     a0, a1 = SPANS['se']
     Ls.append(rect_light((W - 1.65, ST_Y0, 1.45), (0, HB_Y0 - ST_Y0, 0), (0.6, 0, 0), kf(LBOX, 0.5 * max(rest, ramp(t, a0, a1, 0.15)))))  # 9 butter stair
     a0, a1 = SPANS['lk']
-    Ls.append(rect_light((JD - 0.03, 0.04, 2.19), (-(JD - 0.08), 0, 0), (0, 1.84, 0), kf(LBOX, 4.0 * max(rest, ramp(t, a0, a1, 0.12)))))  # 10 inside the lockers
+    Ls.append(rect_light((JD - 0.03, 0.04, 2.19), (-(JD - 0.08), 0, 0), (0, 1.84, 0), kf(LBOX, 6.0 * max(rest, ramp(t, a0, a1, 0.12), ramp(t, CLAIM[3] + 0.3, 1e9, 0.3)))))  # 10 inside the lockers
     a0, a1 = SPANS['lbd']
     Ls.append(rect_light((0.3, LB_Y0 - 0.75, 0.95), (0, 0.6, 0), (3.4, 0, 0), kf(LBOX, 0.30 * max(rest, ramp(t, a0, a1, 0.15)))))    # 11 over the low-bed drawers
     for k in range(4):                                                                                              # 12-15 desk lamps
         Ls.append(sphere_light((W - 0.28, SEATS[k] + 0.13, DESK_Z + 0.32), 0.018, kf(LLAMP, max(rest, ramp(t, SPANS['lamp'] + 0.2 * k, 1e9, 0.05)))))
-    Ls.append(sphere_light((0.06, (HB_Y0 + LB_Y0) / 2, 1.06), 0.02, kf(LLAMP, 0.6 * max(rest, ramp(t, SPANS['nook'], 1e9, 0.05)))))  # 16 nook light
+    Ls.append(sphere_light((0.06, (HB_Y0 + LB_Y0) / 2, 1.06), 0.02, kf(LLAMP, 1.3 * max(rest, ramp(t, SPANS['nook'], 1e9, 0.05)))))  # 16 nook light
     Ls.append(rect_light((0.8, 0.2, 2.3), (0, 2.0, 0), (2.4, 0, 0), kf(LFILL, 0.7 + 0.8 * ramp(t, FINAL_T - 0.1, 1e9, 0.1))))       # 17 fill down over the front zone
     a0, a1 = SPANS['lk']
-    Ls.append(rect_light((JD - 0.03, 0.04, 1.04), (-(JD - 0.08), 0, 0), (0, 1.84, 0), kf(LBOX, 2.5 * max(rest, ramp(t, a0, a1, 0.12)))))  # 18 lockers, under the shelf
-    Ls.append(rect_light((0.62, 0.10, 0.25), (0, 0, 1.9), (0, 1.75, 0), kf(LFILL, 1.2 * max(rest, ramp(t, a0, a1, 0.12)))))       # 19 lockers, from the room side (-x... faces the lockers)
+    Ls.append(rect_light((JD - 0.03, 0.06, 2.70), (-(JD - 0.08), 0, 0), (0, 1.84, 0), kf(LBOX, 2.0 * max(rest, ramp(t, LK_ARR, 1e9, 0.12)))))  # 20 top cubbies
+    Ls.append(rect_light((JD - 0.03, 0.04, 1.04), (-(JD - 0.08), 0, 0), (0, 1.84, 0), kf(LBOX, 4.0 * max(rest, ramp(t, a0, a1, 0.12), ramp(t, CLAIM[3] + 0.3, 1e9, 0.3)))))  # 18 lockers, under the shelf
+    Ls.append(rect_light((0.62, 0.10, 0.25), (0, 0, 1.9), (0, 1.75, 0), kf(LFILL, 2.0 * max(rest, ramp(t, a0, a1, 0.12)))))       # 19 lockers, from the room side (-x... faces the lockers)
     return Ls
 
 
@@ -766,13 +778,13 @@ BLENDER = dict(
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
-    fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18, 19],
+    fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18, 19, 20],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
     shutter=0.5,
     geo_bevel=0.004,
-    geo_bevel_skip=('b1_', 'b2_', 'g1_', 'g2_', 'room', 'ground', 'backdrop', 'bl_', 'ceil', 'swall', 'studio'),
+    geo_bevel_skip=('b1_', 'b2_', 'g1_', 'g2_', 'lk', 'room', 'ground', 'backdrop', 'bl_', 'ceil', 'swall', 'studio'),
     transparent_bounces=2,
 )
 if os.environ.get('FK_NOBEVEL') == '1':
@@ -784,16 +796,16 @@ I4 = np.eye(4)
 WSTAIR_T = 4.30                                   # first stair layer lands
 ESTAIR_T = 11.85
 SW_DR = (5.05, 6.50)                              # blue stair drawers: first open, first close
-SE_DR = (12.55, 13.45)
+SE_DR = (12.35, 12.95)
 NOOK_T = 7.30
-BL_T = (14.05, 14.30, 14.80, 14.95, 15.20)        # headrail in, lowering starts, bottom rail lands, tilt starts, tilt ends
+BL_T = (13.60, 13.85, 14.35, 14.50, 14.75)        # headrail in, lowering starts, bottom rail lands, tilt starts, tilt ends
 DESK_T = 16.45
 LAMP_T = 22.10
 LK_ARR = 23.45
 LK_OPEN = 24.25
 LK_SHUT = 27.90
 LB_DR = (28.90, 30.35)
-CLAIM = (31.20, 32.95, 34.50, 36.00)
+CLAIM = (31.20, 32.95, 34.45, 36.25)
 
 
 def timeline():
@@ -843,30 +855,31 @@ def timeline():
     appear('swall', -1.0, FINAL_T - 0.02)
 
     # ================= S0 hook (0-1.3): the blue high-bed frame slams down beside the kids
-    drop('whb', 0.04, 0.30, 1.10, 0.02, 1.0, 'deep')
+    from_camera('whb', 0.0, 0.30, cam_pos(0.0), 0.62, 1.0, 'deep')
 
     # ================= S1 (1.55-3.95): the west beds make themselves
     drop('whm', 0.50, 0.66, 0.55, 0.05, 0.8, 'thud')
     drop('whd', 0.80, 0.96, 0.35, 0.05, 0.5, 'swish', tilt=0.2)
     drop('whp', 1.75, 1.90, 0.35, 0.10, 0.4, 'boing')
-    slide('whbump', 2.45, 2.62, (0.45, 0.0, 0.0), 0.9, 0.5, 'pip')
-    slide('wlb', 2.70, 2.98, (1.5, 0.0, 0.0), 0.8, 0.85, 'thud')
-    wl_ride = []
-    drop('wlm', 3.10, 3.28, 0.45, 0.06, 0.7, 'thud')
-    drop('wld', 3.40, 3.56, 0.30, 0.05, 0.45, 'swish', tilt=0.25)
-    slide('wlbump', 3.62, 3.78, (0.0, -0.40, 0.0), 0.9, 0.45, 'tick')
+    slide('whbump', 2.08, 2.24, (0.45, 0.0, 0.0), 0.9, 0.5, 'pip')
+    drop('whcu', 2.22, 2.36, 0.35, 0.14, 0.40, 'boing')
+    drop('whpl', 2.34, 2.48, 0.35, 0.14, 0.40, 'pip')
+    slide('wlb', 2.82, 3.08, (1.5, 0.0, 0.0), 0.8, 0.85, 'thud')
+    drop('wlm', 3.18, 3.34, 0.45, 0.06, 0.7, 'thud')
+    drop('wld', 3.44, 3.58, 0.30, 0.05, 0.45, 'swish', tilt=0.25)
+    slide('wlbump', 3.62, 3.76, (0.0, -0.40, 0.0), 0.9, 0.45, 'tick')
     drop('wlp', 3.74, 3.88, 0.30, 0.10, 0.35, 'boing')
 
-    def stair(p, t0, sd, offx, hi_kind):
+    def stair(p, t0, sd, offx, hi_kind, dl=0.20, do=0.24, dc=0.10):
         """Four layers stack from the floor up (each slides in from the aisle and drops), then the drawers slide out
         packed one by one (bottom first) and close in a cascade."""
         for j in range(4):
-            t1 = t0 + 0.20 * j
+            t1 = t0 + dl * j
             fly(f'{p}st{j}', t1 - 0.18, t1, (offx * 0.65, 0.0, 0.25), 0.05, 0.75, ('thud', 'clack', 'clack', 'thud')[j])
             appear(f'{p}sd{j}', t1 - 0.18)
             base = tl.anims[f'{p}st{j}']
-            o = sd[0] + 0.24 * j
-            c = sd[1] + 0.10 * (3 - j)
+            o = sd[0] + do * j
+            c = sd[1] + dc * (3 - j)
             df = drawer_fn(o, c, (offx * 0.50, 0, 0), out=0.30)
             tl.custom(f'{p}sd{j}', lambda t, base=base, df=df: (base(t)[0] @ df(t), base(t)[1]))
             tl.custom(f'{p}sc{j}', lambda t, base=base, df=df: (base(t)[0] @ df(t), base(t)[1]))
@@ -896,14 +909,16 @@ def timeline():
     drop('ehd', t4 + 0.62, t4 + 0.78, 0.35, 0.05, 0.5, 'swish', tilt=0.2)
     drop('ehp', t4 + 0.86, t4 + 1.00, 0.35, 0.10, 0.4, 'boing')
     slide('ehbump', t4 + 1.04, t4 + 1.20, (-0.45, 0.0, 0.0), 0.9, 0.5, 'pip')
-    slide('elb', t4 + 1.26, t4 + 1.50, (-1.5, 0.0, 0.0), 0.8, 0.85, 'thud')
-    drop('elm', t4 + 1.60, t4 + 1.76, 0.45, 0.06, 0.7, 'thud')
-    drop('eld', t4 + 1.84, t4 + 1.98, 0.30, 0.05, 0.45, 'swish', tilt=0.25)
-    slide('elbump', t4 + 2.00, t4 + 2.14, (0.0, -0.40, 0.0), 0.9, 0.45, 'tick')
-    drop('elp', t4 + 2.08, t4 + 2.20, 0.30, 0.10, 0.35, 'boing')
+    drop('ehcu', t4 + 0.98, t4 + 1.10, 0.35, 0.14, 0.40, 'boing')
+    drop('ehpl', t4 + 1.06, t4 + 1.18, 0.35, 0.14, 0.40, 'pip')
+    slide('elb', t4 + 1.40, t4 + 1.64, (-1.5, 0.0, 0.0), 0.8, 0.85, 'thud')
+    drop('elm', t4 + 1.72, t4 + 1.86, 0.45, 0.06, 0.7, 'thud')
+    drop('eld', t4 + 1.94, t4 + 2.06, 0.30, 0.05, 0.45, 'swish', tilt=0.25)
+    slide('elbump', t4 + 2.08, t4 + 2.20, (0.0, -0.40, 0.0), 0.9, 0.45, 'tick')
+    drop('elp', t4 + 2.14, t4 + 2.26, 0.30, 0.10, 0.35, 'boing')
 
     # ================= S5 (11.75-13.7): the butter stair
-    SPANS['se'] = stair('e', ESTAIR_T, SE_DR, -1.0, 'thud')
+    SPANS['se'] = stair('e', ESTAIR_T, SE_DR, -1.0, 'thud', dl=0.13, do=0.15, dc=0.05)
 
     # ================= S6 (13.95-16.05): the window: blinds drop and tilt, nightstand, cushions and plush toys
     h0, l0, l1, k0, k1 = BL_T
@@ -925,12 +940,12 @@ def timeline():
     ev(l1, 'bl_land', 0.6, 'click')
     ev(k0 + 0.05, 'bl_tilt', 0.45, 'tick')
     ev(k1, 'bl_sun', 0.5, 'chime')
-    slide('nst', 14.55, 14.75, (0.0, -0.7, 0.0), 0.8, 0.7, 'thud')
-    for nm, t1 in (('nstbk', 14.85), ('nlamp2', 14.95)):
+    slide('nst', 14.05, 14.25, (0.0, -0.7, 0.0), 0.8, 0.7, 'thud')
+    for nm, t1 in (('nstbk', 14.38), ('nlamp2', 14.50)):
         drop(nm, t1 - 0.14, t1, 0.25, 0.05, 0.35, 'tick')
-    drop('nplant', 15.02, 15.16, 0.25, 0.05, 0.3, 'pip')
-    for nm, t1, kind in (('wlcu', 15.30, 'boing'), ('elcu', 15.42, 'boing'), ('wlpl', 15.56, 'pip'), ('elpl', 15.68, 'pip'),
-                         ('whcu', 15.80, 'tick'), ('ehcu', 15.86, 'tick'), ('whpl', 15.92, 'pip'), ('ehpl', 15.98, 'pip')):
+    drop('nplant', 14.62, 14.76, 0.25, 0.05, 0.3, 'pip')
+    for nm, t1, kind in (('wlcu', 15.00, 'boing'), ('elcu', 15.20, 'boing'), ('wlpl', 15.40, 'pip'), ('elpl', 15.60, 'pip'),
+                         ):
         drop(nm, t1 - 0.16, t1, 0.35, 0.14, 0.40, kind)
 
     # ================= S7-S9 (16.3-23.05): the desk run, chairs, shelves, lamps
@@ -943,7 +958,7 @@ def timeline():
         if k in (1, 2):
             ev(LAMP_T - 0.75 + 0.12 * k + 0.10, f'ddr{k}_open', 0.45, 'swish'); ev(LAMP_T + 0.55 + 0.10 * k + 0.22, f'ddr{k}_shut', 0.6, 'thud')
     for k in range(4):                                                                     # chairs roll in one after another
-        t0, t1 = DESK_T + 0.65 + 0.30 * k, DESK_T + 1.00 + 0.30 * k
+        t0, t1 = DESK_T + 1.00 + 0.24 * k, DESK_T + 1.35 + 0.24 * k
         cc = np.array([CHAIR_X, SEATS[k], 0.4])
 
         def chair(t, t0=t0, t1=t1, cc=cc, k=k):
@@ -1003,11 +1018,11 @@ def timeline():
         tl.custom(f'lkd{k}', door)
         ev(o_ + 0.08, f'lk{k}_open', 0.55, 'swish')
         ev(c_ + 0.24, f'lk{k}_shut', 0.8, 'thud')
-        ride(f'lkb{k}', drop(f'lkb{k}', LK_ARR + 0.20 + 0.10 * k, LK_ARR + 0.34 + 0.10 * k, 0.25, 0.06, 0.4, 'tick'), lambda t: lk(t)[0])
-        t1 = 26.15 + 0.30 * k
-        hs = slide(f'lkh{k}', t1 - 0.22, t1, (0.0, -0.7 if k < 2 else 0.7, 0.0), 1.0, 0.5, 'zip')
+        ride(f'lkb{k}', drop(f'lkb{k}', LK_ARR + 0.15 + 0.10 * k, LK_ARR + 0.29 + 0.10 * k, 0.25, 0.06, 0.4, 'tick'), lambda t: lk(t)[0])
+        t1 = o_ + 0.24
+        hs = slide(f'lkh{k}', t1 - 0.22, t1, (0.65, 0.0, 0.0), 1.0, 0.5, 'zip')
         ride(f'lkf{k}', from_camera(f'lkf{k}', t1 + 0.08, t1 + 0.24, cam_pos(t1 + 0.16), 0.30, 0.4, 'tick'), lambda t: lk(t)[0])
-        ride(f'lks{k}', drop(f'lks{k}', t1 + 0.18, t1 + 0.32, 0.25, 0.06, 0.35, 'pip'), lambda t: lk(t)[0])
+        ride(f'lks{k}', drop(f'lks{k}', 26.15 + 0.22 * k, 26.29 + 0.22 * k, 0.25, 0.06, 0.35, 'pip'), lambda t: lk(t)[0])
         ev(t1 + 0.05, f'lkh{k}_note', 0.5, 'pluck_step'); tl.events[-1]['note'] = k
     SPANS['lk'] = (LK_OPEN, LK_SHUT + 0.6)
 
@@ -1030,6 +1045,9 @@ def timeline():
     # ================= the kids
     people(tl)
     ev(FINAL_T + 0.05, 'final', 0.5, 'chime2')
+    for nm in os.environ.get('FK_HIDE', '').split(','):
+        if nm:
+            tl.custom(nm, lambda t: (I4, False))
     return tl
 
 
@@ -1160,6 +1178,7 @@ def g1_lie(t, u=1.0):
     sitq.update(sh_l=18, sh_r=18, sh_l_out=10, sh_r_out=10, elbow_l=30, elbow_r=30, neck=4)
     lieq = dict(sitq, sh_l=118, sh_r=118, sh_l_out=62, sh_r_out=62, elbow_l=50, elbow_r=50, neck=-14, neck_turn=-18, spine=-4)
     lieq['hip_l'] = lieq['hip_r'] = sitq['hip_l'] - 66
+    lieq['knee_l'], lieq['knee_r'] = sitq['knee_l'] + 22, sitq['knee_r'] + 14
     q = fg.lerp_pose(sitq, lieq, u)
     if u >= 1:
         q['knee_l'] += 8 * max(0.0, math.sin(2 * math.pi * 1.1 * t))
@@ -1176,7 +1195,7 @@ def b2_desk_pose(t):
     w = math.sin(2 * math.pi * (t * 2.4))
     q['elbow_r'] = 64 + 6 * w
     q['neck'] = 16
-    q['neck_turn'] = -28                                                     # a sliver of face toward the room (south)
+    q['neck_turn'] = 30                                                      # a sliver of face toward the room (north)
     return q
 
 
@@ -1269,12 +1288,12 @@ def people(tl):
             u = c01((t - c2) / 0.40)
             q = fg.walk_pose(1.0 * u, amount=math.sin(math.pi * u))
             e = smooth(u)
-            return q, fig.root(q, (2.40 + 0.32 * e, SEATS[3] + 0.62 - 0.30 * e, 150 - 60 * e))
+            return q, fig.root(q, (2.35 + 0.37 * e, SEATS[3] - 0.70 + 0.32 * e, 30 + 60 * e))
         if t < c2 + 0.80:
             u = smooth(c01((t - c2 - 0.40) / 0.40))
             qs = b2_desk_pose(t)
             q = fg.lerp_pose('stand', qs, u)
-            Ma = fig.root(fg.pose_of('stand'), (2.72, SEATS[3] + 0.32, 90.0))
+            Ma = fig.root(fg.pose_of('stand'), (2.72, SEATS[3] - 0.38, 90.0))
             Mb = chair_off(3, t) @ fig.root(qs, B2_SIT, seat=0.415)
             return q, _lerpM(Ma, Mb, u)
         return final_state('b2', t)
