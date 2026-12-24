@@ -44,7 +44,7 @@ KIT = os.environ.get('NOKIT') != '1'
 
 W, D, H = 3.4, 5.2, 5.0
 FPS = 25
-DUR = 14.0 if REST else 40.0
+DUR = 24.0 if REST else 40.0
 BPM = 120.0
 
 # stair
@@ -212,12 +212,12 @@ def materials():
     mat('sage_fab', tex=6, col=srgb(160, 186, 160))
     mat('fridge', col=srgb(156, 190, 166), rough=0.3, f0=0.04, glossy=True)
     mat('fridge_in', col=srgb(246, 248, 248), rough=0.3)
-    mat('bb', tex=6, col=srgb(86, 140, 186))
+    mat('bb', tex=6, col=srgb(150, 180, 152))
     mat('cush_a', tex=6, col=srgb(236, 170, 176))
     mat('cush_b', tex=6, col=srgb(250, 212, 120))
     mat('cush_c', tex=6, col=srgb(150, 196, 150))
     mat('rug', tex=7, col=srgb(242, 240, 234), col2=srgb(150, 178, 152), p=(0, 0.14))
-    mat('rug_den', tex=7, col=srgb(250, 236, 226), col2=srgb(110, 160, 210), p=(1, 0.10))
+    mat('rug_den', tex=7, col=srgb(248, 246, 240), col2=srgb(196, 200, 196), p=(1, 0.10))
     mat('leaf', col=srgb(70, 118, 64)); mat('leaf2', col=srgb(100, 146, 78))
     for nm, c in (('sh_red', (226, 92, 80)), ('sh_blue', (80, 140, 214)), ('sh_yel', (246, 200, 76)), ('sh_grn', (110, 186, 130)),
                   ('sh_pink', (240, 150, 180)), ('sh_wht', (246, 246, 244)), ('sh_navy', (52, 66, 104)), ('sh_grey', (176, 180, 186)),
@@ -278,8 +278,12 @@ def build_shell():
               box(W, wy0 + 0.008, wz1 - 0.008, fx0, wy1 - 0.008, wz1)):
         add(r, b, 'white_in')
     # deep stone window seat
-    add('sill', box(W - 0.30, wy0 - 0.04, wz0 - 0.06, W + 0.16, wy1 + 0.04, wz0 - 0.002), 'marble')
-    add('sill', box(W - 0.28, wy0 - 0.02, 0.0, W, wy1 + 0.02, wz0 - 0.06), 'white_cab')
+    add('sill', box(W, wy0 - 0.04, wz0 - 0.06, W + 0.16, wy1 + 0.04, wz0 - 0.002), 'marble')
+    add('sill_lid', box(W - 0.30, wy0 - 0.04, wz0 - 0.06, W - 0.002, wy1 + 0.04, wz0 - 0.002), 'marble')
+    for b in (box(W - 0.28, wy0 - 0.02, 0.0, W, wy0, wz0 - 0.062), box(W - 0.28, wy1, 0.0, W, wy1 + 0.02, wz0 - 0.062),
+              box(W - 0.28, wy0, 0.0, W - 0.26, wy1, wz0 - 0.062), box(W - 0.26, wy0, 0.0, W, wy1, 0.03)):
+        add('sill', b, 'white_cab')
+    add('sill', box(W - 0.26, wy0, 0.03, W - 0.01, wy1, 0.04), 'white_in')
     # south wall with the front door opening
     x0, x1, zt = FD
     add(r, box(-0.3, -0.3, -0.25, x0, 0, H + 0.12), 'wall')
@@ -392,11 +396,11 @@ def build_stair_storage(rng):
     for b in (box(0.10, y0 + 0.02, 0.03, CX0 + 0.004, y0 + 0.034, zt - 0.06), box(0.10, y1 - 0.034, 0.03, CX0 + 0.004, y1 - 0.02, zt - 0.06),
               box(0.10, y0 + 0.034, 0.03, 0.114, y1 - 0.034, zt - 0.03)):
         add('po', b, 'white_in')
-    for i, (m, s) in enumerate((('sh_navy', 1.0), ('sh_tan', 1.0), ('sh_yel', 0.75))):
-        pair(f'po_b{i}', 0.32 + i * 0.30, (y0 + y1) / 2, 0.03, m, yaw=90, s=s, boot=1.0)
-    add('po_u', tube([(1.14, y0 + 0.12, 0.05), (1.14, y0 + 0.12, 0.46)], 0.008, 8), 'blackm')
-    add('po_u', xform(lathe([(0.0, 0.0), (0.045, 0.06), (0.03, 0.34), (0.0, 0.36)], 16, (0, 0)), T(1.14, y0 + 0.12, 0.10)), 'sh_grn')
-    add('po_u', tube([(1.14, y0 + 0.12, 0.46), (1.14, y0 + 0.16, 0.50), (1.14, y0 + 0.20, 0.47)], 0.009, 8), 'oak_x')
+    for i, (m, sc) in enumerate((('sh_navy', 0.95), ('sh_red', 0.78), ('sh_yel', 0.78), ('sh_tan', 0.95), ('sh_pink', 0.72))):
+        pair(f'po_b{i}', 0.24 + 0.20 * i, (y0 + y1) / 2 + 0.04, 0.03, m, yaw=0, s=sc, boot=1.0)
+    add('po_u', tube([(1.20, y0 + 0.06, 0.05), (1.20, y0 + 0.06, 0.46)], 0.008, 8), 'blackm')
+    add('po_u', xform(lathe([(0.0, 0.0), (0.045, 0.06), (0.03, 0.34), (0.0, 0.36)], 16, (0, 0)), T(1.20, y0 + 0.06, 0.10)), 'sh_grn')
+    add('po_u', tube([(1.20, y0 + 0.06, 0.46), (1.20, y0 + 0.10, 0.50), (1.20, y0 + 0.14, 0.47)], 0.009, 8), 'oak_x')
 
 
 # ------------------------------------------------------------------------------------------- hall furniture
@@ -459,7 +463,7 @@ def build_blinds():
 
 # ------------------------------------------------------------------------------------------- the den
 DESK = (0.0, 0.42, 3.38, 4.18, 0.48)   # x0, x1, y0, y1, top
-BEAN = (0.93, 3.84)
+BEAN = (0.88, 3.86)
 TALL = (4.45, 5.18)                     # tall unit y range on the west wall (x 0..0.34)
 FRIDGE = (0.03, 0.50, 4.47, 4.93, 0.60)
 GAMES = []                              # shelf pieces, in fill order
@@ -467,23 +471,37 @@ GAMES = []                              # shelf pieces, in fill order
 
 def build_den(rng):
     # LED strips along the underside of the stair and the landing (split at the cut), off and on versions
-    for half, (ya, yb) in (('s', (1.70, YCUT)), ('n', (YCUT, LY))):
+    for half, (ya, yb) in (('s', (1.70, YCUT)), ('n', (YCUT, 4.43))):
         for xa in (0.10, 1.12):
             poly = [(ya, soff(ya) - 0.007), (yb, soff(yb) - 0.007), (yb, soff(yb) - 0.001), (ya, soff(ya) - 0.001)]
             add(f'led_off_{half}', prism_x(xa, xa + 0.016, poly), 'led_off')
             add(f'led_on_{half}', prism_x(xa + 0.001, xa + 0.015, [(p[0], p[1] - 0.0005) for p in poly]), 'led_on')
+        # the cove strip along the top of the den's back (west) wall: the line that visibly lights up
+        cpoly = [(ya, soff(ya) - 0.075), (yb, soff(yb) - 0.075), (yb, soff(yb) - 0.04), (ya, soff(ya) - 0.04)]
+        add(f'led_off_{half}', prism_x(0.0, 0.010, cpoly), 'led_off')
+        add(f'led_on_{half}', prism_x(0.0104, 0.0130, cpoly), 'led_on')
+        for xa in (1.12,):
             if half == 'n':
                 add('led_off_n', box(xa, LY, LZB - 0.007, xa + 0.016, D - 0.06, LZB - 0.001), 'led_off')
                 add('led_on_n', box(xa + 0.001, LY, LZB - 0.0075, xa + 0.015, D - 0.06, LZB - 0.0015), 'led_on')
     # rug and beanbag
     add('rug_den', rbox((0.78, 3.60, 0.006), (0.90, 1.90, 0.012), 0.005, 3), 'rug_den')
     bx, by = BEAN
-    prof = [(0.0, 0.012), (0.30, 0.02), (0.38, 0.10), (0.39, 0.22), (0.34, 0.36), (0.22, 0.46), (0.10, 0.48), (0.0, 0.44)]
-    add('bean', lathe(prof, 36, (bx, by)), 'bb')
-    add('bean', ellipsoid((bx - 0.12, by, 0.40), (0.20, 0.30, 0.10), 16), 'bb')              # the slump
+    prof = [(0.0, 0.012), (0.26, 0.02), (0.33, 0.10), (0.34, 0.22), (0.30, 0.36), (0.19, 0.46), (0.09, 0.48), (0.0, 0.44)]
+    pr = np.array(prof)
+    V = np.zeros((40, 24, 3))
+    for i, th in enumerate(np.linspace(0, 2 * math.pi, 40)):
+        for j, z in enumerate(np.linspace(0.012, 0.47, 24)):
+            r = float(np.interp(z, pr[:, 1][:6], pr[:, 0][:6])) if z < 0.46 else 0.10
+            r *= 1 + 0.035 * math.sin(7 * th + z * 9) * math.sin(math.pi * min(1, z / 0.46)) + 0.02 * math.sin(3 * th + 1)
+            V[i, j] = (bx + r * math.cos(th), by + r * math.sin(th), z - 0.02 * math.sin(2 * th) * (z > 0.3))
+    add('bean', grid_tris(V, closed_u=True), 'bb')
+    add('bean', ellipsoid((bx, by, 0.44), (0.14, 0.14, 0.04), 12), 'bb')
+    add('bean', ellipsoid((bx - 0.10, by, 0.40), (0.17, 0.26, 0.10), 16), 'bb')              # the slump
     # low zone: floor cushions
     pillow('cushA', (0.70, 2.30, 0.10), (0.46, 0.14, 0.42), math.pi / 2, 'cush_a', yaw=0.3)
     pillow('cushB', (0.40, 2.75, 0.09), (0.40, 0.12, 0.38), math.pi / 2 - 0.15, 'cush_b', yaw=-0.4)
+    pillow('cushC', (0.55, 1.95, 0.08), (0.36, 0.11, 0.34), math.pi / 2, 'cush_a', yaw=0.9)
     # desk with a drawer, the monitor and its landscape
     x0, x1, y0, y1, zt = DESK
     dk = 'desk'
@@ -553,7 +571,7 @@ def build_den(rng):
         GAMES.append(nm)
         pos = t0 + 0.03
         if j % 2 == 0:                                   # a row of slim game cases, spines out
-            for i in range(30):
+            for i in range(41):
                 c = gpal[int(rng.integers(len(gpal)))]
                 mm = kp.print_mat(f'gc_{c[0]}_{c[1]}_{c[2]}', 'spine', [c, (250, 250, 248)], i % 3, tile=(0.2, 0.19), rough=0.35)
                 th = 0.016
@@ -564,7 +582,7 @@ def build_den(rng):
                 kp.boxed(nm, (0.17, t0 + 0.20, z + 0.02 + sum(hh for _, hh in ((0.30, 0.07), (0.27, 0.06), (0.30, 0.08))[:i])),
                          (0.28, w_, h_), print_=('geo', 'dots', 'check')[i], palette=('kids', 'berry', 'fresh')[(i + j) % 3], seed=70 + 3 * j + i, yaw=90)
             pos = t0 + 0.38
-            for i in range(17):
+            for i in range(18):
                 c = gpal[int(rng.integers(len(gpal)))]
                 mm = kp.print_mat(f'gc_{c[0]}_{c[1]}_{c[2]}', 'spine', [c, (250, 250, 248)], i % 3, tile=(0.2, 0.19), rough=0.35)
                 add(nm, box(0.17, pos, z + 0.02, 0.31, pos + 0.016, z + 0.198), mm)
@@ -574,14 +592,16 @@ def build_den(rng):
     # fridge (door hinged at its north edge, opening into the room)
     f0, f1, g0, g1, fz = FRIDGE
     fr = 'fridge'
-    add(fr, rbox(((f0 + f1) / 2 - 0.01, (g0 + g1) / 2, fz / 2), (f1 - f0 - 0.02, g1 - g0, fz), 0.02, 4), 'fridge')
-    add(fr, box(f1 - 0.03, g0 + 0.03, 0.04, f1 - 0.019, g1 - 0.03, fz - 0.04), 'fridge_in')
+    for b in (box(f0, g0, 0.0, f1 - 0.006, g1, 0.04), box(f0, g0, fz - 0.04, f1 - 0.006, g1, fz), box(f0, g0, 0.04, f1 - 0.006, g0 + 0.03, fz - 0.04),
+              box(f0, g1 - 0.03, 0.04, f1 - 0.006, g1, fz - 0.04), box(f0, g0 + 0.03, 0.04, f0 + 0.03, g1 - 0.03, fz - 0.04)):
+        add(fr, b, 'fridge')
+    add('fridge_in', box(f0 + 0.03, g0 + 0.03, 0.04, f0 + 0.032, g1 - 0.03, fz - 0.04), 'fridge_in')
     add('fridge_in', box(f0 + 0.04, g0 + 0.03, 0.04, f1 - 0.03, g1 - 0.03, 0.05), 'fridge_in')
     add('fridge_in', box(f0 + 0.04, g0 + 0.03, 0.30, f1 - 0.03, g1 - 0.03, 0.31), 'fridge_in')
     for row, zz in enumerate((0.05, 0.31)):
         for i in range(4):
-            for j in range(2):
-                kp.can(f'cans{row}', (f1 - 0.10 - 0.09 * j, g0 + 0.07 + 0.105 * i, zz), 0.032, 0.115,
+            for j in range(4):
+                kp.can(f'cans{row}', (f1 - 0.075 - 0.085 * j, g0 + 0.07 + 0.105 * i, zz), 0.032, 0.115,
                        print_=('waves', 'dots', 'stripes', 'geo')[(i + j + row) % 4], palette=('berry', 'fresh', 'snack', 'kids')[(i + 2 * j + row) % 4],
                        seed=80 + 8 * row + 2 * i + j)
     fd = 'fdr'
@@ -602,6 +622,29 @@ def build_den(rng):
         add(f'{nm}_on', ellipsoid((x_ + 0.008, y, z_ - 0.012), (0.012, 0.012, 0.015), 6), 'fl_on')
 
 
+def build_extras(rng):
+    sx, sy = 1.08, 3.28
+    wood('stool', sx - 0.17, sy - 0.17, 0.30, sx + 0.17, sy + 0.17, 0.33, 'oak')
+    for dx in (-0.13, 0.13):
+        for dy in (-0.13, 0.13):
+            add('stool', tube([(sx + dx, sy + dy, 0.0), (sx + dx * 0.9, sy + dy * 0.9, 0.30)], 0.014, 8), 'oak_z')
+    add('bowl', lathe([(0, 0.33), (0.05, 0.33), (0.085, 0.37), (0.09, 0.40), (0.086, 0.40), (0.08, 0.372), (0.0, 0.345)], 24, (sx - 0.04, sy + 0.04)), 'ceramic')
+    for i in range(7):
+        a = i * 0.9
+        add('bowl', ellipsoid((sx - 0.04 + 0.04 * math.cos(a), sy + 0.04 + 0.04 * math.sin(a), 0.385 + 0.008 * (i % 2)), (0.022, 0.022, 0.018), 6),
+            ('toy_red', 'toy_yel', 'toy_grn')[i % 3])
+    placed(kp.packet, 'snk', T(sx + 0.08, sy - 0.07, 0.33) @ R('z', 0.6) @ R('x', math.radians(-82)), (0.14, 0.04, 0.18), print_='confetti', palette='snack', seed=91)
+    pillow('cush3', (1.05, 4.62, 0.10), (0.44, 0.13, 0.40), math.pi / 2 - 0.1, 'cush_c', yaw=0.5)
+
+
+def build_seat(rng):
+    wy0, wy1 = WIN[0], WIN[1]
+    add('sill', box(W - 0.26, wy0, 0.20, W - 0.01, wy1, 0.215), 'white_in')
+    kp.folded('seat_c', W - 0.13, (wy0 + wy1) / 2 - 0.18, 0.215, (0.22, 0.34, 0.05), [(110, 170, 120), (236, 110, 100), (80, 140, 214), (250, 200, 80)], 5, rng, axis='y')
+    kp.boxed('seat_c', (W - 0.13, wy1 - 0.17, 0.215), (0.22, 0.26, 0.20), print_='check', palette='pastel', seed=95, yaw=90)
+    kp.boxed('seat_c', (W - 0.13, wy0 + 0.13, 0.215), (0.22, 0.20, 0.16), print_='dots', palette='kids', seed=96, yaw=90)
+
+
 def poster_mats():
     mat('art_a', col=srgb(210, 214, 220)); mat('art_c', col=srgb(214, 222, 214))
     mat('post_a', col=srgb(200, 170, 190)); mat('post_b', col=srgb(170, 200, 220)); mat('post_c', col=srgb(220, 200, 150))
@@ -609,8 +652,8 @@ def poster_mats():
         import textures
         for m, kind, pal, seed, tile in (('art_a', 'waves', [(150, 178, 152), (246, 246, 242), (130, 170, 210), (230, 200, 190)], 3, (1.4, 1.0)),
                                          ('art_c', 'geo', 'pastel', 5, (0.7, 0.9)),
-                                         ('post_a', 'geo', 'kids', 11, (0.42, 0.54)),
-                                         ('post_b', 'confetti', 'berry', 12, (0.34, 0.54)),
+                                         ('post_a', 'geo', 'pastel', 11, (0.42, 0.54)),
+                                         ('post_b', 'confetti', 'pastel', 12, (0.34, 0.54)),
                                          ('post_c', 'waves', 'fresh', 13, (0.62, 0.82))):
             ph.image(m, textures.make_print(kind, seed, pal), tile=tile, rough=0.6)
 
@@ -618,7 +661,7 @@ def poster_mats():
 # ------------------------------------------------------------------------------------------- build
 BOY = MUM = None
 BOY_LOOK = dict(top=(70, 132, 214), bottom=(64, 72, 96), shoes=(246, 246, 244), hair=(76, 52, 36), hair_style='short',
-                sleeves='long', print='stripes')
+                sleeves='long', print=None)
 MUM_LOOK = dict(top=(206, 150, 170), bottom=(150, 172, 204), shoes=(240, 238, 234), hair=(58, 40, 30), hair_style='bun',
                 sleeves='long')
 BOY_START = (2.12, 1.78, -48.0)
@@ -635,9 +678,16 @@ def build():
     build_hall(rng)
     build_blinds()
     build_den(rng)
+    build_extras(rng)
+    build_seat(rng)
     add('_t', (np.array([[[0, 0, -5.0], [0.001, 0, -5.0], [0, 0.001, -5.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'wall')
     BOY = fg.Person('boy', 'boy', look=BOY_LOOK).build('stand', at=BOY_START)
     MUM = fg.Person('mum', 'woman', look=MUM_LOOK).build('stand', at=(2.7, 0.5, 0.0))
+    Mh = BOY.bind['farm_r']
+    hz = -BOY.p['fore'] - 0.03
+    add('ctrl', xform(rbox((-0.045, 0.02, hz), (0.15, 0.05, 0.035), 0.016, 4), Mh), 'toy_wht')
+    for dx, m in ((-0.085, 'toy_red'), (-0.005, 'toy_blue')):
+        add('ctrl', xform(ellipsoid((dx, 0.046, hz), (0.008, 0.006, 0.008), 6), Mh), m)
     # mum's coat over her left forearm, built at the rest pose and carried by the forearm transform
     Mf = MUM.bind['farm_l']
     p = MUM.p
@@ -658,9 +708,7 @@ def build():
         ph.model('plant', 'potted_plant_01', at=(3.05, 4.82, 0.0), height=1.25, yaw=40)          # the one alpha-leaf plant
         ph.model('vase', 'ceramic_vase_01', at=(3.22, 3.30, WIN[2] - 0.002), height=0.22, yaw=10)
         ph.model('bc_bask', 'wicker_basket_01', at=(3.18, 2.05 - 0.17, 0.215), height=0.17, yaw=90)
-        ph.model('lantern', 'Lantern_01', at=(0.52, 1.95, 0.0), height=0.30, yaw=30)
         ph.model('duck', 'rubber_duck_toy', at=(0.16, 4.98, 1.84), height=0.12, yaw=110)
-        ph.model('ball', 'football', at=(0.86, 5.02, 0.0), height=0.22, yaw=20)
         ph.model('cub_bask', 'wicker_basket_02', at=(0.18, 5.07, 0.0), size=0.24, yaw=90)
         ph.credits(HERE)
     else:
@@ -668,9 +716,7 @@ def build():
         add('plant', ellipsoid((3.05, 4.82, 0.80), (0.30, 0.30, 0.50), 14), 'leaf')
         add('vase', lathe([(0, 0), (0.06, 0), (0.07, 0.12), (0.03, 0.22), (0, 0.22)], 18, (3.22, 3.30)), 'ceramic')
         add('bc_bask', rbox((3.18, 1.88, 0.30), (0.30, 0.30, 0.17), 0.02, 3), 'sh_tan')
-        add('lantern', rbox((0.52, 1.95, 0.15), (0.12, 0.12, 0.30), 0.02, 3), 'blackm')
         add('duck', ellipsoid((0.16, 4.98, 1.90), (0.05, 0.06, 0.06), 10), 'toy_yel')
-        add('ball', ellipsoid((0.86, 5.02, 0.11), (0.11, 0.11, 0.11), 14), 'toy_wht')
         add('cub_bask', rbox((0.18, 5.07, 0.12), (0.22, 0.22, 0.24), 0.02, 3), 'sh_tan')
 
 
@@ -700,20 +746,32 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 # (t0, t1, (start, end)); a station that starts where the previous one ends is a hard cut, otherwise a fast swing
 ST = [
-    (0.00, 3.20, (look(2.95, 0.40, 1.42, 0.85, 2.80, 1.20, 84), look(2.80, 0.75, 1.50, 0.75, 3.10, 1.35, 82))),    # S1 hook: stringer, panels, steps
-    (3.40, 6.30, (look(2.35, 0.55, 1.05, 0.60, 2.40, 1.30, 82), look(2.20, 1.60, 2.30, 0.50, 3.80, 2.70, 82))),    # S2 steps climb to the landing (crane)
-    (6.50, 9.40, (look(2.35, 0.30, 1.05, 0.70, 1.45, 0.15, 80), look(2.60, 0.50, 1.30, 1.55, 2.35, 0.25, 80))),    # S3 riser drawers, pull-out
-    (9.60, 12.40, (look(1.50, 0.70, 1.45, 3.40, 1.55, 1.05, 80), look(1.45, 1.40, 1.55, 3.40, 3.00, 1.65, 80))),   # S4 bench, coats, pendant, blinds
-    (12.60, 15.20, (look(1.75, 3.70, 1.50, 2.85, 0.90, 1.10, 82), look(1.70, 3.30, 1.45, 2.95, 1.10, 1.20, 82))),  # S5 mum and the boy come home
-    (15.40, 19.20, (look(3.05, 0.65, 1.40, 1.40, 3.20, 0.95, 82), look(2.95, 1.95, 1.20, 1.25, 2.95, 0.70, 80))),  # S6 the boy sneaks into the panel
-    (19.40, 21.60, (look(2.85, 3.00, 1.20, 0.40, 3.25, 0.95, 80), look(2.70, 3.30, 1.25, 0.40, 3.55, 1.00, 80))),  # W0 panel sinks, LEDs on
-    (21.80, 24.50, (look(2.45, 3.30, 1.58, 0.15, 3.85, 0.60, 76), look(2.10, 3.65, 1.50, 0.15, 3.90, 0.62, 74))),  # W1 desk, monitor, drawer
-    (24.70, 27.60, (look(2.45, 3.80, 1.45, 0.15, 4.85, 1.30, 80), look(2.25, 4.25, 1.55, 0.10, 4.90, 1.40, 80))),  # W2 tall unit, fridge, games
-    (27.80, 31.20, (look(3.10, 2.20, 1.85, 0.60, 3.80, 0.80, 84), look(3.00, 2.75, 1.70, 0.60, 3.90, 0.85, 84))),  # W3 he drops into the beanbag
-    (31.20, 33.90, (look(1.48, 0.45, 1.40, 1.20, 4.60, 0.95, 80), look(1.42, 0.95, 1.45, 1.15, 4.60, 0.95, 80))),  # F1a section: mum walks in
-    (34.10, 36.80, (look(1.42, 1.30, 1.80, 1.32, 4.20, 0.85, 80), look(1.50, 1.70, 1.72, 1.32, 4.25, 0.88, 80))),  # F1b look-around, shrug, wave
-    (36.80, DUR, (look(3.15, 1.15, 2.10, 0.55, 3.70, 0.95, 86), look(3.05, 1.60, 1.98, 0.55, 3.85, 1.00, 84))),    # F2 final drifting wide
+    (0.00, 1.70, (look(2.95, 0.40, 1.42, 0.85, 2.80, 1.20, 84), look(2.75, 0.70, 1.52, 0.70, 2.70, 1.45, 82))),    # S1a hook: stringer, panels
+    (1.90, 3.20, (look(2.20, 0.45, 0.95, 0.55, 2.10, 1.10, 80), look(2.05, 0.80, 1.25, 0.45, 2.50, 1.60, 80))),    # S1b low by the steps, rising
+    (3.40, 4.90, (look(2.45, 1.20, 1.30, 0.60, 3.10, 1.95, 82), look(2.25, 1.80, 1.95, 0.50, 3.70, 2.55, 82))),    # S2a upper steps
+    (5.10, 6.30, (look(2.70, 0.60, 2.10, 0.60, 3.20, 2.60, 84), look(2.40, 1.30, 2.55, 0.45, 4.10, 3.20, 84))),    # S2b landing, rail, canvas
+    (6.50, 7.95, (look(2.35, 0.30, 1.05, 0.70, 1.45, 0.15, 80), look(1.75, 0.20, 0.90, 0.60, 1.40, 0.10, 78))),    # S3a riser drawers
+    (8.15, 9.40, (look(2.75, 1.20, 1.60, 1.75, 2.30, 0.15, 76), look(2.65, 1.60, 1.55, 1.70, 2.30, 0.10, 74))),    # S3b the pull-out
+    (9.60, 10.95, (look(1.50, 0.70, 1.45, 3.40, 1.55, 1.05, 80), look(1.70, 1.05, 1.20, 3.40, 1.60, 0.70, 78))),   # S4a bench, shoes
+    (11.15, 12.40, (look(1.30, 1.80, 1.70, 3.40, 3.00, 2.10, 82), look(2.55, 2.70, 1.45, 3.25, 3.02, 0.30, 70))),  # S4b coats, pendant, blinds
+    (12.60, 15.20, (look(1.75, 3.70, 1.50, 2.85, 0.90, 1.10, 82), look(1.55, 3.10, 1.40, 3.10, 1.30, 1.30, 82))),  # S5 mum and the boy come home
+    (15.40, 16.95, (look(3.05, 0.65, 1.40, 1.40, 3.20, 0.95, 82), look(3.00, 1.10, 1.35, 1.40, 3.10, 0.90, 82))),  # S6a the boy goes to the panel
+    (17.15, 19.20, (look(2.85, 2.20, 1.10, 1.30, 2.95, 0.85, 78), look(2.95, 1.85, 1.25, 1.25, 2.95, 0.70, 80))),  # S6b checks, pushes, ducks in
+    (19.40, 21.60, (look(3.05, 2.50, 1.35, 0.60, 3.30, 0.95, 84), look(2.55, 2.75, 1.45, 0.40, 3.70, 0.90, 80))),  # W0 panel sinks, LEDs on
+    (21.80, 23.10, (look(2.45, 3.30, 1.58, 0.15, 3.85, 0.60, 76), look(2.15, 3.60, 1.45, 0.15, 3.80, 0.65, 74))),  # W1a desk, monitor
+    (23.30, 24.50, (look(1.80, 3.05, 1.10, 0.25, 3.85, 0.40, 74), look(1.85, 3.55, 1.20, 0.20, 3.80, 0.45, 74))),  # W1b the snack drawer
+    (24.70, 26.05, (look(2.45, 3.60, 1.30, 0.15, 4.85, 1.10, 80), look(2.10, 3.95, 1.00, 0.20, 4.75, 0.45, 78))),  # W2a tall unit, fridge
+    (26.25, 27.60, (look(2.20, 4.55, 1.95, 0.10, 4.80, 1.60, 78), look(1.95, 4.20, 1.70, 0.10, 4.75, 1.40, 80))),  # W2b games, fairy lights
+    (27.80, 29.55, (look(3.10, 2.20, 1.85, 0.60, 3.80, 0.80, 84), look(2.75, 2.75, 1.60, 0.55, 3.85, 0.75, 82))),  # W3a wide: he walks round
+    (29.75, 31.20, (look(2.30, 4.40, 1.50, 0.50, 3.60, 0.70, 80), look(2.40, 3.95, 1.35, 0.50, 3.70, 0.70, 80))),  # W3b in the beanbag
+    (31.20, 32.55, (look(1.48, 0.45, 1.40, 1.20, 4.60, 0.95, 80), look(1.58, 0.95, 1.50, 1.10, 4.40, 0.90, 80))),  # F1a section: mum walks in
+    (32.75, 34.05, (look(1.45, 1.70, 1.55, 1.35, 4.00, 0.90, 76), look(1.35, 2.00, 1.50, 1.35, 4.00, 0.85, 76))),  # F1b she looks round
+    (34.25, 35.40, (look(1.30, 1.95, 1.65, 1.30, 4.00, 0.85, 76), look(1.40, 2.20, 1.55, 1.30, 4.00, 0.85, 76))),  # F1c shrug; he waves
+    (35.60, 36.80, (look(1.25, 2.35, 1.40, 0.85, 3.90, 0.75, 70), look(1.15, 2.75, 1.25, 0.80, 3.90, 0.75, 64))),  # F1d she leaves
+    (36.80, DUR, (look(3.15, 1.15, 2.10, 0.55, 3.70, 0.95, 86), look(2.40, 2.70, 1.50, 0.55, 3.95, 0.85, 72))),    # F2 final drifting wide
 ]
+HOOK_T = 0.36
+HOOK_P = look(2.92, 0.58, 1.32, 2.12, 1.80, 0.82, 70)     # frame 1: close on the boy's "shh", then whips back as the stringer lands
 SINK = (19.55, 20.00)                  # the side panel sinks into the floor
 CUT_ON = [(SINK[0], 31.20), (36.80, 1e9)]
 SEC_ON = (31.20, 36.80)
@@ -746,6 +804,12 @@ def camera(t):
         st = ST[min(len(ST) - 1, int(t))][2]
         c = dict(st[1] if REST_END else st[0])
         c['vfov'] = c.pop('vf')
+        return c
+    if t < HOOK_T:
+        A, Bc = HOOK_P, _pose(*ST[0][2], c01(t / (ST[0][1] - ST[0][0])))
+        e = smooth(c01((t - 0.10) / (HOOK_T - 0.10)))
+        c = lerp_cam(A, Bc, e, lift=0.0)
+        c['vfov'] = A['vf'] + (Bc['vfov'] - A['vf']) * e
         return c
     for i, (t0, t1, (a, b)) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
@@ -808,7 +872,9 @@ def lights(mats4, vis):
     t = mats4['_t'][0, 3] if '_t' in mats4 else (0.0 if not REST else -1.0)
     cut = cutaway(t) or section(t)
     led = led_level(t)
-    den = 1.0 if REST else (0.05 if t < SINK[0] else (0.30 + 0.70 * led))
+    den = 1.0 if REST else (0.05 if t < SINK[0] else (0.15 + 0.85 * led))
+    if not REST and section(t):
+        den *= 1.0 + 0.6 * ramp(t, 35.3, 1e9, 0.3)
     Ls = []
     wy0, wy1, wz0, wz1 = WIN
     Ls.append(rect_light((W + 0.24, wy1, wz0), (0, wy0 - wy1, 0), (0, 0, wz1 - wz0), LSKY, always=1))           # 0 sky (faces -x)
@@ -822,8 +888,9 @@ def lights(mats4, vis):
     Ls.append(facing((0.65, (LY + D) / 2, LZB - 0.03), (0, 0, -1), 1.0, 0.65, k(LWARM, 0.9 * den)))            # 7 den: under the landing
     ys, ye = 1.9, LY
     ctr = (0.65, (ys + ye) / 2, (soff(ys) + soff(ye)) / 2 - 0.03)
-    Ls.append(facing(ctr, (0, 0.62, -1), 1.0, math.hypot(ye - ys, soff(ye) - soff(ys)), k(LWARM, 1.1 * led)))   # 8 LED strip light
-    Ls.append(facing((2.2, 3.5, 2.5), (-1, 0, -0.55), 2.8, 1.0, k(LFILL, 2.2 * (1.0 if cut else 0.0))))          # 9 hall-side light into the den (cut-away)
+    ctr = (0.06, (ys + ye) / 2, (soff(ys) + soff(ye)) / 2 - 0.12)
+    Ls.append(facing(ctr, (1, 0, -0.9), 0.10, math.hypot(ye - ys, soff(ye) - soff(ys)), k(LWARM, 6.0 * led)))   # 8 LED cove light
+    Ls.append(facing((2.2, 3.5, 2.5), (-1, 0, -0.55), 2.8, 1.0, k(LFILL, 2.2 * (1.0 if cut else 0.0) * (1.0 if REST else 0.35 + 0.65 * led))))          # 9 hall-side light into the den (cut-away)
     a0, a1 = SPANS['fridge']
     Ls.append(sphere_light((0.30, 4.70, 0.48), 0.02, k(LBULB, 0.25 * ramp(t, a0, a1, 0.1))))                   # 10 fridge light
     Ls.append(sphere_light((2.35, 2.40, 2.78), 0.06, k(LBULB, ramp(t, SPANS['pend'], 1e9, 0.1))))               # 11 pendant bulb
@@ -856,21 +923,21 @@ if os.environ.get('SD_NOBEVEL') == '1':
 # ------------------------------------------------------------------------------------------- timeline
 I4 = np.eye(4)
 SEC_HIDE = (['st%d' % k for k in range(10)] + ['rd0', 'rd1', 'po', 'po_u', 'pc0', 'pc1', 'pc2', 'sdoor', 'str0', 'rail0',
-            'led_off_s', 'led_on_s', 'fl_s_off', 'fl_s_on', 'fl_wire_s', 'cushA', 'cushB', 'lantern']
-            + ['rd0_s%d' % i for i in range(4)] + ['rd1_s%d' % i for i in range(5)] + ['po_b%d' % i for i in range(3)])
+            'led_off_s', 'led_on_s', 'fl_s_off', 'fl_s_on', 'fl_wire_s', 'cushA', 'cushB', 'cushC']
+            + ['rd0_s%d' % i for i in range(4)] + ['rd1_s%d' % i for i in range(5)] + ['po_b%d' % i for i in range(5)])
 CLOSURE = ('pc0', 'pc1', 'pc2', 'sdoor', 'pc3', 'pc4', 'str0', 'str1')
 
 # beat sheet (seconds)
 STR_T = (0.06, 0.30)
 PC_T = [0.44, 0.54, 0.64, 0.74, 0.84]
-STEP_T = [1.02 + 0.19 * k for k in range(8)] + [3.55 + 0.16 * (k - 8) for k in range(8, NT)]
-LAND_T, BAL_T, RAIL_T, ART_T, PEND_T = 4.82, 5.06, (5.22, 5.62), 5.80, 10.90
+STEP_T = [1.00 + 0.15 * k for k in range(8)] + [3.50 + 0.13 * (k - 8) for k in range(8, NT)]
+LAND_T, BAL_T, RAIL_T, ART_T, PEND_T = 4.82, 5.06, (5.22, 5.62), 4.30, 10.90
 RD0_T, RD1_T = (6.62, 8.12), (7.10, 8.00)
 PO_T = (8.28, 9.06)
 BENCH_T = 9.78
 COATS_T = 10.55
 BL_T = (11.25, 11.45, 11.95, 12.05, 12.32)        # headrail in, lowering starts, bottom rail lands, tilt starts, tilt ends
-RUNNER_T = (12.62, 12.98)
+RUNNER_T = (8.70, 9.05)
 FDOOR_T = (12.70, 15.00)
 MUM_IN = (12.80, 14.10)
 HANG_T = (14.10, 14.70)
@@ -884,22 +951,23 @@ SDOOR_T = (17.72, 18.95)                          # door opens, shuts behind him
 DUCK_T = (18.15, 18.92)
 TURN_T = (18.95, 19.35)
 LED_T = 20.15
-DEN_T = 20.55                                     # rug, beanbag, cushions, lantern
+DEN_T = 20.35                                     # rug, beanbag, cushions, lantern
 DESK_T = 21.95
 MON_T = 22.95
 DDR_T = (23.30, 24.15)
 TALL_T = 24.85
 FRIDGE_T = (25.15, 25.45, 26.55)                  # slides in, opens, shuts
-GAMES_T = 25.70
+GAMES_T = 25.00
 FAIRY_T = 27.10
+BEAN_T = 28.00
 WALKB_T = (28.20, 29.05)
 SIT_T = (29.10, 29.55)
 MUM2_IN = (31.35, 32.80)
 LOOK_T = (32.85, 34.10)
 SHRUG_T = (34.15, 34.80)
 MUM2_OUT = (34.90, 36.60)
-WAVE_T = (34.35, 35.55)
-GRIN_T = (33.65, 35.85)
+WAVE_T = (35.35, 36.55)
+GRIN_T = (34.85, 36.80)
 
 
 def blind_state(i, t):
@@ -1054,8 +1122,8 @@ def timeline():
     ride('po', po_b, pof)
     ev(PO_T[0] + 0.12, 'po_open', 0.6, 'zip'); tl.events[-1]['len'] = 0.34
     ev(PO_T[1] + 0.22, 'po_shut', 0.85, 'thud')
-    for i in range(3):
-        t1 = PO_T[0] + 0.40 + 0.10 * i
+    for i in range(5):
+        t1 = PO_T[0] + 0.38 + 0.07 * i
         f_ = drop(f'po_b{i}', t1 - 0.15, t1, 0.35, 0.06, 0.45, 'thud' if i == 0 else 'tick')
         ride(f'po_b{i}', f_, lambda t: pof(t) @ po_b(t)[0])
     f_ = drop('po_u', PO_T[0] + 0.72, PO_T[0] + 0.86, 0.35, 0.05, 0.35, 'tink')
@@ -1094,6 +1162,19 @@ def timeline():
     ev(l0 + 0.10, 'bl_run', 0.45, 'creak'); tl.events[-1]['dur'] = l1 - l0 - 0.1
     ev(l1, 'bl_land', 0.6, 'click')
     ev(k1, 'bl_sun', 0.5, 'chime2')
+    so, sc_ = 11.50, 12.28
+
+    def lid(t):
+        a = 0.0
+        if t >= so:
+            a = math.radians(78) * eob(c01((t - so) / 0.30), 0.9)
+        if t >= sc_:
+            u = c01((t - sc_) / 0.20)
+            a = math.radians(78) * (1 - u * u)
+        return about((W, 0.0, WIN[2] - 0.002), R('y', a)), True
+    tl.custom('sill_lid', lid)
+    ev(so + 0.05, 'lid_open', 0.5, 'swish'); ev(sc_ + 0.20, 'lid_shut', 0.7, 'clack')
+    drop('seat_c', so + 0.32, so + 0.46, 0.30, 0.05, 0.4, 'boing')
 
     # ================= S5 (12.6-15.2): the runner, the front door, mum and the boy come home
     def runner(t):
@@ -1145,14 +1226,16 @@ def timeline():
     ev(SINK[1], 'sink_land', 0.9, 'clunk')
     SPANS['led'] = LED_T
     for half in ('s', 'n'):
+        appear(f'led_off_{half}', 0.9)
+    for half in ('s', 'n'):
         wrap(f'led_on_{half}', lambda t: (I4, led_level(t) > 0.5))
     ev(LED_T, 'led_click', 0.6, 'click'); ev(LED_T + 0.25, 'led_on', 0.6, 'chime')
     drop('rug_den', DEN_T - 0.16, DEN_T, 0.30, 0.02, 0.5, 'swish', tilt=0.3)
-    drop('bean', DEN_T + 0.12, DEN_T + 0.32, 0.55, 0.12, 0.8, 'bwomp')
+    drop('bean', BEAN_T - 0.20, BEAN_T, 0.55, 0.12, 0.8, 'bwomp')
     for kk, nm in enumerate(('cushA', 'cushB')):
         t1 = DEN_T + 0.50 + 0.14 * kk
         f_ = drop(nm, t1 - 0.15, t1, 0.40, 0.10, 0.45, 'boing' if kk else 'tick'); wrap(nm, f_)
-    f_ = drop('lantern', DEN_T + 0.85, DEN_T + 1.00, 0.30, 0.05, 0.35, 'tink'); wrap('lantern', f_)
+    f_ = drop('cushC', DEN_T + 0.85, DEN_T + 1.00, 0.30, 0.10, 0.35, 'boing'); wrap('cushC', f_)
 
     # ================= W1 (21.8-24.5): desk, monitor, posters, headphones, snack drawer
     dk = slide('desk', DESK_T - 0.24, DESK_T, (1.0, 0, 0), 0.8, 0.8, 'thud')
@@ -1205,7 +1288,7 @@ def timeline():
         ride(nm, f_, lambda t: tu(t)[0])
         ev(t1, f'{nm}_note', 0.5, 'pluck_step'); tl.events[-1]['note'] = j + 3
         ev(t1 + 0.02, f'{nm}_rf', 0.35, 'riffle')
-    for kk, (nm, kind) in enumerate((('cub_bask', 'tick'), ('duck', 'boing'), ('ball', 'boing'), ('post_c', 'tick'))):
+    for kk, (nm, kind) in enumerate((('cub_bask', 'tick'), ('duck', 'boing'), ('post_c', 'tick'))):
         t1 = GAMES_T + 1.00 + 0.14 * kk
         if nm == 'post_c':
             from_camera(nm, t1 - 0.18, t1, cam_pos(t1), 0.3, 0.4, kind)
@@ -1220,7 +1303,7 @@ def timeline():
 
     # ================= W3 / F1 / F2: people, the beanbag squash
     def bean(t):
-        if t < DEN_T - 0.04:
+        if t < BEAN_T - 0.20:
             return I4, False
         base = tl.anims.get('_bean_drop')
         M = base(t)[0] if base else I4
@@ -1233,6 +1316,13 @@ def timeline():
     tl.anims['_bean_drop'] = tl.anims['bean']
     tl.custom('bean', bean)
     ev(SIT_T[1], 'sit_bwomp', 0.6, 'bwomp')
+    drop('plant', BENCH_T + 1.20, BENCH_T + 1.38, 0.40, 0.04, 0.5, 'thud')
+    drop('vase', BL_T[4] - 0.05, BL_T[4] + 0.10, 0.30, 0.06, 0.4, 'clink')
+    from_camera('mirror', 15.75, 15.95, cam_pos(15.85), 0.30, 0.5, 'clack')
+    for kk, (nm, kind) in enumerate((('stool', 'thud'), ('bowl', 'clink'), ('snk', 'tick'), ('cush3', 'boing'))):
+        t1 = 28.35 + 0.30 * kk if kk < 3 else 29.95
+        f_ = drop(nm, t1 - 0.16, t1, 0.40, 0.12 if kind == 'boing' else 0.05, 0.5, kind)
+    ev(SIT_T[1] + 0.25, 'ctrl_pop', 0.4, 'pip')
 
     people(tl)
     ev(36.85, 'final', 0.45, 'chime2')
@@ -1241,7 +1331,7 @@ def timeline():
 
 # ------------------------------------------------------------------------------------------- people
 def _walk(keys, fig):
-    return fg.walk(keys, fig)
+    return fg.walk(keys, fig, settle=RELAX)
 
 
 def duck_pose(q, amt):
@@ -1258,9 +1348,10 @@ def duck_pose(q, amt):
     return q
 
 
-SHH = dict(fg.POSES['stand'], sh_r=50, sh_r_out=-18, elbow_r=140, sh_l_out=6, elbow_l=12, neck=6)
+SHH = dict(fg.POSES['stand'], sh_r=42, sh_r_out=-38, sh_r_rot=-60, elbow_r=124, sh_l=55, sh_l_out=38, elbow_l=10, neck=6, hip_l=4, knee_l=9)
+RELAX = dict(fg.POSES['stand'], elbow_l=20, elbow_r=16, sh_l=6, sh_r=4, sh_l_out=7, sh_r_out=6, hip_l=5, knee_l=10, spine_side=2)
 PLAY = dict(fg.POSES['stand'], sh_l=48, sh_r=48, sh_l_out=12, sh_r_out=12, elbow_l=78, elbow_r=78, neck=8)
-SHRUG = dict(fg.POSES['stand'], sh_l=22, sh_r=22, sh_l_out=34, sh_r_out=34, elbow_l=96, elbow_r=96, sh_l_rot=-30, sh_r_rot=-30,
+SHRUG = dict(fg.POSES['stand'], sh_l=26, sh_r=26, sh_l_out=46, sh_r_out=46, elbow_l=104, elbow_r=104, sh_l_rot=-30, sh_r_rot=-30,
              neck=-4, spine_side=4)
 PUSH = dict(fg.POSES['stand'], sh_l=80, sh_r=80, sh_l_out=10, sh_r_out=10, elbow_l=22, elbow_r=22, spine=12, hip_l=6, knee_l=8)
 
@@ -1274,14 +1365,14 @@ def boy_track():
     w2p, w2a = _walk([(BOY_IN[0], (2.45, -0.45, 0.0)), (BOY_IN[1], (2.30, 1.50, 20.0))], B)
     w3p, w3a = _walk([(BOY_TO_PANEL[0], (2.30, 1.50, 20.0)), (BOY_TO_PANEL[1], (1.80, 2.93, -90.0))], B)
     dkp, dka = _walk([(DUCK_T[0], (1.78, 2.93, -90.0)), (DUCK_T[1], (0.86, 2.93, -90.0))], B)
-    wbp, wba = _walk([(WALKB_T[0], (0.86, 2.93, 90.0)), (WALKB_T[0] + 0.45, (0.62, 3.42, -20.0)), (WALKB_T[1], (0.50, 3.82, -90.0))], B)
-    seat = 0.31
+    wbp, wba = _walk([(WALKB_T[0], (0.86, 2.93, 90.0)), (WALKB_T[0] + 0.45, (0.62, 3.42, -20.0)), (WALKB_T[1], (0.50, 3.86, -90.0))], B)
+    seat = 0.27
     sit_q = dict(B.sit_pose(seat), sh_l=48, sh_r=48, sh_l_out=12, sh_r_out=12, elbow_l=78, elbow_r=78, neck=10, spine=12)
-    M_sit = B.root(sit_q, (0.80, 3.84, -90.0), seat=seat)
+    M_sit = B.root(sit_q, (0.78, 3.86, -90.0), seat=seat)
 
     def pose(t):
         if t < 2.05:
-            q = dict(fg.POSES['stand'])
+            q = dict(RELAX)
             sh = 1 - smooth(c01((t - 0.50) / 0.25))           # "shh": a finger to his lips, to the camera
             if sh > 0:
                 q = fg.lerp_pose(q, SHH, sh)
@@ -1298,14 +1389,14 @@ def boy_track():
         if t < BOY_IN[1]:
             return w2p(t)
         if t < BOY_TO_PANEL[0]:                          # watches mum go
-            q = dict(fg.POSES['stand'])
+            q = dict(RELAX)
             q['neck_turn'] = -35 * smooth(c01((t - BOY_IN[1]) / 0.4))
             return q
         if t < BOY_TO_PANEL[1]:
             return w3p(t)
         if t < PUSH_T[0]:                                # checks over his shoulder: right (to the doorway), then left
             u = (t - CHECK_T[0]) / (CHECK_T[1] - CHECK_T[0])
-            q = dict(fg.POSES['stand'])
+            q = dict(RELAX)
             turn = -70 * smooth(c01(u / 0.35)) * (1 - smooth(c01((u - 0.4) / 0.25))) + 62 * smooth(c01((u - 0.55) / 0.3)) * (1 - smooth(c01((u - 0.9) / 0.1)))
             q['neck_turn'] = turn
             q['spine_twist'] = turn * 0.35
@@ -1316,8 +1407,15 @@ def boy_track():
         if t < DUCK_T[1]:
             amt = smooth(c01((t - DUCK_T[0]) / 0.2)) * (1 - smooth(c01((t - DUCK_T[1] + 0.18) / 0.18)))
             return duck_pose(dkp(t), amt)
-        if t < WALKB_T[0]:                               # inside: turns round, looks up at the LEDs, watches the den build
-            q = dict(fg.POSES['stand'])
+        if t < LED_T + 0.45:                             # inside, crouched in the dark; rises as the LEDs flick on
+            u = smooth(c01((t - LED_T + 0.05) / 0.45))
+            q = fg.lerp_pose(dict(fg.POSES['crouch'], neck=-12), dict(RELAX, neck=-26), u)
+            return q
+        if t < WALKB_T[0]:                               # inside: looks up at the LEDs, arms up (wow), watches the den build
+            q = dict(RELAX)
+            wow = smooth(c01((t - LED_T - 0.45) / 0.25)) * (1 - smooth(c01((t - LED_T - 1.25) / 0.3)))
+            if wow > 0:
+                return fg.lerp_pose(dict(q, neck=-26), dict(RELAX, sh_l=38, sh_r=38, sh_l_out=26, sh_r_out=26, elbow_l=58, elbow_r=58, neck=-28, spine=-4), wow)
             up = smooth(c01((t - LED_T - 0.1) / 0.3)) * (1 - smooth(c01((t - LED_T - 1.2) / 0.4)))
             q['neck'] = -30 * up + 4
             q['neck_turn'] = 28 * math.sin((t - 20.0) * 0.9) * (1 - up) * c01((t - 20.0) / 0.5)
@@ -1368,7 +1466,7 @@ def boy_track():
             return B.root(q, (0.86, 2.93, -90.0 + 180.0 * u))
         if t < SIT_T[0]:
             return B.root(q, wba(t))
-        Ms = B.root(fg.POSES['stand'], (0.50, 3.82, -90.0))
+        Ms = B.root(fg.POSES['stand'], (0.50, 3.86, -90.0))
         if t < SIT_T[1]:
             e = smooth((t - SIT_T[0]) / (SIT_T[1] - SIT_T[0]))
             p = Ms[:3, 3] + (M_sit[:3, 3] - Ms[:3, 3]) * e
@@ -1392,8 +1490,8 @@ def mum_track():
     w1p, w1a = _walk([(MUM_IN[0], (2.60, -0.55, 0.0)), (MUM_IN[1], (2.92, hy - 0.02, 90.0))], Mu)
     w2p, w2a = _walk([(MUM_OUT[0], (2.92, hy - 0.02, 90.0)), (MUM_OUT[0] + 0.35, (2.78, hy + 0.25, -10.0)),
                       (MUM_OUT[1] - 0.30, (2.50, 5.45, -5.0)), (MUM_OUT[1], (2.20, 5.90, -60.0))], Mu)
-    w3p, w3a = _walk([(MUM2_IN[0], (1.70, 5.95, 140.0)), (MUM2_IN[0] + 0.35, (2.30, 5.45, 175.0)), (MUM2_IN[1], (2.08, 3.55, 180.0))], Mu)
-    w4p, w4a = _walk([(MUM2_OUT[0], (2.08, 3.55, 180.0)), (MUM2_OUT[0] + 0.40, (2.16, 3.80, 10.0)), (MUM2_OUT[1], (2.45, 5.75, -20.0))], Mu)
+    w3p, w3a = _walk([(MUM2_IN[0], (1.70, 5.95, 140.0)), (MUM2_IN[0] + 0.35, (2.30, 5.45, 175.0)), (MUM2_IN[1], (1.82, 3.50, 180.0))], Mu)
+    w4p, w4a = _walk([(MUM2_OUT[0], (1.82, 3.50, 180.0)), (MUM2_OUT[0] + 0.40, (1.95, 3.80, 10.0)), (MUM2_OUT[1], (2.45, 5.75, -20.0))], Mu)
     HANG = dict(fg.POSES['reach_up'])
     HANG = fg.mirror(HANG)                                  # the left arm (carrying the coat) reaches the peg
 
@@ -1404,14 +1502,14 @@ def mum_track():
             u = (t - HANG_T[0]) / (HANG_T[1] - HANG_T[0])
             q = fg.lerp_pose('stand', HANG, smooth(c01(u / 0.45)) * (1 - smooth(c01((u - 0.7) / 0.3))))
         elif t < MUM_OUT[0]:
-            q = dict(fg.POSES['stand'])
+            q = dict(RELAX)
         elif t < 20:
             q = w2p(t)
         elif t < MUM2_IN[1]:
             q = w3p(t)
         elif t < SHRUG_T[0]:                                # looks round: toward the den (her right), the bench, up the stair
             u = (t - LOOK_T[0]) / (LOOK_T[1] - LOOK_T[0])
-            q = dict(fg.POSES['stand'])
+            q = dict(RELAX)
             turn = -72 * smooth(c01(u / 0.28)) + 130 * smooth(c01((u - 0.35) / 0.3)) - 58 * smooth(c01((u - 0.75) / 0.2))
             q['neck_turn'] = turn
             q['spine_twist'] = turn * 0.3
@@ -1459,6 +1557,13 @@ def people(tl):
         rel = MUM.transforms(mp(t), MUM.root(mp(t), ma(t)))
         return rel['mum_farm_l'], True
     tl.custom('mcoat_arm', coat_arm)
+
+    def ctrl(t):
+        if t < SIT_T[1] + 0.25:
+            return I4, False
+        rel = BOY.transforms(bp(t), bM(t))
+        return rel['boy_farm_r'], True
+    tl.custom('ctrl', ctrl)
     ev, kk = tl.ev, 0
     for k_ in range(int((3.15 - 2.05) / 0.32)):
         ev(2.15 + 0.32 * k_, f'boy_s{k_}', 0.18, 'pip')

@@ -64,3 +64,8 @@ Visual style target (never commit it): https://i.ytimg.com/vi/75XeS5wtaI8/oar2.j
 | 27.80-31.20 | W3 wide cut-away | the boy walks round and drops into the beanbag (29.1-29.55), it squashes; he plays |
 | 31.20-36.80 | F1 section (hard cut) | mum walks back in, stops, looks round (den side, bench, up the stair), shrugs and leaves; the boy turns to the camera and waves |
 | 36.80-40.00 | F2 final drifting wide of the cut-away (hard cut) | calm hall, sun slats, glowing den, the boy playing |
+
+### Changes after the reviews
+- Gate 1 (preview): 5.5 → 7 → 7.5/10 over three rounds. Applied: closer frame 1 with a "shh" held still and the other hand pointing at the wall; the pull-out framed from above with five pairs of boots; faster step stagger; W0 opens wider on the sinking panel; the boy waits crouched in the dark and rises as the LEDs come on; a lift-up marble window seat packed with blankets and printed boxes (11.5-12.3 s); the runner unrolls at 8.7 s in view; the section framed 50/50 with mum stopping at the partition, a bigger shrug, then a push-in on the boy's turn and wave (35.4-36.6 s); the final wide pushes in on the den.
+- Gate 2 (Blender stills): 6/10. Applied: one muted accent (sage: beanbag, den rug stripes, fridge, runner); pastel posters; shelves packed end to end (41 cases a row); 32 cans in the fridge; a creased beanbag he sinks into; relaxed standing poses (bent elbows, weight on one leg); the dark lantern and ball removed; a visible LED cove line along the den's back wall plus fairy lights.
+- Each long station is split into two angles joined by 0.2 s swings (the kitchen lesson), which lifted the clear-change share.
