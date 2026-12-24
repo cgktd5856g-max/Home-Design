@@ -197,6 +197,10 @@ looks better.
 - Realism kit (Poly Haven textures, people with hair and clothes, printed props) costs about 46-50 s a frame at 720x1280 on a slow host: budget 12-17 h per 36-46 s video and stagger the starts.
 - A coordinator check against the reference thumbnail (fetch i.ytimg.com/vi/<id>/hqdefault.jpg) caught the most "silly" moments: straight T-pose arms, a mid-air horizontal jump, helmet-like hair from behind, empty storage bays. Ask for natural poses and packed storage before the final render.
 - At crf 17, a 46 s 1080x1920 kit render came out at 63 MB. Re-encode the video once at crf 19 (about 41 MB) and copy each audio track in.
+- Kit renders slow down as the scene fills: N3 went from 43 s to 57 s a frame late in the render (15.9 h for 1,000 frames, not 12). Budget 16 h for a 40 s kit video.
+- The kit's mitten hands have no wrist, so "palms flat on a wall" or any hand-contact hook can't read. Build hooks around the body or objects landing, not hands.
+- Faceless kit heads in frontal close-ups read as mannequins. Keep people at mid-distance in 3/4 or rear views. Covering the face, crossing arms over the head and T-pose arms all read "silly".
+- fb (first movement) fails if the opening move is a small push. Land something big, close to the lens, in the first 0.3 s.
 
 ## Results so far
 
@@ -227,3 +231,6 @@ Fill in the views after posting (7 days).
 | R4 The 24 m² Loft Flat (replica of the reference's #5, 36.0 s, realism kit) | 8.1 / 0.4 s / 5.2 / 2.4 s / 171 / 0.24 / 39.9: misses only fb (a small drawer unit lands at 0.2 s; the steel frame at 1-2 s); every second 139 or brighter | 6 / 6 | | |
 | R6 The Two-Kids Room (replica of "Genius Two-Kids Room", 45.0 s, realism kit) | 8.6 / 1.8 s / 6.52 / 0.2 s / 175 / 0.20 / 33.0: all in range; every second 151 or brighter; 48 s a frame | 6.5 / 6.5 | | |
 | R5 The 8 m² Kids' Room (replica of the reference's #4, 46.0 s, realism kit) | 7.4 / 1.0 s / 5.73 / 0.2 s / 173 / 0.25 / 37.4: just misses motion (7.4) and clear changes (0.34); every second 143 or brighter; re-encoded at crf 19 (63 to 41 MB) | 6 / 6 | | |
+| N2 The Secret Room Under the Stairs (original, 23 Dec trend, 40.0 s, realism kit) | 8.3 / 1.0 s / 6.2 / 0.2 s / 170 / 0.19 / 28.7: misses only s10 (0.37); every second 144 or brighter; 35 s a frame | 7.5 / 6 | | |
+| N1 Four Kids, One Bedroom (original, 23 Dec trend, 40.0 s, realism kit) | 9.3 / 1.8 s / 8.06 / 0.2 s / 162 / 0.25 / 38.4: all in range; 21-22 s at 125-131 (desk before the lamps come on); 49.7 s a frame | 5 / 6.5 | | |
+| N3 The Narrowest Bedroom (original, 23 Dec trend, 40.0 s, realism kit) | 7.1 / 1.6 s / 4.99 / 2.0 s / 173 / 0.16 / 21.7: misses motion, fb, saturation and warmth (just); every second 145 or brighter; 15.9 h render | 6 / 6.5 | | |
