@@ -91,6 +91,7 @@ def materials():
     mat('cushion', tex=6, col=srgb(146, 168, 194))
     mat('plush', tex=6, col=srgb(236, 214, 190))
     mat('seat_fab', tex=6, col=srgb(150, 172, 196))
+    mat('runner', tex=7, col=srgb(150, 172, 196), col2=srgb(240, 238, 232), p=(1, 0.10))
     mat('rug', tex=7, col=srgb(242, 238, 230), col2=srgb(160, 180, 202), p=(1, 0.14))
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(0.0, 0.0))
     mat('bulb', col=(0, 0, 0), emis=(9.0, 8.2, 6.6))
@@ -507,6 +508,7 @@ def build_desk(rng):
     add('art', box(W - 0.02, 2.05, 1.30, W, 2.65, 1.90), 'oak_x')
     add('art', box(W - 0.023, 2.07, 1.32, W - 0.02, 2.63, 1.88), 'art_a')
     add('rug', rbox((1.08, 2.70, 0.006), (0.72, 1.60, 0.012), 0.005, 3), 'rug')
+    add('runner', rbox((0.84, 1.15, 0.006), (0.40, 1.50, 0.012), 0.005, 3), 'runner')
 
 
 # ------------------------------------------------------------------------------------------- pull-out wardrobes
@@ -659,7 +661,7 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 # (t0, t1, (start, end), cut_in): cut_in = True means a hard cut into this station (no swing through the room)
 ST = [
-    (0.00, 1.90, (look(0.80, -0.03, 1.42, 0.80, 4.40, 1.18, 86), look(0.84, 0.55, 1.36, 0.82, 4.40, 1.08, 80)), False),   # 0 hook (push-in)
+    (0.00, 1.90, (look(0.80, -0.03, 1.42, 0.80, 4.40, 1.15, 90), look(0.84, 0.55, 1.36, 0.82, 4.40, 1.02, 78)), False),   # 0 hook (push-in + lens punch)
     (2.10, 4.70, (look(1.15, 1.20, 0.85, 0.75, 0.25, 0.10, 82), look(1.30, 1.10, 1.00, 0.60, 0.55, 0.35, 80)), False),   # 1 stairs, low
     (4.90, 7.70, (look(1.36, 0.30, 1.75, 0.40, 1.05, 0.85, 74), look(1.42, 0.75, 1.90, 0.40, 1.00, 0.80, 76)), False),   # 2 stairs, high on C
     (7.90, 11.20, (look(1.30, 0.40, 2.35, 0.55, 3.00, 1.55, 84), look(1.25, 0.80, 2.45, 0.55, 3.20, 1.70, 82)), False),  # 3 loft A (deck slides in)
@@ -697,7 +699,7 @@ def camera(t):
     for i, (t0, t1, (a, b), _) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
-            s = math.sin(math.pi * u / 2) if i == len(ST) - 1 else u
+            s = math.sin(math.pi * u / 2) if i == len(ST) - 1 else (0.55 * eoc(u / 0.25) + 0.45 * u if i == 0 else u)
             return _pose(a, b, s)
         n0, _, (na, nb), cut = ST[i + 1]
         if t < n0:
@@ -739,7 +741,7 @@ def lights(mats4, vis):
     Ls.append(rect_light((0.15, 0.02, 0.35), (0, 0, 2.2), (1.3, 0, 0), LFILL))                                        # 2 fill +y (south wall)
     Ls.append(rect_light((W - 0.008, 0.3, 0.35), (0, 0, 2.0), (0, 3.4, 0), kk(LFILL, 0.9)))                           # 3 fill -x (east wall)
     Ls.append(rect_light((0.1, 0.2, H - 0.01), (0, 4.0, 0), (1.4, 0, 0), kk(LFILL, 0.55)))                            # 4 ceiling fill (down)
-    Ls.append(rect_light((0.06, LY0 + 0.06, LZ - 0.095), (0, LY1 - LY0 - 0.12, 0), (0.86, 0, 0), kk(LBOX, 0.34)))      # 5 under the deck (down)
+    Ls.append(rect_light((0.06, LY0 + 0.06, LZ - 0.095), (0, LY1 - LY0 - 0.12, 0), (0.86, 0, 0), kk(LBOX, 0.45)))      # 5 under the deck (down)
     Ls.append(rect_light((0.64, 0.06, 1.62), (0, 1.18, 0), (0.42, 0, 0), kk(LBOX, 0.30 * st)))                        # 6 over the stair drawers
     a0, a1 = SPANS['wd']
     Ls.append(rect_light((0.62, 1.78, 0.25), (0.62, 0, 0), (0, 0, 2.1), kk(LFILL, 3.0 * ramp(t, a0, a1, 0.3))))       # 7 toward the wardrobes (-y)
@@ -749,6 +751,7 @@ def lights(mats4, vis):
     Ls.append(rect_light((0.93, LY0 + 0.10, LZ - 0.102), (0, LY1 - LY0 - 0.20, 0), (0.05, 0, 0), kk(LBOX, 1.4 * on)))  # 10 LED strip (down)
     Ls.append(sphere_light((0.30, 2.70, DZ + 0.38), 0.02, kk(LLAMP, 1.0 if REST else ramp(t, SPANS['lamp'], 1e9, 0.06))))   # 11 desk lamp
     Ls.append(sphere_light((LX1 - 0.18, 3.41, LZ + 0.60), 0.015, kk(LLAMP, 0.6 * on)))                                 # 12 reading light
+    Ls.append(rect_light((1.10, 0.10, 0.30), (0, 0, 2.2), (0, 1.0, 0), kk(LFILL, 2.4 * ramp(t, 33.5, 35.6, 0.3))))       # 13 climb fill (-x)
     return Ls
 
 
@@ -757,7 +760,7 @@ BLENDER = dict(
     persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
-    fill_lights=[2, 3, 4, 5, 6, 7, 8],
+    fill_lights=[2, 3, 4, 5, 6, 7, 8, 13],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
@@ -860,6 +863,7 @@ def timeline():
         col_fn[c] = drop(f'st{c}', t1 - 0.22, t1, h, 0.03, 1.0 if c == 2 else 0.85, 'deep' if c == 2 else 'thud')
     for nm, (c, z0, z1) in DRAWERS.items():
         tl.custom(nm, lambda t, c=c: col_fn[c](t))
+    drop('runner', 0.08, 0.26, 0.45, 0.02, 0.6, 'swish', tilt=0.35)
     for k in range(6):
         t1 = TREADS_T + 0.09 * k
         drop(f'tr{k}', t1 - 0.14, t1, 0.30, 0.04, 0.45, 'clack')
@@ -1124,10 +1128,10 @@ KNEEL = dict(fg.POSES['crouch'], spine=55, neck=-30, sh_l=90, sh_r=90, elbow_l=1
 
 def woman_state(t):
     w = WOMAN
-    if t < 0.30:
+    if t < 0.15:
         return ARMS, w.root(ARMS, A0)
     if t < 0.82:
-        q = fg.lerp_pose(ARMS, idle_pose(t), smooth((t - 0.30) / 0.45))
+        q = fg.lerp_pose(ARMS, idle_pose(t), smooth((t - 0.15) / 0.45))
         return q, w.root(q, A0)
     if t < 1.95:
         pf, af = _walk('w1', WALK1)
