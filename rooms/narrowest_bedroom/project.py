@@ -615,7 +615,7 @@ def build_pendant():
 # ------------------------------------------------------------------------------------------- build
 WOMAN = None
 LOOK = dict(skin=(234, 196, 172), top=(226, 128, 118), bottom=(126, 152, 186), shoes=(246, 246, 244), sole=(250, 250, 250),
-            hair=(58, 40, 30), hair_style='pony', sleeves='short', print=None, fabric=True)
+            hair=(58, 40, 30), hair_style='long', sleeves='short', print=None, fabric=True)
 
 
 def build():
@@ -636,13 +636,13 @@ def build():
         ph.model('splant', 'potted_plant_04', at=(1.44, 4.22, SEAT_Z + 0.04), height=0.50, yaw=30)   # the one alpha-leaf plant
         add('lplant', lathe([(0, 2.245), (0.045, 2.245), (0.055, 2.32), (0.045, 2.40), (0, 2.40)], 20, (0.065, 3.24)), 'ceramic')
         ph.model('apple', 'food_apple_01', at=(0.50, 2.62, DZ), height=0.075)
-        ph.model('ebask', 'wicker_basket_01', at=(W - 0.11, 3.32, 0.0), height=0.30, yaw=90)
+        ph.model('ebask', 'wicker_basket_01', at=(W - 0.11, 2.95, 0.0), height=0.30, yaw=90)
         ph.credits(HERE)
     else:
         plant('splant', 1.44, 4.22, SEAT_Z + 0.04, 0.07, 0.12, rng)
         plant('lplant', 0.065, 3.24, 2.245, 0.045, 0.07, rng)
         add('apple', ellipsoid((0.50, 2.62, DZ + 0.038), (0.038, 0.038, 0.038), 12), 'c_red')
-        add('ebask', rbox((W - 0.11, 3.32, 0.15), (0.20, 0.30, 0.30), 0.02, 3), 'bin_sand')
+        add('ebask', rbox((W - 0.11, 2.95, 0.15), (0.20, 0.30, 0.30), 0.02, 3), 'bin_sand')
 
 
 # ------------------------------------------------------------------------------------------- camera
@@ -668,7 +668,7 @@ ST = [
     (23.20, 24.95, (look(0.70, 2.10, 1.40, 1.30, 1.25, 1.25, 84), look(0.72, 1.95, 1.38, 0.92, 0.85, 1.25, 82)), False), # 8 WOW A (pan from her to the unit)
     (25.15, 27.00, (look(0.66, 2.45, 1.45, 1.05, 0.95, 1.40, 80), look(0.62, 2.30, 1.42, 1.00, 0.85, 1.35, 80)), False), # 8b she takes the jacket
     (27.20, 30.00, (look(0.62, 2.20, 1.35, 0.90, 0.40, 0.95, 78), look(0.66, 2.00, 1.35, 0.90, 0.40, 1.00, 76)), False), # 9 WOW B (closer)
-    (30.20, 33.40, (look(1.38, 2.85, 1.20, 0.85, 4.40, 0.50, 80), look(1.30, 3.15, 1.10, 0.85, 4.40, 0.50, 78)), True),  # 10 window seat
+    (30.20, 33.40, (look(1.48, 2.85, 1.20, 1.00, 4.40, 0.50, 80), look(1.42, 3.15, 1.10, 0.95, 4.40, 0.50, 78)), True),  # 10 window seat
     (33.60, 35.30, (look(1.05, 1.20, 1.55, 0.30, 0.25, 1.05, 90), look(1.03, 1.21, 2.05, 0.35, 1.30, 2.10, 88)), False), # 11 climb (crane up)
     (35.50, 36.80, (look(1.00, 1.05, 2.45, 0.45, 2.30, 1.95, 84), look(1.05, 1.15, 2.50, 0.50, 2.60, 1.90, 82)), False), # 11b on the loft; lights on
     (37.00, DUR, (look(0.86, 0.15, 2.30, 0.70, 4.40, 1.25, 86), look(0.90, 0.38, 2.20, 0.70, 4.40, 1.25, 84)), True),    # 12 final wide
@@ -1006,8 +1006,8 @@ def timeline():
 
 
 # ------------------------------------------------------------------------------------------- the woman
-ARMS = dict(fg.POSES['stand'], sh_l=8, sh_r=8, sh_l_out=80, sh_r_out=80, elbow_l=12, elbow_r=12, neck=2, neck_turn=10, spine_side=2,
-            knee_l=6, hip_l=4)
+ARMS = dict(fg.POSES['stand'], sh_l=8, sh_r=8, sh_l_out=96, sh_r_out=96, elbow_l=18, elbow_r=18, neck=-4, neck_turn=12, spine_side=3,
+            knee_l=9, hip_l=5)
 A0 = (0.80, 2.05, 180.0)
 IDLE_AT = (1.30, 2.48, 215.0)
 SIT_AT = (0.86, 2.15, 270.0)
