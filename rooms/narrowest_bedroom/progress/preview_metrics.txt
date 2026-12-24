@@ -1,0 +1,16 @@
+.render/narrowest_bedroom/nb_graded_preview.mp4
+  ok  dmed     8.2  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.37  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.67  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       2.0  target -0.4       first clear movement in seconds
+  ok  lum      159  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.18  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    25.8  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:185 1:185 2:168 3:162 4:168 5:174 6:170 7:177 8:175 9:170 10:164 11:154 12:149 13:141 14:135 15:164 16:142 17:136 18:142 19:151 20:149 21:148 22:145 23:151 24:156 25:146 26:153 27:158 28:159 29:154 30:173 31:177 32:174 33:169 34:175 35:147 36:129 37:159 38:158 39:158
+min 129.5 at 36 s; seconds under 140: [14, 17, 36]
+
+Blender hook check (0.0 -> 0.2 s, 45x80 grid, ungraded): change 12.4 (threshold 10), so the final's first movement should read about 0.2 s; the code preview under-reads it.
+Blender speed: 48.5 s a frame at 720x1280, 16 samples (about 13.5 h for 1,000 frames).
+After this preview: under-deck and ceiling fills raised, lights-on moved to 36.0 s (for seconds 14, 17, 36).
