@@ -1,0 +1,17 @@
+.render/narrowest_bedroom/nb_graded_preview.mp4
+  ok  dmed     8.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.39  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.55  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       2.0  target -0.4       first clear movement in seconds
+  ok  lum      163  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.17  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    24.0  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:186 1:187 2:172 3:166 4:171 5:177 6:173 7:180 8:178 9:173 10:168 11:159 12:155 13:147 14:139 15:169 16:148 17:142 18:148 19:155 20:155 21:154 22:152 23:156 24:160 25:153 26:158 27:161 28:162 29:158 30:177 31:181 32:178 33:168 34:181 35:150 36:141 37:162 38:163 39:162
+min 139.3 at 14 s; seconds under 140: [14]
+
+Preview is the code renderer mapped to the Blender look (per-channel fit to 5 Blender stills), graded --grade 1.3,0.0,1.0.
+Blender hook check (0.0 -> 0.2 s, 45x80 grid, ungraded): change 12.4 (threshold 10), so the final's first movement should read about 0.2 s; the code preview under-reads it (pale on pale).
+Blender speed: 48.5 s a frame at 720x1280, 16 samples (about 13.5 h for 1,000 frames).
+Review gate 1: 6.5 (round 1), 6 (round 2, on preview 3; its fixes are in this preview 4). Gate 2 (Blender stills): 6.5, fixes applied.
