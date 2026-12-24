@@ -645,6 +645,18 @@ def build_seat(rng):
     kp.boxed('seat_c', (W - 0.13, wy0 + 0.13, 0.215), (0.22, 0.20, 0.16), print_='dots', palette='kids', seed=96, yaw=90)
 
 
+def build_bench_things(rng):
+    x0, y0, y1 = BENCH
+    add('tote', rbox((x0 + 0.20, y0 + 0.22, 0.52 + 0.14), (0.13, 0.34, 0.28), 0.03, 4), 'sh_tan')
+    add('tote', tube([(x0 + 0.20, y0 + 0.10, 0.80), (x0 + 0.20, y0 + 0.22, 0.92), (x0 + 0.20, y0 + 0.34, 0.80)], 0.008, 8), 'sh_tan')
+    add('keys', lathe([(0, 0.52), (0.06, 0.52), (0.07, 0.54), (0.065, 0.545), (0.0, 0.53)], 20, (x0 + 0.24, y0 + 0.55)), 'ceramic')
+    add('keys', tube([(x0 + 0.22, y0 + 0.54, 0.538), (x0 + 0.27, y0 + 0.57, 0.538)], 0.005, 6), 'alu')
+    add('bpack', rbox((x0 + 0.20, y1 - 0.30, 0.52 + 0.16), (0.20, 0.30, 0.34), 0.06, 4), 'cush_a')
+    add('bpack', rbox((x0 + 0.09, y1 - 0.30, 0.52 + 0.11), (0.04, 0.22, 0.16), 0.02, 3), 'cush_a')
+    add('cap', ellipsoid((x0 + 0.22, y1 - 0.62, 0.54), (0.09, 0.10, 0.05), 12), 'sh_navy')
+    add('cap', rbox((x0 + 0.10, y1 - 0.62, 0.525), (0.10, 0.12, 0.008), 0.004, 3), 'sh_navy')
+
+
 def poster_mats():
     mat('art_a', col=srgb(210, 214, 220)); mat('art_c', col=srgb(214, 222, 214))
     mat('post_a', col=srgb(200, 170, 190)); mat('post_b', col=srgb(170, 200, 220)); mat('post_c', col=srgb(220, 200, 150))
@@ -680,6 +692,7 @@ def build():
     build_den(rng)
     build_extras(rng)
     build_seat(rng)
+    build_bench_things(rng)
     add('_t', (np.array([[[0, 0, -5.0], [0.001, 0, -5.0], [0, 0.001, -5.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'wall')
     BOY = fg.Person('boy', 'boy', look=BOY_LOOK).build('stand', at=BOY_START)
     MUM = fg.Person('mum', 'woman', look=MUM_LOOK).build('stand', at=(2.7, 0.5, 0.0))
@@ -765,13 +778,13 @@ ST = [
     (27.80, 29.55, (look(3.10, 2.20, 1.85, 0.60, 3.80, 0.80, 84), look(2.75, 2.75, 1.60, 0.55, 3.85, 0.75, 82))),  # W3a wide: he walks round
     (29.75, 31.20, (look(2.30, 4.40, 1.50, 0.50, 3.60, 0.70, 80), look(2.40, 3.95, 1.35, 0.50, 3.70, 0.70, 80))),  # W3b in the beanbag
     (31.20, 32.55, (look(1.48, 0.45, 1.40, 1.20, 4.60, 0.95, 80), look(1.58, 0.95, 1.50, 1.10, 4.40, 0.90, 80))),  # F1a section: mum walks in
-    (32.75, 34.05, (look(1.45, 1.70, 1.55, 1.35, 4.00, 0.90, 76), look(1.35, 2.00, 1.50, 1.35, 4.00, 0.85, 76))),  # F1b she looks round
-    (34.25, 35.40, (look(1.30, 1.95, 1.65, 1.30, 4.00, 0.85, 76), look(1.40, 2.20, 1.55, 1.30, 4.00, 0.85, 76))),  # F1c shrug; he waves
-    (35.60, 36.80, (look(1.25, 2.35, 1.40, 0.85, 3.90, 0.75, 70), look(1.15, 2.75, 1.25, 0.80, 3.90, 0.75, 64))),  # F1d she leaves
+    (32.75, 34.05, (look(1.60, 0.95, 1.55, 1.50, 4.10, 0.95, 74), look(1.50, 1.30, 1.50, 1.45, 4.10, 0.90, 74))),  # F1b she looks round
+    (34.25, 35.40, (look(1.25, 1.15, 1.65, 1.35, 4.00, 0.90, 76), look(1.40, 1.45, 1.55, 1.35, 4.00, 0.88, 76))),  # F1c shrug; he waves
+    (35.60, 36.80, (look(1.40, 1.85, 1.35, 0.85, 3.90, 0.80, 72), look(1.35, 2.15, 1.30, 0.82, 3.90, 0.80, 70))),  # F1d she leaves
     (36.80, DUR, (look(3.15, 1.15, 2.10, 0.55, 3.70, 0.95, 86), look(2.40, 2.70, 1.50, 0.55, 3.95, 0.85, 72))),    # F2 final drifting wide
 ]
 HOOK_T = 0.36
-HOOK_P = look(2.92, 0.58, 1.32, 2.12, 1.80, 0.82, 70)     # frame 1: close on the boy's "shh", then whips back as the stringer lands
+HOOK_P = look(2.88, 0.95, 1.30, 1.75, 2.25, 0.85, 72)     # frame 1: close on the boy's "shh", then whips back as the stringer lands
 SINK = (19.55, 20.00)                  # the side panel sinks into the floor
 CUT_ON = [(SINK[0], 31.20), (36.80, 1e9)]
 SEC_ON = (31.20, 36.80)
@@ -1132,13 +1145,13 @@ def timeline():
     # ================= S4 (9.6-12.4): bench, shoes in the cubbies, coats, pendant, blinds
     f_ = slide('bench', BENCH_T - 0.22, BENCH_T, (0, -0.95, 0), 0.8, 0.85, 'thud')
     for kk in range(6):
-        t1 = BENCH_T + 0.18 + 0.085 * kk
+        t1 = BENCH_T + 0.16 + 0.07 * kk
         drop(f'bc_s{kk}', t1 - 0.13, t1, 0.25, 0.08, 0.3, 'tick'); ev(t1 + 0.005, f'bc_note{kk}', 0.35, 'pluck_step'); tl.events[-1]['note'] = kk + 2
     drop('bc_bask', BENCH_T + 0.75, BENCH_T + 0.88, 0.25, 0.06, 0.35, 'pip')
     drop('bench_c', BENCH_T + 0.92, BENCH_T + 1.08, 0.40, 0.06, 0.45, 'swish')
     from_camera('pegs', COATS_T - 0.18, COATS_T, cam_pos(COATS_T), 0.3, 0.5, 'clack')
     for i in range(3):
-        t1 = COATS_T + 0.22 + 0.12 * i
+        t1 = COATS_T + 0.20 + 0.10 * i
         slide(f'coat{i}', t1 - 0.18, t1, (0, 0, 0.30), 1.0, 0.4, 'zip' if i == 0 else 'tick')
     f_ = slide('pendant', PEND_T - 0.30, PEND_T, (0, 0, 1.6), 0.9, 0.55, 'tink')
     tl.custom('pendant_on', lambda t: (f_(t)[0], t >= PEND_T + 0.15))
@@ -1198,6 +1211,9 @@ def timeline():
     tl.custom('fdoor', fdoor)
     ev(o + 0.05, 'fdoor_open', 0.4, 'click'); ev(c + 0.30, 'fdoor_shut', 0.85, 'thud')
     appear('mcoat_hook', COAT_SWAP)
+    for kk, (nm, kind) in enumerate((('tote', 'thud'), ('keys', 'tink'), ('bpack', 'thud'), ('cap', 'tick'))):
+        t1 = (13.70, 14.05, 14.55, 14.85)[kk]
+        drop(nm, t1 - 0.16, t1, 0.35, 0.06, 0.5, kind)
     ev(COAT_SWAP, 'coat_hang', 0.4, 'zip')
 
     # ================= S6 (15.4-19.2): the hidden door
@@ -1373,16 +1389,11 @@ def boy_track():
     def pose(t):
         if t < 2.05:
             q = dict(RELAX)
-            sh = 1 - smooth(c01((t - 0.50) / 0.25))           # "shh": a finger to his lips, to the camera
-            if sh > 0:
-                q = fg.lerp_pose(q, SHH, sh)
-            u = smooth(c01((t - 0.75) / 0.5))
-            q['neck'] = q.get('neck', 0) * (1 - u) + (-14 - 10 * u + 5 * math.sin(t * 2.4)) * u
-            q['neck_turn'] = 18 * smooth(c01((t - 1.2) / 0.6))
-            if 0.55 <= t < 1.0:                               # turning on the spot
-                ph_ = (t - 0.55) / 0.45
-                q['knee_l'] = 14 * math.sin(math.pi * ph_); q['hip_l'] = 10 * math.sin(math.pi * ph_)
-                q['knee_r'] = 14 * math.sin(math.pi * min(1, ph_ * 1.3)); q['hip_r'] = 8 * math.sin(math.pi * min(1, ph_ * 1.3))
+            g = 1 - smooth(c01((t - 0.55) / 0.35))            # frame 1: a glance back over his shoulder, then he watches the stair
+            q['neck_turn'] = -40 * g + 12 * smooth(c01((t - 1.2) / 0.6))
+            q['spine_twist'] = -14 * g
+            u = smooth(c01((t - 0.6) / 0.5))
+            q['neck'] = -4 * (1 - u) + (-14 - 8 * u + 4 * math.sin(t * 2.4)) * u
             return q
         if t < 3.4:
             return w1p(t)
@@ -1415,7 +1426,7 @@ def boy_track():
             q = dict(RELAX)
             wow = smooth(c01((t - LED_T - 0.45) / 0.25)) * (1 - smooth(c01((t - LED_T - 1.25) / 0.3)))
             if wow > 0:
-                return fg.lerp_pose(dict(q, neck=-26), dict(RELAX, sh_l=38, sh_r=38, sh_l_out=26, sh_r_out=26, elbow_l=58, elbow_r=58, neck=-28, spine=-4), wow)
+                return fg.lerp_pose(dict(q, neck=-26), dict(RELAX, neck=-30, neck_turn=-25, spine=-3), wow)
             up = smooth(c01((t - LED_T - 0.1) / 0.3)) * (1 - smooth(c01((t - LED_T - 1.2) / 0.4)))
             q['neck'] = -30 * up + 4
             q['neck_turn'] = 28 * math.sin((t - 20.0) * 0.9) * (1 - up) * c01((t - 20.0) / 0.5)
@@ -1432,21 +1443,20 @@ def boy_track():
         q['elbow_r'] = 78 + 6 * math.sin(t * 7.0); q['elbow_l'] = 78 + 5 * math.sin(t * 6.1 + 1)
         g = smooth(c01((t - GRIN_T[0]) / 0.35)) * (1 - smooth(c01((t - GRIN_T[1]) / 0.35)))
         if g > 0:                                        # turns to the camera (south = his left), grins, waves
-            q['neck_turn'] = 62 * g
-            q['spine_twist'] = 18 * g
+            q['neck_turn'] = 45 * g
+            q['spine_twist'] = 12 * g
             w = smooth(c01((t - WAVE_T[0]) / 0.25)) * (1 - smooth(c01((t - WAVE_T[1]) / 0.25)))
             if w > 0:
-                wv = fg.mirror('wave')
+                wv = dict(sh_l=40, sh_l_out=40, sh_l_rot=70, elbow_l=110)      # a small hand raise
                 for kk in ('sh_l', 'sh_l_out', 'sh_l_rot', 'elbow_l'):
-                    q[kk] = q.get(kk, 0) + (wv.get(kk, 0) - q.get(kk, 0)) * w
-                q['elbow_l'] += 18 * math.sin(2 * math.pi * 3.0 * t) * w
+                    q[kk] = q.get(kk, 0) + (wv[kk] - q.get(kk, 0)) * w
+                q['elbow_l'] += 8 * math.sin(2 * math.pi * 2.5 * t) * w
         return q
 
     def M(t):
         q = pose(t)
         if t < 2.05:
-            u = smooth(c01((t - 0.55) / 0.45))
-            return B.root(q, (BOY_START[0], BOY_START[1], 149.0 + (BOY_START[2] + 360.0 - 149.0) * u))
+            return B.root(q, (BOY_START[0], BOY_START[1], BOY_START[2] + 360.0))
         if t < 3.4:
             return B.root(q, w1a(t))
         if t < BOY_IN[1]:
@@ -1490,8 +1500,8 @@ def mum_track():
     w1p, w1a = _walk([(MUM_IN[0], (2.60, -0.55, 0.0)), (MUM_IN[1], (2.92, hy - 0.02, 90.0))], Mu)
     w2p, w2a = _walk([(MUM_OUT[0], (2.92, hy - 0.02, 90.0)), (MUM_OUT[0] + 0.35, (2.78, hy + 0.25, -10.0)),
                       (MUM_OUT[1] - 0.30, (2.50, 5.45, -5.0)), (MUM_OUT[1], (2.20, 5.90, -60.0))], Mu)
-    w3p, w3a = _walk([(MUM2_IN[0], (1.70, 5.95, 140.0)), (MUM2_IN[0] + 0.35, (2.30, 5.45, 175.0)), (MUM2_IN[1], (1.82, 3.50, 180.0))], Mu)
-    w4p, w4a = _walk([(MUM2_OUT[0], (1.82, 3.50, 180.0)), (MUM2_OUT[0] + 0.40, (1.95, 3.80, 10.0)), (MUM2_OUT[1], (2.45, 5.75, -20.0))], Mu)
+    w3p, w3a = _walk([(MUM2_IN[0], (1.70, 5.95, 140.0)), (MUM2_IN[0] + 0.35, (2.30, 5.45, 175.0)), (MUM2_IN[1], (1.90, 3.70, 140.0))], Mu)
+    w4p, w4a = _walk([(MUM2_OUT[0], (1.90, 3.70, 140.0)), (MUM2_OUT[0] + 0.40, (2.00, 3.95, 10.0)), (MUM2_OUT[1], (2.45, 5.75, -20.0))], Mu)
     HANG = dict(fg.POSES['reach_up'])
     HANG = fg.mirror(HANG)                                  # the left arm (carrying the coat) reaches the peg
 
@@ -1510,16 +1520,18 @@ def mum_track():
         elif t < SHRUG_T[0]:                                # looks round: toward the den (her right), the bench, up the stair
             u = (t - LOOK_T[0]) / (LOOK_T[1] - LOOK_T[0])
             q = dict(RELAX)
-            turn = -72 * smooth(c01(u / 0.28)) + 130 * smooth(c01((u - 0.35) / 0.3)) - 58 * smooth(c01((u - 0.75) / 0.2))
+            q = dict(RELAX)
+            turn = 45 * smooth(c01(u / 0.3)) - 95 * smooth(c01((u - 0.4) / 0.3)) + 50 * smooth(c01((u - 0.8) / 0.2))
             q['neck_turn'] = turn
-            q['spine_twist'] = turn * 0.3
-            q['neck'] = -26 * smooth(c01((u - 0.78) / 0.15))
-            q['sh_r'] = 10; q['sh_l'] = 10; q['elbow_l'] = 30; q['elbow_r'] = 30
+            q['spine_twist'] = turn * 0.25
+            h = smooth(c01((u - 0.15) / 0.25))                # one hand goes to her hip
+            q['sh_r'] = -8 * h; q['sh_r_out'] = 6 + 30 * h; q['elbow_r'] = 16 + 88 * h; q['sh_r_rot'] = 40 * h
         elif t < MUM2_OUT[0]:
             u = (t - SHRUG_T[0]) / (SHRUG_T[1] - SHRUG_T[0])
             a = smooth(c01(u / 0.35)) * (1 - smooth(c01((u - 0.7) / 0.3)))
-            q = fg.lerp_pose('stand', SHRUG, a)
-            q['neck_turn'] = 8 * a
+            q = dict(RELAX, sh_r=-8, sh_r_out=36, elbow_r=104, sh_r_rot=40)
+            q['sh_l'] = 18 * a; q['sh_l_out'] = 7 + 18 * a; q['elbow_l'] = 20 + 60 * a; q['sh_l_rot'] = -25 * a
+            q['neck_turn'] = 6 * a; q['spine_side'] = 4 * a
         else:
             q = w4p(t)
         if t < COAT_SWAP:                                   # the left forearm carries the coat
