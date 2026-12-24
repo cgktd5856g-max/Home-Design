@@ -362,14 +362,15 @@ def build_stairs(rng):
     # B1: folded jeans, three stacks
     x0, x1, y0, y1, z0 = DR_INNER['sb1']
     blues = [(70, 96, 140), (100, 130, 172), (130, 160, 196), (56, 70, 100), (150, 176, 206)]
-    for k in range(3):
-        kp.folded(f'sb1_f{k}', x0 + 0.09 + k * 0.17, (y0 + y1) / 2, z0, (0.15, 0.30, 0.04), [blues[(k + j) % 5] for j in range(5)], 4, rng,
+    for k in range(4):
+        kp.folded(f'sb1_f{k}', x0 + 0.075 + k * 0.125, (y0 + y1) / 2, z0, (0.12, 0.32, 0.04), [blues[(k + j) % 5] for j in range(5)], 5, rng,
                   axis='y', tex='denim_fabric')
     # C1: bags (a tote, a backpack, a small handbag)
     x0, x1, y0, y1, z0 = DR_INNER['sc1']
-    bag('sc1_b0', (x0 + 0.12, y0 + 0.17, z0), (0.20, 0.13, 0.22), 'leather', yaw=90)
-    bag('sc1_b1', (x0 + 0.33, y0 + 0.15, z0), (0.22, 0.14, 0.26), 'bin_blue', handle='c_navy', yaw=90)
-    bag('sc1_b2', (x0 + 0.47, y0 + 0.18, z0), (0.14, 0.10, 0.15), 'c_pink', yaw=90)
+    bag('sc1_b0', (x0 + 0.075, y0 + 0.16, z0), (0.27, 0.12, 0.26), 'leather', yaw=90)
+    bag('sc1_b1', (x0 + 0.205, y0 + 0.16, z0), (0.28, 0.13, 0.30), 'bin_blue', handle='c_navy', yaw=90)
+    bag('sc1_b2', (x0 + 0.335, y0 + 0.16, z0), (0.26, 0.12, 0.22), 'c_pink', yaw=90)
+    bag('sc1_b3', (x0 + 0.455, y0 + 0.16, z0), (0.24, 0.11, 0.25), 'c_yel', handle='c_tan', yaw=90)
     # C2: caps and rolled scarves
     x0, x1, y0, y1, z0 = DR_INNER['sc2']
     for k, m in enumerate(('c_navy', 'c_wht', 'c_teal')):
@@ -386,8 +387,9 @@ def build_stairs(rng):
 def build_loft(rng):
     d = 'deck'
     wood(d, 0.0, LY0, LZ - 0.09, LX1, LY1, LZ, 'oak')
-    for (py0, py1) in ((LY0, LY0 + 0.06), (LY1 - 0.06, LY1)):
-        wood(f'post{0 if py0 == LY0 else 1}', LX1 - 0.06, py0, 0.0, LX1, py1, LZ - 0.09, 'oak')
+    wood('post1', LX1 - 0.06, LY1 - 0.06, 0.0, LX1, LY1, LZ - 0.09, 'oak')
+    add('post0', tube([(LX1 - 0.03, LY0 + 0.04, LZ), (LX1 - 0.03, LY0 + 0.04, H)], 0.011, 10), 'blackm')     # steel hanger rod (the south corner hangs)
+    add('post0', lathe(rprof(0.03, H - 0.012, H, 0.003, 3), 16, (LX1 - 0.03, LY0 + 0.04)), 'blackm')
     # slatted guard rail: east edge (y 1.62..LY1) and north edge
     g = 'grail'
     wood(g, LX1 - 0.03, 1.62, LZ + 0.40, LX1, LY1, LZ + 0.44, 'oak')
@@ -406,7 +408,7 @@ def build_loft(rng):
     pillow('pil1', (0.70, 3.45, MZ + 0.09), (0.46, 0.14, 0.32), 1.25, 'pil_white')
     pillow('pil2', (0.52, 3.30, MZ + 0.10), (0.36, 0.12, 0.28), 1.05, 'pil_blue')
     add('throw', rbox((0.50, 1.86, MZ + 0.06), (0.86, 0.30, 0.04), 0.018, 4), 'throw')
-    plush_bear('bear', (0.80, 3.05, MZ + 0.04), 'plush', 1.0, yaw=200)
+    plush_bear('bear', (0.74, 3.00, MZ + 0.04), 'plush', 1.45, yaw=200)
     # clip-on reading light on the guard rail at the head end
     rl = 'rlamp'
     add(rl, box(LX1 - 0.045, 3.38, LZ + 0.36, LX1 + 0.015, 3.44, LZ + 0.46), 'c_wht')
@@ -657,21 +659,22 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 # (t0, t1, (start, end), cut_in): cut_in = True means a hard cut into this station (no swing through the room)
 ST = [
-    (0.00, 1.90, (look(0.80, 0.12, 1.42, 0.80, 4.40, 1.18, 86), look(0.84, 0.42, 1.40, 0.82, 4.40, 1.10, 82)), False),   # 0 hook
+    (0.00, 1.90, (look(0.80, -0.03, 1.42, 0.80, 4.40, 1.18, 86), look(0.84, 0.55, 1.36, 0.82, 4.40, 1.08, 80)), False),   # 0 hook (push-in)
     (2.10, 4.70, (look(1.15, 1.20, 0.85, 0.75, 0.25, 0.10, 82), look(1.30, 1.10, 1.00, 0.60, 0.55, 0.35, 80)), False),   # 1 stairs, low
     (4.90, 7.70, (look(1.36, 0.30, 1.75, 0.40, 1.05, 0.85, 74), look(1.42, 0.75, 1.90, 0.40, 1.00, 0.80, 76)), False),   # 2 stairs, high on C
     (7.90, 11.20, (look(1.30, 0.40, 2.35, 0.55, 3.00, 1.55, 84), look(1.25, 0.80, 2.45, 0.55, 3.20, 1.70, 82)), False),  # 3 loft A (deck slides in)
-    (11.40, 14.80, (look(0.55, 1.05, 2.50, 0.55, 3.30, 1.85, 80), look(0.70, 1.30, 2.55, 0.50, 3.40, 1.85, 78)), False), # 4 loft B (over the stair top)
+    (11.40, 13.40, (look(0.55, 1.05, 2.20, 0.55, 3.30, 1.90, 80), look(0.70, 1.35, 2.60, 0.50, 3.40, 1.85, 76)), False), # 4 loft B (rising over the stair top)
+    (13.60, 14.80, (look(1.28, 3.05, 0.80, 0.20, 3.30, 0.65, 78), look(1.20, 3.30, 0.90, 0.20, 3.25, 0.70, 76)), True),  # 4b cubby bins (bin height)
     (15.00, 18.40, (look(1.25, 3.05, 1.30, 0.20, 2.05, 0.90, 80), look(1.30, 2.70, 1.25, 0.15, 2.15, 0.95, 78)), True),  # 5 desk A
     (18.60, 21.00, (look(1.20, 3.75, 1.30, 0.55, 2.10, 0.95, 80), look(1.10, 3.55, 1.22, 0.55, 2.05, 0.95, 78)), False), # 6 desk B (window end)
     (21.20, 23.00, (look(1.20, 3.40, 1.55, 1.10, 0.40, 1.15, 80), look(1.15, 2.95, 1.50, 1.15, 0.40, 1.15, 80)), False), # 7 aisle south
-    (23.20, 24.95, (look(0.70, 2.10, 1.40, 1.30, 1.25, 1.25, 84), look(0.72, 1.95, 1.38, 0.92, 0.85, 1.25, 82)), False), # 8 WOW A (pan from her to the unit)
-    (25.15, 27.00, (look(0.66, 2.45, 1.45, 1.05, 0.95, 1.40, 80), look(0.62, 2.30, 1.42, 1.00, 0.85, 1.35, 80)), False), # 8b she takes the jacket
-    (27.20, 30.00, (look(0.62, 2.20, 1.35, 0.90, 0.40, 0.95, 78), look(0.66, 2.00, 1.35, 0.90, 0.40, 1.00, 76)), False), # 9 WOW B (closer)
+    (23.20, 24.95, (look(1.08, 2.45, 1.25, 1.28, 1.20, 1.20, 74), look(1.05, 2.35, 1.22, 0.92, 0.85, 1.20, 72)), False), # 8 WOW A (pan from her pull to the glide)
+    (25.10, 27.00, (look(1.05, 2.30, 1.22, 1.00, 0.85, 1.35, 72), look(1.02, 2.05, 1.25, 0.95, 0.85, 1.30, 70)), False), # 8b push in: she takes the jacket
+    (27.20, 30.00, (look(1.00, 2.20, 1.15, 0.90, 0.40, 0.95, 74), look(0.98, 1.95, 1.20, 0.90, 0.40, 1.00, 72)), False), # 9 WOW B (closer)
     (30.20, 33.40, (look(1.48, 2.85, 1.20, 1.00, 4.40, 0.50, 80), look(1.42, 3.15, 1.10, 0.95, 4.40, 0.50, 78)), True),  # 10 window seat
     (33.60, 35.30, (look(1.05, 1.20, 1.55, 0.30, 0.25, 1.05, 90), look(1.03, 1.21, 2.05, 0.35, 1.30, 2.10, 88)), False), # 11 climb (crane up)
-    (35.50, 36.80, (look(1.00, 1.05, 2.45, 0.45, 2.30, 1.95, 84), look(1.05, 1.15, 2.50, 0.50, 2.60, 1.90, 82)), False), # 11b on the loft; lights on
-    (37.00, DUR, (look(0.86, 0.15, 2.30, 0.70, 4.40, 1.25, 86), look(0.90, 0.38, 2.20, 0.70, 4.40, 1.25, 84)), True),    # 12 final wide
+    (35.50, 36.80, (look(0.72, 0.95, 2.45, 0.50, 2.40, 1.95, 84), look(0.76, 1.08, 2.50, 0.52, 2.70, 1.90, 82)), False), # 11b on the loft; lights on
+    (37.00, DUR, (look(0.74, 0.08, 2.05, 0.76, 4.40, 1.35, 86), look(0.78, 0.35, 1.95, 0.78, 4.40, 1.30, 84)), True),    # 12 final wide
 ]
 
 
@@ -736,10 +739,10 @@ def lights(mats4, vis):
     Ls.append(rect_light((0.15, 0.02, 0.35), (0, 0, 2.2), (1.3, 0, 0), LFILL))                                        # 2 fill +y (south wall)
     Ls.append(rect_light((W - 0.008, 0.3, 0.35), (0, 0, 2.0), (0, 3.4, 0), kk(LFILL, 0.9)))                           # 3 fill -x (east wall)
     Ls.append(rect_light((0.1, 0.2, H - 0.01), (0, 4.0, 0), (1.4, 0, 0), kk(LFILL, 0.55)))                            # 4 ceiling fill (down)
-    Ls.append(rect_light((0.06, LY0 + 0.06, LZ - 0.095), (0, LY1 - LY0 - 0.12, 0), (0.86, 0, 0), kk(LBOX, 0.20)))      # 5 under the deck (down)
+    Ls.append(rect_light((0.06, LY0 + 0.06, LZ - 0.095), (0, LY1 - LY0 - 0.12, 0), (0.86, 0, 0), kk(LBOX, 0.34)))      # 5 under the deck (down)
     Ls.append(rect_light((0.64, 0.06, 1.62), (0, 1.18, 0), (0.42, 0, 0), kk(LBOX, 0.30 * st)))                        # 6 over the stair drawers
     a0, a1 = SPANS['wd']
-    Ls.append(rect_light((0.62, 1.78, 0.25), (0.62, 0, 0), (0, 0, 2.1), kk(LFILL, 2.2 * ramp(t, a0, a1, 0.3))))       # 7 toward the wardrobes (-y)
+    Ls.append(rect_light((0.62, 1.78, 0.25), (0.62, 0, 0), (0, 0, 2.1), kk(LFILL, 3.0 * ramp(t, a0, a1, 0.3))))       # 7 toward the wardrobes (-y)
     a0, a1 = SPANS['seat']
     Ls.append(rect_light((0.45, 3.20, 0.10), (0, 0, 1.0), (1.05, 0, 0), kk(LFILL, 1.8 * ramp(t, a0, a1, 0.3))))       # 8 toward the window seat (+y)
     Ls.append(rect_light((PEND[0] - 0.17, PEND[1] - 0.17, H - 0.05), (0, 0.34, 0), (0.34, 0, 0), kk(LBOX, 3.0 * on)))   # 9 ceiling light (down)
@@ -853,7 +856,7 @@ def timeline():
     # ================= 0-1.9 hook: stair columns slam down beside the lens; treads clack on
     col_fn = {}
     for c, t1 in zip((2, 1, 0), HOOK_COLS):
-        h = (0.95, 0.85, 0.75)[2 - c]
+        h = (1.15, 0.85, 0.75)[2 - c]
         col_fn[c] = drop(f'st{c}', t1 - 0.22, t1, h, 0.03, 1.0 if c == 2 else 0.85, 'deep' if c == 2 else 'thud')
     for nm, (c, z0, z1) in DRAWERS.items():
         tl.custom(nm, lambda t, c=c: col_fn[c](t))
@@ -876,11 +879,12 @@ def timeline():
                       ('tick', 'pip', 'boing' if j == len(kids) - 1 else 'tick')[j % 3])
             ride(kn, f_, fn)
     slide('rail', 6.35, 6.55, (0.35, 0, 0), 0.8, 0.5, 'tink')
+    SPANS['st'].append((33.5, 35.6))                # the stair fill again for the climb
 
     # ================= 7.9-14.8 the loft
     slide('deck', DECK_T[0], DECK_T[1], (0, 1.10, 0), 0.6, 1.0, 'deep')
     ev(DECK_T[0] + 0.10, 'deck_run', 0.5, 'scrape'); tl.events[-1]['len'] = 0.5
-    slide('post0', 8.85, 9.02, (0.40, 0, 0), 0.8, 0.6, 'clunk')
+    slide('post0', 8.85, 9.02, (0.0, 0, 0.35), 0.8, 0.6, 'tink')
     slide('post1', 9.00, 9.17, (0.40, 0, 0), 0.8, 0.6, 'clunk')
     from_camera('grail', 9.35, 9.55, cam_pos(9.45), 0.25, 0.6, 'clack')
     from_camera('grail_n', 9.60, 9.78, cam_pos(9.7), 0.25, 0.5, 'clack')
@@ -890,12 +894,12 @@ def timeline():
     drop('pil0', 11.65, 11.80, 0.35, 0.10, 0.40, 'tick')
     drop('pil1', 11.85, 12.00, 0.35, 0.10, 0.40, 'tick')
     drop('pil2', 12.10, 12.26, 0.35, 0.12, 0.45, 'boing')
-    drop('throw', 12.50, 12.66, 0.30, 0.04, 0.40, 'swish', tilt=0.25)
-    from_camera('rlamp', 12.95, 13.12, cam_pos(13.0), 0.30, 0.5, 'click')
-    drop('bear', 13.35, 13.52, 0.35, 0.16, 0.45, 'boing')
-    slide('ledge', 13.75, 13.92, (0.30, 0, 0), 0.8, 0.45, 'clack')
-    drop('ledge_bk', 14.05, 14.20, 0.22, 0.04, 0.35, 'riffle')
-    drop('lplant', 14.30, 14.44, 0.22, 0.05, 0.3, 'pip')
+    drop('throw', 12.30, 12.46, 0.30, 0.04, 0.40, 'swish', tilt=0.25)
+    from_camera('rlamp', 12.55, 12.72, cam_pos(12.6), 0.30, 0.5, 'click')
+    drop('bear', 12.80, 12.97, 0.35, 0.16, 0.45, 'boing')
+    slide('ledge', 11.30, 11.47, (0.30, 0, 0), 0.8, 0.45, 'clack')
+    drop('ledge_bk', 13.05, 13.20, 0.22, 0.04, 0.35, 'riffle')
+    drop('lplant', 13.22, 13.36, 0.22, 0.05, 0.3, 'pip')
 
     # ================= 15.0-21.0 the desk run under the loft
     td = DESK_T
@@ -904,14 +908,14 @@ def timeline():
     for nm in ('ddr', 'ddr_c'):
         tl.custom(nm, lambda t, sl=sl: (sl(t)[0] @ dd(t), sl(t)[1]))
     ev(DDR_T[0] + 0.08, 'ddr_open', 0.5, 'swish'); ev(DDR_T[1] + 0.22, 'ddr_shut', 0.7, 'thud')
-    slide('cub', td + 0.20, td + 0.44, (0.60, 0, 0), 0.8, 0.85, 'thud')
+    slide('cub', 13.62, 13.86, (0.60, 0, 0), 0.8, 0.85, 'thud')
     for j in range(2):
         t2 = td + 0.55 + 0.14 * j
         slide(f'wsh{j}', t2 - 0.16, t2, (0.40, 0, 0), 1.0, 0.4, 'clack')
         from_camera(f'wbk{j}', t2 + 0.32, t2 + 0.50, cam_pos(t2 + 0.4), 0.3, 0.35, 'riffle')
         from_camera(f'wbx{j}', t2 + 0.62, t2 + 0.78, cam_pos(t2 + 0.7), 0.3, 0.35, 'tick')
     for j in range(6):
-        t1 = td + 1.55 + 0.11 * j
+        t1 = 14.02 + 0.12 * j
         fly(f'bin{j}', t1 - 0.18, t1, (0.45, 0, 0.04), 0.03, 0.4, 'none')
         ev(t1, f'bin{j}_note', 0.5, 'pluck_step'); tl.events[-1]['note'] = j
     drop('mon', td + 2.30, td + 2.46, 0.30, 0.05, 0.5, 'tink')
@@ -1006,7 +1010,7 @@ def timeline():
 
 
 # ------------------------------------------------------------------------------------------- the woman
-ARMS = dict(fg.POSES['stand'], sh_l=8, sh_r=8, sh_l_out=96, sh_r_out=96, elbow_l=18, elbow_r=18, neck=-4, neck_turn=12, spine_side=3,
+ARMS = dict(fg.POSES['stand'], sh_l=8, sh_r=8, sh_l_out=95, sh_r_out=95, elbow_l=14, elbow_r=14, neck=-4, neck_turn=12, spine_side=3,
             knee_l=9, hip_l=5)
 A0 = (0.80, 2.05, 180.0)
 IDLE_AT = (1.30, 2.48, 215.0)
@@ -1031,7 +1035,7 @@ WALK1 = [(0.82, A0), (1.62, (IDLE_AT[0], IDLE_AT[1], None)), (1.95, IDLE_AT)]
 WALK2 = [(17.40, IDLE_AT), (18.20, (SIT_STAND[0], SIT_STAND[1], None)), (18.40, SIT_STAND)]
 WALK3 = [(21.50, SIT_STAND), (22.60, (HANDLE_AT[0], HANDLE_AT[1], None)), (22.90, HANDLE_AT)]
 WALK4 = [(24.00, HANDLE_AT), (24.45, BACK_AT), (24.75, BACK_AT), (25.05, JACK_AT)]
-WALK4B = [(27.55, JACK_AT), (27.95, WATCH_AT)]
+WALK4B = [(26.30, JACK_AT), (26.75, WATCH_AT)]
 WALK5 = [(30.50, WATCH_AT), (30.85, (0.74, 1.35, None)), (31.30, (0.72, 0.40, None)), (31.45, (STAIR_FOOT[0], STAIR_FOOT[1], None)), (31.55, STAIR_FOOT)]
 SIT_T = (18.40, 18.80)
 UP_T = (21.10, 21.50)
@@ -1039,6 +1043,8 @@ CLIMB_T0 = 33.70
 STEP_DT = 0.21
 LIE_T = (37.05, 37.75)
 KNEEL_T = 35.35
+SIT_BED_T = (35.45, 36.00)
+SIT_BED = (0.50, 2.70, 180.0)
 JACKET_T = (25.50, 30.10)
 LIE_POSE = dict(fg.POSES['stand'], sh_l=160, sh_r=160, sh_l_out=50, sh_r_out=50, elbow_l=140, elbow_r=140, knee_l=55, hip_l=38,
                 knee_r=8, hip_r=4, neck=-16, neck_turn=-20)
@@ -1110,7 +1116,7 @@ def climb_state(t):
 
 
 def lie_M():
-    return T(0.50, 2.95, MZ + 0.12) @ R('z', math.pi) @ R('x', math.pi / 2)
+    return T(0.50, 2.80, MZ + 0.12) @ R('z', math.pi) @ R('x', math.pi / 2)
 
 
 KNEEL = dict(fg.POSES['crouch'], spine=55, neck=-30, sh_l=90, sh_r=90, elbow_l=10, elbow_r=10, hip_l=95, hip_r=95, knee_l=110, knee_r=110)
@@ -1159,15 +1165,14 @@ def woman_state(t):
         q = fg.lerp_pose(pf(t), WATCH, 0.5)
         return q, w.root(q, af(t))
     if t < WALK4B[0][0]:
-        q = fg.track([(25.05, 'stand'), (25.35, REACH_UP), (25.55, REACH_UP), (25.95, HOLD), (27.05, HOLD), (27.25, TAP), (27.42, TAP),
-                      (27.55, HOLD)])(t)
+        q = fg.track([(25.05, 'stand'), (25.35, REACH_UP), (25.55, REACH_UP), (25.95, HOLD)])(t)
         return q, w.root(q, JACK_AT)
     if t < WALK4B[-1][0]:
         pf, af = _walk('w4b', WALK4B)
         q = fg.lerp_pose(pf(t), HOLD, 0.6)
         return q, w.root(q, af(t))
     if t < WALK5[0][0]:
-        q = fg.track([(27.95, HOLD), (30.10, HOLD), (30.40, idle_pose(30.4))])(t)
+        q = fg.track([(26.75, HOLD), (30.10, HOLD), (30.40, idle_pose(30.4))])(t)
         if t > 30.4:
             q = idle_pose(t)
         return q, w.root(q, WATCH_AT)
@@ -1177,7 +1182,7 @@ def woman_state(t):
     if t < CLIMB_T0:
         q = idle_pose(t)
         return q, w.root(q, STAIR_FOOT)
-    if t < LIE_T[0]:
+    if t < SIT_BED_T[0]:
         if t < CLIMB_T0 + 7 * STEP_DT:
             return climb_state(t)
         qc, Mc = climb_state(CLIMB_T0 + 7 * STEP_DT - 1e-3)
@@ -1187,12 +1192,23 @@ def woman_state(t):
         Mk = w.root(KNEEL, (0.45, 1.95, 0.0), floor=MZ)
         M = Mk.copy(); M[:3, 3] = Mc[:3, 3] + (Mk[:3, 3] - Mc[:3, 3]) * e
         return q, M
+    # she turns round and sits on the mattress facing the room, then lies back (head on the pillows)
     Mk = w.root(KNEEL, (0.45, 1.95, 0.0), floor=MZ)
+    sitq = dict(fg.POSES['sit_floor'], sh_l=24, sh_r=24, elbow_l=30, elbow_r=30, neck=6)
+    Msit = w.root(sitq, SIT_BED, seat=MZ)
+    if t < SIT_BED_T[1]:
+        e = smooth(c01((t - SIT_BED_T[0]) / (SIT_BED_T[1] - SIT_BED_T[0])))
+        q = fg.lerp_pose(KNEEL, sitq, e)
+        p = Mk[:3, 3] + (Msit[:3, 3] - Mk[:3, 3]) * e
+        return q, T(*p) @ R('z', math.pi * e)
     Ml = lie_M()
     e = smooth(c01((t - LIE_T[0]) / (LIE_T[1] - LIE_T[0])))
-    q = fg.lerp_pose(KNEEL, LIE_POSE, e)
-    p = Mk[:3, 3] + (Ml[:3, 3] - Mk[:3, 3]) * e
-    M = T(*p) @ R('z', math.pi * e) @ R('x', math.pi / 2 * e)
+    q = fg.lerp_pose(sitq, LIE_POSE, e)
+    if e <= 0:
+        q['neck'] = 6 + 5 * math.sin(2 * math.pi * 0.6 * t)
+        q['sh_r'] = 24 + 10 * math.sin(2 * math.pi * 0.5 * t)
+    p = Msit[:3, 3] + (Ml[:3, 3] - Msit[:3, 3]) * e
+    M = T(*p) @ R('z', math.pi) @ R('x', math.pi / 2 * e)
     if t > LIE_T[1] + 0.5:
         q['ankle_r'] = 12 * math.sin(2 * math.pi * 1.1 * (t - LIE_T[1]))
     return q, M
