@@ -479,7 +479,7 @@ def build_lockers(rng):
         add(c, box(0.02, a + 0.009, 2.20, JD, b - 0.009, 2.222), 'white_in')                       # shelf under the top cubby
         add(c, box(0.02, a + 0.009, 1.06, JD - 0.02, b - 0.009, 1.08), 'white_in')                  # shelf
         add(c, box(0.02, a + 0.009, 0.55, JD - 0.02, b - 0.009, 0.57), 'white_in')                  # low shelf
-        add(c, tube([(0.05, (a + b) / 2, LK_RAIL), (JD - 0.04, (a + b) / 2, LK_RAIL)], 0.011, 12), 'alu')
+        add(c, tube([(0.28, a + 0.02, LK_RAIL), (0.28, b - 0.02, LK_RAIL)], 0.011, 12), 'alu')
         kid = kids[k]
         dn = f'lkd{k}'                                                                              # door (pivot on its north edge)
         add(dn, box(JD + 0.002, a + 0.006, 0.045, JD + 0.022, b - 0.006, 2.195), f'paint_{kid}')
@@ -487,10 +487,11 @@ def build_lockers(rng):
         # contents, in this kid's colours
         fam = [KD[kid], KC[kid], (248, 248, 246), tuple(int(0.6 * v + 0.4 * 248) for v in KC[kid]), (196, 200, 208), (90, 104, 140)]
         hn = f'lkh{k}'
-        for i, xx in enumerate((0.43, 0.36, 0.29, 0.22, 0.15, 0.08)):                             # tees facing the room, fanned
-            kp.tee('_tmp', 0.0, 0.0, LK_RAIL, fam[i % 6], axis='y', print_=(None, 'stripes', None, 'dots', None, None)[i],
-                   seed=k * 7 + i, length=(0.50, 0.60, 0.55, 0.64, 0.58, 0.66)[i], width=0.38)
-            move_tmp(hn, T(xx, (a + b) / 2 + (0.035 if i % 2 else -0.035), 0.0) @ R('z', math.radians((-16, 14, -10, 18, -6, 10)[i])))
+        for i in range(6):                                                                           # six garments shoulder to shoulder
+            yy = a + 0.05 + i * (b - a - 0.10) / 5
+            kp.tee('_tmp', 0.0, 0.0, LK_RAIL, fam[(i * 5) % 6], axis='x', print_=(None, 'stripes', None, 'dots', None, None)[i],
+                   seed=k * 7 + i, length=(0.48, 0.56, 0.52, 0.56, 0.50, 0.54)[i], width=0.40)
+            move_tmp(hn, T(0.28, yy, 0.0) @ R('z', math.radians((14, -10, 12, -14, 9, -12)[i])))
         flip = about((0.30, (a + b) / 2, 0.0), R('z', math.pi))                               # folds face the room (+x)
         kp.folded('_tmp', 0.30, (a + b) / 2, 1.08, (0.36, 0.38, 0.042), [fam[j % 6] for j in (0, 2, 1, 4, 3, 5, 0, 2)], 8, rng, axis='y',
                   prints=[None, 'stripes', None, None, 'dots', None])
@@ -498,9 +499,11 @@ def build_lockers(rng):
         kp.folded('_tmp', 0.30, (a + b) / 2, 0.57, (0.34, 0.36, 0.042), [fam[j % 6] for j in (2, 5, 0, 3, 1, 4, 2)], 7, rng, axis='y')
         move_tmp(f'lkf{k}', flip)
         for j in range(2):
-            shoe(f'lks{k}', 0.26 + 0.02 * j, (a + b) / 2 - 0.05 + 0.10 * j, 0.04, f'toy_{kid}' if j == 0 else 'toy_wht', yaw=-90)
-            shoe(f'lks{k}', 0.42 + 0.02 * j, (a + b) / 2 - 0.05 + 0.10 * j, 0.04, f'toy_{kid}' if j == 0 else 'toy_wht', yaw=-90)
-        kp.boxed(f'lks{k}', (0.30, (a + b) / 2, 0.25), (0.30, 0.40, 0.14), print_=('dots', 'geo', 'stripes', 'check')[k],
+            shoe(f'lks{k}', 0.26 + 0.02 * j, (a + b) / 2 - 0.05 + 0.10 * j, 0.38, f'toy_{kid}' if j == 0 else 'toy_wht', yaw=-90)
+            shoe(f'lks{k}', 0.42 + 0.02 * j, (a + b) / 2 - 0.05 + 0.10 * j, 0.38, f'toy_{kid}' if j == 0 else 'toy_wht', yaw=-90)
+        kp.boxed(f'lks{k}', (0.30, (a + b) / 2, 0.04), (0.34, 0.41, 0.18), print_=('geo', 'check', 'dots', 'stripes')[k],
+                 palette=[(250, 250, 248), KC[kid], KD[kid]], seed=40 + k, yaw=90)
+        kp.boxed(f'lks{k}', (0.30, (a + b) / 2, 0.22), (0.32, 0.40, 0.16), print_=('dots', 'geo', 'stripes', 'check')[k],
                  palette=[KC[kid], (250, 250, 248), KD[kid]], seed=30 + k, yaw=90)
         add(f'lkb{k}', rbox((0.30, (a + b) / 2, 2.222 + 0.13), (0.40, 0.40, 0.26), 0.02, 3), f'bin_{kid}')
 
@@ -775,7 +778,7 @@ def lights(mats4, vis):
 
 BLENDER = dict(
     exposure=-1.65,
-    persistent=True,
+    persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
     fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 18, 19, 20],
@@ -1022,7 +1025,7 @@ def timeline():
         t1 = o_ + 0.24
         hs = slide(f'lkh{k}', t1 - 0.22, t1, (0.65, 0.0, 0.0), 1.0, 0.5, 'zip')
         ride(f'lkf{k}', from_camera(f'lkf{k}', t1 + 0.08, t1 + 0.24, cam_pos(t1 + 0.16), 0.30, 0.4, 'tick'), lambda t: lk(t)[0])
-        ride(f'lks{k}', drop(f'lks{k}', 26.15 + 0.22 * k, 26.29 + 0.22 * k, 0.25, 0.06, 0.35, 'pip'), lambda t: lk(t)[0])
+        ride(f'lks{k}', drop(f'lks{k}', t1 + 0.14, t1 + 0.28, 0.25, 0.06, 0.35, 'pip'), lambda t: lk(t)[0])
         ev(t1 + 0.05, f'lkh{k}_note', 0.5, 'pluck_step'); tl.events[-1]['note'] = k
     SPANS['lk'] = (LK_OPEN, LK_SHUT + 0.6)
 
@@ -1149,6 +1152,10 @@ def kids_rest(tl):
 def final_state(k, t):
     """(pose, pelvis M) of kid k once in their spot."""
     if k == 'b1':
+        if t >= FINAL_T - 0.1:                                             # final wide: knees up on his bed, waving
+            q = dict(fg.POSES['sit_knees'], sh_l=40, sh_l_out=12, elbow_l=70, sh_r=20, sh_r_out=78, sh_r_rot=85,
+                     elbow_r=105 + 18 * math.sin(2 * math.pi * 2.2 * t), neck=4, neck_turn=40, spine=8)
+            return q, KIDS['b1'].root(q, (0.46, 3.78, 90.0), seat=MAT_HB + 0.02)
         q = b1_sit_pose(t)
         return q, KIDS['b1'].root(q, B1_SIT, floor=ST_Z[3], seat=MAT_HB)
     if k == 'g1':
@@ -1176,7 +1183,7 @@ def g1_lie(t, u=1.0):
     fig = KIDS['g1']
     sitq = fig.sit_pose(MAT_LB)
     sitq.update(sh_l=18, sh_r=18, sh_l_out=10, sh_r_out=10, elbow_l=30, elbow_r=30, neck=4)
-    lieq = dict(sitq, sh_l=118, sh_r=118, sh_l_out=62, sh_r_out=62, elbow_l=50, elbow_r=50, neck=-14, neck_turn=-18, spine=-4)
+    lieq = dict(sitq, sh_l=38, sh_l_out=18, elbow_l=96, sh_r=150, sh_r_out=28, elbow_r=118, neck=-10, neck_turn=-18, spine=-4)   # one hand on her tummy, one by her head
     lieq['hip_l'] = lieq['hip_r'] = sitq['hip_l'] - 66
     lieq['knee_l'], lieq['knee_r'] = sitq['knee_l'] + 22, sitq['knee_r'] + 14
     q = fg.lerp_pose(sitq, lieq, u)
