@@ -99,3 +99,7 @@ Visual style target (never commit it): https://i.ytimg.com/vi/7sPa7DgDk14/oar2.j
 - Gate 2 (Blender stills, 6/10): brighter cyan seam glow, relaxed controller arm, a one-hand lift, feet on the rungs,
   motion blur shutter 0.3, a raised-arm wave clear of the face, a third poster on the den's east wall, calmer garment
   prints, more light into the bedroom in the cut-away, fill light into the bed box for the hatch.
+- Coordinator check: no free-floating straight arms. Frame 1 holds the controller at the waist; the lift starts with
+  his hands on the base's foot edge, knees bent; relaxed arms stepping in; both hands grip the ladder rails,
+  alternating; the den cameras pulled back to mid-distance; Mum turns 3/4 for a small palms-up shrug and a head turn;
+  a bigger glide in the dollhouse shot; a wall shelf with three pieces lands during the den build (21.0-21.7 s).

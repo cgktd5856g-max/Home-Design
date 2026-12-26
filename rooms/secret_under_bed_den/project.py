@@ -598,6 +598,11 @@ def build_den(rng):
         add(nm, box(pa + 0.015, DY1 - 0.028, pz0 + 0.015, pb - 0.015, DY1 - 0.026, pz1 - 0.015), m)
     add('post_c', box(DX1 - 0.026, 1.30, DZ0 + 1.00, DX1 - 0.014, 1.80, DZ0 + 1.62), 'white_cab')        # a poster on the east wall, behind the ladder
     add('post_c', box(DX1 - 0.028, 1.315, DZ0 + 1.015, DX1 - 0.026, 1.785, DZ0 + 1.605), 'post_c')
+    wood('wshelf', 1.76, DY1 - 0.20, DZ0 + 1.28, 2.30, DY1 - 0.014, DZ0 + 1.30, 'oak')
+    for i, (w_, h_, pr, pal) in enumerate(((0.12, 0.16, 'geo', 'kids'), (0.10, 0.12, 'dots', 'berry'))):
+        kp.boxed(f'wsh{i}', (1.86 + 0.14 * i, DY1 - 0.11, DZ0 + 1.30), (w_, 0.12, h_), print_=pr, palette=pal, seed=90 + i)
+    add('wsh2', lathe([(0, DZ0 + 1.30), (0.035, DZ0 + 1.30), (0.04, DZ0 + 1.40), (0, DZ0 + 1.40)], 18, (2.20, DY1 - 0.10)), 'ceramic')
+    add('wsh2', ellipsoid((2.20, DY1 - 0.10, DZ0 + 1.47), (0.06, 0.06, 0.08), 12), 'cush_c')
     # headphones on a hook (east lining)
     hx_, hy, hz = DX1 - 0.014, 1.12, DZ0 + 1.30
     hp = 'phones'
@@ -753,18 +758,18 @@ ST = [
     (13.60, 14.85, (look(1.05, 2.55, 2.20, 1.75, 0.70, 0.10, 70), look(1.15, 2.40, 2.15, 1.78, 0.70, 0.05, 68))), # L3 the hatch opens
     (14.85, 16.90, (look(2.45, -1.45, 0.45, 1.68, 0.60, 0.25, 66), look(2.25, -1.15, -1.35, 1.66, 0.60, -1.55, 64))),  # D0 crane down the ladder with him, the lit hatch above
     (17.20, 18.90, (look(0.55, -1.10, -0.85, 1.30, 1.60, -1.25, 80), look(1.05, -0.70, -1.10, 1.10, 1.60, -1.40, 78))),  # D1 LEDs, rug, beanbag
-    (19.10, 20.70, (look(1.75, 0.05, -0.55, 0.95, 1.90, ZD + 0.45, 74), look(1.62, 0.22, -0.65, 0.90, 1.90, ZD + 0.50, 72))),  # D2 over his shoulder: desk, monitor
-    (20.90, 22.30, (look(0.30, 0.10, -0.60, 1.45, DY1, ZD + 0.95, 72), look(0.45, 0.22, -0.65, 1.45, DY1, ZD + 1.00, 70))),  # D3 posters, fairy lights, headphones (from above his head)
+    (19.10, 20.70, (look(2.05, -1.35, -0.45, 0.95, 1.90, ZD + 0.45, 56), look(1.80, -1.10, -0.55, 0.90, 1.90, ZD + 0.50, 54))),  # D2 behind him, mid-distance: desk, monitor
+    (20.90, 22.30, (look(0.80, -1.60, -0.55, 1.45, DY1, ZD + 1.00, 56), look(1.15, -1.40, -0.60, 1.50, DY1, ZD + 1.05, 54))),  # D3 posters, fairy lights, wall shelf, headphones
     (22.50, 24.10, (look(1.30, 0.05, -1.05, 0.10, 0.75, ZD + 0.90, 76), look(1.25, 0.20, -1.15, 0.10, 0.72, ZD + 0.85, 74))),  # D4 game shelves
     (24.30, 25.90, (look(1.30, 0.60, -1.45, 2.10, 1.70, ZD + 0.35, 74), look(1.60, 0.85, -1.70, 2.10, 1.70, ZD + 0.30, 70))),  # D5 fridge
     (26.10, 27.60, (look(1.78, 0.92, -1.55, 1.14, 1.45, ZD + 0.32, 62), look(1.72, 1.08, -1.60, 1.14, 1.45, ZD + 0.30, 58))),  # D6 snack drawer, level
     (27.80, 29.40, (look(2.40, -1.45, -0.90, 1.00, 1.30, ZD + 0.55, 76), look(1.50, -0.90, -1.30, 0.95, 1.20, ZD + 0.50, 72))),  # D7 he games
-    (29.60, 31.00, (look(2.60, -2.60, 0.85, 2.40, 2.60, 0.25, 72), look(2.25, -2.35, 0.75, 2.40, 2.60, 0.15, 72))),  # F1a dollhouse: mum opens the door, walks in
+    (29.60, 31.00, (look(2.95, -2.80, 1.00, 2.40, 2.60, 0.25, 72), look(2.05, -2.25, 0.65, 2.40, 2.60, 0.10, 72))),  # F1a dollhouse: mum opens the door, walks in
     (31.20, 32.50, (look(1.95, -1.85, 1.20, 2.45, 2.55, 0.95, 52), look(2.45, -1.65, 1.15, 2.45, 2.55, 0.95, 50))),  # F1b punch in: she looks round
     (32.70, 34.10, (look(2.95, -1.70, 1.05, 2.45, 2.55, 0.95, 50), look(2.60, -1.40, 1.10, 2.45, 2.55, 0.95, 48))),  # F1c the shrug
     (34.40, 35.70, (look(1.95, -1.95, -0.25, 1.50, 1.70, -0.75, 70), look(1.55, -1.75, -0.55, 1.40, 1.60, -0.90, 70))),  # F1c she leaves; easing down to him
     (35.90, 37.40, (look(1.55, -1.60, -0.85, 0.94, 0.90, -1.55, 60), look(1.30, -1.35, -1.00, 0.94, 0.90, -1.60, 58))),  # F1d he turns side-on and waves
-    (37.60, DUR, (look(1.35, -2.65, -0.50, 1.65, 1.70, -0.10, 76), look(1.95, -3.40, 0.20, 1.70, 1.90, 0.05, 76))),  # F2 final drifting pull-back: bedroom above, den below
+    (37.60, DUR, (look(1.15, -2.55, -0.65, 1.65, 1.70, -0.10, 76), look(2.15, -3.45, 0.25, 1.70, 1.90, 0.05, 76))),  # F2 final drifting pull-back: bedroom above, den below
 ]
 HOOK_T = 0.34
 HOOK_P = look(1.30, 2.85, 2.25, 1.85, 0.95, 0.30, 66)     # frame 1: high, looking down at the glowing hatch, the teen at one third     # frame 1: close on the teen at the glowing hatch, whips back as the bed lands
@@ -1191,6 +1196,10 @@ def timeline():
     SPANS['fairy'] = FAIRY_T + 0.30
     ev(FAIRY_T + 0.30, 'fairy_on', 0.5, 'chime')
     fly('phones', PHONES_T - 0.20, PHONES_T, (-0.7, -0.5, 0.0), 0.05, 0.4, 'tink')
+    from_camera('wshelf', 21.05 - 0.18, 21.05, cam_pos(21.05), 0.35, 0.5, 'clack')
+    drop('wsh0', 21.30 - 0.13, 21.30, 0.30, 0.06, 0.35, 'tick')
+    drop('wsh1', 21.48 - 0.13, 21.48, 0.30, 0.06, 0.35, 'pip')
+    drop('wsh2', 21.66 - 0.13, 21.66, 0.30, 0.06, 0.4, 'boing')
     slide('shelf', SHELF_T - 0.22, SHELF_T, (0, -0.9, 0), 0.8, 0.85, 'thud')
     for j, t1 in enumerate(GROW_T):
         slide(f'games{j}', t1 - 0.14, t1, (0.6, 0, 0), 0.7, 0.45, 'riffle')
@@ -1220,28 +1229,32 @@ def timeline():
     # ================= people
     def boy_pose_at():
         stand = fg.POSES['stand']
-        look_down = dict(stand, neck=36, spine=10, sh_r=22, elbow_r=78, sh_l=14, elbow_l=40, sh_l_out=8, neck_turn=8)
-        hold = dict(stand, sh_r=22, elbow_r=76, sh_l=8, elbow_l=18)
+        look_down = dict(stand, neck=36, spine=10, sh_r=14, elbow_r=86, sh_l=14, elbow_l=86, sh_l_out=0, sh_r_out=0, neck_turn=8)
+        hold = dict(stand, sh_r=14, elbow_r=84, sh_l=8, elbow_l=24)
         w1p, w1a = fg.walk(WALK1, BOY)
         w2p, w2a = fg.walk(WALK2, BOY)
         w3p, w3a = fg.walk(WALK3, BOY)
         look_round = fg.track([(LOOK1[0], hold), (LOOK1[0] + 0.30, dict(hold, neck_turn=62, spine_twist=24, neck=-4)),
                                (LOOK1[0] + 0.70, dict(hold, neck_turn=62, spine_twist=24, neck=-4)),
                                (LOOK1[0] + 1.00, dict(hold, neck_turn=-30, spine_twist=-8)), (LOOK1[1], hold)])
-        lift_p = dict(stand, spine=34, neck=10, sh_l=70, sh_r=70, sh_l_out=12, sh_r_out=12, elbow_l=18, elbow_r=18,
-                      hip_l=18, hip_r=18, knee_l=24, knee_r=24)
-        push_up = dict(stand, spine=-2, neck=-16, sh_l=118, sh_r=58, sh_l_out=10, sh_r_out=14, elbow_l=26, elbow_r=60)
-        lift_track = fg.track([(LIFT_T[0] - 0.30, hold), (LIFT_T[0], lift_p), (LIFT_T[0] + 0.55, dict(lift_p, spine=12, knee_l=6, knee_r=6, hip_l=4, hip_r=4, sh_l=95, sh_r=62, elbow_r=50)),
-                               (LIFT_T[1] - 0.15, push_up), (LIFT_T[1] + 0.35, dict(push_up, sh_l=108)), (STEP_IN[0], hold)])
-        over = fg.track([(STEP_IN[0], hold), (STEP_IN[0] + 0.22, dict(fg.walk_pose(0.25), spine=10, sh_l=30, sh_r=30, elbow_l=30, elbow_r=30)),
-                         (STEP_IN[0] + 0.45, dict(fg.walk_pose(0.75), spine=8, sh_l=40, sh_r=40, elbow_l=35, elbow_r=35)),
-                         (STEP_IN[1], dict(hold, spine=12, sh_l=60, sh_r=60, elbow_l=45, elbow_r=45))])
+        grip = dict(stand, spine=42, neck=14, hip_l=38, hip_r=38, knee_l=40, knee_r=40, ankle_l=10, ankle_r=10,
+                    sh_l=48, sh_r=48, sh_l_out=10, sh_r_out=10, elbow_l=12, elbow_r=12)          # hands on the base's foot edge
+        mid = dict(stand, spine=20, neck=-4, hip_l=14, hip_r=14, knee_l=16, knee_r=16, sh_l=92, sh_r=92, sh_l_out=10, sh_r_out=10,
+                   elbow_l=14, elbow_r=14)
+        top = dict(stand, spine=4, neck=-16, sh_l=126, sh_r=126, sh_l_out=12, sh_r_out=12, elbow_l=14, elbow_r=14)
+        watch = dict(stand, neck=-22, sh_r=16, elbow_r=80, sh_l=10, elbow_l=24)
+        lift_track = fg.track([(LIFT_T[0] - 0.30, hold), (LIFT_T[0] - 0.05, grip), (LIFT_T[0] + 0.35, mid), (LIFT_T[0] + 0.60, top),
+                               (LIFT_T[0] + 0.95, watch), (STEP_IN[0], watch)])
+        over = fg.track([(STEP_IN[0], watch), (STEP_IN[0] + 0.22, dict(fg.walk_pose(0.25), spine=16, sh_r=34, elbow_r=6, sh_l=10, elbow_l=22)),
+                         (STEP_IN[0] + 0.45, dict(fg.walk_pose(0.75), spine=14, sh_r=30, elbow_r=6, sh_l=12, elbow_l=24)),
+                         (STEP_IN[1], dict(stand, spine=14, sh_l=70, sh_r=70, elbow_l=60, elbow_r=60, sh_l_out=6, sh_r_out=6))])
         def climb_pose(t):
             u = (t - CLIMB[0]) / (CLIMB[1] - CLIMB[0])
             ph_ = u * 5.0 * math.pi
             s = math.sin(ph_)
             a = max(0.0, s); b = max(0.0, -s)
-            return dict(stand, spine=10, neck=-6, neck_turn=-20, sh_l=78 + 18 * b, sh_r=78 + 18 * a, sh_l_out=10, sh_r_out=10, elbow_l=50, elbow_r=50,
+            return dict(stand, spine=10, neck=-6, neck_turn=-20, sh_l=72 + 32 * b, sh_r=72 + 32 * a, sh_l_out=6, sh_r_out=6,
+                        elbow_l=96 - 24 * b, elbow_r=96 - 24 * a,
                         hip_l=8 + 44 * a, knee_l=12 + 66 * a, hip_r=8 + 44 * b, knee_r=12 + 66 * b, ankle_l=8, ankle_r=8)
         lookup = fg.track([(LOOKUP[0], hold), (LOOKUP[0] + 0.5, dict(hold, neck=-28, spine=-6, neck_turn=-18)),
                            (LOOKUP[1] - 0.3, dict(hold, neck=-22, spine=-4, neck_turn=26, spine_twist=12)), (LOOKUP[1], hold)])
@@ -1286,7 +1299,7 @@ def timeline():
                 yaw = 270 + (90 - 270 + 360) * smooth(c01((t - STEP_IN[0] - 0.4) / 0.35)) if False else 270 - 180 * smooth(c01((t - STEP_IN[0] - 0.4) / 0.35))
                 return (2.50 - 0.45 * u, 0.66 - 0.06 * u, yaw)
             if t < OFF_T[1]:
-                return (LADX - 0.25, 0.60, 90.0)
+                return (LADX - 0.28, 0.60, 90.0)
             if t < WALK3[0][0]:
                 return (WALK3[0][1][0], WALK3[0][1][1], 90.0 - 60.0 * smooth(c01((t - OFF_T[1]) / 0.5)))
             if t < WALK3[-1][0]:
@@ -1350,15 +1363,15 @@ def timeline():
         return about((DOOR[0] + 0.004, D - 0.03, 0.0), R('z', -a)), True
     tl.custom('bdoor', bdoor)
     ev(o + 0.05, 'bdoor_open', 0.4, 'click'); ev(c + 0.30, 'bdoor_shut', 0.85, 'thud')
-    mw_in_p, mw_in_a = fg.walk([(MUM_IN[0], (2.95, 4.45, 180.0)), (MUM_IN[1] - 0.45, (2.70, 3.15, 195.0)), (MUM_IN[1], (2.45, 2.55, 200.0))], MUM)
-    mw_out_p, mw_out_a = fg.walk([(MUM_OUT[0], (2.45, 2.55, 20.0)), (MUM_OUT[1] - 0.4, (2.75, 3.30, 10.0)), (MUM_OUT[1], (2.95, 4.45, 0.0))], MUM)
+    mw_in_p, mw_in_a = fg.walk([(MUM_IN[0], (2.95, 4.45, 180.0)), (MUM_IN[1] - 0.45, (2.70, 3.15, 195.0)), (MUM_IN[1], (2.45, 2.55, 235.0))], MUM)
+    mw_out_p, mw_out_a = fg.walk([(MUM_OUT[0], (2.45, 2.55, 55.0)), (MUM_OUT[1] - 0.4, (2.75, 3.30, 10.0)), (MUM_OUT[1], (2.95, 4.45, 0.0))], MUM)
     mstand = fg.POSES['stand']
     hip = dict(mstand, sh_r=12, sh_r_out=30, elbow_r=95, sh_l_out=6, elbow_l=10)
-    shrug = dict(mstand, sh_l=14, sh_r=14, sh_l_out=24, sh_r_out=24, elbow_l=88, elbow_r=88, sh_l_rot=62, sh_r_rot=62, neck=-6, neck_turn=-18, spine=-3)
+    shrug = dict(mstand, sh_l=10, sh_r=10, sh_l_out=16, sh_r_out=16, elbow_l=90, elbow_r=90, sh_l_rot=45, sh_r_rot=45, neck=-4, spine=-2)
     mlook = fg.track([(LOOK_T[0], hip), (LOOK_T[0] + 0.40, dict(hip, neck_turn=48, spine_twist=14)),
                       (LOOK_T[0] + 0.85, dict(hip, neck_turn=48, spine_twist=14, neck=18)),
                       (LOOK_T[1] - 0.20, dict(hip, neck_turn=-44, spine_twist=-12)), (LOOK_T[1], hip),
-                      (SHRUG_T[0] + 0.25, shrug), (SHRUG_T[1] - 0.1, shrug), (SHRUG_T[1] + 0.1, mstand)])
+                      (SHRUG_T[0] + 0.25, shrug), (SHRUG_T[0] + 0.55, dict(shrug, neck_turn=-36, neck=6)), (SHRUG_T[1] - 0.1, dict(shrug, neck_turn=-36, neck=6)), (SHRUG_T[1] + 0.1, mstand)])
     def mpose(t):
         if t < MUM_IN[1]:
             return mw_in_p(t)
@@ -1371,10 +1384,10 @@ def timeline():
         if t < MUM_IN[1]:
             return mw_in_a(t)
         if t < MUM_OUT[0] - 0.25:
-            return (2.45, 2.55, 200.0)
+            return (2.45, 2.55, 235.0)
         if t < MUM_OUT[0]:
             u = smooth(c01((t - MUM_OUT[0] + 0.25) / 0.25))
-            return (2.45, 2.55, 200.0 - 180.0 * u)
+            return (2.45, 2.55, 235.0 - 180.0 * u)
         return mw_out_a(t)
     MUM.animate(tl, pose=mpose, at=mat_, visible=lambda t: MUM_IN[0] - 0.05 <= t < MUM_OUT[1] + 0.05)
     ev(MUM_IN[0] + 0.1, 'mum_in', 0.3, 'tick')
