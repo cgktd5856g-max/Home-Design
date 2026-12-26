@@ -14,7 +14,7 @@ notes), 'roll' (a soft castor roll), 'clink' (ceramic plates and cups), 'ratchet
 event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; event key 'len' = seconds ending at t)
 'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur'), 'att_latch' (a two-note latch, the attic video's sound logo),
 'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale), 'kr_chalk' (a chalk scratch; 'dur'), 'fr_latch' (a magnetic latch,
-tk-CLUNK), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one) and 'kw_crack' (plaster cracking).
+tk-CLUNK), 'bs_hiss' (a gas-strut hiss; event key 'dur'), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one) and 'kw_crack' (plaster cracking).
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out, and "mute": [[t0, t1], ...],
 stretches where drums and music fall silent (0.12 s fade out, 0.08 s back in) while the sound effects play on.
 """
@@ -190,6 +190,14 @@ def creak(length=1.7):
     roll = bp(rng.standard_normal(n), 80, 400) * 0.35
     e = np.clip(t / 0.12, 0, 1) * np.clip((length - t) / 0.25, 0, 1)
     return (body + roll) * e
+
+
+def bs_hiss(length=1.2):
+    """Gas-strut hiss (the bedroom-surprises lift bed): a soft airy band of noise that swells, then a short damped puff."""
+    n = max(int(length * SR), 64); t = t_arr(n)
+    x = bp(rng.standard_normal(n), 2200, 7000) * 0.55 + bp(rng.standard_normal(n), 500, 1400) * 0.25
+    e = np.clip(t / 0.06, 0, 1) * (0.55 + 0.45 * np.sin(np.pi * np.clip(t / length, 0, 1))) * np.clip((length - t) / 0.12, 0, 1)
+    return x * e
 
 
 def chime():
@@ -467,6 +475,8 @@ def build(cfg, sfx_only=False):
             add(sfx, click(), t, g)
         elif k == 'creak':
             add(sfx, creak(s.get('dur', 1.7)), t, g)
+        elif k == 'bs_hiss':                   # gas strut (event key 'dur' = seconds, starting at t)
+            add(sfx, bs_hiss(s.get('dur', 1.2)), t, g)
         elif k == 'att_latch':
             add(sfx, att_latch(), t, g)
         elif k == 'kr_chalk':                  # kids' room: chalk scratch (event key 'dur' = seconds)
@@ -594,6 +604,8 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='click', gain=0.45 + 0.4 * a)
         elif k == 'creak':
             sfx = dict(kind='creak', gain=0.35 + 0.3 * a, dur=e.get('dur', 1.7))
+        elif k == 'bs_hiss':
+            sfx = dict(kind='bs_hiss', gain=0.30 + 0.3 * a, dur=e.get('dur', 1.2))
         elif k == 'att_latch':
             sfx = dict(kind='att_latch', gain=0.40 + 0.35 * a)
         elif k == 'fr_latch':
