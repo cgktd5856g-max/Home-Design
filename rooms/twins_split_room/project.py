@@ -763,23 +763,23 @@ def lookm(x, y, z, tx_, ty, tz, vf=84.0):
 
 
 ST = [
-    (0.00, 1.45, (look(2.00, 0.30, 1.05, 2.00, 2.40, 0.72, 80), look(2.00, 0.62, 1.22, 2.00, 2.40, 0.78, 80))),      # 0 S0 hook
-    (1.65, 4.90, (look(2.00, -0.55, 2.85, 2.00, 2.30, 0.55, 80), look(2.00, -1.05, 3.45, 2.00, 2.20, 0.45, 80))),    # 1 S1 the split
-    (5.10, 7.40, (look(2.00, -0.40, 4.80, 2.00, 1.95, 0.0, 76), look(2.00, 0.55, 5.90, 2.00, 1.85, 0.0, 76))),       # 2 S2 crane up
-    (7.60, 9.40, (look(1.50, 0.95, 1.55, 0.45, 2.70, 0.45, 78), look(1.40, 1.30, 1.45, 0.45, 2.85, 0.45, 78))),      # 3 B1 boy's bed
+    (0.00, 1.45, (look(2.00, -0.30, 1.30, 2.00, 2.40, 0.62, 80), look(2.00, 0.80, 1.22, 2.00, 2.40, 0.80, 80))),      # 0 S0 hook
+    (1.65, 4.90, (look(2.00, -0.30, 2.55, 2.00, 2.35, 0.65, 80), look(2.00, -1.15, 3.55, 2.00, 2.15, 0.40, 80))),    # 1 S1 the split
+    (5.10, 7.40, (look(2.00, -0.70, 3.70, 2.00, 2.00, 0.0, 76), look(2.00, 0.70, 6.10, 2.00, 1.85, 0.0, 76))),       # 2 S2 crane up
+    (7.60, 9.40, (look(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), look(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),      # 3 B1 boy's bed
     (9.60, 11.40, (look(1.60, 1.30, 1.30, 0.70, 2.40, 0.15, 80), look(1.62, 2.05, 1.25, 0.70, 3.00, 0.15, 80))),     # 4 B2 bed drawers
     (11.60, 13.40, (look(1.45, 1.80, 1.45, 0.20, 0.70, 0.85, 78), look(1.35, 1.45, 1.35, 0.15, 0.60, 0.85, 78))),    # 5 B3 desk
     (13.60, 15.95, (look(0.45, 1.40, 1.50, 1.85, 1.40, 1.15, 82), look(0.45, 2.90, 1.50, 1.85, 2.95, 1.15, 82))),    # 6 B4 wardrobe wall (slide)
-    (16.10, 17.90, (lookm(1.50, 0.95, 1.55, 0.45, 2.70, 0.45, 78), lookm(1.40, 1.30, 1.45, 0.45, 2.85, 0.45, 78))),  # 7 G1 girl's bed
+    (16.10, 17.90, (lookm(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), lookm(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),  # 7 G1 girl's bed
     (18.10, 19.90, (lookm(1.60, 1.30, 1.30, 0.70, 2.40, 0.15, 80), lookm(1.62, 2.05, 1.25, 0.70, 3.00, 0.15, 80))),  # 8 G2 bed drawers
     (20.10, 22.50, (lookm(0.45, 1.40, 1.50, 1.85, 1.40, 1.15, 82), lookm(0.45, 2.90, 1.50, 1.85, 2.95, 1.15, 82))),  # 9 G3 cubby wall (slide)
     (22.70, 24.30, (lookm(1.45, 1.80, 1.45, 0.20, 0.70, 0.85, 78), lookm(1.35, 1.45, 1.35, 0.15, 0.60, 0.85, 78))),  # 10 G4 desk
-    (24.50, 27.70, (look(2.00, -2.30, 3.90, 2.00, 1.80, 0.50, 70), look(2.00, -0.55, 3.55, 2.00, 1.42, 0.75, 70))),  # 11 W1 dollhouse, pushing in on the hatch
-    (27.90, 31.20, (look(2.00, -0.60, 1.30, 2.00, 1.40, 0.95, 78), look(2.00, -0.32, 1.24, 2.00, 1.40, 0.95, 78))),  # 12 F1 the hatch, side-on
+    (24.50, 27.70, (look(2.00, -2.60, 4.20, 2.00, 1.80, 0.50, 70), look(2.00, -0.30, 3.30, 2.00, 1.42, 0.75, 70))),  # 11 W1 dollhouse, pushing in on the hatch
+    (27.90, 31.20, (look(2.00, -0.78, 1.36, 2.00, 1.40, 0.95, 78), look(2.00, -0.18, 1.20, 2.00, 1.40, 0.95, 78))),  # 12 F1 the hatch, side-on
     (31.40, 33.60, (look(0.98, 0.60, 1.58, 0.62, 2.50, 0.55, 80), look(0.86, 0.80, 1.50, 0.58, 2.50, 0.55, 80))),    # 13 F2 boy flops
     (33.80, 35.90, (lookm(1.50, 1.85, 1.40, 0.35, 0.65, 0.70, 78), lookm(1.42, 1.55, 1.32, 0.30, 0.60, 0.70, 78))),  # 14 F3 girl sits
-    (36.10, 37.80, (look(2.00, -1.45, 1.70, 2.00, 2.00, 0.85, 84), look(2.00, -1.10, 1.62, 2.00, 2.00, 0.85, 84))),  # 15 F4 both halves, lights on
-    (38.00, DUR, (look(2.00, -1.55, 4.25, 2.00, 1.85, 0.25, 72), look(2.00, -1.95, 4.45, 2.00, 1.85, 0.25, 72))),    # 16 FIN final wide
+    (36.10, 37.80, (look(2.00, -1.75, 1.80, 2.00, 2.00, 0.85, 84), look(2.00, -0.80, 1.52, 2.00, 2.00, 0.85, 84))),  # 15 F4 both halves, lights on
+    (38.00, DUR, (look(2.00, -1.30, 4.00, 2.00, 1.85, 0.25, 72), look(2.00, -2.10, 4.50, 2.00, 1.85, 0.25, 72))),    # 16 FIN final wide
 ]
 CUTS = {7, 11, 13, 14, 15, 16}                   # shots entered by a hard cut (the camera would cross the divider)
 CEIL_OFF = [(1.42, 7.52), (24.48, 27.88), (37.98, 99.0)]
@@ -877,6 +877,8 @@ def lights(mats4, vis):
     Ls.append(rect_light((BX1 + 0.03, BY0 + 0.05, 0.02), (0, BY1 - BY0 - 0.10, 0), (0, 0, 0.02), kf(LLED, 2.0 * led)))   # 18 boy bed glow
     led2 = max(rest, ramp(t, SPANS['led'] + 0.2, 1e9, 0.12))
     Ls.append(rect_light((W - BX1 - 0.03, BY0 + 0.05, 0.02), (0, 0, 0.02), (0, BY1 - BY0 - 0.10, 0), kf(LLED, 2.0 * led2)))  # 19 girl bed glow
+    Ls.append(rect_light((1.30, 0.10, 0.35), (0, 0, 1.9), (0, 1.5, 0), kf(LFILL, 0.6)))                        # 20 boy desk fill (-x)
+    Ls.append(rect_light((W - 1.30, 0.10, 0.35), (0, 1.5, 0), (0, 0, 1.9), kf(LFILL, 0.6)))                    # 21 girl desk fill (+x)
     return Ls
 
 
@@ -885,7 +887,7 @@ BLENDER = dict(
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
-    fill_lights=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19],
+    fill_lights=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19, 20, 21],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
@@ -900,10 +902,11 @@ if os.environ.get('TW_NOBEVEL') == '1':
 
 # ------------------------------------------------------------------------------------------- timeline
 I4 = np.eye(4)
-MOD_T = (2.20, 2.70, 3.20)                       # modules land (north first)
-RUG_T = (3.60, 3.85)
-BED_T = (5.50, 5.85)
-DESK_T = (6.25, 6.55)
+MOD_T = (1.95, 2.35, 2.75)                       # modules land (north first)
+RUG_T = (0.12, 0.20)
+BED_T = (3.30, 3.60)
+DESK_T = (3.95, 4.25)
+S2_T = 5.40                                       # mattresses, headboards, chairs land in the high wide
 HATCH_T = (25.30, 25.55)                          # hatch doors open (west, east)
 SNACK = (28.10, 28.55, 28.95, 29.30)              # boy reaches in, lets go; the girl grabs, pulls back
 PLANE = (29.55, 29.85, 31.55)                     # girl reaches in, releases; the plane lands on the boy's bed
@@ -973,7 +976,7 @@ def timeline():
     cam_pos = lambda t: np.array(camera(t)['pos'])
 
     # ================= S0 hook (0-1.45): the floor rail slams in between the twins' feet
-    from_camera('rail', 0.0, 0.26, cam_pos(0.0), 0.60, 1.0, 'deep')
+    from_camera('rail', 0.0, 0.28, cam_pos(0.0), 0.85, 1.0, 'deep')
 
     # ================= S1 (1.65-4.9): the three modules drop onto the rail, north first; the rugs
     mods = {}
@@ -982,9 +985,8 @@ def timeline():
         ev(t1 + 0.04, f'mod{k}_b', 0.4, 'clunk')
     ride('cap', mods[0])
     drop('capc', MOD_T[2] + 0.34, MOD_T[2] + 0.50, 0.35, 0.06, 0.5, 'tick')
-    drop('brug', RUG_T[0] - 0.16, RUG_T[0], 0.35, 0.02, 0.5, 'swish', tilt=0.3)
-    drop('grug', RUG_T[1] - 0.16, RUG_T[1], 0.35, 0.02, 0.5, 'swish', tilt=-0.3)
-    ev(RUG_T[1] + 0.25, 'rugs_pip', 0.35, 'pip')
+    drop('brug', 0.0, RUG_T[0], 0.70, 0.03, 0.8, 'thud', tilt=0.5)
+    drop('grug', 0.0, RUG_T[1], 0.80, 0.03, 0.8, 'thud', tilt=-0.5)
 
     # ================= S2 (5.1-7.4): the beds and desks land in both halves (seen from above)
     beds = {}
@@ -998,14 +1000,15 @@ def timeline():
     # ================= B1 / G1: mattress, duvet, pillow, headboard, cushion, plush
     def bed_dress(p, t0):
         sx = 1.0 if p == 'b' else -1.0
-        drop(f'{p}mat', t0, t0 + 0.18, 0.45, 0.05, 0.75, 'thud')
-        drop(f'{p}duv', t0 + 0.26, t0 + 0.42, 0.35, 0.05, 0.5, 'swish', tilt=0.2 * sx)
-        drop(f'{p}pil', t0 + 0.50, t0 + 0.64, 0.35, 0.10, 0.4, 'boing')
-        slide(f'{p}hb', t0 + 0.70, t0 + 0.86, (0.45 * sx, 0.0, 0.0), 0.9, 0.5, 'pip')
-        drop(f'{p}cu', t0 + 0.92, t0 + 1.06, 0.35, 0.14, 0.40, 'boing')
-        drop(f'{p}pl', t0 + 1.12, t0 + 1.26, 0.35, 0.14, 0.40, 'pip')
-    bed_dress('b', 7.62)
-    bed_dress('g', 16.12)
+        drop(f'{p}duv', t0, t0 + 0.18, 0.45, 0.05, 0.6, 'swish', tilt=0.25 * sx)
+        drop(f'{p}pil', t0 + 0.30, t0 + 0.44, 0.35, 0.10, 0.45, 'boing')
+        drop(f'{p}cu', t0 + 0.56, t0 + 0.70, 0.35, 0.14, 0.40, 'boing')
+        drop(f'{p}pl', t0 + 0.80, t0 + 0.94, 0.35, 0.14, 0.40, 'pip')
+    for k, p in enumerate('bg'):                      # S2: mattresses, headboards
+        drop(f'{p}mat', S2_T + 0.25 * k, S2_T + 0.25 * k + 0.18, 0.50, 0.05, 0.75, 'thud')
+        slide(f'{p}hb', S2_T + 0.55 + 0.25 * k, S2_T + 0.71 + 0.25 * k, (0.45 * (1 if p == 'b' else -1), 0.0, 0.0), 0.9, 0.55, 'pip')
+    bed_dress('b', 7.68)
+    bed_dress('g', 16.18)
 
     # ================= B2 / G2: both bed drawers slide out packed, then shut
     def bed_drawers(p, o, c, key):
@@ -1026,14 +1029,15 @@ def timeline():
     def desk_zone(p, t0, lampkey):
         sx = 1.0 if p == 'b' else -1.0
         c = np.array([mx(CHX, p), CHY, 0.4])
-        t1 = t0 + 0.34
+        tc = S2_T + 1.20 + (0.30 if p == 'g' else 0.0)
+        t0c, t1 = tc, tc + 0.34
 
-        def chair(t, t0=t0, t1=t1, c=c):
+        def chair(t, t0=t0c, t1=t1, c=c):
             if t < t0:
                 return I4, False
             u = (t - t0) / (t1 - t0)
             if u < 1:
-                off = (1 - eoc(u)) * np.array([0.9 * sx, 0.35, 0.0])
+                off = (1 - eoc(u)) * np.array([0.6 * sx, 0.6, 0.0])
                 ang = math.radians(100 * sx) * (1 - eob(u, 1.2))
             else:
                 off = np.zeros(3)
@@ -1041,6 +1045,7 @@ def timeline():
             return chair_off(p, t) @ T(*off) @ about(c, R('z', ang)), True
         tl.custom(f'{p}chair', chair)
         ev(t1, f'{p}chair', 0.6, 'roll')
+        t0 = t0 - 0.30
         for j in range(2):
             slide(f'{p}sh{j}', t0 + 0.32 + 0.14 * j, t0 + 0.46 + 0.14 * j, (0.40 * sx, 0, 0), 1.0, 0.5, 'clack')
         from_camera(f'{p}bk0', t0 + 0.66, t0 + 0.84, cam_pos(t0 + 0.75), 0.30, 0.45, 'riffle')
@@ -1050,12 +1055,12 @@ def timeline():
         appear(f'{p}lamp_on', t0 + 1.36)
         ev(t0 + 1.36, f'{p}lamp_on', 0.45, 'bip')
         drop(f'{p}obj', t0 + 1.40, t0 + 1.52, 0.25, 0.10, 0.35, 'boing' if p == 'b' else 'clink')
-    desk_zone('b', 11.62, 'blamp')
+    desk_zone('b', 11.80, 'blamp')
     drop('bduck', 13.08, 13.20, 0.22, 0.14, 0.3, 'pip')
     drop('bball', 9.10, 9.30, 0.55, 0.30, 0.5, 'boing')
-    desk_zone('g', 22.72, 'glamp')
-    drop('gplant', 24.08, 24.20, 0.22, 0.05, 0.3, 'pip')
-    drop('gapple', 24.18, 24.30, 0.22, 0.14, 0.3, 'boing')
+    desk_zone('g', 22.90, 'glamp')
+    drop('gplant', 23.84, 23.96, 0.22, 0.05, 0.3, 'pip')
+    drop('gapple', 23.98, 24.10, 0.22, 0.14, 0.3, 'boing')
 
     # ================= B4 (13.6-15.95): the boy's face of the wall: M0 shelves fill, the wardrobes open, fill, shut
     drop('w0b', 13.58, 13.72, 0.30, 0.06, 0.45, 'tick')
