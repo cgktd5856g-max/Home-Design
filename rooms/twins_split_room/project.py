@@ -47,7 +47,7 @@ KIT = os.environ.get('NOKIT') != '1'
 
 W, D, H = 4.0, 3.6, 2.8
 FPS = 25
-DUR = 24.0 if REST else 39.0
+DUR = 24.0 if REST else 38.6
 BPM = 120.0
 CAPTIONS = []                                    # no on-screen text
 
@@ -779,15 +779,15 @@ ST = [
     (17.15, 19.35, (lookm(0.45, 1.40, 1.50, 1.85, 1.40, 1.15, 82), lookm(0.45, 2.90, 1.50, 1.85, 2.95, 1.15, 82))),  # 8 G3 her face of the wall (match cut)
     (19.50, 20.60, (look(1.45, 1.80, 1.45, 0.20, 0.70, 0.85, 78), look(1.35, 1.45, 1.35, 0.15, 0.60, 0.85, 78))),    # 9 B3 his desk
     (20.75, 21.85, (lookm(1.45, 1.80, 1.45, 0.20, 0.70, 0.85, 78), lookm(1.35, 1.45, 1.35, 0.15, 0.60, 0.85, 78))),  # 10 G4 her desk (match cut)
-    (22.00, 24.60, (look(2.00, -2.60, 4.20, 2.00, 1.80, 0.50, 70), look(2.00, -0.30, 3.30, 2.00, 1.42, 0.75, 70))),  # 11 W1 dollhouse, pushing in on the hatch
-    (24.80, 28.60, (look(0.48, 0.92, 1.46, 2.30, 1.37, 1.00, 66), look(0.66, 1.00, 1.36, 2.30, 1.37, 1.02, 62))),    # 12 H1 over his shoulder, through the hatch
+    (22.00, 24.00, (look(2.00, -2.60, 4.20, 2.00, 1.80, 0.50, 70), look(2.00, -0.30, 3.30, 2.00, 1.42, 0.75, 70))),  # 11 W1 dollhouse, pushing in on the hatch
+    (24.20, 28.60, (look(0.48, 0.92, 1.46, 2.30, 1.37, 1.00, 66), look(0.66, 1.00, 1.36, 2.30, 1.37, 1.02, 62))),    # 12 H1 over his shoulder, through the hatch
     (28.80, 31.20, (look(0.98, 0.60, 1.58, 0.62, 2.50, 0.55, 80), look(0.86, 0.80, 1.50, 0.58, 2.50, 0.55, 80))),    # 13 F2 the plane lands, he flops
     (31.40, 33.40, (lookm(1.50, 1.85, 1.40, 0.35, 0.65, 0.70, 78), lookm(1.42, 1.55, 1.32, 0.30, 0.60, 0.70, 78))),  # 14 F3 she sits with the snack
-    (33.60, 36.40, (look(2.00, -1.75, 1.80, 2.00, 2.00, 0.85, 84), look(2.00, -0.80, 1.52, 2.00, 2.00, 0.85, 84))),  # 15 F4 both halves, glows on
-    (36.60, DUR, (look(2.00, -1.30, 4.00, 2.00, 1.85, 0.25, 72), look(2.00, -2.10, 4.50, 2.00, 1.85, 0.25, 72))),    # 16 FIN final wide
+    (33.60, 35.60, (look(2.00, -1.75, 1.80, 2.00, 2.00, 0.85, 84), look(2.00, -0.70, 1.50, 2.00, 2.00, 0.85, 84))),  # 15 F4 both halves, glows on
+    (35.80, DUR, (look(1.70, -1.00, 3.70, 2.00, 1.85, 0.25, 72), look(2.30, -2.40, 4.60, 2.00, 1.85, 0.25, 72))),    # 16 FIN final wide
 ]
 CUTS = {4, 6, 8, 10, 11, 12, 13, 14, 15, 16}     # shots entered by a hard cut (the camera would cross the divider)
-CEIL_OFF = [(0.0, 7.52), (21.98, 24.78), (36.58, 99.0)]
+CEIL_OFF = [(0.0, 7.52), (21.98, 24.18), (35.78, 99.0)]
 FINAL_T = ST[-1][0]
 
 
@@ -884,6 +884,9 @@ def lights(mats4, vis):
     Ls.append(rect_light((W - BX1 - 0.03, BY0 + 0.05, 0.02), (0, 0, 0.02), (0, BY1 - BY0 - 0.10, 0), kf(LLED, 2.0 * led2)))  # 19 girl bed glow
     Ls.append(rect_light((1.30, 0.10, 0.35), (0, 0, 1.9), (0, 1.5, 0), kf(LFILL, 0.6)))                        # 20 boy desk fill (-x)
     Ls.append(rect_light((W - 1.30, 0.10, 0.35), (0, 1.5, 0), (0, 0, 1.9), kf(LFILL, 0.6)))                    # 21 girl desk fill (+x)
+    h1 = max(rest, ramp(t, ST[12][0] - 0.1, ST[12][1] + 0.1, 0.1))
+    Ls.append(rect_light((0.35, 0.60, 0.50), (0, 1.4, 0), (0, 0, 1.5), kf(LFILL, 1.6 * h1)))                   # 22 behind the hatch camera (+x)
+    Ls.append(rect_light((W - 0.35, 0.80, 0.60), (0, 0, 1.3), (0, 1.2, 0), kf(LFILL, 1.2 * h1)))               # 23 the girl's side, seen through the hatch (-x)
     return Ls
 
 
@@ -892,7 +895,7 @@ BLENDER = dict(
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
-    fill_lights=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19, 20, 21],
+    fill_lights=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 18, 19, 20, 21, 22, 23],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
@@ -908,14 +911,14 @@ if os.environ.get('TW_NOBEVEL') == '1':
 # ------------------------------------------------------------------------------------------- timeline
 I4 = np.eye(4)
 MOD_T = (2.10, 0.30, 2.55)                       # modules land: M2, M1 (the hook), M0
-RUG_T = (0.12, 0.20)
+RUG_T = (6.75, 7.00)
 BED_T = (3.30, 3.60)
-DESK_T = (3.95, 4.25)
-S2_T = 5.40                                       # mattresses, headboards, chairs land in the high wide
-HATCH_T = (22.70, 22.95)                          # hatch doors open (west, east)
+DESK_T = (4.30, 4.60)
+S2_T = 5.20                                       # mattresses, headboards, chairs land in the high wide
+HATCH_T = (22.35, 22.55)                          # hatch doors open (west, east)
 SNACK = (25.20, 25.65, 26.05, 26.40)              # boy reaches in, lets go; the girl grabs, pulls back
 PLANE = (27.00, 27.30, 29.20)                     # girl reaches in, releases; the plane lands on the boy's bed
-LED_T = 34.00
+LED_T = 33.90
 
 
 def timeline():
@@ -998,8 +1001,8 @@ def timeline():
         ev(t1 + 0.04, f'mod{k}_b', 0.4, 'clunk')
     ride('cap', mods[0])
     drop('capc', MOD_T[2] + 0.34, MOD_T[2] + 0.50, 0.35, 0.06, 0.5, 'tick')
-    drop('brug', 0.0, RUG_T[0], 0.70, 0.03, 0.8, 'thud', tilt=0.5)
-    drop('grug', 0.0, RUG_T[1], 0.80, 0.03, 0.8, 'thud', tilt=-0.5)
+    drop('brug', RUG_T[0] - 0.18, RUG_T[0], 0.60, 0.03, 0.6, 'swish', tilt=0.5)
+    drop('grug', RUG_T[1] - 0.18, RUG_T[1], 0.60, 0.03, 0.6, 'swish', tilt=-0.5)
 
     # ================= S2 (5.1-7.4): the beds and desks land in both halves (seen from above)
     beds = {}
@@ -1189,8 +1192,8 @@ G_CHAIR = (W - CHX - 0.02, CHY, 90.0)                    # the girl at hers (fac
 G_BED = (W - BX1 + 0.10, 2.36, -90.0)                    # the girl on her bed edge (W1)
 B_BED = (BX1 - 0.10, 2.30, 90.0)                         # the boy's bed edge (F2)
 B_HATCH, G_HATCH = (1.36, 1.46, 90.0), (2.64, 1.46, -90.0)
-W1_UP = (23.15, 23.25)                                   # they stand up
-W1_AT = (24.35, 24.45)                                   # they reach the hatch
+W1_UP = (22.65, 22.75)                                   # they stand up
+W1_AT = (23.85, 23.95)                                   # they reach the hatch
 B_FLOP = (29.75, 30.10, 30.15, 30.45)                    # sit start, sat, flop start, flat
 G_SIT = (31.98, 32.08, 32.48, 32.80)                     # chair out, sit start, sat, chair back in
 
