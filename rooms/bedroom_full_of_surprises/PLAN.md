@@ -46,22 +46,27 @@ Visual style target (never commit it): https://i.ytimg.com/vi/M4DMDvCz1pM/oar2.j
 - Curtains replaced by slatted venetian blinds that come down and cast striped sun (a kit gap).
 - The stool comes out of the window-seat cubby; the step stool lives in the plinth drawer and lifts out onto the floor; the top flaps lift to show the stored boxes ("reach the top shelves").
 - Door B swings right round and lies flat on door C, so the desk shot and the mirror shot stay clear.
-- The woman watches the build from the bed, the bed lift and headboard from the bed foot, uses the desk and the mirror, then sits at the bed foot for the last three surprises and reads there in the calm close.
+- The woman watches the build from the bed, the bed lift and headboard from the bed foot, uses the desk and the mirror, then sits at the bed foot for the last three surprises; in the calm close she moves to the bed head, leans back on the pillows and reads.
 
 ### Shot list (40.0 s)
 | Time (s) | Station and move | What happens |
 |---|---|---|
-| 0.00-1.70 | Hook, by the door, push-in | Woman in the bare sunlit room; bed base slams down by the lens at 0.24 (packed inside), platform, mattress, headboard |
+| 0.00-1.70 | Hook: frame 1 close on her back at the window, whips back by 0.22 s | Woman in the bare sunlit room; the sage bed base slams down by the lens at 0.24 (packed inside), platform, mattress, headboard |
 | 1.90-3.30 | Bed foot, push-in | Duvet, four pillows, throw, book, plant; she sits on the bed edge |
-| 3.50-5.60 | Bed side, looking west, glide | Four wardrobe modules slide in from behind the camera; doors C+D pop open, the hanging bay fills (garments, stacks, shoes), slam |
+| 3.50-5.60 | Bed side looking west, then closer on the bay (two angles) | Four wardrobe modules slide in from behind the camera; doors C+D pop open, the hanging bay fills (garments, stacks, shoes), slam |
 | 5.80-7.50 | Aisle, looking north-west | Window seat lands, oak top, bedside, marble top, vase, blinds run down (slatted sun), lid and cushion, plant |
 | 7.70-9.20 | High south-west corner | Rug unrolls, pendant drops, she gets up |
-| 9.40-12.60 | Above the aisle, two angles | Surprise 1: the bed lifts on gas struts (hiss), packed base; shuts with a deep thud |
+| 9.40-12.60 | Level side view from the aisle at mattress height, then a higher look in | Surprise 1: the bed lifts on gas struts (hiss), packed base; shuts with a deep thud |
 | 12.80-15.90 | Aisle, then over the bed (two angles) | Surprise 2: headboard panels slide apart; the book niche lights up |
-| 16.10-20.10 | Aisle north, then over the bed | Surprise 3: door B swings round, the desk folds down, its strip light, laptop and mug; the stool rolls out from the window seat; she sits and works |
+| 16.10-20.10 | Side-on at seat height, over the bed, then 3/4 from the north (three angles) | Surprise 3: door B swings round, the desk folds down, its strip light, laptop and mug; the stool rolls out from the window seat; she sits and works |
 | 20.30-23.70 | Aisle north, two angles | Surprise 4: she walks to the mirror; it swings open on the jewellery and make-up cabinet |
-| 23.90-26.90 | Over the bed, then overhead | Surprise 5: the window-seat lid lifts on shoes and bags |
-| 27.10-30.20 | Over the bed, looking west and up | Surprise 6: plinth drawer slides out, the step stool lifts out onto the floor, the top flaps lift on boxes and baskets |
+| 23.90-26.90 | Aisle, then straight down into the box | Surprise 5: the window-seat lid lifts on shoes and bags |
+| 27.10-30.20 | Over the bed, looking west and up | Surprise 6: plinth drawer of rolled towels slides out, the sage step stool lifts out onto the rug; hard cut to the top flaps lifting on boxes, linen, a hat box and a basket |
 | 30.40-32.80 | Aisle, two angles | Surprise 7: the bedside pulls out on a laundry basket |
-| 33.00-36.80 | Over the bed (two angles) | Cascade: mirror shuts, desk folds up, door B swings back, the stool goes home, headboard slides shut; she picks up the book and reads |
+| 33.00-36.80 | Over the bed (two angles) | Cascade: mirror shuts, desk folds up, door B swings back, the stool goes home; she walks past to the bed head, sits, swings her legs up and leans back on the pillows; the headboard slides shut; she picks up the book beside her and reads |
 | 37.00-40.00 | High south-east corner, drifting | Final wide of the plain, tidy room |
+
+### Review gates
+- Gate 1 (preview, fresh editor reviewer): 5 -> 6.5 -> 7.5 / 10 over 3 rounds; all fixes applied (desk side-on, level bed lift, straight-on reveals, hard cuts, colour, cascade timing, reading ending).
+- Gate 2 (Blender stills): 6 / 10; fixes applied: rolled towels instead of slippers, calmer box prints, packed top flaps and under-desk bay, subtler duvet stripe, basket framing and fill, a believable reading pose with the book at chest height.
+- Not changed (judgment): frame 1 stays the empty room with her (the format opens on an empty room). The kit people's faceless heads and mitten hands are kept at mid-distance and in 3/4 or rear views.
