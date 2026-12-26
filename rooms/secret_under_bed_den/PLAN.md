@@ -64,19 +64,38 @@ Visual style target (never commit it): https://i.ytimg.com/vi/7sPa7DgDk14/oar2.j
   ladder and the den in one frame.
 - The bed closes again (gas strut soft-close) after he is down, so Mum later sees a normal, tidy room.
 
-### Shot list (draft; times in seconds)
+### Shot list (times in seconds)
 | Time | Station | What happens |
 |---|---|---|
-| 0.0-1.3 | H1 hook, close from the north-east | teen at the glowing hatch with a controller; bed box slams over it at 0.28; headboard slides in |
-| 1.5-3.0 | H2 along the bed, low | base, mattress, duvet, pillows, throw; teen steps back |
-| 3.2-4.6 | B1 wardrobe wide | carcass slides in, doors open, tees zip onto the rail |
-| 4.8-6.1 | B2 wardrobe tight, higher | folded stacks, drawers open and fill, boxes on top, doors slam |
-| 6.3-7.6 | B3 desk under the window | desk, drawer fills, lamp, chair rolls in |
-| 7.8-9.2 | B4 bookcase + rug | shelves fill with books and boxes, plant, rug unrolls, pendant |
-| 9.4-11.4 | L1 wide from the south-east | teen looks round, checks the door over his shoulder, goes to the foot of the bed |
-| 11.6-13.4 | L2 side-on from the north | he lifts the foot; the bed rises on gas struts |
-| 13.6-14.8 | L3 high, looking into the box | the hatch swings open, glow; he steps over the rail |
-| 15.0-18.6 | D0 cut-away crane down | section on; he climbs down; the hatch closes and the bed lowers above him |
-| 18.8-31.0 | D1-D7 den | LEDs flicker on; rug, beanbag, desk, monitor, posters, fairy lights, games shelves, fridge, snack drawer; he drops into the beanbag |
-| 31.2-37.0 | F1 dollhouse | Mum opens the door, looks round, shrugs, leaves; he waves from below |
-| 37.0-40.0 | F2 | drifting wide of the cut-away |
+| 0.0-1.3 | H1 hook: close on the teen at the glowing hatch, whips back by 0.34 | the oak bed box slams down over the hatch at 0.28; headboard slides in; he steps back |
+| 1.5-3.0 | H2 low along the bed | base, mattress, duvet, three pillows, throw; nightstand, books, lamp |
+| 3.2-4.6 | B1 wardrobe wide | carcass slides in, doors pop open, art lands, eight long and six short garments zip onto the rails |
+| 4.8-6.1 | B2 wardrobe high and tight | ten folded stacks, two drawers open and fill, boxes on top, three doors slam |
+| 6.3-7.6 | B3 desk under the blinded window | marble-topped desk, vase, drawer fills, lamp on, books, mug, apple, chair rolls in |
+| 7.8-9.2 | B4 bookcase and rug | bookcase, five rows of books and boxes, basket, plant, rug unrolls, pendant on |
+| 9.4-11.4 | L1 from the wardrobe | he looks round and over his shoulder at the door, walks to the foot of the bed |
+| 11.6-13.4 | L2 side-on from the north | he lifts the foot; the bed rises on two gas struts to 65 degrees |
+| 13.6-14.85 | L3 high, into the box | the hatch swings up, glow; he steps onto the rail and into the box |
+| 14.85-16.3 | D0a cut-away (section on) | bedroom and den in one frame; he starts down the ladder |
+| 16.5-18.6 | D0b den level | down the ladder; the hatch closes and the bed lowers above |
+| 18.8-20.5 | D1 | LEDs flicker on; rug, beanbag, cushions; he looks up and round |
+| 20.7-22.3 | D2 over his shoulder | he drops into the beanbag; low desk, monitor lands, screen on, cup, controller, speakers, console |
+| 22.5-23.9 | D3 long lens | two posters, fairy lights, headphones on the hook |
+| 24.1-25.7 | D4 game shelves | shelf unit slides in, five rows of game cases and boxes, sweet jar, duck |
+| 25.9-27.5 | D5 fridge | dusty-blue mini fridge lands, opens on two rows of cans, shuts |
+| 27.7-29.2 | D6 | the snack drawer under the desk opens and fills with packets |
+| 29.4-31.0 | D7 | he games; stool and snack bowl land |
+| 31.2-32.5 | F1a bedroom, cut-away | Mum opens the door and walks in |
+| 32.7-34.0 | F1b dollhouse | she looks round the tidy room; he games below |
+| 34.2-35.3 | F1c | she shrugs and leaves; the door shuts at 36.0 |
+| 35.5-36.8 | F1d den | he turns and gives a small wave |
+| 37.0-40.0 | F2 | drifting wide of the whole cut-away |
+
+### Review changes (gates 1 and 2)
+- Gate 1 (3 rounds, 5 / 5.5 / 5): frame 1 is now high, looking down at the glowing hatch with the teen at one third; one
+  wide dollhouse crane, then a close crane down the ladder; the den builds 1.6 s earlier and he sits in the beanbag
+  straight away so it builds round him; Mum walks to mid-room and the look-round and palms-up shrug are punched in
+  (about 40% of frame height); the wave is a separate den close-up; the final wide pulls back from the den's glow.
+- Gate 2 (Blender stills, 6/10): brighter cyan seam glow, relaxed controller arm, a one-hand lift, feet on the rungs,
+  motion blur shutter 0.3, a raised-arm wave clear of the face, a third poster on the den's east wall, calmer garment
+  prints, more light into the bedroom in the cut-away, fill light into the bed box for the hatch.

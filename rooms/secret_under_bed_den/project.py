@@ -1,5 +1,4 @@
 """The Secret Gaming Room Under the Bed (N5): a bright teen bedroom whose lift-up bed hides a hatch to a gaming den.
-
 A 3.4 x 3.8 m bedroom, 2.7 m high. The oak box bed lies along the south wall (head west). Its base lifts on two gas
 struts, hinged at the head. Inside the box, near the foot, a 0.55 x 0.60 hatch opens onto a vertical oak ladder down
 into a 2.4 x 2.0 m den, 2.1 m high, directly under the bed. Hook: the teen with a controller at the glowing hatch in
@@ -9,7 +8,6 @@ follows him down the ladder. WOW: LED strips flick on and the den builds around 
 posters, fairy lights, headphones, packed game shelves, a mini fridge of cans, a snack drawer. He drops into the
 beanbag. Funny beat in the dollhouse section: Mum opens the door, looks round the tidy room, shrugs and leaves; below,
 he waves. A drifting wide ends it. White shell, light oak, dusty-blue accent. 40 s.
-
     ROOM_REST=1 python3 ../../pipeline/run.py project.py <workdir> probe 0.5,1.5,...   # finished room, station start poses
     ROOM_REST=1 ROOM_END=1 ...                                                         # station end poses
     ROOM_CUT=1 (section: south walls hidden) for the rest probes; ROOM_LIFT=1 (bed lifted, hatch open)
@@ -19,9 +17,7 @@ import json
 import math
 import os
 import sys
-
 import numpy as np
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'pipeline'))
 import roomkit as rk
@@ -35,19 +31,16 @@ try:
     import polyhaven as ph
 except Exception:
     ph = None
-
 REST = os.environ.get('ROOM_REST') == '1'
 REST_END = os.environ.get('ROOM_END') == '1'
 REST_CAM = os.environ.get('ROOM_CAM')
 REST_CUT = int(os.environ.get('ROOM_CUT', '0'))
 REST_LIFT = os.environ.get('ROOM_LIFT') == '1'
 KIT = os.environ.get('NOKIT') != '1'
-
 W, D, H = 3.4, 3.8, 2.7
 FPS = 25
 DUR = 24.0 if REST else 40.0
 BPM = 122.0
-
 SLAB = -0.22                    # underside of the bedroom floor slab (the den ceiling)
 DZ0 = -2.32                     # den floor top
 DX1, DY1 = 2.40, 2.00           # den interior x 0..DX1, y 0..DY1
@@ -65,19 +58,15 @@ WZ = 2.42                       # wardrobe top
 DOOR = (2.45, 3.25, 2.10)       # bedroom door on the north wall: x0, x1, top
 WIN = (1.50, 2.70, 0.95, 2.35)  # east window y0, y1, z0, z1
 DESK = (2.82, 1.42, 2.78, 0.76)  # x0, y0, y1, top (to the east wall)
-BOOK = (2.96, 0.05, 1.25, 2.20)  # x0, y0, y1, top (to the east wall)
+BOOK = (2.96, 0.012, 1.25, 2.20)  # x0, y0, y1, top (to the east wall)
 SUN_DIR = np.array([-0.80, -0.36, -0.50]) / np.linalg.norm([-0.80, -0.36, -0.50])
 NSL = 46                        # blind slats
 SL_TOP, SL_BOT = WIN[3] - 0.06, WIN[2] + 0.04
 SL_P = (SL_TOP - SL_BOT) / (NSL - 1)
 CAPTIONS = []
-
-
 # ------------------------------------------------------------------------------------------- geometry helpers
 def disc(inst, c, r, z0, z1, m, n=28):
     add(inst, lathe(rprof(r, z0, z1, min(0.004, (z1 - z0) * 0.45), 3), n, c), m)
-
-
 def pillow(inst, c, size, tilt, m, yaw=0.0):
     c = np.array(c, float)
     hw, t0, hh = size[0] / 2, size[1], size[2] / 2
@@ -91,8 +80,6 @@ def pillow(inst, c, size, tilt, m, yaw=0.0):
                 corner = 1 - 0.06 * (abs(u) * abs(v)) ** 3
                 V[i, j] = (u * hw * corner, sg * th, v * hh * corner)
         add(inst, xform(grid_tris(V), T(*c) @ R('z', yaw) @ R('x', tilt)), m)
-
-
 def placed(fn, inst, M, *a, **kw):
     fn('_tmp', (0.0, 0.0, 0.0), *a, **kw)
     parts = rk.INST.pop('_tmp'); rk.ORDER.remove('_tmp')
@@ -101,13 +88,10 @@ def placed(fn, inst, M, *a, **kw):
     Rm = M[:3, :3].astype(np.float32); tv = M[:3, 3].astype(np.float32)
     for P, N, mi in parts:
         rk.INST[inst].append(((P @ Rm.T + tv).astype(np.float32), (N @ Rm.T).astype(np.float32), mi))
-
-
 def duvet(inst, x0, x1, y0, y1, z_top, z_hem, r, m, seed, puff=0.016):
     """A draped duvet on a bed against the south wall: wrinkled top, skirts on the north side and the east (foot) end."""
     phs = np.random.default_rng(seed).uniform(0, 6.283, 5)
     yc, hw = (y0 + y1) / 2, (y1 - y0) / 2
-
     def wob(x, y):
         return (0.008 * math.sin(x * 8 + phs[0]) * math.sin(y * 6 + phs[1]) + 0.005 * math.sin(x * 17 + y * 11 + phs[2])
                 + puff * max(0.0, 1 - ((y - yc) / hw) ** 2))
@@ -117,7 +101,6 @@ def duvet(inst, x0, x1, y0, y1, z_top, z_hem, r, m, seed, puff=0.016):
         for j, y in enumerate(np.linspace(y0, y1, ny)):
             V[i, j] = (x, y, z_top + wob(x, y))
     add(inst, grid_tris(V), m)
-
     def skirt(along, fixed, sign, lo, hi):
         nu, nv = 30, 11
         V = np.zeros((nu, nv, 3))
@@ -140,14 +123,11 @@ def duvet(inst, x0, x1, y0, y1, z_top, z_hem, r, m, seed, puff=0.016):
             V = V[::-1]
         add(inst, grid_tris(V), m)
     skirt('x', y1, +1, x0, x1 + r * 0.85)          # north side
+    skirt('x', y0, -1, x0, x1 + r * 0.85)          # wall side (seen in the cut-away)
     skirt('y', x1, +1, y0, y1 + r * 0.85)          # foot end
-
-
 # ------------------------------------------------------------------------------------------- materials
 GPAL = [(226, 92, 80), (80, 150, 220), (250, 204, 70), (110, 190, 120), (240, 150, 180), (246, 244, 240), (60, 72, 110),
         (150, 120, 200), (90, 190, 200), (250, 160, 90)]
-
-
 def materials():
     mat('subfloor', tex=3, col=srgb(96, 92, 88), p=(0.06,))
     mat('floor', tex=1, col=srgb(222, 198, 164), col2=srgb(204, 178, 142), rough=0.4, f0=0.04, glossy=True, p=(0.19, 1.5))
@@ -168,12 +148,12 @@ def materials():
     mat('screen_off', col=srgb(30, 32, 36), rough=0.15, f0=0.04, glossy=True)
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(0.0, 1.0))
     mat('bulb', col=(0, 0, 0), emis=(9.0, 8.2, 6.6))
-    mat('led_on', col=(0, 0, 0), emis=(10.0, 11.2, 13.0))
+    mat('led_on', col=(0, 0, 0), emis=(2.4, 9.5, 10.5))
     mat('led_bias', col=(0, 0, 0), emis=(7.0, 4.6, 10.0))
     mat('led_off', col=srgb(236, 236, 232), rough=0.5)
     mat('fl_on', col=(0, 0, 0), emis=(12.0, 9.6, 6.2))
     mat('fl_off', col=srgb(240, 236, 226), rough=0.3)
-    mat('seam', col=(0, 0, 0), emis=(6.0, 10.5, 15.0))
+    mat('seam', col=(0, 0, 0), emis=(1.4, 4.6, 6.8))
     mat('wire', col=srgb(70, 74, 70), rough=0.5)
     mat('shade', col=srgb(248, 246, 242), rough=0.8)
     mat('ceramic', col=srgb(244, 243, 240), rough=0.22, f0=0.04, glossy=True)
@@ -203,16 +183,15 @@ def materials():
     mat('scr_lake', col=(0, 0, 0), emis=(0.45, 1.10, 1.80))
     mat('scr_pink', col=(0, 0, 0), emis=(2.30, 1.10, 1.60))
     mat('art_a', col=srgb(210, 214, 220)); mat('art_b', col=srgb(214, 222, 214))
-    mat('post_a', col=srgb(200, 170, 190)); mat('post_b', col=srgb(170, 200, 220))
+    mat('post_a', col=srgb(200, 170, 190)); mat('post_b', col=srgb(170, 200, 220)); mat('post_c', col=srgb(220, 200, 150))
     if ph is not None and KIT:
         import textures
         for m, kind, pal, seed, tile in (('art_a', 'waves', [(150, 172, 198), (246, 246, 242), (200, 214, 226), (230, 200, 190)], 3, (1.0, 0.7)),
                                          ('art_b', 'geo', 'pastel', 5, (0.5, 0.6)),
                                          ('post_a', 'geo', 'kids', 11, (0.46, 0.62)),
-                                         ('post_b', 'confetti', 'pastel', 12, (0.40, 0.56))):
+                                         ('post_b', 'confetti', 'pastel', 12, (0.40, 0.56)),
+                                         ('post_c', 'waves', 'fresh', 13, (0.46, 0.58))):
             ph.image(m, textures.make_print(kind, seed, pal), tile=tile, rough=0.6)
-
-
 def kit_looks():
     if ph is None or not KIT:
         return
@@ -231,8 +210,6 @@ def kit_looks():
         ph.shade(m, sheen=0.35)
     for m in ('rug', 'rug_den', 'duvet'):
         ph.shade(m, sheen=0.3)
-
-
 # ------------------------------------------------------------------------------------------- shell
 def build_shell():
     r = 'room'
@@ -281,7 +258,8 @@ def build_shell():
     add(c, box(1.3, D + 0.3, 2.62, 4.7, D + 1.9, 2.9), 'ceiling')
     add(c, box(2.4, D + 1.58, 0.9, 3.2, D + 1.6, 1.9), 'oak_y')
     add(c, box(2.45, D + 1.575, 0.95, 3.15, D + 1.58, 1.85), 'art_b')
-    add('ceil', box(-0.3, -0.3, H, W + 0.3, D + 0.3, H + 0.12), 'ceiling')
+    add('ceil', box(-0.3, 0.0, H, W + 0.3, D + 0.3, H + 0.12), 'ceiling')
+    add('ceil_s', box(-0.3, -0.3, H, W + 0.3, 0.0, H + 0.12), 'ceiling')
     # skirting
     for b in (box(BOOK[0] - 0.01, BOOK[2] + 0.01, 0, W, BOOK[2] + 0.02, 0.0), box(W - 0.012, BOOK[2] + 0.02, 0, W, DESK[1] - 0.01, 0.07),
               box(W - 0.012, DESK[2] + 0.01, 0, W, D - 0.012, 0.07), box(dx1 + 0.06, D - 0.012, 0, W - 0.012, D, 0.07)):
@@ -293,8 +271,6 @@ def build_shell():
     add('studio', box(-9, -9, -3.0, -8.95, 12, 9), 'studio')
     add('studio', box(-9, -9.05, -3.0, 12, -9, 9), 'studio')
     add('studio', box(-9, -9, 8.95, 12, 12, 9), 'studio')
-
-
 def build_den_shell():
     """The ground round the den (pale cut face at y = 0), the den's white lining, its oak floor."""
     e = 'earth'
@@ -316,8 +292,6 @@ def build_den_shell():
         add(d, b, 'ceiling')
     # skirting in the den
     add(d, box(g + 0.012, DY1 - g - 0.024, DZ0, DX1 - g - 0.012, DY1 - g - 0.012, DZ0 + 0.06), 'white_cab')
-
-
 # ------------------------------------------------------------------------------------------- the bed and the hatch
 def build_bed():
     b = 'bedbox'
@@ -354,10 +328,10 @@ def build_bed():
         add(f'srod{i}', tube([(b_[0], yy, b_[1]), (b_[0] - 0.42, yy, b_[1])], 0.007, 8), 'steel_g')
     # the hatch: an oak lid, its frame and glowing seams
     x0, x1, y0, y1 = HAT
-    add('hatch', box(x0 + 0.010, y0 + 0.010, -0.040, x1 - 0.010, y1 - 0.010, -0.002), 'oak_y')
+    add('hatch', box(x0 + 0.016, y0 + 0.016, -0.040, x1 - 0.016, y1 - 0.016, -0.002), 'oak_y')
     add('hatch', box((x0 + x1) / 2 - 0.06, y0 + 0.03, -0.002, (x0 + x1) / 2 + 0.06, y0 + 0.042, 0.004), 'alu')   # a flush ring pull
-    for b in (box(x0, y0, -0.004, x1, y0 + 0.008, -0.0008), box(x0, y1 - 0.008, -0.004, x1, y1, -0.0008),
-              box(x0, y0 + 0.008, -0.004, x0 + 0.008, y1 - 0.008, -0.0008), box(x1 - 0.008, y0 + 0.008, -0.004, x1, y1 - 0.008, -0.0008)):
+    for b in (box(x0, y0, -0.004, x1, y0 + 0.014, -0.0008), box(x0, y1 - 0.014, -0.004, x1, y1, -0.0008),
+              box(x0, y0 + 0.014, -0.004, x0 + 0.014, y1 - 0.014, -0.0008), box(x1 - 0.014, y0 + 0.014, -0.004, x1, y1 - 0.014, -0.0008)):
         add('seam', b, 'seam')
     # the ladder (vertical oak rails, rungs to the west)
     for yy in LADY:
@@ -365,13 +339,9 @@ def build_bed():
         add('ladder', box(LADX - 0.020, yy - 0.020, SLAB - 0.04, LADX + 0.012, yy + 0.020, -0.03), 'oak_z')
     for z in RUNGS:
         add('ladder', tube([(LADX - 0.035, LADY[0] + 0.02, z), (LADX - 0.035, LADY[1] - 0.02, z)], 0.017, 10), 'oak_y')
-
-
 STRUT_Y = (BY0 + RT + 0.07, BY1 - RT - 0.07)
 STRUT_LO = (0.55, 0.08)         # x, z of the lower anchor (on the box)
 STRUT_HI = (1.25, BH - 0.03)    # x, z of the upper anchor (on the base, at rest)
-
-
 # ------------------------------------------------------------------------------------------- the wardrobe wall
 def build_wardrobe(rng):
     x0, x1, yf = WARD
@@ -407,12 +377,10 @@ def build_wardrobe(rng):
         add(nm, box(a + 0.003, yf - 0.022, 0.075, b - 0.003, yf - 0.002, WZ - 0.003), 'oak_z')
         hx = a + 0.05 if i == 2 else b - 0.05
         add(nm, box(hx - 0.006, yf - 0.030, 0.90, hx + 0.006, yf - 0.022, 1.40), 'alu')
-
-
 def build_ward_contents(rng):
     yf = WARD[2]
-    tees = [((240, 150, 180), 'motif'), ((80, 140, 214), None), ((246, 246, 244), 'stripes'), ((110, 186, 130), None),
-            ((250, 200, 80), 'dots'), ((52, 66, 104), None), ((226, 92, 80), 'check'), ((176, 180, 186), None)]
+    tees = [((240, 150, 180), 'motif'), ((80, 140, 214), None), ((246, 246, 244), 'dots'), ((110, 186, 130), None),
+            ((250, 200, 80), 'dots'), ((52, 66, 104), None), ((226, 92, 80), None), ((176, 180, 186), None)]
     for i, (col, pr) in enumerate(tees):                            # bay A: eight long garments, facing the room
         kp.tee(f'tA{i}', 0.07 + i * 0.077, 3.52, 1.92, col, axis='x', print_=pr, seed=i, length=0.95 if i % 3 else 0.70, width=0.46)
     for i, (col, pr) in enumerate(tees[3:] + tees[:2]):             # bay C: short hanging
@@ -435,8 +403,6 @@ def build_ward_contents(rng):
                       3 if i else 2, rng, axis='y')
     for i, (w_, pr, pal) in enumerate(((0.30, 'geo', 'pastel'), (0.24, 'check', 'fresh'), (0.30, 'dots', 'kids'), (0.22, 'stripes', 'berry'))):
         kp.boxed(f'wtop{i}', (0.18 + 0.46 * i, yf + 0.28, 2.04), (w_, 0.34, 0.24 + 0.04 * (i % 2)), print_=pr, palette=pal, seed=40 + i)
-
-
 # ------------------------------------------------------------------------------------------- desk, bookcase, room things
 def build_desk(rng):
     x0, y0, y1, zt = DESK
@@ -479,8 +445,6 @@ def build_desk(rng):
     add(c, rbox((cx - 0.22, cy, 0.78), (0.04, 0.42, 0.26), 0.02, 3), 'oak_y')
     for dy in (-0.17, 0.17):
         add(c, tube([(cx - 0.21, cy + dy, 0.46), (cx - 0.22, cy + dy, 0.70)], 0.013, 8), 'oak_z')
-
-
 def build_bookcase(rng):
     x0, y0, y1, zt = BOOK
     b = 'bookc'
@@ -499,15 +463,13 @@ def build_bookcase(rng):
             kp.books(nm, x0 + 0.04, y0 + 0.04, z, 14, rng, along='y', depth=0.24, h=(0.24, 0.32))
             kp.boxed(nm, (x0 + 0.20, y1 - 0.20, z), (0.30, 0.28, 0.26), print_=('geo', 'check')[j // 2], palette=('pastel', 'fresh')[j // 2], seed=60 + j)
         elif j in (1, 3):
-            e = kp.books(nm, x0 + 0.04, y0 + 0.04, z, 9, rng, along='y', depth=0.22, h=(0.20, 0.30))
+            e = kp.books(nm, x0 + 0.04, y0 + 0.04, z, 13, rng, along='y', depth=0.22, h=(0.22, 0.32))
             for q in range(3):
                 kp.boxed(nm, (x0 + 0.20, e + 0.12 + 0.05, z + 0.08 * q), (0.26, 0.30 - 0.03 * q, 0.08), print_=('dots', 'stripes', 'waves')[q],
                          palette=('kids', 'berry', 'pastel')[q], seed=64 + 3 * j + q)
         else:
-            kp.books(nm, x0 + 0.04, y0 + 0.30, z, 10, rng, along='y', depth=0.20, h=(0.18, 0.26))
+            kp.books(nm, x0 + 0.04, y0 + 0.30, z, 22, rng, along='y', depth=0.20, h=(0.20, 0.28))
             kp.jar(nm, (x0 + 0.20, y0 + 0.14, z), 0.05, 0.16, 'candy')
-
-
 def build_room_things(rng):
     # rug (dusty-blue stripes) in the middle of the room
     add('rug', rbox((1.72, 2.25, 0.006), (2.0, 1.45, 0.012), 0.005, 3), 'rug')
@@ -533,8 +495,6 @@ def build_room_things(rng):
     kp.books('nbooks', 0.08, 1.40, 0.26, 6, rng, along='y', depth=0.17, h=(0.16, 0.19), lean_last=False)
     add('nlamp', lathe([(0, 0.50), (0.06, 0.50), (0.05, 0.53), (0.02, 0.56), (0.015, 0.74), (0.0, 0.74)], 18, (0.25, 1.55)), 'ceramic')
     add('nlamp', lathe([(0.0, 0.88), (0.06, 0.88), (0.12, 0.72), (0.0, 0.72)], 22, (0.25, 1.55)), 'shade')
-
-
 def build_blinds():
     ya, yb = WIN[0] + 0.012, WIN[1] - 0.012
     xb = W + 0.045
@@ -543,8 +503,6 @@ def build_blinds():
         z = SL_TOP - i * SL_P
         add(f'bl_s{i}', box(xb - 0.022, ya + 0.004, z - 0.0015, xb + 0.022, yb - 0.004, z + 0.0015), 'slat')
     add('bl_bot', rbox((xb, (ya + yb) / 2, SL_BOT - 0.03), (0.050, yb - ya - 0.006, 0.014), 0.005, 3), 'slat')
-
-
 # ------------------------------------------------------------------------------------------- the den
 DDESK = (0.36, 1.46, 1.54, DY1 - 0.02, DZ0 + 0.44)    # x0, x1, y0, y1, top
 BEAN = (0.92, 0.88)
@@ -552,8 +510,6 @@ FRIDGE = (1.86, 2.36, 1.44, 1.96, DZ0 + 0.64)         # x0, x1, y0, y1, top
 SHELF = (0.014, 0.33, 0.12, 1.42)                     # x0, x1, y0, y1 (west wall)
 SHZ = [DZ0 + 0.06, DZ0 + 0.46, DZ0 + 0.86, DZ0 + 1.26, DZ0 + 1.66]
 GAMES = []
-
-
 def build_den(rng):
     # LED cove strips round the top of the den walls (off and on versions)
     zc = SLAB - 0.10
@@ -589,7 +545,7 @@ def build_den(rng):
     for xx in (x0, x1 - 0.022):
         add(dk, box(xx, y0 + 0.01, DZ0, xx + 0.022, y1, zt - 0.03), 'white_cab')
     dr = 'ddr'
-    xa, xb_ = x0 + 0.04, x0 + 0.56
+    xa, xb_ = x1 - 0.60, x1 - 0.06
     add(dr, box(xa, y0 - 0.002, zt - 0.15, xb_, y0 + 0.018, zt - 0.034), 'oak_x')
     add(dr, box((xa + xb_) / 2 - 0.08, y0 - 0.010, zt - 0.075, (xa + xb_) / 2 + 0.08, y0 - 0.002, zt - 0.063), 'alu')
     add(dr, box(xa + 0.01, y0 + 0.018, zt - 0.148, xb_ - 0.01, y1 - 0.04, zt - 0.136), 'white_in')
@@ -612,7 +568,6 @@ def build_den(rng):
     sc = 'mon_scr'
     xa_, xb2, za_, zb_ = mc - mw / 2 + 0.014, mc + mw / 2 - 0.014, mz0 + 0.014, mz1 - 0.014
     ys = yb - 0.0275
-
     def quad(pts, m, dy):
         P = np.array([[x, ys - dy, z] for x, z in pts], float)
         tris, N = [], []
@@ -630,12 +585,19 @@ def build_den(rng):
     # bias light behind the monitor (a soft violet glow on the wall)
     add('led_bias', box(mc - mw / 2 + 0.04, yb + 0.002, mz1 - 0.03, mc + mw / 2 - 0.04, yb + 0.006, mz1 - 0.02), 'led_bias')
     # a controller and a cup on the desk
-    add('desk_things', rbox((x1 - 0.22, y0 + 0.14, zt + 0.018), (0.15, 0.09, 0.035), 0.016, 4), 'toy_wht')
+    add('desk_things', rbox((x1 - 0.12, y0 + 0.14, zt + 0.018), (0.15, 0.09, 0.035), 0.016, 4), 'toy_wht')
     add('desk_things', lathe([(0, zt), (0.036, zt), (0.04, zt + 0.10), (0.034, zt + 0.10), (0.032, zt + 0.01), (0, zt + 0.01)], 18, (x0 + 0.14, y0 + 0.16)), 'toy_red')
+    for sg in (-1, 1):                                   # two small speakers beside the monitor
+        add(f'spk{(sg + 1) // 2}', rbox((mc + sg * 0.44, yb - 0.02, zt + 0.085), (0.09, 0.09, 0.17), 0.02, 4), 'toy_wht')
+        add(f'spk{(sg + 1) // 2}', lathe(rprof(0.028, 0, 0.004, 0.002, 2), 18, (0, 0)) if False else ellipsoid((mc + sg * 0.44, yb - 0.066, zt + 0.10), (0.03, 0.004, 0.03), 10), 'pillow_b')
+    add('console', rbox((1.06, y0 + 0.10, zt + 0.025), (0.20, 0.13, 0.05), 0.012, 4), 'toy_wht')
+    add('console', box(0.98, y0 + 0.0335, zt + 0.018, 1.14, y0 + 0.0345, zt + 0.022), 'led_bias')
     # posters on the north wall
     for nm, (pa, pb, pz0, pz1, m) in (('post_a', (0.30, 0.78, DZ0 + 1.10, DZ0 + 1.74, 'post_a')), ('post_b', (1.26, 1.68, DZ0 + 1.16, DZ0 + 1.74, 'post_b'))):
         add(nm, box(pa, DY1 - 0.026, pz0, pb, DY1 - 0.014, pz1), 'white_cab')
         add(nm, box(pa + 0.015, DY1 - 0.028, pz0 + 0.015, pb - 0.015, DY1 - 0.026, pz1 - 0.015), m)
+    add('post_c', box(DX1 - 0.026, 1.30, DZ0 + 1.00, DX1 - 0.014, 1.80, DZ0 + 1.62), 'white_cab')        # a poster on the east wall, behind the ladder
+    add('post_c', box(DX1 - 0.028, 1.315, DZ0 + 1.015, DX1 - 0.026, 1.785, DZ0 + 1.605), 'post_c')
     # headphones on a hook (east lining)
     hx_, hy, hz = DX1 - 0.014, 1.12, DZ0 + 1.30
     hp = 'phones'
@@ -715,12 +677,8 @@ def build_den(rng):
         a = i * 0.9
         add('bowl', ellipsoid((sx + 0.04 * math.cos(a), sy + 0.04 * math.sin(a), z0 + 0.055 + 0.008 * (i % 2)), (0.022, 0.022, 0.018), 6),
             ('toy_red', 'toy_yel', 'toy_grn')[i % 3])
-
-
 # ------------------------------------------------------------------------------------------- people
 fg.PROPS['ub_teen'] = fg._scaled('adult', 0.90, 0.84, head=0.99)          # about 1.51 m: a 13-year-old
-
-
 class Teen(fg.Person):
     """The kit's person, at teen size (the kit's 'boy' is a seven-year-old). Same look keys and API."""
     def __init__(self, inst, look=None):
@@ -732,16 +690,12 @@ class Teen(fg.Person):
                 rk.mat(self.mats[r], col=rk.srgb(*self.look[r]), rough=rough, f0=0.04 if r in ('skin', 'hair', 'shoes') else 0.0)
         self._kit(inst)
         fg.Figure.__init__(self, inst, 'ub_teen', mat=self.mats['skin'])
-
-
 BOY = MUM = None
 BOY_LOOK = dict(top=(74, 132, 196), bottom=(56, 64, 86), shoes=(246, 246, 244), hair=(70, 48, 34), hair_style='short',
                 sleeves='long', print=None)
 MUM_LOOK = dict(top=(206, 150, 170), bottom=(150, 172, 204), shoes=(240, 238, 234), hair=(58, 40, 30), hair_style='bun',
                 sleeves='long')
-BOY_START = (1.68, 1.62, 172.0)       # at the hatch, looking down at it
-
-
+BOY_START = (2.15, 1.55, 207.0)       # at the hatch, looking down at it
 def build():
     global BOY, MUM
     materials()
@@ -779,58 +733,50 @@ def build():
         add('bk_bask', rbox((BOOK[0] + 0.21, BOOK[2] - 0.22, 0.17), (0.30, 0.30, 0.22), 0.02, 3), 'cush_b')
         add('duck', ellipsoid((SHELF[1] - 0.12, SHELF[3] - 0.30, SHZ[3] + 0.05), (0.05, 0.06, 0.05), 10), 'toy_yel')
         add('apple', ellipsoid((DESK[0] + 0.20, DESK[1] + 1.05, DESK[3] + 0.04), (0.04, 0.04, 0.04), 10), 'toy_red')
-
-
 # ------------------------------------------------------------------------------------------- camera
 def P(x, y, z, yaw, pitch, vf=84.0):
     return dict(pos=(x, y, z), yaw=yaw, pitch=pitch, vf=vf)
-
-
 def look(x, y, z, tx, ty, tz, vf=84.0):
     dx, dy, dz = tx - x, ty - y, tz - z
     return P(x, y, z, math.degrees(math.atan2(dx, dy)), math.degrees(math.atan2(dz, math.hypot(dx, dy))), vf)
-
-
 ZD = DZ0                       # den floor, for den camera targets
 # (t0, t1, (start, end)); the gap between two stations is a fast swing (or a hard cut when it is zero)
 ST = [
-    (0.00, 1.30, (look(0.55, 2.80, 1.55, 1.62, 0.70, 0.05, 78), look(0.65, 2.55, 1.45, 1.55, 0.65, 0.12, 76))),     # H1 hook
-    (1.50, 3.00, (look(0.80, 2.25, 0.95, 1.95, 0.60, 0.45, 74), look(1.05, 2.00, 1.15, 2.05, 0.55, 0.50, 74))),     # H2 along the bed
+    (0.00, 1.30, (look(0.75, 2.95, 1.85, 1.70, 0.85, 0.10, 78), look(0.80, 2.70, 1.70, 1.60, 0.75, 0.15, 76))),     # H1 hook
+    (1.50, 3.00, (look(0.80, 2.30, 1.30, 1.95, 0.60, 0.40, 76), look(1.05, 2.05, 1.40, 2.05, 0.55, 0.45, 76))),     # H2 along the bed
     (3.20, 4.60, (look(1.60, 0.95, 1.35, 0.95, 3.50, 1.20, 82), look(1.85, 1.35, 1.40, 0.95, 3.50, 1.25, 80))),     # B1 wardrobe wide
     (4.80, 6.10, (look(0.95, 2.05, 1.85, 1.15, 3.45, 0.65, 76), look(1.30, 2.15, 1.75, 1.35, 3.45, 0.55, 74))),     # B2 wardrobe tight
     (6.30, 7.60, (look(1.25, 1.35, 1.45, 3.20, 2.10, 0.70, 78), look(1.45, 1.70, 1.50, 3.20, 2.10, 0.75, 76))),     # B3 desk
     (7.80, 9.20, (look(1.05, 2.25, 1.75, 3.10, 0.70, 0.60, 82), look(1.20, 2.45, 1.85, 3.10, 0.65, 0.55, 84))),     # B4 bookcase, rug
-    (9.40, 11.40, (look(0.75, 3.00, 1.50, 2.35, 2.20, 0.95, 80), look(0.90, 3.05, 1.60, 2.45, 1.45, 0.80, 82))),   # L1 he checks the door
-    (11.60, 13.40, (look(1.60, 3.15, 1.45, 1.45, 0.30, 1.10, 86), look(1.45, 3.12, 1.60, 1.30, 0.30, 1.30, 88))),  # L2 side-on lift
-    (13.60, 14.85, (look(1.95, 2.10, 2.15, 1.68, 0.60, 0.05, 72), look(2.00, 1.95, 2.05, 1.70, 0.60, -0.05, 70))), # L3 the hatch opens
-    (14.85, 18.60, (look(1.70, -2.40, 0.95, 1.40, 1.40, 0.10, 76), look(1.55, -2.70, -1.05, 1.30, 1.20, -1.15, 76))),  # D0 section crane down
-    (18.80, 20.50, (look(0.75, -1.00, -0.95, 1.30, 1.60, -1.25, 80), look(0.85, -0.80, -1.05, 1.20, 1.60, -1.40, 78))),  # D1 LEDs, rug, beanbag
-    (20.70, 22.30, (look(2.05, 0.15, -0.55, 0.95, 1.90, ZD + 0.45, 74), look(1.90, 0.30, -0.65, 0.90, 1.90, ZD + 0.50, 72))),  # D2 over his shoulder: desk, monitor
-    (22.50, 23.90, (look(2.05, 0.30, -1.15, 1.00, DY1, ZD + 1.35, 76), look(1.95, 0.40, -1.10, 1.00, DY1, ZD + 1.45, 76))),  # D3 posters, lights, phones
-    (24.10, 25.70, (look(1.30, 0.05, -1.05, 0.10, 0.75, ZD + 0.90, 76), look(1.25, 0.20, -1.15, 0.10, 0.72, ZD + 0.85, 74))),  # D4 game shelves
-    (25.90, 27.50, (look(1.40, 0.70, -1.55, 2.10, 1.70, ZD + 0.35, 74), look(1.50, 0.80, -1.65, 2.10, 1.70, ZD + 0.30, 72))),  # D5 fridge
-    (27.70, 29.20, (look(2.10, 0.35, -0.85, 0.75, 1.50, ZD + 0.30, 76), look(2.00, 0.45, -0.95, 0.70, 1.50, ZD + 0.28, 74))),  # D6 snack drawer
-    (29.40, 31.10, (look(2.10, -1.20, -1.05, 1.00, 1.30, ZD + 0.55, 76), look(1.90, -1.05, -1.20, 0.95, 1.20, ZD + 0.50, 74))),  # D7 into the beanbag
-    (31.30, 33.60, (look(2.00, -2.60, 0.65, 2.20, 2.60, 0.20, 74), look(2.05, -2.40, 0.70, 2.25, 2.60, 0.25, 74))),  # F1a dollhouse: mum comes in
-    (33.80, 35.20, (look(2.05, -2.30, 1.10, 2.40, 2.80, 0.80, 70), look(2.00, -2.20, 1.05, 2.35, 2.80, 0.80, 70))),  # F1b she looks round, shrugs
-    (35.40, 36.90, (look(1.40, -1.70, -1.00, 1.05, 1.30, -1.70, 72), look(1.30, -1.60, -1.05, 1.00, 1.30, -1.75, 72))),  # F1c he waves
-    (37.10, DUR, (look(1.85, -4.70, 0.25, 1.70, 2.00, 0.20, 80), look(1.66, -4.30, 0.30, 1.70, 2.00, 0.22, 78))),  # F2 final drifting wide
+    (9.40, 10.90, (look(0.60, 3.10, 1.55, 2.45, 2.70, 1.05, 76), look(0.70, 2.95, 1.60, 2.40, 2.20, 0.90, 78))),   # L1 he checks the door over his shoulder
+    (11.10, 13.40, (look(1.60, 3.15, 1.45, 1.45, 0.30, 1.10, 86), look(1.45, 3.12, 1.60, 1.30, 0.30, 1.30, 88))),  # L2 side-on lift
+    (13.60, 14.85, (look(1.05, 2.55, 2.20, 1.75, 0.70, 0.10, 70), look(1.15, 2.40, 2.15, 1.78, 0.70, 0.05, 68))), # L3 the hatch opens
+    (14.85, 16.90, (look(2.45, -1.45, 0.45, 1.68, 0.60, 0.25, 66), look(2.25, -1.15, -1.35, 1.66, 0.60, -1.55, 64))),  # D0 crane down the ladder with him, the lit hatch above
+    (17.20, 18.90, (look(0.55, -1.10, -0.85, 1.30, 1.60, -1.25, 80), look(1.05, -0.70, -1.10, 1.10, 1.60, -1.40, 78))),  # D1 LEDs, rug, beanbag
+    (19.10, 20.70, (look(1.75, 0.05, -0.55, 0.95, 1.90, ZD + 0.45, 74), look(1.62, 0.22, -0.65, 0.90, 1.90, ZD + 0.50, 72))),  # D2 over his shoulder: desk, monitor
+    (20.90, 22.30, (look(0.30, 0.10, -0.60, 1.45, DY1, ZD + 0.95, 72), look(0.45, 0.22, -0.65, 1.45, DY1, ZD + 1.00, 70))),  # D3 posters, fairy lights, headphones (from above his head)
+    (22.50, 24.10, (look(1.30, 0.05, -1.05, 0.10, 0.75, ZD + 0.90, 76), look(1.25, 0.20, -1.15, 0.10, 0.72, ZD + 0.85, 74))),  # D4 game shelves
+    (24.30, 25.90, (look(1.30, 0.60, -1.45, 2.10, 1.70, ZD + 0.35, 74), look(1.60, 0.85, -1.70, 2.10, 1.70, ZD + 0.30, 70))),  # D5 fridge
+    (26.10, 27.60, (look(1.78, 0.92, -1.55, 1.14, 1.45, ZD + 0.32, 62), look(1.72, 1.08, -1.60, 1.14, 1.45, ZD + 0.30, 58))),  # D6 snack drawer, level
+    (27.80, 29.40, (look(2.40, -1.45, -0.90, 1.00, 1.30, ZD + 0.55, 76), look(1.50, -0.90, -1.30, 0.95, 1.20, ZD + 0.50, 72))),  # D7 he games
+    (29.60, 31.00, (look(2.60, -2.60, 0.85, 2.40, 2.60, 0.25, 72), look(2.25, -2.35, 0.75, 2.40, 2.60, 0.15, 72))),  # F1a dollhouse: mum opens the door, walks in
+    (31.20, 32.50, (look(1.95, -1.85, 1.20, 2.45, 2.55, 0.95, 52), look(2.45, -1.65, 1.15, 2.45, 2.55, 0.95, 50))),  # F1b punch in: she looks round
+    (32.70, 34.10, (look(2.95, -1.70, 1.05, 2.45, 2.55, 0.95, 50), look(2.60, -1.40, 1.10, 2.45, 2.55, 0.95, 48))),  # F1c the shrug
+    (34.40, 35.70, (look(1.95, -1.95, -0.25, 1.50, 1.70, -0.75, 70), look(1.55, -1.75, -0.55, 1.40, 1.60, -0.90, 70))),  # F1c she leaves; easing down to him
+    (35.90, 37.40, (look(1.55, -1.60, -0.85, 0.94, 0.90, -1.55, 60), look(1.30, -1.35, -1.00, 0.94, 0.90, -1.60, 58))),  # F1d he turns side-on and waves
+    (37.60, DUR, (look(1.35, -2.65, -0.50, 1.65, 1.70, -0.10, 76), look(1.95, -3.40, 0.20, 1.70, 1.90, 0.05, 76))),  # F2 final drifting pull-back: bedroom above, den below
 ]
+HOOK_T = 0.34
+HOOK_P = look(1.30, 2.85, 2.25, 1.85, 0.95, 0.30, 66)     # frame 1: high, looking down at the glowing hatch, the teen at one third     # frame 1: close on the teen at the glowing hatch, whips back as the bed lands
 SEC_ON = 14.85                  # from here on the section (cut-away) is on, except the bedroom-only funny shots
-
-
 def section(t):
     if REST:
         return REST_CUT == 1
     return t >= SEC_ON
-
-
 def _pose(a, b, s):
     c = lerp_cam(a, b, s, lift=0.0)
     c['vfov'] = a['vf'] + (b['vf'] - a['vf']) * s
     return c
-
-
 def camera(t):
     if REST and REST_CAM:
         q = [float(v) for v in REST_CAM.split(';')[min(int(t), REST_CAM.count(';'))].split(',')]
@@ -841,12 +787,16 @@ def camera(t):
         c = dict(st[1] if REST_END else st[0])
         c['vfov'] = c.pop('vf')
         return c
+    if t < HOOK_T:
+        A, Bc = HOOK_P, _pose(*ST[0][2], c01(t / (ST[0][1] - ST[0][0])))
+        e = smooth(c01((t - 0.06) / (HOOK_T - 0.06)))
+        c = lerp_cam(A, Bc, e, lift=0.0)
+        c['vfov'] = A['vf'] + (Bc['vfov'] - A['vf']) * e
+        return c
     for i, (t0, t1, (a, b)) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
-            s = math.sin(math.pi * u / 2) if i == len(ST) - 1 else u
-            if i == 9:                                   # the crane down eases in and out
-                s = smooth(u)
+            s = u
             return _pose(a, b, s)
         n0 = ST[i + 1][0]
         if t < n0:
@@ -856,26 +806,18 @@ def camera(t):
             c['vfov'] = A['vfov'] + (Bc['vfov'] - A['vfov']) * u
             return c
     return _pose(*ST[-1][2], 1.0)
-
-
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
-LSKY = (10.0, 10.6, 11.6)
+LSKY = (11.5, 12.2, 13.3)
 LSUN = (240000.0, 210000.0, 165000.0)
-LFILL = (1.9, 1.88, 1.86)
-LDEN = (6.0, 6.2, 6.6)
-LLED = (7.0, 7.6, 8.6)
+LFILL = (2.35, 2.33, 2.30)
+LDEN = (3.8, 4.0, 4.3)
+LLED = (3.6, 6.4, 7.0)
 LBULB = (60.0, 52.0, 40.0)
 SPANS = dict(led=1e9, fridge=(0, 0), pend=1e9, mon=1e9, fairy=1e9, lamp=1e9)
-
-
 def k(L, f):
     return tuple(v * f for v in L)
-
-
 def ramp(t, on, off=1e9, r=0.08):
     return c01((t - on) / r) * (1 - c01((t - off) / r))
-
-
 def facing(center, normal, w, h, L):
     """Rectangle light of size w x h centred at `center`, shining along `normal`."""
     n = np.array(normal, float); n /= np.linalg.norm(n)
@@ -886,8 +828,6 @@ def facing(center, normal, w, h, L):
         eu, ev = ev, eu
     c = np.array(center, float) - eu / 2 - ev / 2
     return rect_light(tuple(c), tuple(eu), tuple(ev), L)
-
-
 def led_level(t):
     if REST:
         return 1.0
@@ -898,8 +838,6 @@ def led_level(t):
         if a <= t < b:
             return 0.15
     return 1.0
-
-
 def lights(mats4, vis):
     t = mats4['_t'][0, 3] if '_t' in mats4 else (0.0 if not REST else -1.0)
     cut = section(t)
@@ -913,7 +851,7 @@ def lights(mats4, vis):
     Ls.append(facing((0.02, 1.9, 1.5), (1, 0, 0), 3.0, 2.0, LFILL))                                            # 2 fill from the west wall
     Ls.append(facing((1.7, 1.9, H - 0.02), (0, 0, -1), 2.8, 3.2, k(LFILL, 0.6)))                               # 3 ceiling fill
     Ls.append(facing((1.7, D - 0.62, 1.4), (0, -1, 0.1), 2.6, 1.8, k(LFILL, 0.7)))                             # 4 north fill (in front of the wardrobe)
-    Ls.append(facing((1.7, -0.10 if cut else 0.03, 1.4), (0, 1, 0), 3.0, 2.2, k(LFILL, 1.2 if cut else 0.8)))  # 5 south fill (the section's light into the room)
+    Ls.append(facing((1.7, -0.10 if cut else 0.03, 1.4), (0, 1, 0), 3.0, 2.2, k(LFILL, 1.6 if cut else 0.8)))  # 5 south fill (the section's light into the room)
     Ls.append(facing((1.2, 1.0, SLAB - 0.03), (0, 0, -1), 2.0, 1.6, k(LDEN, 0.5 * den)))                       # 6 den ceiling fill
     Ls.append(facing((1.2, -0.08, -1.25), (0, 1, 0.12), 2.2, 1.8, k(LDEN, (0.85 if cut else 0.0) * den)))      # 7 den: the section's light
     Ls.append(facing((1.2, DY1 - 0.10, SLAB - 0.06), (0, -0.5, -1), 2.2, 0.10, k(LLED, 2.2 * led)))           # 8 LED cove north
@@ -929,31 +867,28 @@ def lights(mats4, vis):
     Ls.append(sphere_light((DESK[0] + 0.23, DESK[2] - 0.27, DESK[3] + 0.38), 0.03, k(LBULB, 0.35 * ramp(t, SPANS['lamp'], 1e9, 0.1))))  # 15 desk lamp
     hx = (HAT[0] + HAT[1]) / 2
     Ls.append(facing((hx, (HAT[2] + HAT[3]) / 2, SLAB - 0.30), (0, 0, 1), 0.4, 0.4, k(LDEN, 0.9 * (1.0 if not cut else 0.3))))  # 16 glow up through the hatch
+    Ls.append(facing((1.05, 2.55, 1.30), (0, 1, 0.05), 2.0, 1.8, k(LFILL, 0.9)))                             # 17 fill into the wardrobe
+    Ls.append(facing((1.75, 0.75, 1.95), (0, 0, -1), 0.9, 0.8, k(LFILL, 1.4 * ramp(t, 13.2, 15.0, 0.2))))       # 18 fill into the bed box for the hatch
     return Ls
-
-
 BLENDER = dict(
     exposure=-1.15,
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
-    fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 16],
+    fill_lights=[2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 16, 17, 18],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 8.0, -2.0, 7.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015, 'floor_den': 0.0015},
-    shutter=0.5,
+    shutter=0.3,
     geo_bevel=0.004,
-    geo_bevel_skip=('boy_', 'mum_', 'room', 'studio', 'backdrop', 'bl_', 'ceil', 'corr', 'slab', 'earth', 'den', 'wall_s', 'led_', 'fl_',
+    geo_bevel_skip=('boy_', 'mum_', 'room', 'studio', 'backdrop', 'bl_', 'ceil', 'ceil_s', 'corr', 'slab', 'earth', 'den', 'wall_s', 'led_', 'fl_',
                     'mon_scr', 'seam', 'tA', 'tC', 'duv'),
     transparent_bounces=2,
 )
 if os.environ.get('SD_NOBEVEL') == '1':
     BLENDER.pop('geo_bevel', None)
-
-
 # ------------------------------------------------------------------------------------------- timeline
 I4 = np.eye(4)
-
 # beat sheet (seconds)
 BOX_T = (0.04, 0.28)
 HEAD_T = 0.62
@@ -977,38 +912,36 @@ RUG_T = (8.65, 8.95)
 PEND_T = 9.05
 ART_T = 4.40
 # the story
-WALK1 = [(0.40, (1.68, 1.62, 172.0)), (1.40, (2.35, 2.55, 165.0))]          # steps back as the bed lands
-LOOK1 = (9.55, 10.55)           # looks round, checks the door over his shoulder
-WALK2 = [(10.60, (2.35, 2.55, 165.0)), (11.55, (2.50, 0.66, 270.0))]        # to the foot of the bed
+WALK1 = [(0.40, (2.15, 1.55, 207.0)), (1.40, (2.55, 3.05, 170.0))]          # steps back as the bed lands
+LOOK1 = (9.45, 10.45)           # looks round, checks the door over his shoulder
+WALK2 = [(10.55, (2.55, 3.05, 170.0)), (11.00, (2.05, 1.95, 190.0)), (11.55, (2.50, 0.66, 270.0))]        # to the foot of the bed
 LIFT_T = (11.80, 13.20)         # the bed rises
-HATCH_T = (13.55, 14.15, 17.30, 17.70)   # opens, open, closes from below, shut
-BED_DOWN = (17.70, 18.50)
+HATCH_T = (13.55, 14.15, 16.55, 16.95)   # opens, open, closes from below, shut
+BED_DOWN = (16.95, 17.75)
 STEP_IN = (14.10, 14.85)        # steps over the foot rail onto the strip, turns to face east
-CLIMB = (15.05, 17.55)          # down the ladder
-OFF_T = (17.55, 17.90)          # steps off the ladder
-LED_T = 18.95
-LOOKUP = (18.00, 19.90)
-DEN_T = 19.45                   # rug, beanbag, cushions
-DDK_T = 20.85
-MON_T = (21.20, 21.55)          # lands, screen on
-POST_T = (22.65, 22.90)
-FAIRY_T = 23.25
-PHONES_T = 23.55
-SHELF_T = 24.25
-GROW_T = [24.45 + 0.17 * j for j in range(5)]
-FRIDGE_T = (26.05, 26.40, 27.25)
-DDR_T = (27.85, 28.75)
-WALK3 = [(19.95, (1.66, 0.60, 30.0)), (20.85, (BEAN[0] + 0.05, BEAN[1] - 0.30, 0.0))]
-SIT_T = (20.90, 21.30)
-STOOL_T = 30.45
-MUM_IN = (31.45, 32.70)
-LOOK_T = (32.75, 34.00)
-SHRUG_T = (34.05, 34.70)
-MUM_OUT = (34.75, 35.80)
-BDOOR_T = (31.30, 35.95)
-WAVE_T = (35.45, 36.70)
-
-
+CLIMB = (15.05, 16.85)          # down the ladder
+OFF_T = (16.85, 17.20)          # steps off the ladder
+LED_T = 17.30
+LOOKUP = (17.25, 18.30)
+DEN_T = 17.85                   # rug, beanbag, cushions
+DDK_T = 19.25
+MON_T = (19.60, 19.95)          # lands, screen on
+POST_T = (20.15, 20.40)
+FAIRY_T = 20.60
+PHONES_T = 21.40
+SHELF_T = 22.65
+GROW_T = [22.85 + 0.17 * j for j in range(5)]
+FRIDGE_T = (24.45, 24.80, 25.65)
+DDR_T = (26.25, 27.15)
+WALK3 = [(18.35, (1.66, 0.60, 30.0)), (19.25, (BEAN[0] + 0.05, BEAN[1] - 0.30, 0.0))]
+SIT_T = (19.30, 19.70)
+STOOL_T = 28.65
+MUM_IN = (30.05, 31.55)
+LOOK_T = (31.60, 32.95)
+SHRUG_T = (33.00, 34.00)
+MUM_OUT = (34.40, 35.45)
+BDOOR_T = (29.90, 35.60)
+WAVE_T = (35.95, 37.35)
 def lift_angle(t):
     if REST:
         return math.radians(LIFT_A) if REST_LIFT else 0.0
@@ -1026,12 +959,8 @@ def lift_angle(t):
         if tau > 0:
             a = 0.6 * math.exp(-tau / 0.05) * abs(math.sin(math.pi * tau / 0.10))
     return math.radians(a)
-
-
 def lift_M(t):
     return about((0.0, 0.0, 0.0), I4) @ T(HX, 0, HZ) @ R('y', -lift_angle(t)) @ T(-HX, 0, -HZ)
-
-
 def hatch_angle(t):
     if REST:
         return math.radians(100) if REST_LIFT else 0.0
@@ -1046,8 +975,6 @@ def hatch_angle(t):
         if tau > 0:
             a = -1.0 * math.exp(-tau / 0.05) * abs(math.sin(math.pi * tau / 0.09))
     return math.radians(a)
-
-
 def strut_M(i, t, which):
     """Rigid transform for a strut half: the cylinder pivots at the lower anchor, the rod at the upper (riding the base)."""
     lo = np.array([STRUT_LO[0], STRUT_LO[1]])
@@ -1061,28 +988,20 @@ def strut_M(i, t, which):
         return about((lo[0], 0, lo[1]), R('y', -a1))
     # rod built along -x from hi0 (pointing at lo); move to hi and rotate to point at lo
     return T(hi[0] - hi0[0], 0, hi[1] - hi0[1]) @ about((hi0[0], 0, hi0[1]), R('y', -a1))
-
-
 def ladder_x(z):
     return LADX - 0.035
-
-
 def timeline():
     tl = Timeline(rk, FPS)
     tl.custom('_t', lambda t: (T(t, 0, 0), False))
     cen, ev = tl.cen, tl.ev
     drop, fly, slide, from_camera = tl.drop, tl.fly, tl.slide, tl.from_camera
     xb = W + 0.045
-
     def appear(name, t_on, t_off=None):
         return tl.custom(name, lambda t: (I4, t >= t_on and (t_off is None or t < t_off)))
-
     def ride(name, base, rider):
         return tl.custom(name, lambda t: (rider(t) @ base(t)[0], base(t)[1]))
-
     def drawer_fn(t_open, t_close, off, out=0.30, shut=0.22):
         off = np.array(off, float)
-
         def f(t):
             if t < t_open:
                 return I4
@@ -1093,16 +1012,14 @@ def timeline():
             wob = 0.004 * math.exp(-tau / 0.05) * math.sin(2 * math.pi * tau / 0.12) if tau > 0 else 0.0
             return T(*(off * k_ + off / (np.linalg.norm(off) + 1e-9) * wob))
         return f
-
     def hide_in_section(name):
         f = tl.anims.get(name)
         if f is None:
             tl.custom(name, lambda t: (I4, not section(t)))
             return
         tl.custom(name, lambda t, f=f: (f(t)[0], f(t)[1] and not section(t)))
-
     if REST:
-        for nm in ('wall_s', 'art'):
+        for nm in ('wall_s', 'art', 'ceil_s'):
             hide_in_section(nm)
         b = lambda t: (lift_M(t), True)
         for nm in ('base', 'matt', 'duv', 'pil0', 'pil1', 'pil2', 'throw'):
@@ -1117,17 +1034,13 @@ def timeline():
         BOY.animate(tl, visible=False)
         MUM.animate(tl, visible=False)
         return tl
-
     cam_pos = lambda t: np.array(camera(t)['pos'])
-
     # ================= H1/H2 (0-3.0): the bed builds over the glowing hatch
     slide('bedbox', BOX_T[0], BOX_T[1], (0, 0, 1.05), 0.6, 1.0, 'deep')
     slide('headb', HEAD_T - 0.20, HEAD_T, (0, 1.6, 0), 0.8, 0.8, 'thud')
-
     def seam(t):
         return I4, (t < BOX_T[1] + 0.05) or (LIFT_T[0] + 0.3 <= t < HATCH_T[0] + 0.1)
     tl.custom('seam', seam)
-
     def onbase(nm, t1, h, kind, strength=0.6, bounce=0.06):
         f_ = drop(nm, t1 - 0.16, t1, h, bounce, strength, kind)
         tl.custom(nm, lambda t, f_=f_: (lift_M(t) @ f_(t)[0], f_(t)[1]))
@@ -1144,14 +1057,11 @@ def timeline():
             return strut_M(i, t, 'rod'), t >= BASE_T
         tl.custom(f'scyl{i}', cyl); tl.custom(f'srod{i}', rod)
     from_camera('art', ART_T - 0.22, ART_T, cam_pos(ART_T), 0.35, 0.6, 'clack')
-
     # ================= B1/B2 (3.2-6.1): the wardrobe wall
     slide('ward', WARD_T - 0.24, WARD_T, (-1.4, 0, 0), 0.8, 1.0, 'thud')
-
     def wdoor(i, t_pop, t_shut):
         hx_ = (0.003, 0.703, 2.097)[i]
         sgn = (-1, -1, 1)[i]
-
         def f(t):
             if t < t_pop:
                 return I4, False
@@ -1185,7 +1095,6 @@ def timeline():
             g_ = drop(f'wdr{i}_f{j}', t1 - 0.12, t1, 0.25, 0.06, 0.3, 'pip', parent=lambda t, f_=f_: (f_(t), True))
     for i in range(4):
         drop(f'wtop{i}', WTOP_T + 0.07 * i - 0.14, WTOP_T + 0.07 * i, 0.30, 0.05, 0.35, 'tick')
-
     # ================= B3 (6.3-7.6): the desk under the window
     slide('desk', DESK_T - 0.22, DESK_T, (0, 0.9, 0), 0.8, 0.9, 'thud')
     ddf = drawer_fn(*DDESK_T, (-0.36, 0, 0), out=0.24)
@@ -1203,7 +1112,6 @@ def timeline():
     drop('mug', LAMP_T + 0.30, LAMP_T + 0.42, 0.25, 0.06, 0.3, 'clink')
     drop('apple', LAMP_T + 0.40, LAMP_T + 0.52, 0.25, 0.10, 0.3, 'pip')
     drop('vase', DESK_T + 0.25, DESK_T + 0.38, 0.25, 0.06, 0.3, 'clink')
-
     def chair(t):
         if t < CHAIR_T[0]:
             return I4, False
@@ -1211,14 +1119,12 @@ def timeline():
         return T(0, 1.2 * (1 - u), 0) @ about((2.42, 2.08, 0), R('z', 0.8 * (1 - u))), True
     tl.custom('chair', chair)
     ev(CHAIR_T[1], 'chair', 0.5, 'roll')
-
     # ================= B4 (7.8-9.2): the bookcase, the rug, the pendant
     slide('bookc', BOOK_T - 0.22, BOOK_T, (-0.75, 0, 0), 0.8, 0.85, 'thud')
     for j, t1 in enumerate(BKROW_T):
         slide(f'bk{j}', t1 - 0.14, t1, (-0.6, 0, 0), 0.7, 0.45, 'riffle')
     drop('bk_bask', BKROW_T[-1] + 0.10, BKROW_T[-1] + 0.22, 0.3, 0.06, 0.35, 'tick')
     drop('plant', 8.55 - 0.14, 8.55, 0.35, 0.04, 0.45, 'thud')
-
     def rug(t):
         if t < RUG_T[0]:
             return I4, False
@@ -1233,14 +1139,12 @@ def timeline():
     drop('night', 2.95 - 0.15, 2.95, 0.4, 0.04, 0.6, 'thud')
     drop('nbooks', 3.05, 3.17, 0.25, 0.04, 0.3, 'riffle')
     drop('nlamp', 3.08, 3.22, 0.30, 0.06, 0.35, 'clack')
-
     # ================= the bed lifts, the hatch opens (11.6-14.85)
     def base_ride(nm):
         g = tl.anims[nm]
         return g
     ev(LIFT_T[0] + 0.05, 'lift_hiss', 0.5, 'creak'); tl.events[-1]['dur'] = LIFT_T[1] - LIFT_T[0] - 0.1
     ev(LIFT_T[1], 'lift_stop', 0.6, 'clunk')
-
     def hatch(t):
         return about((0, HAT[3], -0.02), R('x', -hatch_angle(t))), True
     tl.custom('hatch', hatch)
@@ -1248,11 +1152,9 @@ def timeline():
     ev(HATCH_T[0] + 0.10, 'hatch_creak', 0.45, 'creak'); tl.events[-1]['dur'] = 0.45
     ev(HATCH_T[3], 'hatch_shut', 0.6, 'clack')
     ev(BED_DOWN[1], 'bed_down', 0.9, 'thud')
-
     # ================= section on: hide the south wall and the art on it
-    for nm in ('wall_s', 'art'):
+    for nm in ('wall_s', 'art', 'ceil_s'):
         hide_in_section(nm)
-
     # ================= the den (18.8-31)
     SPANS['led'] = LED_T
     tl.custom('led_off', lambda t: (I4, True))
@@ -1277,8 +1179,12 @@ def timeline():
     SPANS['mon'] = MON_T[1]
     ev(MON_T[1], 'mon_on', 0.5, 'chime2')
     drop('desk_things', MON_T[1] + 0.25, MON_T[1] + 0.37, 0.25, 0.06, 0.3, 'pip')
+    drop('spk0', MON_T[1] + 0.45, MON_T[1] + 0.58, 0.30, 0.06, 0.4, 'clack')
+    drop('spk1', MON_T[1] + 0.60, MON_T[1] + 0.73, 0.30, 0.06, 0.4, 'clack')
+    drop('console', MON_T[1] + 0.80, MON_T[1] + 0.94, 0.30, 0.05, 0.45, 'clunk')
     from_camera('post_a', POST_T[0] - 0.20, POST_T[0], cam_pos(POST_T[0]), 0.35, 0.6, 'clack')
     from_camera('post_b', POST_T[1] - 0.20, POST_T[1], cam_pos(POST_T[1]), 0.35, 0.6, 'clack')
+    from_camera('post_c', POST_T[1] + 0.05, POST_T[1] + 0.25, cam_pos(POST_T[1] + 0.25), 0.35, 0.5, 'clack')
     drop('fl_wire', FAIRY_T - 0.16, FAIRY_T, 0.25, 0.08, 0.3, 'zip')
     drop('fl_off', FAIRY_T - 0.16, FAIRY_T, 0.25, 0.08, 0.0, 'none')
     tl.custom('fl_on', lambda t: (I4, t >= FAIRY_T + 0.30))
@@ -1293,7 +1199,6 @@ def timeline():
     drop('fridge_in', FRIDGE_T[0] - 0.18, FRIDGE_T[0], 0.40, 0.04, 0.0, 'none')
     fo, fop, fc = FRIDGE_T
     gfr = tl.anims['fridge']
-
     def fdoor(t):
         a = 0.0
         if t >= fop:
@@ -1312,27 +1217,25 @@ def timeline():
         tl.custom(f'cans{row}', lambda t, f_=f_: (gfr(t)[0] @ f_(t)[0], f_(t)[1]))
     drop('stool', STOOL_T - 0.15, STOOL_T, 0.35, 0.05, 0.45, 'clack')
     drop('bowl', STOOL_T + 0.15, STOOL_T + 0.27, 0.25, 0.06, 0.35, 'clink')
-
     # ================= people
     def boy_pose_at():
         stand = fg.POSES['stand']
-        look_down = dict(stand, neck=34, spine=8, sh_r=38, elbow_r=58, sh_l=10, elbow_l=12, neck_turn=-12)
-        hold = dict(stand, sh_r=34, elbow_r=60, sh_l=8, elbow_l=14)
+        look_down = dict(stand, neck=36, spine=10, sh_r=22, elbow_r=78, sh_l=14, elbow_l=40, sh_l_out=8, neck_turn=8)
+        hold = dict(stand, sh_r=22, elbow_r=76, sh_l=8, elbow_l=18)
         w1p, w1a = fg.walk(WALK1, BOY)
         w2p, w2a = fg.walk(WALK2, BOY)
         w3p, w3a = fg.walk(WALK3, BOY)
-        look_round = fg.track([(LOOK1[0], hold), (LOOK1[0] + 0.30, dict(hold, neck_turn=40, spine_twist=10, neck=-4)),
-                               (LOOK1[0] + 0.70, dict(hold, neck_turn=40, spine_twist=10, neck=-4)),
+        look_round = fg.track([(LOOK1[0], hold), (LOOK1[0] + 0.30, dict(hold, neck_turn=62, spine_twist=24, neck=-4)),
+                               (LOOK1[0] + 0.70, dict(hold, neck_turn=62, spine_twist=24, neck=-4)),
                                (LOOK1[0] + 1.00, dict(hold, neck_turn=-30, spine_twist=-8)), (LOOK1[1], hold)])
         lift_p = dict(stand, spine=34, neck=10, sh_l=70, sh_r=70, sh_l_out=12, sh_r_out=12, elbow_l=18, elbow_r=18,
                       hip_l=18, hip_r=18, knee_l=24, knee_r=24)
-        push_up = dict(stand, spine=-4, neck=-14, sh_l=128, sh_r=128, sh_l_out=10, sh_r_out=10, elbow_l=16, elbow_r=16)
-        lift_track = fg.track([(LIFT_T[0] - 0.30, hold), (LIFT_T[0], lift_p), (LIFT_T[0] + 0.55, dict(lift_p, spine=12, knee_l=6, knee_r=6, hip_l=4, hip_r=4, sh_l=95, sh_r=95)),
-                               (LIFT_T[1] - 0.15, push_up), (LIFT_T[1] + 0.35, dict(push_up, sh_l=110, sh_r=110)), (STEP_IN[0], hold)])
+        push_up = dict(stand, spine=-2, neck=-16, sh_l=118, sh_r=58, sh_l_out=10, sh_r_out=14, elbow_l=26, elbow_r=60)
+        lift_track = fg.track([(LIFT_T[0] - 0.30, hold), (LIFT_T[0], lift_p), (LIFT_T[0] + 0.55, dict(lift_p, spine=12, knee_l=6, knee_r=6, hip_l=4, hip_r=4, sh_l=95, sh_r=62, elbow_r=50)),
+                               (LIFT_T[1] - 0.15, push_up), (LIFT_T[1] + 0.35, dict(push_up, sh_l=108)), (STEP_IN[0], hold)])
         over = fg.track([(STEP_IN[0], hold), (STEP_IN[0] + 0.22, dict(fg.walk_pose(0.25), spine=10, sh_l=30, sh_r=30, elbow_l=30, elbow_r=30)),
                          (STEP_IN[0] + 0.45, dict(fg.walk_pose(0.75), spine=8, sh_l=40, sh_r=40, elbow_l=35, elbow_r=35)),
                          (STEP_IN[1], dict(hold, spine=12, sh_l=60, sh_r=60, elbow_l=45, elbow_r=45))])
-
         def climb_pose(t):
             u = (t - CLIMB[0]) / (CLIMB[1] - CLIMB[0])
             ph_ = u * 5.0 * math.pi
@@ -1342,12 +1245,11 @@ def timeline():
                         hip_l=8 + 44 * a, knee_l=12 + 66 * a, hip_r=8 + 44 * b, knee_r=12 + 66 * b, ankle_l=8, ankle_r=8)
         lookup = fg.track([(LOOKUP[0], hold), (LOOKUP[0] + 0.5, dict(hold, neck=-28, spine=-6, neck_turn=-18)),
                            (LOOKUP[1] - 0.3, dict(hold, neck=-22, spine=-4, neck_turn=26, spine_twist=12)), (LOOKUP[1], hold)])
-        sit_p = dict(BOY.sit_pose(0.30), spine=-14, neck=8, sh_r=46, elbow_r=72, sh_l=40, elbow_l=70)
-        wave_p = dict(sit_p, sh_l=26, sh_l_out=70, sh_l_rot=82, elbow_l=100, neck_turn=-48, spine_twist=-16)
+        sit_p = dict(BOY.sit_pose(0.30), spine=-18, neck=10, sh_r=28, elbow_r=60, sh_l=26, elbow_l=62, sh_l_out=8, sh_r_out=8)
+        wave_p = dict(sit_p, sh_r=148, sh_r_out=22, sh_r_rot=0, elbow_r=28, neck_turn=-45, spine_twist=-16)
         sit_tr = fg.track([(SIT_T[0], hold), (SIT_T[1], sit_p), (WAVE_T[0], sit_p), (WAVE_T[0] + 0.3, wave_p),
-                           (WAVE_T[0] + 0.55, dict(wave_p, sh_l_out=58, elbow_l=88)), (WAVE_T[0] + 0.8, wave_p),
-                           (WAVE_T[0] + 1.05, dict(wave_p, sh_l_out=58, elbow_l=88)), (WAVE_T[1], sit_p)])
-
+                           (WAVE_T[0] + 0.55, dict(wave_p, sh_r_out=38, elbow_r=40)), (WAVE_T[0] + 0.8, wave_p),
+                           (WAVE_T[0] + 1.05, dict(wave_p, sh_r_out=38, elbow_r=40)), (WAVE_T[1], sit_p)])
         def pose(t):
             if t < 0.32:
                 return look_down
@@ -1370,7 +1272,6 @@ def timeline():
             if t < WALK3[-1][0]:
                 return w3p(t)
             return sit_tr(t)
-
         def at(t):
             if t < WALK1[0][0]:
                 return WALK1[0][1]
@@ -1385,13 +1286,13 @@ def timeline():
                 yaw = 270 + (90 - 270 + 360) * smooth(c01((t - STEP_IN[0] - 0.4) / 0.35)) if False else 270 - 180 * smooth(c01((t - STEP_IN[0] - 0.4) / 0.35))
                 return (2.50 - 0.45 * u, 0.66 - 0.06 * u, yaw)
             if t < OFF_T[1]:
-                return (LADX - 0.30, 0.60, 90.0)
+                return (LADX - 0.25, 0.60, 90.0)
             if t < WALK3[0][0]:
                 return (WALK3[0][1][0], WALK3[0][1][1], 90.0 - 60.0 * smooth(c01((t - OFF_T[1]) / 0.5)))
             if t < WALK3[-1][0]:
                 return w3a(t)
-            return (BEAN[0] + 0.02, BEAN[1] + 0.02, 0.0)
-
+            turn = smooth(c01((t - WAVE_T[0] + 0.35) / 0.40)) * (1 - smooth(c01((t - WAVE_T[1] - 0.05) / 0.40)))
+            return (BEAN[0] + 0.02, BEAN[1] + 0.02, 70.0 * turn)
         def floor(t):
             if t < STEP_IN[0]:
                 return 0.0
@@ -1408,28 +1309,22 @@ def timeline():
                 za = z0 + (z1 - z0) * k_ / n; zb = z0 + (z1 - z0) * (k_ + 1) / n
                 return za + (zb - za) * smooth(c01(f / 0.7))
             return DZ0
-
         def seat(t):
             if t >= SIT_T[0] + 0.05:
                 return DZ0 + 0.30 * smooth(c01((t - SIT_T[0]) / (SIT_T[1] - SIT_T[0]))) + (DZ0 + 0.0) * 0
             return None
         return pose, at, floor, seat
-
     bpose, bat, bfloor, bseat = boy_pose_at()
-
     def bseat2(t):
         if t >= SIT_T[1]:
             return DZ0 + 0.30
         return None
-
     def bfloor2(t):
         return bfloor(t)
     BOY.animate(tl, pose=bpose, at=bat, floor=bfloor2, seat=bseat2, visible=True)
-
     def bM(t):
         s = bseat2(t)
         return BOY.root(bpose(t), bat(t), floor=bfloor2(t), seat=s)
-
     def ctrl(t):
         if CLIMB[0] - 0.2 <= t < SIT_T[1] + 0.05:
             return I4, False
@@ -1443,10 +1338,8 @@ def timeline():
         ev(CLIMB[0] + (kk + 0.7) * (CLIMB[1] - CLIMB[0]) / 6, f'rung{kk}', 0.32, 'pluck_step'); tl.events[-1]['note'] = 6 - kk
     ev(OFF_T[1] - 0.1, 'step_off', 0.35, 'tick')
     ev(SIT_T[1] - 0.05, 'boy_sit', 0.6, 'bwomp')
-
     # mum: opens the bedroom door, looks round, shrugs, leaves
     o, c = BDOOR_T
-
     def bdoor(t):
         a = 0.0
         if t >= o:
@@ -1457,16 +1350,15 @@ def timeline():
         return about((DOOR[0] + 0.004, D - 0.03, 0.0), R('z', -a)), True
     tl.custom('bdoor', bdoor)
     ev(o + 0.05, 'bdoor_open', 0.4, 'click'); ev(c + 0.30, 'bdoor_shut', 0.85, 'thud')
-    mw_in_p, mw_in_a = fg.walk([(MUM_IN[0], (2.95, 4.45, 180.0)), (MUM_IN[1], (2.85, 3.15, 180.0))], MUM)
-    mw_out_p, mw_out_a = fg.walk([(MUM_OUT[0], (2.85, 3.15, 0.0)), (MUM_OUT[1], (2.95, 4.45, 0.0))], MUM)
+    mw_in_p, mw_in_a = fg.walk([(MUM_IN[0], (2.95, 4.45, 180.0)), (MUM_IN[1] - 0.45, (2.70, 3.15, 195.0)), (MUM_IN[1], (2.45, 2.55, 200.0))], MUM)
+    mw_out_p, mw_out_a = fg.walk([(MUM_OUT[0], (2.45, 2.55, 20.0)), (MUM_OUT[1] - 0.4, (2.75, 3.30, 10.0)), (MUM_OUT[1], (2.95, 4.45, 0.0))], MUM)
     mstand = fg.POSES['stand']
     hip = dict(mstand, sh_r=12, sh_r_out=30, elbow_r=95, sh_l_out=6, elbow_l=10)
-    shrug = dict(mstand, sh_l=28, sh_r=28, sh_l_out=38, sh_r_out=38, elbow_l=96, elbow_r=96, sh_l_rot=40, sh_r_rot=40, neck=-6, neck_turn=8)
+    shrug = dict(mstand, sh_l=14, sh_r=14, sh_l_out=24, sh_r_out=24, elbow_l=88, elbow_r=88, sh_l_rot=62, sh_r_rot=62, neck=-6, neck_turn=-18, spine=-3)
     mlook = fg.track([(LOOK_T[0], hip), (LOOK_T[0] + 0.40, dict(hip, neck_turn=48, spine_twist=14)),
                       (LOOK_T[0] + 0.85, dict(hip, neck_turn=48, spine_twist=14, neck=18)),
                       (LOOK_T[1] - 0.20, dict(hip, neck_turn=-44, spine_twist=-12)), (LOOK_T[1], hip),
                       (SHRUG_T[0] + 0.25, shrug), (SHRUG_T[1] - 0.1, shrug), (SHRUG_T[1] + 0.1, mstand)])
-
     def mpose(t):
         if t < MUM_IN[1]:
             return mw_in_p(t)
@@ -1475,30 +1367,26 @@ def timeline():
         if t < MUM_OUT[0]:
             return mlook(t)
         return mw_out_p(t)
-
     def mat_(t):
         if t < MUM_IN[1]:
             return mw_in_a(t)
         if t < MUM_OUT[0] - 0.25:
-            return (2.85, 3.15, 180.0)
+            return (2.45, 2.55, 200.0)
         if t < MUM_OUT[0]:
             u = smooth(c01((t - MUM_OUT[0] + 0.25) / 0.25))
-            return (2.85, 3.15, 180.0 - 180.0 * u)
+            return (2.45, 2.55, 200.0 - 180.0 * u)
         return mw_out_a(t)
     MUM.animate(tl, pose=mpose, at=mat_, visible=lambda t: MUM_IN[0] - 0.05 <= t < MUM_OUT[1] + 0.05)
     ev(MUM_IN[0] + 0.1, 'mum_in', 0.3, 'tick')
     ev(LOOK_T[0] + 0.3, 'mum_look', 0.35, 'tick')
-    ev(SHRUG_T[0] + 0.25, 'mum_shrug', 0.55, 'bwomp')
+    ev(SHRUG_T[0] + 0.25, 'mum_shrug', 0.6, 'bwomp')
+    ev(SHRUG_T[0] + 0.70, 'mum_shrug2', 0.35, 'boing')
     ev(WAVE_T[0] + 0.25, 'boy_wave', 0.45, 'bip')
     return tl
-
-
 def music_cfg():
     return dict(bpm=BPM, MUSIC=dict(drop_at=0, chords=[[57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 62]],
                                     roots=[45, 41, 43, 40], pluck_bars=[0, 1], riser=False,
-                                    hush=[[31.3, 34.9]]))
-
-
+                                    hush=[[29.9, 34.3]]))
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else '.'
     os.makedirs(out, exist_ok=True)
