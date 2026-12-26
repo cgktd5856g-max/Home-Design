@@ -107,7 +107,7 @@ def materials():
         mat(f'bin_{k}', tex=5, col=srgb(*c['fab']), p=(2, 0.012))
         mat(f'rug_{k}', tex=7, col=srgb(244, 242, 238), col2=srgb(*c['fab']), p=(1, 0.10))
     mat('bin_lav', tex=5, col=srgb(196, 182, 214), p=(2, 0.012))
-    mat('bin_butter', tex=5, col=srgb(244, 226, 170), p=(2, 0.012))
+    mat('bin_butter', tex=5, col=srgb(198, 210, 220), p=(2, 0.012))
     mat('plush', tex=6, col=srgb(236, 214, 190))
     mat('plush2', tex=6, col=srgb(246, 240, 234))
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(0.0, 0.0))
@@ -351,6 +351,7 @@ def build_shell():
     add('swall', box(2.28, -0.012, 1.00, 2.34, 0.0, 1.03), 'oak_x')             # handle
     add('studio', box(-3.5, -4.5, -0.27, W + 3.5, -4.45, H + 3.0), 'studio')
     add('studio', box(-6.0, -6.0, 6.5, W + 6.0, D + 6.0, 6.55), 'studio')             # pale sky over the open-ceiling shots
+    add('studio', box(-0.3, D + 0.32, H + 0.12, W + 0.3, D + 0.37, 6.5), 'studio')     # pale panel above the back wall (no sky band)
     # north wall: two windows (west for the boy, east for the girl)
     gx = [(WX0, WX1), (W - WX1, W - WX0)]
     add(r, box(0, D, -0.25, gx[0][0], D + 0.3, H + 0.12), 'wall')
@@ -368,7 +369,7 @@ def build_shell():
 
 # ------------------------------------------------------------------------------------------- the divider
 def build_rail():
-    add('rail', box(RAIL[0], DY0 + 0.004, 0.0, RAIL[1], D - 0.006, 0.02), 'rail')
+    wood('rail', RAIL[0], DY0 + 0.004, 0.0, RAIL[1], D - 0.006, 0.02, 'oak')
 
 
 def _end_panel(n, y0, y1):
@@ -453,8 +454,13 @@ def build_cap(rng):
     move_tmp(c, np.eye(4))
     plant(c, 1.84, (y0 + y1) / 2, 1.18, 0.055, 0.10, rng)
     ball(c, (2.16, (y0 + y1) / 2, 1.18 + 0.07), 0.07, 'globe')
-    kp.boxed(c, (2.0, (y0 + y1) / 2, 1.74), (0.30, 0.16, 0.22), print_='stripes', palette=[(250, 250, 248), ACC['sage']['fab'], ACC['pink']['fab']],
+    kp.boxed(c, (2.10, (y0 + y1) / 2, 1.74), (0.30, 0.16, 0.22), print_='stripes', palette=[(250, 250, 248), ACC['sage']['fab'], ACC['pink']['fab']],
              seed=71, yaw=0)
+    kp.books('_tmp', DX0 + 0.03, y0 + 0.005, 1.74, 7, rng, along='x', depth=0.15, h=(0.18, 0.26))
+    move_tmp(c, np.eye(4))
+    plush_bear(c, (1.86, (y0 + y1) / 2, 2.02), 'plush', 1.0, yaw=0)
+    add(c, rbox((1.86, (y0 + y1) / 2, MTOP - 0.30 + 0.12), (0.26, 0.16, 0.24), 0.02, 3), 'bin_sage')
+    add(c, rbox((2.14, (y0 + y1) / 2, MTOP - 0.30 + 0.12), (0.26, 0.16, 0.24), 0.02, 3), 'bin_pink')
 
 
 def build_wardrobe_doors():
@@ -488,6 +494,8 @@ def build_divider_storage(rng):
         add('w0b', rbox((1.87, yc, 0.10 + 0.17), (0.30, 0.38, 0.32), 0.02, 3), 'bin_sage')
         add('w0b', rbox((1.87, yc, 0.50 + 0.15), (0.30, 0.38, 0.28), 0.02, 3), 'bin_sage' if j else 'bin_butter')
     car('w0t', 1.86, y0 + 0.13, HZ0, 'toy_red', yaw=0)
+    kp.books('_tmp', 1.71, y0 + 0.04, HZ1 + 0.02, 24, rng, along='y', depth=0.28, h=(0.20, 0.30))
+    move_tmp('w0t', np.eye(4))
     ball('w0t', (1.86, y1 - 0.12, HZ0 + 0.075), 0.075, 'toy_yel')
     kp.books('_tmp', 1.71, y0 + 0.04, 1.72, 20, rng, along='y', depth=0.28, h=(0.18, 0.26))
     move_tmp('w0s', np.eye(4))
@@ -529,6 +537,8 @@ def build_divider_storage(rng):
         add('e0b', rbox((2.18, yc, 0.10 + 0.17), (0.20, 0.38, 0.32), 0.02, 3), 'bin_pink')
         add('e0b', rbox((2.18, yc, 0.50 + 0.15), (0.20, 0.38, 0.28), 0.02, 3), 'bin_lav' if j else 'bin_pink')
     plush_bunny('e0t', (2.18, y0 + 0.12, HZ0), 'plush2', 0.9, yaw=90)
+    kp.books('_tmp', 2.07, y0 + 0.04, HZ1 + 0.02, 24, rng, along='y', depth=0.20, h=(0.20, 0.30), pal=BOOK_PAL_G)
+    move_tmp('e0t', about((2.18, (y0 + y1) / 2, 0), R('z', math.pi)))
     add('e0t', rbox((2.18, y1 - 0.12, HZ0 + 0.08), (0.16, 0.16, 0.16), 0.02, 3), 'toy_pink')
     kp.books('_tmp', 2.07, y0 + 0.04, 1.72, 22, rng, along='y', depth=0.20, h=(0.17, 0.25))
     move_tmp('e0s', about((2.18, (y0 + y1) / 2, 0), R('z', math.pi)))
@@ -903,7 +913,7 @@ BLENDER = dict(
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
-    shutter=0.5,
+    shutter=0.35,
     geo_bevel=0.004,
     geo_bevel_skip=('boy_', 'girl_', 'mod', 'room', 'ground', 'backdrop', 'ceil', 'swall', 'studio', 'snack', 'plane', 'bed', 'gbed'),
     transparent_bounces=2,
