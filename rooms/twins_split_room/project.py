@@ -773,9 +773,9 @@ def lookm(x, y, z, tx_, ty, tz, vf=84.0):
 
 
 ST = [
-    (0.00, 1.45, (look(1.72, 0.20, 2.00, 2.03, 2.30, 1.05, 80), look(1.85, -0.25, 2.45, 2.02, 2.30, 0.90, 80))),     # 0 S0 hook: M1 hangs over the twins
+    (0.00, 1.45, (look(1.92, 0.50, 1.00, 2.00, 2.30, 1.38, 84), look(1.98, 0.15, 1.20, 2.00, 2.30, 1.10, 84))),     # 0 S0 hook: M1 hangs over the twins
     (1.65, 4.90, (look(1.20, -0.30, 2.10, 2.00, 2.20, 0.80, 80), look(2.75, -0.90, 3.00, 2.00, 2.10, 0.50, 80))),    # 1 S1 the split, 3/4 slide
-    (5.10, 7.40, (look(2.00, -0.70, 3.70, 2.00, 2.00, 0.0, 76), look(2.00, -0.20, 5.40, 2.00, 2.00, 0.0, 76))),      # 2 S2 crane up
+    (5.10, 7.40, (look(2.00, -0.80, 3.10, 2.00, 2.10, 0.20, 74), look(2.00, -0.10, 4.50, 2.00, 2.00, 0.0, 74))),      # 2 S2 crane up
     (7.60, 9.40, (look(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), look(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),      # 3 B1 boy's bed
     (9.55, 11.35, (lookm(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), lookm(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),   # 4 G1 girl's bed (match cut)
     (11.50, 13.20, (look(1.60, 1.30, 1.30, 0.70, 2.40, 0.15, 80), look(1.62, 2.05, 1.25, 0.70, 3.00, 0.15, 80))),    # 5 B2 bed drawers
@@ -883,9 +883,9 @@ def lights(mats4, vis):
     Ls.append(sphere_light((DX1 + 0.21, MODS[1][1] + 0.001, 1.93), 0.02, kf(LLAMP, 1.2 * max(rest, ramp(t, SPANS['elamp'], 1e9, 0.05)))))  # 16 reading lamp
     Ls.append(rect_light((DX0 + 0.02, HY0 + 0.01, HZ1 - 0.004), (DX1 - DX0 - 0.04, 0, 0), (0, HY1 - HY0 - 0.02, 0), kf(LBOX, 0.9)))  # 17 inside the hatch (-z)
     led = max(rest, ramp(t, SPANS['led'], 1e9, 0.12))
-    Ls.append(rect_light((BX1 + 0.03, BY0 + 0.05, 0.02), (0, BY1 - BY0 - 0.10, 0), (0, 0, 0.02), kf(LLED, 2.0 * led)))   # 18 boy bed glow
+    Ls.append(rect_light((BX1 + 0.03, BY0 + 0.05, 0.02), (0, BY1 - BY0 - 0.10, 0), (0, 0, 0.02), kf(LLED, 5.0 * led)))   # 18 boy bed glow
     led2 = max(rest, ramp(t, SPANS['led'] + 0.2, 1e9, 0.12))
-    Ls.append(rect_light((W - BX1 - 0.03, BY0 + 0.05, 0.02), (0, 0, 0.02), (0, BY1 - BY0 - 0.10, 0), kf(LLED, 2.0 * led2)))  # 19 girl bed glow
+    Ls.append(rect_light((W - BX1 - 0.03, BY0 + 0.05, 0.02), (0, 0, 0.02), (0, BY1 - BY0 - 0.10, 0), kf(LLED, 5.0 * led2)))  # 19 girl bed glow
     Ls.append(rect_light((1.30, 0.10, 0.35), (0, 0, 1.9), (0, 1.5, 0), kf(LFILL, 0.6)))                        # 20 boy desk fill (-x)
     Ls.append(rect_light((W - 1.30, 0.10, 0.35), (0, 1.5, 0), (0, 0, 1.9), kf(LFILL, 0.6)))                    # 21 girl desk fill (+x)
     h1 = max(rest, ramp(t, ST[11][0] - 0.1, ST[12][1] + 0.1, 0.1))
