@@ -47,7 +47,7 @@ KIT = os.environ.get('NOKIT') != '1'
 
 W, D, H = 4.0, 3.6, 2.8
 FPS = 25
-DUR = 24.0 if REST else 40.0
+DUR = 24.0 if REST else 39.0
 BPM = 120.0
 CAPTIONS = []                                    # no on-screen text
 
@@ -106,6 +106,8 @@ def materials():
         mat(f'toy_{k}', col=srgb(*c['deep']), rough=0.35, f0=0.04, glossy=True)
         mat(f'bin_{k}', tex=5, col=srgb(*c['fab']), p=(2, 0.012))
         mat(f'rug_{k}', tex=7, col=srgb(244, 242, 238), col2=srgb(*c['fab']), p=(1, 0.10))
+    mat('bin_lav', tex=5, col=srgb(196, 182, 214), p=(2, 0.012))
+    mat('bin_butter', tex=5, col=srgb(244, 226, 170), p=(2, 0.012))
     mat('plush', tex=6, col=srgb(236, 214, 190))
     mat('plush2', tex=6, col=srgb(246, 240, 234))
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(0.0, 0.0))
@@ -141,6 +143,8 @@ def kit_looks():
     for m, tex, tile in soft:
         ph.texture(m, tex, tile=tile, tint=rk.MATS[rk.MATIDX[m]][1:4], detail=0.5, normal=0.8)
         ph.shade(m, sheen=0.35)
+    for m_ in ('bin_lav', 'bin_butter'):
+        ph.texture(m_, 'rough_linen', tile=0.2, tint=rk.MATS[rk.MATIDX[m_]][1:4], detail=0.7, normal=1.0)
     for k in ACC:
         ph.texture(f'bin_{k}', 'rough_linen', tile=0.2, tint=rk.MATS[rk.MATIDX[f'bin_{k}']][1:4], detail=0.7, normal=1.0)
     if tx is not None:
@@ -346,6 +350,7 @@ def build_shell():
     add('swall', box(1.60, -0.05, 0.0, 2.40, -0.012, 2.06), 'white_cab')       # door leaf, set 12 mm into the opening
     add('swall', box(2.28, -0.012, 1.00, 2.34, 0.0, 1.03), 'oak_x')             # handle
     add('studio', box(-3.5, -4.5, -0.27, W + 3.5, -4.45, H + 3.0), 'studio')
+    add('studio', box(-6.0, -6.0, 6.5, W + 6.0, D + 6.0, 6.55), 'studio')             # pale sky over the open-ceiling shots
     # north wall: two windows (west for the boy, east for the girl)
     gx = [(WX0, WX1), (W - WX1, W - WX0)]
     add(r, box(0, D, -0.25, gx[0][0], D + 0.3, H + 0.12), 'wall')
@@ -379,7 +384,7 @@ def build_module(k):
     ya, yb = y0 + 0.02, y1 - 0.02
     _end_panel(n, y0, ya)
     _end_panel(n, yb, y1)
-    add(n, box(DX0, ya, MTOP - 0.02, DX1, yb, MTOP), 'white_cab')                        # top
+    wood(n, DX0, ya, MTOP - 0.02, DX1, yb, MTOP, 'oak')                                   # top (oak, so the wall reads from above)
     add(n, box(DX0 + 0.03, ya, 0.0, RAIL[0], yb, 0.08), 'plinth')                          # plinth, notched over the rail
     add(n, box(RAIL[1], ya, 0.0, DX1 - 0.03, yb, 0.08), 'plinth')
     add(n, box(RAIL[0], ya, 0.02, RAIL[1], yb, 0.08), 'plinth')
@@ -544,7 +549,7 @@ def build_divider_storage(rng):
     k = 0
     for j, z in enumerate(zs):
         for c, yc in enumerate(((y0 + 0.02 + ym - 0.01) / 2, (ym + 0.01 + y1 - 0.02) / 2)):
-            m = ('bin_pink', 'toy_wht', 'bin_pink', 'pil_white', 'bin_pink')[(j + c) % 5]
+            m = ('bin_pink', 'bin_lav', 'bin_pink', 'bin_butter', 'bin_pink')[(j + c) % 5]
             add(f'e2b{k}', rbox((2.18, yc, z + 0.16), (0.20, 0.38, 0.32), 0.02, 3), m)
             if (j + c) % 2 == 0 and j < 4:
                 if c == 0:
@@ -696,7 +701,7 @@ KID_LOOK = dict(
     girl=('girl', dict(top=(232, 168, 172), bottom=(244, 240, 236), shoes=(250, 250, 250), hair=(112, 70, 42), hair_style='pony',
                        sleeves='short', print='dots', skin=(236, 200, 176))),
 )
-HOOK_AT = dict(boy=(1.86, 2.02, -104.0), girl=(2.14, 2.08, 106.0))
+HOOK_AT = dict(boy=(1.50, 2.18, -100.0), girl=(2.50, 2.24, 102.0))
 
 
 def build_props():
@@ -763,26 +768,26 @@ def lookm(x, y, z, tx_, ty, tz, vf=84.0):
 
 
 ST = [
-    (0.00, 1.45, (look(2.00, -0.30, 1.30, 2.00, 2.40, 0.62, 80), look(2.00, 0.80, 1.22, 2.00, 2.40, 0.80, 80))),      # 0 S0 hook
-    (1.65, 4.90, (look(2.00, -0.30, 2.55, 2.00, 2.35, 0.65, 80), look(2.00, -1.15, 3.55, 2.00, 2.15, 0.40, 80))),    # 1 S1 the split
-    (5.10, 7.40, (look(2.00, -0.70, 3.70, 2.00, 2.00, 0.0, 76), look(2.00, 0.70, 6.10, 2.00, 1.85, 0.0, 76))),       # 2 S2 crane up
-    (7.60, 9.40, (look(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), look(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),      # 3 B1 boy's bed
-    (9.60, 11.40, (look(1.60, 1.30, 1.30, 0.70, 2.40, 0.15, 80), look(1.62, 2.05, 1.25, 0.70, 3.00, 0.15, 80))),     # 4 B2 bed drawers
-    (11.60, 13.40, (look(1.45, 1.80, 1.45, 0.20, 0.70, 0.85, 78), look(1.35, 1.45, 1.35, 0.15, 0.60, 0.85, 78))),    # 5 B3 desk
-    (13.60, 15.95, (look(0.45, 1.40, 1.50, 1.85, 1.40, 1.15, 82), look(0.45, 2.90, 1.50, 1.85, 2.95, 1.15, 82))),    # 6 B4 wardrobe wall (slide)
-    (16.10, 17.90, (lookm(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), lookm(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),  # 7 G1 girl's bed
-    (18.10, 19.90, (lookm(1.60, 1.30, 1.30, 0.70, 2.40, 0.15, 80), lookm(1.62, 2.05, 1.25, 0.70, 3.00, 0.15, 80))),  # 8 G2 bed drawers
-    (20.10, 22.50, (lookm(0.45, 1.40, 1.50, 1.85, 1.40, 1.15, 82), lookm(0.45, 2.90, 1.50, 1.85, 2.95, 1.15, 82))),  # 9 G3 cubby wall (slide)
-    (22.70, 24.30, (lookm(1.45, 1.80, 1.45, 0.20, 0.70, 0.85, 78), lookm(1.35, 1.45, 1.35, 0.15, 0.60, 0.85, 78))),  # 10 G4 desk
-    (24.50, 27.70, (look(2.00, -2.60, 4.20, 2.00, 1.80, 0.50, 70), look(2.00, -0.30, 3.30, 2.00, 1.42, 0.75, 70))),  # 11 W1 dollhouse, pushing in on the hatch
-    (27.90, 31.20, (look(2.00, -0.78, 1.36, 2.00, 1.40, 0.95, 78), look(2.00, -0.18, 1.20, 2.00, 1.40, 0.95, 78))),  # 12 F1 the hatch, side-on
-    (31.40, 33.60, (look(0.98, 0.60, 1.58, 0.62, 2.50, 0.55, 80), look(0.86, 0.80, 1.50, 0.58, 2.50, 0.55, 80))),    # 13 F2 boy flops
-    (33.80, 35.90, (lookm(1.50, 1.85, 1.40, 0.35, 0.65, 0.70, 78), lookm(1.42, 1.55, 1.32, 0.30, 0.60, 0.70, 78))),  # 14 F3 girl sits
-    (36.10, 37.80, (look(2.00, -1.75, 1.80, 2.00, 2.00, 0.85, 84), look(2.00, -0.80, 1.52, 2.00, 2.00, 0.85, 84))),  # 15 F4 both halves, lights on
-    (38.00, DUR, (look(2.00, -1.30, 4.00, 2.00, 1.85, 0.25, 72), look(2.00, -2.10, 4.50, 2.00, 1.85, 0.25, 72))),    # 16 FIN final wide
+    (0.00, 1.45, (look(2.00, 0.25, 0.90, 2.00, 2.40, 1.30, 84), look(2.00, 0.80, 1.05, 2.00, 2.40, 1.10, 82))),      # 0 S0 hook: M1 hangs over the twins
+    (1.65, 4.90, (look(1.20, -0.30, 2.10, 2.00, 2.20, 0.80, 80), look(2.75, -0.90, 3.00, 2.00, 2.10, 0.50, 80))),    # 1 S1 the split, 3/4 slide
+    (5.10, 7.40, (look(2.00, -0.70, 3.70, 2.00, 2.00, 0.0, 76), look(2.00, -0.20, 5.40, 2.00, 2.00, 0.0, 76))),      # 2 S2 crane up
+    (7.60, 9.30, (look(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), look(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),      # 3 B1 boy's bed
+    (9.45, 11.15, (lookm(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), lookm(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),   # 4 G1 girl's bed (match cut)
+    (11.30, 12.90, (look(1.60, 1.30, 1.30, 0.70, 2.40, 0.15, 80), look(1.62, 2.05, 1.25, 0.70, 3.00, 0.15, 80))),    # 5 B2 bed drawers
+    (13.05, 14.65, (lookm(1.60, 1.30, 1.30, 0.70, 2.40, 0.15, 80), lookm(1.62, 2.05, 1.25, 0.70, 3.00, 0.15, 80))),  # 6 G2 bed drawers (match cut)
+    (14.80, 17.00, (look(0.45, 1.40, 1.50, 1.85, 1.40, 1.15, 82), look(0.45, 2.90, 1.50, 1.85, 2.95, 1.15, 82))),    # 7 B4 his face of the wall (slide)
+    (17.15, 19.35, (lookm(0.45, 1.40, 1.50, 1.85, 1.40, 1.15, 82), lookm(0.45, 2.90, 1.50, 1.85, 2.95, 1.15, 82))),  # 8 G3 her face of the wall (match cut)
+    (19.50, 20.60, (look(1.45, 1.80, 1.45, 0.20, 0.70, 0.85, 78), look(1.35, 1.45, 1.35, 0.15, 0.60, 0.85, 78))),    # 9 B3 his desk
+    (20.75, 21.85, (lookm(1.45, 1.80, 1.45, 0.20, 0.70, 0.85, 78), lookm(1.35, 1.45, 1.35, 0.15, 0.60, 0.85, 78))),  # 10 G4 her desk (match cut)
+    (22.00, 24.60, (look(2.00, -2.60, 4.20, 2.00, 1.80, 0.50, 70), look(2.00, -0.30, 3.30, 2.00, 1.42, 0.75, 70))),  # 11 W1 dollhouse, pushing in on the hatch
+    (24.80, 28.60, (look(0.48, 0.92, 1.46, 2.30, 1.37, 1.00, 66), look(0.66, 1.00, 1.36, 2.30, 1.37, 1.02, 62))),    # 12 H1 over his shoulder, through the hatch
+    (28.80, 31.20, (look(0.98, 0.60, 1.58, 0.62, 2.50, 0.55, 80), look(0.86, 0.80, 1.50, 0.58, 2.50, 0.55, 80))),    # 13 F2 the plane lands, he flops
+    (31.40, 33.40, (lookm(1.50, 1.85, 1.40, 0.35, 0.65, 0.70, 78), lookm(1.42, 1.55, 1.32, 0.30, 0.60, 0.70, 78))),  # 14 F3 she sits with the snack
+    (33.60, 36.40, (look(2.00, -1.75, 1.80, 2.00, 2.00, 0.85, 84), look(2.00, -0.80, 1.52, 2.00, 2.00, 0.85, 84))),  # 15 F4 both halves, glows on
+    (36.60, DUR, (look(2.00, -1.30, 4.00, 2.00, 1.85, 0.25, 72), look(2.00, -2.10, 4.50, 2.00, 1.85, 0.25, 72))),    # 16 FIN final wide
 ]
-CUTS = {7, 11, 13, 14, 15, 16}                   # shots entered by a hard cut (the camera would cross the divider)
-CEIL_OFF = [(1.42, 7.52), (24.48, 27.88), (37.98, 99.0)]
+CUTS = {4, 6, 8, 10, 11, 12, 13, 14, 15, 16}     # shots entered by a hard cut (the camera would cross the divider)
+CEIL_OFF = [(0.0, 7.52), (21.98, 24.78), (36.58, 99.0)]
 FINAL_T = ST[-1][0]
 
 
@@ -902,15 +907,15 @@ if os.environ.get('TW_NOBEVEL') == '1':
 
 # ------------------------------------------------------------------------------------------- timeline
 I4 = np.eye(4)
-MOD_T = (1.95, 2.35, 2.75)                       # modules land (north first)
+MOD_T = (2.10, 0.30, 2.55)                       # modules land: M2, M1 (the hook), M0
 RUG_T = (0.12, 0.20)
 BED_T = (3.30, 3.60)
 DESK_T = (3.95, 4.25)
 S2_T = 5.40                                       # mattresses, headboards, chairs land in the high wide
-HATCH_T = (25.30, 25.55)                          # hatch doors open (west, east)
-SNACK = (28.10, 28.55, 28.95, 29.30)              # boy reaches in, lets go; the girl grabs, pulls back
-PLANE = (29.55, 29.85, 31.55)                     # girl reaches in, releases; the plane lands on the boy's bed
-LED_T = 36.40
+HATCH_T = (22.70, 22.95)                          # hatch doors open (west, east)
+SNACK = (25.20, 25.65, 26.05, 26.40)              # boy reaches in, lets go; the girl grabs, pulls back
+PLANE = (27.00, 27.30, 29.20)                     # girl reaches in, releases; the plane lands on the boy's bed
+LED_T = 34.00
 
 
 def timeline():
@@ -929,7 +934,7 @@ def timeline():
             tl.custom(name, lambda t: (base(t)[0] @ rider(t)[0], base(t)[1] and rider(t)[1]))
 
     if REST:
-        tl.custom('ceil', lambda t: (I4, min(len(ST) - 1, int(t)) not in (1, 2, 11, 16) and os.environ.get('ROOM_NOCEIL') != '1'))
+        tl.custom('ceil', lambda t: (I4, min(len(ST) - 1, int(t)) not in (0, 1, 2, 11, 16) and os.environ.get('ROOM_NOCEIL') != '1'))
     else:
         tl.custom('ceil', lambda t: (I4, not any(a <= t < b for a, b in CEIL_OFF)))
     tl.custom('swall', lambda t: (I4, camera(t)['pos'][1] > 0.04 and os.environ.get('ROOM_NOSOUTH') != '1'))
@@ -976,12 +981,20 @@ def timeline():
     cam_pos = lambda t: np.array(camera(t)['pos'])
 
     # ================= S0 hook (0-1.45): the floor rail slams in between the twins' feet
-    from_camera('rail', 0.0, 0.28, cam_pos(0.0), 0.85, 1.0, 'deep')
 
     # ================= S1 (1.65-4.9): the three modules drop onto the rail, north first; the rugs
     mods = {}
     for k, t1 in zip((2, 1, 0), MOD_T):
-        mods[k] = drop(f'mod{k}', t1 - 0.24, t1, 1.25, 0.012, 1.0, 'deep')
+        if k == 1:                                       # the hook: hangs over the twins in frame 1, slams down by 0.30 s
+            def m1(t, t1=t1):
+                if t < t1:
+                    return T(0, 0, 1.45 * (1 - (t / t1) ** 2)), True
+                tau = t - t1
+                return T(0, 0, 0.014 * math.exp(-tau / 0.06) * abs(math.sin(math.pi * tau / 0.10))), True
+            mods[k] = tl.custom('mod1', m1)
+            ev(t1, 'mod1', 1.0, 'deep')
+        else:
+            mods[k] = drop(f'mod{k}', t1 - 0.24, t1, 1.25, 0.012, 1.0, 'deep')
         ev(t1 + 0.04, f'mod{k}_b', 0.4, 'clunk')
     ride('cap', mods[0])
     drop('capc', MOD_T[2] + 0.34, MOD_T[2] + 0.50, 0.35, 0.06, 0.5, 'tick')
@@ -1008,7 +1021,7 @@ def timeline():
         drop(f'{p}mat', S2_T + 0.25 * k, S2_T + 0.25 * k + 0.18, 0.50, 0.05, 0.75, 'thud')
         slide(f'{p}hb', S2_T + 0.55 + 0.25 * k, S2_T + 0.71 + 0.25 * k, (0.45 * (1 if p == 'b' else -1), 0.0, 0.0), 0.9, 0.55, 'pip')
     bed_dress('b', 7.68)
-    bed_dress('g', 16.18)
+    bed_dress('g', 9.53)
 
     # ================= B2 / G2: both bed drawers slide out packed, then shut
     def bed_drawers(p, o, c, key):
@@ -1022,8 +1035,8 @@ def timeline():
             ev(o + 0.20 * k + 0.32, f'{p}bd{k}_pop', 0.35, ('pip', 'boing')[k])
             ev(c + 0.15 * k + 0.22, f'{p}bd{k}_shut', 0.75, 'thud')
         SPANS[key] = (o - 0.1, c + 0.6)
-    bed_drawers('b', 9.72, 10.80, 'bdr')
-    bed_drawers('g', 18.22, 19.30, 'gdr')
+    bed_drawers('b', 11.40, 12.25, 'bdr')
+    bed_drawers('g', 13.15, 14.00, 'gdr')
 
     # ================= B3 / G4: chair, shelves, books, lamp (on), desk things
     def desk_zone(p, t0, lampkey):
@@ -1045,66 +1058,65 @@ def timeline():
             return chair_off(p, t) @ T(*off) @ about(c, R('z', ang)), True
         tl.custom(f'{p}chair', chair)
         ev(t1, f'{p}chair', 0.6, 'roll')
-        t0 = t0 - 0.30
         for j in range(2):
-            slide(f'{p}sh{j}', t0 + 0.32 + 0.14 * j, t0 + 0.46 + 0.14 * j, (0.40 * sx, 0, 0), 1.0, 0.5, 'clack')
-        from_camera(f'{p}bk0', t0 + 0.66, t0 + 0.84, cam_pos(t0 + 0.75), 0.30, 0.45, 'riffle')
-        from_camera(f'{p}bk1', t0 + 0.84, t0 + 1.00, cam_pos(t0 + 0.92), 0.30, 0.45, 'riffle')
-        drop(f'{p}lamp', t0 + 1.06, t0 + 1.20, 0.30, 0.05, 0.40, 'tink')
-        SPANS[lampkey] = t0 + 1.36
-        appear(f'{p}lamp_on', t0 + 1.36)
-        ev(t0 + 1.36, f'{p}lamp_on', 0.45, 'bip')
-        drop(f'{p}obj', t0 + 1.40, t0 + 1.52, 0.25, 0.10, 0.35, 'boing' if p == 'b' else 'clink')
-    desk_zone('b', 11.80, 'blamp')
-    drop('bduck', 13.08, 13.20, 0.22, 0.14, 0.3, 'pip')
-    drop('bball', 9.10, 9.30, 0.55, 0.30, 0.5, 'boing')
-    desk_zone('g', 22.90, 'glamp')
-    drop('gplant', 23.84, 23.96, 0.22, 0.05, 0.3, 'pip')
-    drop('gapple', 23.98, 24.10, 0.22, 0.14, 0.3, 'boing')
+            slide(f'{p}sh{j}', t0 - 0.10 + 0.12 * j, t0 + 0.02 + 0.12 * j, (0.40 * sx, 0, 0), 1.0, 0.5, 'clack')
+        from_camera(f'{p}bk0', t0 + 0.10, t0 + 0.26, cam_pos(t0 + 0.18), 0.30, 0.45, 'riffle')
+        from_camera(f'{p}bk1', t0 + 0.26, t0 + 0.40, cam_pos(t0 + 0.33), 0.30, 0.45, 'riffle')
+        drop(f'{p}lamp', t0 + 0.42, t0 + 0.54, 0.30, 0.05, 0.40, 'tink')
+        SPANS[lampkey] = t0 + 0.66
+        appear(f'{p}lamp_on', t0 + 0.66)
+        ev(t0 + 0.66, f'{p}lamp_on', 0.45, 'bip')
+        drop(f'{p}obj', t0 + 0.68, t0 + 0.80, 0.25, 0.10, 0.35, 'boing' if p == 'b' else 'clink')
+    desk_zone('b', 19.55, 'blamp')
+    drop('bduck', 20.38, 20.50, 0.22, 0.14, 0.3, 'pip')
+    drop('bball', 8.90, 9.10, 0.55, 0.30, 0.5, 'boing')
+    desk_zone('g', 20.80, 'glamp')
+    drop('gplant', 21.62, 21.74, 0.22, 0.05, 0.3, 'pip')
+    drop('gapple', 21.72, 21.84, 0.22, 0.14, 0.3, 'boing')
 
-    # ================= B4 (13.6-15.95): the boy's face of the wall: M0 shelves fill, the wardrobes open, fill, shut
-    drop('w0b', 13.58, 13.72, 0.30, 0.06, 0.45, 'tick')
-    drop('w0t', 13.74, 13.88, 0.25, 0.14, 0.40, 'boing')
-    from_camera('w0s', 13.86, 14.04, cam_pos(13.95), 0.30, 0.45, 'riffle')
+    # ================= B4 (14.80-17.15): the boy's face of the wall: M0 shelves fill, the wardrobes open, fill, shut
+    drop('w0b', 14.78, 14.92, 0.30, 0.06, 0.45, 'tick')
+    drop('w0t', 14.94, 15.08, 0.25, 0.14, 0.40, 'boing')
+    from_camera('w0s', 15.06, 15.24, cam_pos(15.15), 0.30, 0.45, 'riffle')
     y1a, y1b = MODS[1]
     y2a, y2b = MODS[2]
-    doors = dict(wd1a=((1.686, y1a + 0.004, 0), 1, 14.08, 15.20), wd1b=((1.686, y1b - 0.004, 0), -1, 14.14, 15.26),
-                 wd2a=((1.686, y2a + 0.004, 0), 1, 14.66, 16.30), wd2b=((1.686, y2b - 0.004, 0), -1, 14.72, 16.36))
+    doors = dict(wd1a=((1.686, y1a + 0.004, 0), 1, 15.28, 16.40), wd1b=((1.686, y1b - 0.004, 0), -1, 15.34, 16.46),
+                 wd2a=((1.686, y2a + 0.004, 0), 1, 15.86, 17.50), wd2b=((1.686, y2b - 0.004, 0), -1, 15.92, 17.56))
     for nm, (hp, sg_, o_, c_) in doors.items():
         k = int(nm[2])
         sw = swing(hp, sg_, o_, c_)
         tl.custom(nm, lambda t, sw=sw, k=k: (mods[k](t)[0] @ sw(t), mods[k](t)[1]))
         ev(o_ + 0.06, f'{nm}_open', 0.5, 'swish')
-        if c_ < 16.0:                                    # wd2 closes off screen (during the girl's act), silently
+        if c_ < 17.20:                                    # wd2 closes off screen (during the girl's act), silently
             ev(c_ + 0.22, f'{nm}_shut', 0.75, 'thud')
-    SPANS['bwr'] = (13.5, 15.9)
-    slide('wh1', 14.26, 14.46, (-0.55, 0.0, 0.0), 1.0, 0.5, 'zip')
-    ev(14.30, 'wh1_note', 0.5, 'pluck_step'); tl.events[-1]['note'] = 2
-    from_camera('wf1', 14.48, 14.64, cam_pos(14.56), 0.30, 0.40, 'tick')
-    drop('ws1', 14.60, 14.74, 0.25, 0.06, 0.35, 'pip')
+    SPANS['bwr'] = (14.70, 17.10)
+    slide('wh1', 15.46, 15.66, (-0.55, 0.0, 0.0), 1.0, 0.5, 'zip')
+    ev(15.50, 'wh1_note', 0.5, 'pluck_step'); tl.events[-1]['note'] = 2
+    from_camera('wf1', 15.68, 15.84, cam_pos(15.76), 0.30, 0.40, 'tick')
+    drop('ws1', 15.80, 15.94, 0.25, 0.06, 0.35, 'pip')
     for s in range(5):
-        t1 = 14.90 + 0.09 * s
+        t1 = 16.10 + 0.09 * s
         from_camera(f'wf2_{s}', t1 - 0.14, t1, cam_pos(t1 - 0.07), 0.28, 0.35, 'tick')
         ev(t1 + 0.01, f'wf2_{s}_note', 0.35, 'pluck_step'); tl.events[-1]['note'] = 3 + s
-    drop('wb2', 15.28, 15.40, 0.25, 0.06, 0.40, 'pip')
+    drop('wb2', 16.48, 16.60, 0.25, 0.06, 0.40, 'pip')
 
-    # ================= G3 (20.1-22.5): the girl's face of the wall: shelves, six shelves of books, ten cubbies, the lamp
-    drop('e0b', 20.16, 20.30, 0.30, 0.06, 0.45, 'tick')
-    drop('e0t', 20.30, 20.44, 0.25, 0.14, 0.40, 'boing')
-    from_camera('e0s', 20.42, 20.60, cam_pos(20.5), 0.30, 0.45, 'riffle')
+    # ================= G3 (17.15-19.55): the girl's face of the wall: shelves, six shelves of books, ten cubbies, the lamp
+    drop('e0b', 17.21, 17.35, 0.30, 0.06, 0.45, 'tick')
+    drop('e0t', 17.35, 17.49, 0.25, 0.14, 0.40, 'boing')
+    from_camera('e0s', 17.47, 17.65, cam_pos(17.55), 0.30, 0.45, 'riffle')
     for s in range(6):
-        t1 = 20.74 + 0.10 * s
+        t1 = 17.79 + 0.10 * s
         from_camera(f'e1bk{s}', t1 - 0.16, t1, cam_pos(t1 - 0.08), 0.30, 0.40, 'riffle' if s % 2 == 0 else 'tick')
-    drop('e1bk6', 21.30, 21.44, 0.25, 0.12, 0.40, 'boing')
+    drop('e1bk6', 18.35, 18.49, 0.25, 0.12, 0.40, 'boing')
     for k in range(10):
-        t1 = 21.50 + 0.075 * k
+        t1 = 18.55 + 0.075 * k
         drop(f'e2b{k}', t1 - 0.13, t1, 0.25, 0.08, 0.40, 'pip' if k % 2 else 'tick')
         ev(t1 + 0.01, f'e2b{k}_note', 0.3, 'pluck_step'); tl.events[-1]['note'] = k % 7
-    from_camera('elamp', 22.22, 22.36, cam_pos(22.3), 0.30, 0.40, 'tink')
-    SPANS['elamp'] = 22.46
-    appear('elamp_on', 22.46)
-    ev(22.46, 'elamp_on', 0.5, 'chime')
-    SPANS['gcub'] = (20.0, 22.6)
+    from_camera('elamp', 19.27, 19.41, cam_pos(19.35), 0.30, 0.40, 'tink')
+    SPANS['elamp'] = 19.51
+    appear('elamp_on', 19.51)
+    ev(19.51, 'elamp_on', 0.5, 'chime')
+    SPANS['gcub'] = (17.05, 19.65)
 
     # ================= W1 (24.5-27.7): the hatch doors pop open from both sides
     for nm, hp, sg_, o_ in (('hdw', (1.688, 0, HZ1 + 0.016), 1, HATCH_T[0]), ('hde', (2.312, 0, HZ1 + 0.016), -1, HATCH_T[1])):
@@ -1177,10 +1189,10 @@ G_CHAIR = (W - CHX - 0.02, CHY, 90.0)                    # the girl at hers (fac
 G_BED = (W - BX1 + 0.10, 2.36, -90.0)                    # the girl on her bed edge (W1)
 B_BED = (BX1 - 0.10, 2.30, 90.0)                         # the boy's bed edge (F2)
 B_HATCH, G_HATCH = (1.36, 1.46, 90.0), (2.64, 1.46, -90.0)
-W1_UP = (25.75, 25.85)                                   # they stand up
-W1_AT = (26.95, 27.05)                                   # they reach the hatch
-B_FLOP = (32.15, 32.50, 32.55, 32.85)                    # sit start, sat, flop start, flat
-G_SIT = (34.38, 34.48, 34.88, 35.20)                     # chair out, sit start, sat, chair back in
+W1_UP = (23.15, 23.25)                                   # they stand up
+W1_AT = (24.35, 24.45)                                   # they reach the hatch
+B_FLOP = (29.75, 30.10, 30.15, 30.45)                    # sit start, sat, flop start, flat
+G_SIT = (31.98, 32.08, 32.48, 32.80)                     # chair out, sit start, sat, chair back in
 
 
 def sit_desk(t, k):
@@ -1279,11 +1291,11 @@ def people(tl):
         # the hand-off (F1): reach into the hatch with the snack (right hand), let go, withdraw; watch the plane
         reach = dict(relaxed(turn=-8), sh_r=94, sh_r_out=-4, elbow_r=8, spine=14, neck=2)
         hold = dict(relaxed(turn=-6), sh_r=44, sh_r_out=4, elbow_r=72)
-        follow = dict(relaxed(turn=62, neck=-18), sh_l=20, elbow_l=30)
+        follow = dict(relaxed(turn=-70, neck=-14), sh_r=20, elbow_r=30)
         a0, a1 = SNACK[0], SNACK[1]
         keys = [(W1_AT[0], 'stand'), (W1_AT[0] + 0.5, hold), (a0, hold), (a1, reach), (a1 + 0.35, relaxed(turn=-10)),
-                (PLANE[1] + 0.05, relaxed(turn=-10)), (PLANE[1] + 0.35, follow), (30.55, follow)]
-        if t < 30.55:
+                (PLANE[1] + 0.05, relaxed(turn=-10)), (PLANE[1] + 0.35, follow), (28.30, follow)]
+        if t < 28.30:
             q = fg.track(keys)(t)
             return q, fig.root(q, B_HATCH)
         wp2, wa2 = BWALK2
@@ -1316,20 +1328,20 @@ def people(tl):
         if t < W1_AT[1]:
             return wp(t), fig.root(wp(t), wa(t))
         planeq = dict(relaxed(turn=6), sh_r=40, sh_r_out=-6, elbow_r=74)                    # the plane held at her chest
-        take = dict(planeq, sh_l=94, sh_l_out=-4, elbow_l=8, spine=14, neck=2)
-        got = dict(planeq, sh_l=58, sh_l_out=6, elbow_l=78, neck=8)                         # the snack held up
+        take = dict(planeq, sh_l=94, sh_l_out=-4, elbow_l=8, spine=14, neck=2, neck_turn=-22)
+        got = dict(planeq, sh_l=58, sh_l_out=6, elbow_l=78, neck=8, neck_turn=-24)          # the snack held up
         throw = dict(got, sh_r=96, sh_r_out=-22, elbow_r=6, spine=12)
         after = dict(got, sh_r=30, sh_r_out=10, elbow_r=30, neck_turn=-30)
         g0, g1 = SNACK[2] - 0.30, SNACK[2]
         keys = [(W1_AT[1], 'stand'), (W1_AT[1] + 0.5, planeq), (g0, planeq), (g1, take), (SNACK[3], got), (PLANE[0], got),
-                (PLANE[1], throw), (PLANE[1] + 0.35, after), (30.55, after)]
-        if t < 30.55:
+                (PLANE[1], throw), (PLANE[1] + 0.35, after), (28.30, after)]
+        if t < 28.30:
             q = fg.track(keys)(t)
             return q, fig.root(q, G_HATCH)
         wp2, wa2 = GWALK2
         if t < G_SIT[1]:
             q = wp2(t)
-            if t > 33.0:
+            if t > 30.6:
                 q = dict(q, sh_l=max(q.get('sh_l', 0), 50), elbow_l=70)                    # still holding the snack
             return q, fig.root(q, wa2(t))
         qs = sit_desk(t, 'girl')
@@ -1346,15 +1358,15 @@ def people(tl):
                      (W1_AT[0], B_HATCH)], boy)
     GWALK = fg.walk([(W1_UP[1] + 0.40, (G_BED[0] - 0.24, G_BED[1], -130.0)), (W1_AT[1] - 0.45, (2.70, 1.80, -170.0)),
                      (W1_AT[1], G_HATCH)], girl)
-    BWALK2 = fg.walk([(30.55, B_HATCH), (30.95, (1.30, 1.50, -20.0)), (31.95, (B_BED[0] + 0.24, B_BED[1] - 0.05, 0.0)),
+    BWALK2 = fg.walk([(28.30, B_HATCH), (28.70, (1.30, 1.50, -20.0)), (29.55, (B_BED[0] + 0.24, B_BED[1] - 0.05, 0.0)),
                       (B_FLOP[0], (B_BED[0] + 0.24, B_BED[1], 90.0))], boy)
     GW2_END = (G_CHAIR[0] - 0.04, G_CHAIR[1] + 0.02, 90.0)
-    GWALK2 = fg.walk([(30.55, G_HATCH), (30.95, (2.70, 1.40, 150.0)), (33.80, (2.82, 1.30, 150.0)), (34.30, (3.08, 0.98, 140.0)),
+    GWALK2 = fg.walk([(28.30, G_HATCH), (28.70, (2.70, 1.40, 150.0)), (31.40, (2.82, 1.30, 150.0)), (31.90, (3.08, 0.98, 140.0)),
                       (G_SIT[1], GW2_END)], girl)
 
     a1b, a1g = act1('boy', boy, 'b'), act1('girl', girl, 'g')
     fns = dict(boy=lambda t: a1b(t) if t < 10 else boy_act2(t), girl=lambda t: a1g(t) if t < 10 else girl_act2(t))
-    vis = lambda t: t < 7.52 or t >= 24.48
+    vis = lambda t: t < 7.52 or t >= 21.98
     for k, fig in KIDS.items():
         f = fns[k]
         cache = {}
@@ -1385,7 +1397,7 @@ def props(tl):
     cache = {}
 
     def snack(t):
-        if t < 25.70 or t < W1_UP[0] + 0.3:
+        if t < W1_UP[0] + 0.3:
             return I4, False
         if t < SNACK[1]:
             return hand_M('boy', t, 'r') @ grip_s, True
@@ -1395,7 +1407,7 @@ def props(tl):
             u = smooth(c01((t - SNACK[1]) / (SNACK[2] - SNACK[1])))
             M = A.copy(); M[:3, 3] = A[:3, 3] + (B[:3, 3] - A[:3, 3]) * u
             return M, True
-        if t < 35.30:
+        if t < 32.95:
             return hand_M('girl', t, 'l') @ grip_s, True
         return T(W - 0.32, DKY0 + 0.86, DKZ + 0.03) @ R('x', math.pi / 2) @ R('z', 0.3), True
 
@@ -1409,8 +1421,9 @@ def props(tl):
             return hand_M('girl', t, 'r') @ grip_p, True
         if pts is None:
             p0 = hand_M('girl', PLANE[1], 'r')[:3, 3]
-            pts = [(PLANE[1], p0), (PLANE[1] + 0.20, np.array([1.66, 1.38, 1.06])), (PLANE[1] + 0.50, np.array([1.42, 1.66, 1.46])),
-                   (PLANE[1] + 0.95, np.array([0.95, 2.05, 1.62])), (PLANE[2] - 0.30, np.array([0.62, 2.48, 0.95])),
+            pts = [(PLANE[1], p0), (PLANE[1] + 0.20, np.array([1.66, 1.37, 1.06])), (PLANE[1] + 0.48, np.array([1.20, 1.24, 1.30])),
+                   (PLANE[1] + 0.70, np.array([0.86, 1.26, 1.52])), (PLANE[1] + 1.30, np.array([0.55, 1.90, 1.60])),
+                   (PLANE[2] - 0.30, np.array([0.62, 2.48, 0.95])),
                    (PLANE[2], np.array([0.52, 2.64, MATZ + 0.04]))]
         if t < PLANE[2]:
             for (ta, a), (tb, b) in zip(pts, pts[1:]):
@@ -1434,9 +1447,9 @@ def props(tl):
     ev(SNACK[2], 'snack_got', 0.45, 'pip')
     ev(SNACK[3] + 0.05, 'snack_yay', 0.4, 'boing')
     ev(PLANE[1] + 0.02, 'plane_go', 0.55, 'swish')
-    ev(PLANE[1] + 0.50, 'plane_whee', 0.4, 'chime2')
+    ev(PLANE[1] + 0.62, 'plane_whee', 0.5, 'whoosh_none') if False else ev(PLANE[1] + 0.62, 'plane_whee', 0.5, 'chime2')
     ev(PLANE[2], 'plane_land', 0.4, 'tick')
-    ev(35.30, 'snack_desk', 0.35, 'tick')
+    ev(32.95, 'snack_desk', 0.35, 'tick')
 
 
 def music_cfg():
