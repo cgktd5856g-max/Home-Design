@@ -202,6 +202,7 @@ looks better.
 - Faceless kit heads in frontal close-ups read as mannequins. Keep people at mid-distance in 3/4 or rear views. Covering the face, crossing arms over the head and T-pose arms all read "silly".
 - fb (first movement) fails if the opening move is a small push. Land something big, close to the lens, in the first 0.3 s.
 - Containers restarted 1-2 times during every final render on 27 Dec. The renders survived because autopipe resumes from the frames on disk and a coordinator nudge re-armed the waiters. Always make the final render resumable.
+- geo_bevel can turn the inside of a joined mesh of butting boxes pure black (N5 wardrobe cubbies). Run the black-patch scan on the Blender look-test stills too, and look at every cabinet from a low angle.
 
 ## Results so far
 
