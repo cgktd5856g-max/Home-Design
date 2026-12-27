@@ -9,10 +9,10 @@
   ok  warm    31.0  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
 == brightness per second (grey luma)
-brightness per second: 0:191 1:195 2:186 3:190 4:197 5:185 6:184 7:181 8:173 9:180 10:178 11:167 12:182 13:169 14:170 15:163 16:178 17:177 18:165 19:167 20:177 21:170 22:170 23:171 24:171 25:177 26:181 27:180 28:191 29:185 30:180 31:169 32:162 33:181 34:181 35:179 36:180 37:181 38:182 39:183
+brightness per second: 0:191 1:195 2:186 3:190 4:197 5:185 6:184 7:181 8:173 9:180 10:178 11:167 12:182 13:169 14:170 15:163 16:181 17:177 18:165 19:167 20:177 21:170 22:170 23:171 24:171 25:177 26:181 27:180 28:191 29:185 30:180 31:169 32:162 33:181 34:181 35:179 36:180 37:181 38:182 39:183
 min 161.9 at 32 s; seconds under 140: []
 == black-patch check (share of pixels with luma < 12, per frame; max)
-frames 1000 max 0.6599 at 443 frames over 0.5%: 61
+frames 1000 max 0.013 at 756 frames over 0.5%: 37
 == first-pass scan flagged
 404 0.049
 405 0.0458
