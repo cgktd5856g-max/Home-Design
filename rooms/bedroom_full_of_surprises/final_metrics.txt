@@ -1,18 +1,18 @@
 == hh_metrics (music cut)
-  ok  dmed     8.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
-  ok  s10      0.4  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  dmed     8.6  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.42  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
   ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
-  ok  camera   6.86  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  camera   7.37  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
   ok  fb       0.2  target -0.4       first clear movement in seconds
-  OFF lum      182  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
-  ok  sat     0.18  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
-  ok  warm    29.7  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  lum      178  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.19  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    31.0  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
 == brightness per second (grey luma)
-brightness per second: 0:194 1:199 2:190 3:194 4:201 5:189 6:187 7:185 8:178 9:184 10:182 11:171 12:186 13:173 14:174 15:168 16:182 17:182 18:169 19:171 20:181 21:175 22:174 23:175 24:176 25:181 26:184 27:184 28:194 29:189 30:184 31:173 32:167 33:185 34:185 35:183 36:184 37:185 38:186 39:187
-min 166.6 at 32 s; seconds under 140: []
+brightness per second: 0:191 1:195 2:186 3:190 4:197 5:185 6:184 7:181 8:173 9:180 10:178 11:167 12:182 13:169 14:170 15:163 16:178 17:177 18:165 19:167 20:177 21:170 22:170 23:171 24:171 25:177 26:181 27:180 28:191 29:185 30:180 31:169 32:162 33:181 34:181 35:179 36:180 37:181 38:182 39:183
+min 161.9 at 32 s; seconds under 140: []
 == black-patch check (share of pixels with luma < 12, per frame; max)
-frames 1000 max 0.6346 at 444 frames over 0.5%: 50
+frames 1000 max 0.6599 at 443 frames over 0.5%: 61
 == first-pass scan flagged
 404 0.049
 405 0.0458
