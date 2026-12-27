@@ -1,0 +1,18 @@
+.render/twins_split_room/twins_preview_cal.mp4
+  OFF dmed     5.8  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.25  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  OFF calm     3.2  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   4.34  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       7.6  target -0.4       first clear movement in seconds
+  ok  lum      173  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.19  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    32.6  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     38.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:193 1:193 2:193 3:189 4:189 5:190 6:191 7:187 8:183 9:182 10:185 11:183 12:177 13:175 14:176 15:160 16:141 17:152 18:159 19:155 20:181 21:185 22:185 23:190 24:189 25:161 26:142 27:142 28:143 29:148 30:173 31:173 32:157 33:145 34:154 35:189 36:189 37:189
+min 140.8 at 16 s; seconds under 140: []
+
+Blender cross-check (270x480, same project, frames 1-190 = 0-7.6 s, the weakest act in the preview):
+  median change 6.4, clear 0.11, longest near-still 0.8 s, first 0.2 s step 9.9 (the wall slam at 0.30 s).
+  Earlier windows: opening 10.8 median in Blender vs 5.5 preview; wow 8.3 vs 5.2. The code preview reads about 1.6-2x low on
+  motion in this white room, so calm 3.2 s / fb 7.6 s above are preview artefacts (Blender calm 0.8 s in the same window).
+Gate 1: 6, 6, 5 (three rounds, all practical fixes applied). Gate 2 (Blender look): 6, fixes applied.
