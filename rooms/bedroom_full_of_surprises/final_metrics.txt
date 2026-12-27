@@ -1,0 +1,50 @@
+== hh_metrics (music cut)
+  ok  dmed     8.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10      0.4  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.86  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  OFF lum      182  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.18  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    29.7  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness per second (grey luma)
+brightness per second: 0:194 1:199 2:190 3:194 4:201 5:189 6:187 7:185 8:178 9:184 10:182 11:171 12:186 13:173 14:174 15:168 16:182 17:182 18:169 19:171 20:181 21:175 22:174 23:175 24:176 25:181 26:184 27:184 28:194 29:189 30:184 31:173 32:167 33:185 34:185 35:183 36:184 37:185 38:186 39:187
+min 166.6 at 32 s; seconds under 140: []
+== black-patch check (share of pixels with luma < 12, per frame; max)
+frames 1000 max 0.6346 at 444 frames over 0.5%: 50
+== first-pass scan flagged
+404 0.049
+405 0.0458
+406 0.0438
+407 0.0414
+408 0.0392
+409 0.0371
+410 0.0349
+411 0.0327
+412 0.0307
+413 0.0286
+414 0.0266
+415 0.0246
+416 0.0227
+417 0.0207
+445 0.6226
+== render log
+done in 7623s
+avg 31.7s
+== qa
+flaps_shut2   30.25   30.191      -59 ms
+bs_click      30.67   30.660      -10 ms
+bs_roll       31.05   31.020      -30 ms
+bs_boing      31.15   31.144       -6 ms
+bs_shut       32.85   32.840      -10 ms
+desk_clear    33.35   33.354       +4 ms
+c_mir         33.36   33.354       -6 ms
+stool_home    33.50   33.464      -36 ms
+c_flap        33.85   33.843       -7 ms
+c_door1       34.19   34.182       -8 ms
+w_sit4        34.50   34.517      +17 ms
+hb_shut       35.35   35.350       -0 ms
+hb_shut2      35.38   35.375       -5 ms
+w_book        35.65   35.744      +94 ms
+final         37.10   37.091       -9 ms
