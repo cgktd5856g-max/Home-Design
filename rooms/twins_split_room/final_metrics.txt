@@ -1,0 +1,158 @@
+render: 950 frame lines; flagged and re-rendered: 
+frame 950/950 28.3s  avg 28.7s  eta 0 min
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 38.000000 s
+wrote qa_sequence.jpg and qa_events.jpg in /home/user/Home-Design/.render/twins_split_room/work_final
+landing        time   nearest sound   offset
+rail           0.28    0.274       -6 ms
+startle        0.40    0.394       -6 ms
+mod2           1.95    1.941       -9 ms
+mod2_b         1.99    1.941      -49 ms
+mod1           2.40    2.395       -5 ms
+mod1_b         2.44    2.395      -45 ms
+mod0           2.85    2.844       -6 ms
+mod0_b         2.89    2.844      -46 ms
+bbed           3.30    3.293       -7 ms
+capc           3.35    3.293      -57 ms
+gbed           3.60    3.592       -8 ms
+bdesk          4.30    4.295       -5 ms
+gdesk          4.60    4.595       -5 ms
+both_chime     4.95    4.839     -111 ms
+bmat           5.38    5.373       -7 ms
+gmat           5.63    5.627       -3 ms
+bhb            5.91    5.907       -3 ms
+ghb            6.16    6.151       -9 ms
+bchair         6.74    6.480     -260 ms
+brug           6.75    6.480     -270 ms
+grug           7.00    6.480     -520 ms
+gchair         7.04    6.480     -560 ms
+bduv           7.86    8.117     +257 ms
+bpil           8.12    8.117       -3 ms
+bcu            8.38    8.376       -4 ms
+bpl            8.62    8.496     -124 ms
+bball          9.10    9.094       -6 ms
+gduv           9.81   10.067     +257 ms
+gpil          10.07   10.067       -3 ms
+gcu           10.33   10.327       -3 ms
+gpl           10.57   10.446     -124 ms
+bbd0_open     11.70   11.439     -261 ms
+bbd1_open     11.90   12.098     +198 ms
+bbx0          12.10   12.098       -2 ms
+bbx1          12.30   12.217      -83 ms
+bbd0_shut     12.67   12.661       -9 ms
+bbd1_shut     12.82   12.821       +1 ms
+gbd0_open     13.55   13.355     -195 ms
+gbd1_open     13.75   13.943     +193 ms
+gbx0          13.95   13.943       -7 ms
+gbx1          14.15   14.063      -87 ms
+gbd0_shut     14.52   14.512       -8 ms
+gbd1_shut     14.67   14.672       +2 ms
+w0b           15.32   15.315       -5 ms
+w0t           15.48   15.475       -5 ms
+w0s           15.64   15.595      -45 ms
+wd1a_open     15.74   15.595     -145 ms
+wd1b_open     15.80   15.894      +94 ms
+wh1_note      15.90   15.894       -6 ms
+wh1           16.06   16.138      +78 ms
+wf1           16.24   16.233       -7 ms
+wd2a_open     16.32   16.233      -87 ms
+ws1           16.34   16.233     -107 ms
+wd2b_open     16.38   16.493     +113 ms
+wf2_0         16.50   16.493       -7 ms
+wf2_0_note    16.51   16.493      -17 ms
+wf2_1         16.59   16.493      -97 ms
+wf2_1_note    16.60   16.493     -107 ms
+wf2_2         16.68   16.493     -187 ms
+wf2_2_note    16.69   16.493     -197 ms
+wf2_3         16.77   17.016     +246 ms
+wf2_3_note    16.78   17.016     +236 ms
+wf2_4         16.86   17.016     +156 ms
+wf2_4_note    16.87   17.016     +146 ms
+wb2           17.00   17.016      +16 ms
+wd1a_shut     17.02   17.016       -4 ms
+wd1b_shut     17.08   17.091      +11 ms
+e0b           17.85   17.844       -6 ms
+e0t           17.99   17.989       -1 ms
+e0s           18.15   18.104      -46 ms
+e1bk0         18.29   18.383      +93 ms
+e1bk1         18.39   18.383       -7 ms
+e1bk2         18.49   18.583      +93 ms
+e1bk3         18.59   18.583       -7 ms
+e1bk4         18.69   18.782      +92 ms
+e1bk5         18.79   18.782       -8 ms
+e1bk6         18.99   18.987       -3 ms
+e2b0          19.05   18.987      -63 ms
+e2b0_note     19.06   18.987      -73 ms
+e2b1          19.12   18.987     -138 ms
+e2b1_note     19.14   18.987     -148 ms
+e2b2          19.20   18.987     -213 ms
+e2b2_note     19.21   18.987     -223 ms
+e2b3          19.27   18.987     -288 ms
+e2b3_note     19.29   18.987     -298 ms
+e2b4          19.35   18.987     -363 ms
+e2b4_note     19.36   18.987     -373 ms
+e2b5          19.43   18.987     -438 ms
+e2b5_note     19.43   18.987     -448 ms
+e2b6          19.50   18.987     -513 ms
+e2b6_note     19.51   18.987     -523 ms
+e2b7          19.57   18.987     -588 ms
+e2b7_note     19.59   18.987     -598 ms
+elamp         19.59   18.987     -603 ms
+e2b8          19.65   20.264     +614 ms
+e2b8_note     19.66   20.264     +604 ms
+elamp_on      19.66   20.264     +604 ms
+e2b9          19.73   20.264     +539 ms
+e2b9_note     19.73   20.264     +529 ms
+bsh0          20.27   20.264       -6 ms
+bsh1          20.39   20.384       -6 ms
+bbk0          20.51   20.384     -126 ms
+bbk1          20.65   20.783     +133 ms
+blamp         20.79   20.783       -7 ms
+blamp_on      20.91   21.037     +127 ms
+bobj          21.05   21.037      -13 ms
+bduck         21.20   21.167      -33 ms
+gsh0          21.42   21.411       -9 ms
+gsh1          21.54   21.531       -9 ms
+gbk0          21.66   21.531     -129 ms
+gbk1          21.80   21.935     +135 ms
+glamp         21.94   21.935       -5 ms
+glamp_on      22.06   22.185     +125 ms
+gobj          22.20   22.185      -15 ms
+gplant        22.34   22.334       -6 ms
+gapple        22.44   22.434       -6 ms
+hdw_click     23.20   23.192       -8 ms
+hde_click     23.40   23.392       -8 ms
+hdw_pop       23.45   23.442       -8 ms
+hde_pop       23.65   23.641       -9 ms
+b_up          23.80   23.641     -159 ms
+snack_go      26.25   26.644     +394 ms
+snack_got     26.65   26.644       -6 ms
+snack_yay     27.05   27.044       -6 ms
+plane_go      28.42   28.216     -204 ms
+plane_whee    29.02   29.014       -6 ms
+plane_land    30.30   30.291       -9 ms
+b_sit         31.20   31.194       -6 ms
+b_flop        31.55   31.543       -7 ms
+g_chair       33.18   33.220      +40 ms
+g_sit         33.48   33.474       -6 ms
+snack_desk    33.95   33.943       -7 ms
+g_scoot       34.10   33.943     -157 ms
+final         34.85   34.841       -9 ms
+led_b         35.35   35.479     +129 ms
+led_g         35.55   35.479      -71 ms
+out/twins_split_room_long.mp4
+  ok  dmed     8.4  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.41  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   7.77  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       1.0  target -0.4       first clear movement in seconds
+  ok  lum      170  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat      0.2  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    33.0  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     38.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:181 1:185 2:183 3:169 4:167 5:169 6:173 7:176 8:186 9:185 10:188 11:188 12:178 13:176 14:179 15:173 16:143 17:162 18:168 19:161 20:162 21:164 22:167 23:172 24:170 25:167 26:166 27:164 28:162 29:163 30:172 31:171 32:161 33:152 34:155 35:169 36:171 37:171
+min 143.4 at 16 s; seconds under 140: []
+black-patch check: frames over 0.5%: 3 worst 1.07 % at frame 422
+-rw-r--r-- 1 root root 35161846 Dec 27 09:32 out/twins_split_room_long.mp4
+-rw-r--r-- 1 root root 35132689 Dec 27 09:33 out/twins_split_room_long_sfx_only.mp4
