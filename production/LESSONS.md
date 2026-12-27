@@ -201,6 +201,7 @@ looks better.
 - The kit's mitten hands have no wrist, so "palms flat on a wall" or any hand-contact hook can't read. Build hooks around the body or objects landing, not hands.
 - Faceless kit heads in frontal close-ups read as mannequins. Keep people at mid-distance in 3/4 or rear views. Covering the face, crossing arms over the head and T-pose arms all read "silly".
 - fb (first movement) fails if the opening move is a small push. Land something big, close to the lens, in the first 0.3 s.
+- Containers restarted 1-2 times during every final render on 27 Dec. The renders survived because autopipe resumes from the frames on disk and a coordinator nudge re-armed the waiters. Always make the final render resumable.
 
 ## Results so far
 
@@ -234,3 +235,6 @@ Fill in the views after posting (7 days).
 | N2 The Secret Room Under the Stairs (original, 23 Dec trend, 40.0 s, realism kit) | 8.3 / 1.0 s / 6.2 / 0.2 s / 170 / 0.19 / 28.7: misses only s10 (0.37); every second 144 or brighter; 35 s a frame | 7.5 / 6 | | |
 | N1 Four Kids, One Bedroom (original, 23 Dec trend, 40.0 s, realism kit) | 9.3 / 1.8 s / 8.06 / 0.2 s / 162 / 0.25 / 38.4: all in range; 21-22 s at 125-131 (desk before the lamps come on); 49.7 s a frame | 5 / 6.5 | | |
 | N3 The Narrowest Bedroom (original, 23 Dec trend, 40.0 s, realism kit) | 7.1 / 1.6 s / 4.99 / 2.0 s / 173 / 0.16 / 21.7: misses motion, fb, saturation and warmth (just); every second 145 or brighter; 15.9 h render | 6 / 6.5 | | |
+| N6 The 3 × 3 m Bedroom Full of Surprises (original, 26 Dec trend, 40.0 s, realism kit) | 8.6 / 1.6 s / 7.37 / 0.2 s / 178 / 0.19 / 31.0: all in range; every second 160 or brighter; about 30 s a frame | 7.5 / 6 | | |
+| N4 The Twins Got Two Rooms Out of One (original, 26 Dec trend, 38.0 s, realism kit) | 8.4 / 0.6 s / 7.77 / 1.0 s / 170 / 0.20 / 33.0: misses only fb; every second 142 or brighter; 9.3 h render | 6 / 6 | | |
+| N5 The Secret Gaming Room Under the Bed (original, 26 Dec trend, 40.0 s, realism kit) | final metrics in rooms/secret_under_bed_den; coordinator check: every second 134 or brighter (26 s), 0 black frames | 5.5 / 6 | | |
