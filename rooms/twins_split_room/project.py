@@ -631,6 +631,19 @@ def build_half(p, rng):
             kp.folded('_tmp', xc, ya + 0.16 + i * 0.31, 0.052, (0.30, 0.26, 0.034), cols[i + j:] + cols[:i + j], 5, rng, axis='y',
                       prints=[None, 'stripes', None, 'dots', None] if (i + j) % 2 else None)
             move_tmp(cn, about((xc, ya + 0.16 + i * 0.31, 0), R('z', math.pi)))
+    # extra toys that drop into the open drawers (on top of the packed contents)
+    for k, (ya, yb) in enumerate(BDY):
+        yc = (ya + yb) / 2
+        if p == 'b':
+            if k == 0:
+                plush_bear(f'{p}bx{k}', (0.50, yc, 0.13), 'plush', 1.0, yaw=90)
+            else:
+                kp.boxed(f'{p}bx{k}', (0.50, yc, 0.21), (0.26, 0.20, 0.06), print_='check', palette=[(250, 250, 248), A['fab'], A['deep']], seed=81, yaw=0)
+        else:
+            if k == 0:
+                plush_bunny(f'{p}bx{k}', (0.46, yc + 0.05, 0.12), 'plush', 1.0, yaw=90, nose='toy_pink')
+            else:
+                kp.boxed(f'{p}bx{k}', (0.50, yc, 0.21), (0.26, 0.20, 0.06), print_='dots', palette=[(250, 250, 248), A['fab'], A['deep']], seed=82, yaw=0)
     # --- mattress, headboard, bedding
     add(f'{p}mat', rbox(((BX0 + BX1) / 2 + 0.01, (BY0 + BY1) / 2 - 0.02, BZ + 0.08), (BX1 - BX0 - 0.04, BY1 - BY0 - 0.10, 0.16), 0.05, 5), 'mattress')
     if p == 'b':
@@ -716,7 +729,7 @@ KID_LOOK = dict(
     girl=('girl', dict(top=(232, 168, 172), bottom=(244, 240, 236), shoes=(250, 250, 250), hair=(112, 70, 42), hair_style='pony',
                        sleeves='short', print='dots', skin=(236, 200, 176))),
 )
-HOOK_AT = dict(boy=(1.50, 2.18, -100.0), girl=(2.50, 2.24, 102.0))
+HOOK_AT = dict(boy=(1.86, 2.02, -104.0), girl=(2.14, 2.08, 106.0))
 
 
 def build_props():
@@ -783,7 +796,7 @@ def lookm(x, y, z, tx_, ty, tz, vf=84.0):
 
 
 ST = [
-    (0.00, 1.45, (look(1.92, 0.50, 1.00, 2.00, 2.30, 1.38, 84), look(1.98, 0.15, 1.20, 2.00, 2.30, 1.10, 84))),     # 0 S0 hook: M1 hangs over the twins
+    (0.00, 1.45, (look(2.00, 0.20, 0.95, 2.00, 2.40, 0.70, 80), look(2.00, 0.75, 1.25, 2.00, 2.40, 0.80, 80))),     # 0 S0 hook: M1 hangs over the twins
     (1.65, 4.90, (look(1.20, -0.30, 2.10, 2.00, 2.20, 0.80, 80), look(2.75, -0.90, 3.00, 2.00, 2.10, 0.50, 80))),    # 1 S1 the split, 3/4 slide
     (5.10, 7.40, (look(2.00, -0.80, 3.10, 2.00, 2.10, 0.20, 74), look(2.00, -0.10, 4.50, 2.00, 2.00, 0.0, 74))),      # 2 S2 crane up
     (7.60, 9.40, (look(1.55, 0.80, 1.68, 0.45, 2.70, 0.45, 78), look(1.30, 1.48, 1.35, 0.45, 2.90, 0.45, 78))),      # 3 B1 boy's bed
@@ -794,14 +807,14 @@ ST = [
     (17.65, 19.95, (lookm(0.45, 1.40, 1.50, 1.85, 1.40, 1.15, 82), lookm(0.45, 2.90, 1.50, 1.85, 2.95, 1.15, 82))),  # 8 G3 her face of the wall (match cut)
     (20.10, 22.60, (look(0.95, 0.22, 2.42, 0.24, 0.72, 0.66, 74), look(3.05, 0.22, 2.42, 3.76, 0.72, 0.66, 74))),  # 9 both desks: a high glide across the top of the wall
     (22.80, 25.20, (look(2.00, -2.60, 4.20, 2.00, 1.80, 0.50, 70), look(2.00, -0.30, 3.30, 2.00, 1.42, 0.75, 70))),  # 10 W1 dollhouse, pushing in on the hatch
-    (25.40, 27.50, (look(0.48, 0.92, 1.46, 2.30, 1.37, 1.00, 66), look(0.66, 1.00, 1.36, 2.30, 1.37, 1.02, 62))),    # 11 H1a over his shoulder, through the hatch
-    (27.65, 29.60, (lookm(0.50, 0.95, 1.44, 2.30, 1.37, 1.00, 64), lookm(0.70, 1.03, 1.34, 2.30, 1.37, 1.02, 60))),  # 12 H1b reverse, over her shoulder
+    (25.40, 27.50, (look(1.80, -0.85, 1.40, 1.95, 1.40, 0.90, 76), look(1.90, -0.40, 1.26, 1.98, 1.40, 0.92, 76))),    # 11 H1a side-on from the front, the snack
+    (27.65, 29.60, (look(2.22, -0.70, 1.20, 2.04, 1.40, 0.95, 76), look(2.10, -0.25, 1.32, 2.02, 1.40, 0.98, 76))),    # 12 H1b side-on, the plane
     (29.80, 32.20, (look(0.98, 0.60, 1.58, 0.62, 2.50, 0.55, 80), look(0.86, 0.80, 1.50, 0.58, 2.50, 0.55, 80))),    # 13 F2 the plane lands, he flops
     (32.40, 34.60, (lookm(1.50, 1.85, 1.40, 0.35, 0.65, 0.70, 78), lookm(1.42, 1.55, 1.32, 0.30, 0.60, 0.70, 78))),  # 14 F3 she sits with the snack
     (34.80, DUR, (look(1.75, 0.00, 2.30, 2.00, 2.30, 0.90, 84), look(2.15, -0.85, 3.00, 2.00, 2.30, 0.80, 84))),     # 15 FIN drifting wide, frame 1's view, glows on
 ]
 CUTS = {4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15}    # shots entered by a hard cut (the camera would cross the divider)
-CEIL_OFF = [(0.0, 7.52), (20.08, 25.38), (34.78, 99.0)]
+CEIL_OFF = [(1.42, 7.52), (20.08, 25.38), (34.78, 99.0)]
 FINAL_T = ST[-1][0]
 
 
@@ -924,7 +937,7 @@ if os.environ.get('TW_NOBEVEL') == '1':
 
 # ------------------------------------------------------------------------------------------- timeline
 I4 = np.eye(4)
-MOD_T = (2.10, 0.30, 2.55)                       # modules land: M2, M1 (the hook), M0
+MOD_T = (1.95, 2.40, 2.85)                       # modules land: M2, M1, M0 (the wall rises north to south)
 RUG_T = (6.75, 7.00)
 BED_T = (3.30, 3.60)
 DESK_T = (4.30, 4.60)
@@ -951,7 +964,7 @@ def timeline():
             tl.custom(name, lambda t: (base(t)[0] @ rider(t)[0], base(t)[1] and rider(t)[1]))
 
     if REST:
-        tl.custom('ceil', lambda t: (I4, min(len(ST) - 1, int(t)) not in (0, 1, 2, 9, 10, 15) and os.environ.get('ROOM_NOCEIL') != '1'))
+        tl.custom('ceil', lambda t: (I4, min(len(ST) - 1, int(t)) not in (1, 2, 9, 10, 15) and os.environ.get('ROOM_NOCEIL') != '1'))
     else:
         tl.custom('ceil', lambda t: (I4, not any(a <= t < b for a, b in CEIL_OFF)))
     tl.custom('swall', lambda t: (I4, camera(t)['pos'][1] > 0.04 and os.environ.get('ROOM_NOSOUTH') != '1'))
@@ -998,11 +1011,12 @@ def timeline():
     cam_pos = lambda t: np.array(camera(t)['pos'])
 
     # ================= S0 hook (0-1.45): the floor rail slams in between the twins' feet
+    from_camera('rail', 0.0, 0.28, cam_pos(0.0), 0.80, 1.0, 'deep')
 
     # ================= S1 (1.65-4.9): the three modules drop onto the rail, north first; the rugs
     mods = {}
     for k, t1 in zip((2, 1, 0), MOD_T):
-        if k == 1:                                       # the hook: hangs over the twins in frame 1, slams down by 0.30 s
+        if False:                                        # (an earlier hook hung M1 over the twins in frame 1)
             def m1(t, t1=t1):
                 if t < t1:
                     return T(0, 0, 1.45 * (1 - (t / t1) ** 2)), True
@@ -1049,7 +1063,8 @@ def timeline():
             tl.custom(f'{p}bd{k}', lambda t, df=df: (base(t)[0] @ df(t), base(t)[1]))
             tl.custom(f'{p}bc{k}', lambda t, df=df: (base(t)[0] @ df(t), base(t)[1]))
             ev(o + 0.20 * k + 0.10, f'{p}bd{k}_open', 0.55, 'swish')
-            ev(o + 0.20 * k + 0.32, f'{p}bd{k}_pop', 0.35, ('pip', 'boing')[k])
+            drop(f'{p}bx{k}', o + 0.20 * k + 0.36, o + 0.20 * k + 0.50, 0.30, 0.12, 0.40, ('boing', 'pip')[k],
+                 parent=lambda t, df=df: (base(t)[0] @ df(t), True))
             ev(c + 0.15 * k + 0.22, f'{p}bd{k}_shut', 0.75, 'thud')
         SPANS[key] = (o - 0.1, c + 0.6)
     bed_drawers('b', 11.60, 12.45, 'bdr')
@@ -1265,9 +1280,14 @@ def people(tl):
         t_arr = t_go + 0.95
         yaw_w = 70.0 if k == 'boy' else -70.0                              # face the wall
         wp, wa = fg.walk([(t_go, (x0, y0, yaw0)), (t_arr, (xs, ys, yaw0 * 0.92))], fig)
-        sulk = relaxed(turn=24 * sg, arms=1, neck=-22)
-        startle = relaxed(turn=62 * sg, arms=0, neck=26)
-        startle.update(sh_l=18, sh_r=18, sh_l_out=16, sh_r_out=16, elbow_l=40, elbow_r=44, spine=-4)
+        hips = dict(sh_l=12, sh_r=12, sh_l_out=6, sh_r_out=6, sh_l_rot=-62, sh_r_rot=-62, elbow_l=78, elbow_r=74)   # hands clasped in front
+        if k == 'boy':
+            sulk = relaxed(turn=20, arms=1, neck=10)
+            startle = relaxed(turn=62, arms=1, neck=26)
+        else:
+            sulk = dict(relaxed(turn=-32, neck=6), **hips)                  # hands on hips, looking round at her brother
+            startle = dict(relaxed(turn=-40, neck=24), **hips)
+        startle.update(spine=-4)
         watch = relaxed(turn=-10 * sg, neck=-16)
         look_half = relaxed(turn=24 * sg, neck=2)
         look_bed = relaxed(turn=30 * sg, neck=16)
@@ -1308,7 +1328,7 @@ def people(tl):
         # the hand-off (F1): reach into the hatch with the snack (right hand), let go, withdraw; watch the plane
         reach = dict(relaxed(turn=-8), sh_r=94, sh_r_out=-4, elbow_r=8, spine=14, neck=2)
         hold = dict(relaxed(turn=-6), sh_r=44, sh_r_out=4, elbow_r=72)
-        follow = dict(relaxed(turn=-70, neck=-14), sh_r=20, elbow_r=30)
+        follow = dict(relaxed(turn=62, neck=-18), sh_l=20, elbow_l=30)
         a0, a1 = SNACK[0], SNACK[1]
         keys = [(W1_AT[0], 'stand'), (W1_AT[0] + 0.5, hold), (a0, hold), (a1, reach), (a1 + 0.35, relaxed(turn=-10)),
                 (PLANE[1] + 0.05, relaxed(turn=-10)), (PLANE[1] + 0.35, follow), (29.40, follow)]
@@ -1438,8 +1458,8 @@ def props(tl):
             return hand_M('girl', t, 'r') @ grip_p, True
         if pts is None:
             p0 = hand_M('girl', PLANE[1], 'r')[:3, 3]
-            pts = [(PLANE[1], p0), (PLANE[1] + 0.25, np.array([1.66, 1.37, 1.06])), (PLANE[1] + 0.55, np.array([1.25, 1.30, 1.36])),
-                   (PLANE[1] + 0.85, np.array([0.90, 1.45, 1.58])), (PLANE[1] + 1.40, np.array([0.55, 1.95, 1.60])),
+            pts = [(PLANE[1], p0), (PLANE[1] + 0.22, np.array([1.66, 1.38, 1.06])), (PLANE[1] + 0.55, np.array([1.42, 1.66, 1.46])),
+                   (PLANE[1] + 1.00, np.array([0.95, 2.05, 1.62])), (PLANE[1] + 1.40, np.array([0.70, 2.30, 1.40])),
                    (PLANE[2] - 0.30, np.array([0.62, 2.48, 0.95])),
                    (PLANE[2], np.array([0.52, 2.64, MATZ + 0.04]))]
         if t < PLANE[2]:

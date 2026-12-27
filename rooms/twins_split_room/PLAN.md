@@ -65,3 +65,19 @@ Visual style target (never commit it): https://i.ytimg.com/vi/1WwDF_5j6lQ/oar2.j
 - The hatch doors are top-hinged flaps that swing up and out: visible from above in the wow, and they never block the arms in the side-on hand-off.
 - Hand-off: the snack is passed hand to hatch to hand; the plane is thrown, so no beat depends on hand contact.
 - Hard cuts wherever the camera would cross the divider (between the halves, and into F2-F4 and the final).
+
+### Final cut (after three review rounds and the coordinator check; supersedes the shot list above), 38.0 s
+| Time | Shot | What happens |
+|---|---|---|
+| 0.00-1.45 | S0 hook, low from the front | The bare open room, the twins back to back (he has his arms folded, her hands are clasped); the oak floor rail flies in from the lens and slams between their feet at 0.28 (deep); they look round and walk apart |
+| 1.65-4.90 | S1 the split, ceiling off, a 3/4 slide | The wall rises module by module (1.95, 2.40, 2.85, deep + clunk); the end-cap fills; both beds (3.30, 3.60) and desks (4.30, 4.60) land |
+| 5.10-7.40 | S2 crane up | Mattresses, headboards, chairs and the sage and pink rugs land in both halves |
+| 7.60-19.95 | Mirrored match cuts, his then hers | Beds and bedding; bed drawers out packed (a toy drops into each); his face of the wall (wardrobes) / hers (books, ten cubbies, reading lamp) |
+| 20.10-22.60 | A glide over the end of the wall | Both desks fill, both lamps come on |
+| 22.80-25.20 | W1 dollhouse | The hatch flaps swing up on both sides; the twins walk to the hatch |
+| 25.40-29.60 | H1a / H1b side-on at mid-distance, two angles | The snack is passed through; she sends a paper plane back |
+| 29.80-32.20 | F2 | The plane lands on his bed; he flops back |
+| 32.40-34.60 | F3 | She sits at her desk with the snack |
+| 34.80-38.00 | FIN pull-out wide | Both twins in their own rooms; the bed glows come on |
+
+Hard cuts wherever the camera would cross the wall (between the halves and into the hatch shots).
