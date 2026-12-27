@@ -892,6 +892,8 @@ BLENDER = dict(
 )
 if os.environ.get('SD_NOBEVEL') == '1':
     BLENDER.pop('geo_bevel', None)
+if os.environ.get('UB_WARD_NOBEVEL') == '1':   # the geometry bevel breaks the wardrobe's top cubbies (black): frames 76-157 re-rendered without it
+    BLENDER['geo_bevel_skip'] = BLENDER['geo_bevel_skip'] + ('ward',)
 # ------------------------------------------------------------------------------------------- timeline
 I4 = np.eye(4)
 # beat sheet (seconds)

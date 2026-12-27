@@ -46,7 +46,7 @@ if [ "$(wc -l < $W/flagged.txt)" -le 80 ]; then
   for fr in $(cat $W/flagged.txt); do
     rm -rf $W/bl_fix
     /root/bpyenv/bin/python pipeline/blender_render.py $P $W/bl_fix --fps 25 --size 720x1280 --samples 17 --adaptive 0.04 \
-        --bounces 4,2,2 --nobevel --frames $fr-$fr >> $W/bl_fix.log 2>&1 < /dev/null && \
+        --bounces 4,2,2 --nobevel --frames $fr:$fr >> $W/bl_fix.log 2>&1 < /dev/null && \
       cp $W/bl_fix/frames/f_$(printf %04d $fr).png $F/ && log "re-rendered $fr"
   done
 fi
