@@ -306,7 +306,7 @@ def build_ground():
     for bb in (box(-HX - w, -HY - w, 0.001, HX + w, -HY, 0.006), box(-HX - w, HY, 0.001, HX + w, HY + w, 0.006),
                box(-HX - w, -HY, 0.001, -HX, HY, 0.006), box(HX, -HY, 0.001, HX + w, HY, 0.006)):
         add('marks', bb, 'mark')
-    add('marks', star_ring(0, 360, RH, RH + w, 0.001, 0.006, n=90, sides=False, bottom=False), 'mark')
+    add('marks', star_ring(0, 360, RH - 0.05, RH + 0.10, 0.001, 0.006, n=90, sides=False, bottom=False), 'mark')
     for (x, y) in ((-HX, -HY), (HX, -HY), (HX, HY), (-HX, HY)):
         add('marks', box(x - 0.03, y - 0.03, 0.0, x + 0.03, y + 0.03, 0.45), 'peg')
 
@@ -554,12 +554,12 @@ def fill_drawer(nm, what, M, w, d, h, rng):
                 x += bw + 0.003; k += 1
     elif what == 'games':
         z = 0.012
-        for k, m in enumerate(('c_red', 'c_blue', 'c_yel', 'c_grn', 'c_coral', 'c_navy')):
-            hh = rng.uniform(0.045, 0.07)
+        for k, m in enumerate(('c_red', 'c_blue', 'c_yel', 'c_grn', 'c_coral', 'c_navy', 'c_teal', 'c_lilac')):
+            hh = rng.uniform(0.035, 0.05)
             put(box(-w / 2 + 0.01 + 0.01 * (k % 2), -d + 0.03, z, w / 2 - 0.02 - 0.01 * (k % 3), -0.02 - 0.01 * (k % 2), z + hh), m)
             put(box(-w / 2 + 0.06, -d + 0.05, z + hh, -w / 2 + 0.2, -d + 0.2, z + hh + 0.002), 'c_wht')
             z += hh + 0.002
-            if z > h - 0.07:
+            if z > h - 0.02:
                 break
     elif what == 'toys':
         for k in range(22):
@@ -769,6 +769,8 @@ def build_kitchen(rng):
     # pendant over the kitchen run
     add('kpend', tube([(KX0 + 0.10, -0.3, ZC), (KX0 + 0.10, -0.3, ZC - 0.75)], 0.004, n=6), 'blackm')
     add('kpend', lathe([(0.0, ZC - 0.75), (0.16, ZC - 0.92), (0.155, ZC - 0.925), (0.0, ZC - 0.76)], 24, (KX0 + 0.10, -0.3)), 'ceramic')
+    for k, (x, y) in enumerate(((-3.2, -1.6), (-3.2, 1.6), (3.0, -1.6), (3.0, 1.6))):
+        add('dl_on', lathe([(0.0, ZC - 0.006), (0.09, ZC - 0.006), (0.09, ZC - 0.001), (0.0, ZC - 0.001)], 20, (x, y)), 'led')
     add('kpend_b', ellipsoid((KX0 + 0.10, -0.3, ZC - 0.88), (0.035, 0.035, 0.035), 8), 'bulb')
 
 
@@ -827,7 +829,7 @@ def build():
     build_tree()
     build_fx()
     add('_t', (np.array([[[0, 0, -5.0], [0.001, 0, -5.0], [0, 0.001, -5.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'wall_in')
-    MAN = fg.Person('m', 'man', look=LOOK).build('stand', at=(-6.05, -5.15, 40.0))
+    MAN = fg.Person('m', 'man', look=LOOK).build('stand', at=(-5.25, -5.45, 30.0))
     tr_hair(MAN)
     if ph is not None and KIT:
         kit_looks()
@@ -881,24 +883,24 @@ def look(x, y, z, tx, ty, tz, vf=72.0):
 ST = [
     (0.00, 1.10, (look(-8.1, -6.9, 1.55, -1.2, 0.0, 4.0, 76), look(-7.6, -6.3, 1.55, -1.2, 0.0, 3.7, 72))),       # 0 hook
     (1.25, 2.45, (look(6.2, -6.6, 3.3, -0.3, 0.4, -0.6, 66), look(5.6, -6.0, 3.3, -0.3, 0.4, -0.6, 64))),        # 1 x-ray scan
-    (2.60, 4.70, (look(5.9, -6.0, 3.5, 0.0, 0.2, -0.3, 64), look(4.6, -4.8, 3.3, 0.0, 0.2, -0.2, 60))),        # 2 the wrong way (push-in)
+    (2.60, 4.70, (look(7.4, -7.6, 3.4, 0.0, 0.2, 0.6, 68), look(6.2, -6.4, 3.2, 0.0, 0.2, 0.5, 64))),        # 2 the wrong way (push-in)
     (4.85, 7.40, (look(6.9, -6.4, 5.0, 0.9, -0.7, -0.45, 62), look(5.6, -7.4, 5.0, 0.5, -0.9, -0.45, 60))),      # 3 piles between roots (high)
     (7.55, 9.35, (look(-4.2, -8.6, 1.30, 0.0, -1.2, -0.05, 64), look(-3.0, -8.9, 1.15, 0.0, -1.2, 0.0, 62))),   # 4 the slab floats on the piles
     (9.50, 11.40, (look(10.6, -11.2, 2.9, 0.0, 0.4, 1.7, 62), look(9.7, -10.3, 2.8, 0.0, 0.4, 1.7, 60))),       # 5 walls and glass
     (11.55, 13.40, (look(2.8, -2.9, 2.55, 0.0, 0.0, 1.2, 72), look(2.3, -2.7, 2.35, 0.0, 0.0, 0.9, 70))),       # 6 atrium panes + floor collar
     (13.55, 15.20, (look(7.2, -7.4, 7.6, 0.0, 0.0, 3.0, 64), look(6.4, -6.6, 7.0, 0.0, 0.0, 3.2, 62))),         # 7 roof + roof collar
     (15.35, 16.70, (look(6.5, -9.0, 4.2, 0.0, 0.0, 7.0, 70), look(5.6, -8.4, 4.4, 0.0, 0.0, 7.5, 70))),       # 8 the gust: crown and roof
-    (16.85, 19.00, (look(2.9, -2.6, 1.05, 0.0, 0.0, 1.45, 76), look(2.5, -2.9, 0.95, 0.0, 0.0, 1.55, 74))),   # 9 inside: trunk, floor collar, roof ring
+    (16.85, 19.00, (look(2.25, -1.95, 0.78, 0.0, 0.0, 1.05, 74), look(2.05, -2.20, 0.74, 0.0, 0.0, 1.20, 72))),   # 9 inside: trunk, floor collar, roof ring
     (19.15, 21.40, (look(-1.1, 2.95, 2.05, -4.2, -0.7, 0.5, 74), look(-1.7, 2.85, 1.95, -4.3, -0.3, 0.5, 72))),  # 10 floor, rug, sofa
     (21.55, 24.00, (look(4.4, -1.2, 2.75, 0.0, 0.0, 0.6, 72), look(2.5, -3.5, 2.65, 0.0, 0.0, 0.6, 70))),      # 11 the round bench (orbit)
-    (24.15, 26.80, (look(1.7, -3.55, 1.95, 0.3, -1.9, 0.55, 70), look(-0.9, -3.60, 1.90, -0.4, -1.9, 0.55, 68))), # 12 bench drawers
+    (24.15, 26.80, (look(1.6, -3.55, 2.35, 0.3, -1.95, 0.45, 70), look(-0.9, -3.60, 2.30, -0.4, -1.95, 0.45, 68))), # 12 bench drawers
     (26.95, 29.20, (look(-2.7, 1.55, 1.65, -1.2, 3.6, 1.45, 76), look(-0.4, 2.35, 1.60, 0.6, 3.6, 1.45, 74))),  # 13 storage wall
     (29.35, 31.30, (look(3.3, -2.5, 1.75, 5.2, -0.4, 1.50, 68), look(3.5, -1.3, 1.70, 5.2, 0.9, 1.45, 66))),     # 14 kitchen + pantry
     (31.45, 35.90, (look(-3.7, -3.5, 1.60, 0.0, -1.4, 1.2, 70), look(-3.1, -3.6, 1.45, 0.0, -1.4, 1.6, 68))),  # 15 he sits, lights on
     (36.05, DUR, (look(6.4, -14.0, 3.2, 0.3, 0.0, 3.6, 68), look(2.0, -12.6, 7.0, -0.1, 0.0, 4.4, 68))),        # 16 final wide (crane up)
 ]
 LAND = 0.28
-CUT_AFTER = {9}                                  # hard cut after these stations (the swing would pass through the trunk)
+CUT_AFTER = {9, 13}                                  # hard cut after these stations (the swing would pass through the trunk)
 PANDEG = 12.0
 
 
@@ -1505,16 +1507,18 @@ def timeline():
     ev(GUST_T[0] + 0.2, 'gust1', 0.6, 'tr_wind'); tl.events[-1]['dur'] = 1.8
     ev(17.2, 'gust2', 0.55, 'tr_wind'); tl.events[-1]['dur'] = 1.7
     ev(16.2, 'rustle', 0.3, 'creak'); tl.events[-1]['dur'] = 0.9
-    ev(17.9, 'flex', 0.4, 'boing')
+    for k in range(5):
+        ev(17.05 + 0.555 * k, f'flex{k}', 0.35, 'boing')
 
     # ================= the room
     for k in range(8):
-        drop(f'oak{k}', OAK_T[k] - 0.18, OAK_T[k], 0.5, 'clack', 0.5)
+        kk_ = (3, 4, 2, 5, 1, 6, 0, 7).index(k)
+        drop(f'oak{k}', OAK_T[kk_] - 0.18, OAK_T[kk_], 0.5, 'clack', 0.5)
     f = tl.custom('rug', lambda t: (about((RUG[0], 0, ZF), S(max(0.02, eoc(c01((t - (RUG_T - 0.30)) / 0.30))), 1, 1)), t >= RUG_T - 0.30))
     if REST:
         tl.custom('rug', lambda t: (I4, True))
     ev(RUG_T, 'rug', 0.5, 'swish')
-    slide('sofa', SOFA_T - 0.30, SOFA_T, (2.6, 0, 0), 'thud', 0.8)
+    slide('sofa', SOFA_T - 0.30, SOFA_T, (0, 2.0, 0), 'thud', 0.8)
     for k in range(3):
         drop(f'scush{k}', SCUSH_T + 0.06 * k - 0.16, SCUSH_T + 0.06 * k, 0.5, 'pip', 0.4)
     for k in range(4):
@@ -1599,6 +1603,7 @@ def timeline():
     ev(PAN_T[3], 'pdoor_c', 0.55, 'fr_latch')
     # lights on
     ev(LIGHTS_T, 'lights', 0.6, 'chime')
+    appear('dl_on', LIGHTS_T)
     people(tl)
     return tl
 
@@ -1620,7 +1625,7 @@ def man_state(t):
     w = MAN
     if not REST and t < 15.0:                    # he watches the build from the lawn (hidden once the walls are up)
         q = fg.lerp_pose(LOOKUP, dict(LOOKUP, neck=-30, neck_turn=-6), smooth(c01(t / 1.2)))
-        return q, w.root(q, (-6.05, -5.15, 40.0)), t < 9.6
+        return q, w.root(q, (-5.25, -5.45, 30.0)), t < 9.6
     if not REST and t < WALK_T[0][0]:
         return 'stand', w.root('stand', WALK_T[0][1]), False
     if not REST and t < WALK_T[-1][0]:
