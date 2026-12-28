@@ -207,6 +207,9 @@ looks better.
 - An overhead shot down into a blind corner loses about 15 luma. Give it its own fill light or more exposure from the start (N8 carousel, 136).
 - Seated "enjoy the room" beats default to a frontal, faceless mid-shot. Plan that camera at 3/4 from the start.
 
+- Coordinators: before naming a new video branch in a brief, run `git ls-remote origin <branch>`. claude/video-attic already held an older video, so N7 had to move to claude/video-atticnook.
+- At 25 fps, s10 reads about 0.04 lower than in a 5 fps Blender preview, so aim for 0.43 or more in the preview.
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -243,3 +246,4 @@ Fill in the views after posting (7 days).
 | N4 The Twins Got Two Rooms Out of One (original, 26 Dec trend, 38.0 s, realism kit) | 8.4 / 0.6 s / 7.77 / 1.0 s / 170 / 0.20 / 33.0: misses only fb; every second 142 or brighter; 9.3 h render | 6 / 6 | | |
 | N5 The Secret Gaming Room Under the Bed (original, 26 Dec trend, 40.0 s, realism kit) | 7.0 / 2.0 s / 5.47 / 0.2 s / 174 / 0.19 / 26.2: misses motion (7.0), clear changes (0.37) and calm (2.0); every second 142 or brighter by its measure | 5.5 / 6 | | |
 | N8 Only 1.6 m Wide, But Look at This Kitchen (original, 27 Dec trend, 40.0 s, realism kit) | 8.2 / 2.4 s / 8.24 / 0.8 s / 161 / 0.23 / 36.1: misses calm and fb; s10 0.41; second 15 (overhead carousel) at 136, every other second 144 or brighter; 10.1 h render | 7 / 6 | | |
+| N7 The Sad Attic Nook Becomes a Dream Bedroom (original, 27 Dec trend, 40.0 s, realism kit) | 7.9 / 1.0 s / 6.91 / 0.2 s / 165 / 0.19 / 25.2: misses only clear changes (0.36); every second 145 or brighter; 12.1 h render | 6 / 6 | | |
