@@ -558,6 +558,8 @@ def main():
     world.use_nodes = True
     bg = next(n for n in world.node_tree.nodes if n.type == 'BACKGROUND')
     wc = BL.get('world', 0.05); bg.inputs['Color'].default_value = (wc, wc, wc, 1); bg.inputs['Strength'].default_value = 1.0
+    if hasattr(P, 'world_hook'):                 # opt-in: the project sets up its own world (e.g. an HDRI sky)
+        P.world_hook(bpy, sc, world)
     sc.render.engine = 'CYCLES'
     cy = sc.cycles
     cy.device = 'CPU'
