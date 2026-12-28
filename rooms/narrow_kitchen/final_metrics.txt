@@ -1,0 +1,24 @@
+grade 1.40,0.02,1.0
+out/narrow_kitchen_long.mp4
+  ok  dmed     8.2  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.41  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  OFF calm     2.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   8.24  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       0.8  target -0.4       first clear movement in seconds
+  ok  lum      161  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.23  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    36.1  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:189 1:184 2:185 3:180 4:180 5:176 6:169 7:168 8:168 9:166 10:170 11:159 12:152 13:153 14:148 15:138 16:146 17:166 18:167 19:163 20:165 21:157 22:152 23:155 24:156 25:153 26:156 27:153 28:153 29:149 30:148 31:148 32:149 33:155 34:174 35:176 36:169 37:158 38:152 39:153
+min 137.8 at 15 s; seconds under 140: [15]
+black-patch check: max share of luma<12 pixels 0.87 % at frame 541 ; frames over 0.5%: 23
+cup           31.25   31.244       -6 ms
+lights        32.55   32.541       -9 ms
+w_sip         32.70   32.541     -159 ms
+c_spice       34.45   34.442       -8 ms
+c_trays       35.10   35.055      -45 ms
+c_ccd         35.42   35.415       -5 ms
+c_gar         36.05   36.043       -7 ms
+final         37.50   37.495       -5 ms
+-rw-r--r-- 1 root root 37878708 Dec 28 10:56 out/narrow_kitchen_long.mp4
+-rw-r--r-- 1 root root 37812783 Dec 28 10:57 out/narrow_kitchen_long_sfx_only.mp4
