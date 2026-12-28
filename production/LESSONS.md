@@ -204,6 +204,9 @@ looks better.
 - Containers restarted 1-2 times during every final render on 27 Dec. The renders survived because autopipe resumes from the frames on disk and a coordinator nudge re-armed the waiters. Always make the final render resumable.
 - geo_bevel can turn the inside of a joined mesh of butting boxes pure black (N5 wardrobe cubbies). Run the black-patch scan on the Blender look-test stills too, and look at every cabinet from a low angle.
 
+- An overhead shot down into a blind corner loses about 15 luma. Give it its own fill light or more exposure from the start (N8 carousel, 136).
+- Seated "enjoy the room" beats default to a frontal, faceless mid-shot. Plan that camera at 3/4 from the start.
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -239,3 +242,4 @@ Fill in the views after posting (7 days).
 | N6 The 3 × 3 m Bedroom Full of Surprises (original, 26 Dec trend, 40.0 s, realism kit) | 8.6 / 1.6 s / 7.37 / 0.2 s / 178 / 0.19 / 31.0: all in range; every second 160 or brighter; about 30 s a frame | 7.5 / 6 | | |
 | N4 The Twins Got Two Rooms Out of One (original, 26 Dec trend, 38.0 s, realism kit) | 8.4 / 0.6 s / 7.77 / 1.0 s / 170 / 0.20 / 33.0: misses only fb; every second 142 or brighter; 9.3 h render | 6 / 6 | | |
 | N5 The Secret Gaming Room Under the Bed (original, 26 Dec trend, 40.0 s, realism kit) | 7.0 / 2.0 s / 5.47 / 0.2 s / 174 / 0.19 / 26.2: misses motion (7.0), clear changes (0.37) and calm (2.0); every second 142 or brighter by its measure | 5.5 / 6 | | |
+| N8 Only 1.6 m Wide, But Look at This Kitchen (original, 27 Dec trend, 40.0 s, realism kit) | 8.2 / 2.4 s / 8.24 / 0.8 s / 161 / 0.23 / 36.1: misses calm and fb; s10 0.41; second 15 (overhead carousel) at 136, every other second 144 or brighter; 10.1 h render | 7 / 6 | | |
