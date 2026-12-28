@@ -577,6 +577,8 @@ def build_kitchen(rng):
             'steel' if i % 2 == 0 else 'blue_out')
         if i < 2:
             add(c0, lathe([(0, z0 + 0.105), (r * 0.95, z0 + 0.105), (r * 0.95, z0 + 0.112), (0.015, z0 + 0.13), (0, z0 + 0.13)], 24, (x, y)), 'chrome')
+    add(c0, lathe([(0, z0), (0.10, z0), (0.13, z0 + 0.07), (0.125, z0 + 0.075), (0, z0 + 0.012)], 24, (1.68, 2.09)), 'c_coral')
+    add(c0, tube([(1.40, 1.86, z0 + 0.03), (1.60, 1.86, z0 + 0.03)], 0.012, 6), 'wood_board')
     c1, z1 = 'kdc1', KD[1][0] + 0.025
     plates(c1, 1.50, 2.00, z1, 0.12, 9, 'ceramic')
     plates(c1, 1.50, 2.20, z1, 0.10, 7, 'ceramic_b')
@@ -766,6 +768,8 @@ def build_stairs(rng):
     kp.folded(c, cx(3), 2.16, zl(2), (0.19, 0.24, 0.05), [(236, 170, 170), (150, 172, 196), (240, 214, 140)], 4, rng, axis='y')
     add(c, lathe([(0, zl(3)), (0.09, zl(3)), (0.09, zl(3) + 0.012), (0.055, zl(3) + 0.02), (0.05, zl(3) + 0.10), (0, zl(3) + 0.11)], 24, (cx(3), 1.82)), 'c_tan')
     add(c, rbox((cx(3), 2.14, zl(3) + 0.09), (0.16, 0.20, 0.18), 0.05, 3), 'c_coral')
+    kp.folded(c, cx(3), 1.82, zl(3) + 0.11, (0.17, 0.20, 0.04), [(150, 172, 196), (240, 196, 80), (110, 170, 120)], 3, rng, axis='y')
+    kp.boxed(c, (cx(3), 1.62 + 0.06, zl(3)), (0.17, 0.10, 0.16), print_='dots', palette='kids', seed=97)
     add(c, tube([(cx(3), 2.07, zl(3) + 0.17), (cx(3), 2.10, zl(3) + 0.25), (cx(3), 2.18, zl(3) + 0.25), (cx(3), 2.21, zl(3) + 0.17)], 0.008, 6), 'leather')
     # handrail on the north wall
     add('srail', tube([(SX0 + 0.05, 2.32, 0.92), (LX0 + 0.10, 2.32, 0.92 + (LX0 + 0.05 - SX0) * SRISE / SRUN)], 0.018, 10), 'oak_x')
@@ -834,6 +838,11 @@ def build_sofa(rng):
     kp.folded(c, x0 + 1.10, y0 + 0.28, zf, (0.36, 0.30, 0.06), [(196, 210, 190), (246, 244, 240), (150, 172, 196)], 5, rng, axis='x', tex='knitted_fleece')
     kp.folded(c, x0 + 1.48, y0 + 0.28, zf, (0.36, 0.30, 0.06), [(236, 170, 170), (230, 214, 190), (246, 244, 240)], 5, rng, axis='x', tex='knitted_fleece')
     kp.boxed(c, (x0 + 1.30, y0 + 0.58, zf), (0.66, 0.20, 0.22), print_='stripes', palette='pastel', seed=101)
+    add(c, tube([(x0 + 0.16, y0 + 0.20, zf + 0.30), (x0 + 0.86, y0 + 0.20, zf + 0.30)], 0.06, 16), 'throw')
+    for k in range(2):
+        add(c, rbox((x0 + 0.40 + 0.40 * k, y0 + 0.54, zf + 0.24), (0.36, 0.24, 0.13), 0.05, 5), ('cush_b', 'c_coral')[k])
+    kp.folded(c, x0 + 1.10, y0 + 0.28, zf + 0.29, (0.34, 0.28, 0.05), [(150, 172, 196), (240, 214, 140)], 2, rng, axis='x', tex='knitted_fleece')
+    kp.folded(c, x0 + 1.48, y0 + 0.28, zf + 0.29, (0.34, 0.28, 0.05), [(110, 170, 120), (236, 128, 110)], 2, rng, axis='x', tex='knitted_fleece')
 
 
 def build_pod(rng):
@@ -853,10 +862,10 @@ def build_pod(rng):
     n = 'pnic'                                                     # niche shelves on the back (east) wall: towels and bottles
     for z in (1.08, 1.42):
         add(n, box(x1 - 0.14, y0 + 0.16, z - 0.012, x1 - 0.025, y0 + 0.62, z), 'oak_y')
-    for q, m in enumerate(('towel_w', 'cush_b', 'throw', 'towel_w')):
+    for q, m in enumerate(('c_coral', 'c_teal', 'c_yel', 'cush_b')):
         towel_roll(n, x1 - 0.085, y0 + 0.21 + 0.13 * q, 1.08, 0.05, 0.10, m, axis='x')
     for q in range(5):
-        bottle(n, x1 - 0.08, y0 + 0.20 + 0.10 * q, 1.42, 0.026, 0.16 - 0.03 * (q % 2), ('g_mint', 'c_wht', 'g_sky', 'g_rose', 'c_wht')[q])
+        bottle(n, x1 - 0.08, y0 + 0.20 + 0.10 * q, 1.42, 0.026, 0.16 - 0.03 * (q % 2), ('g_mint', 'c_coral', 'g_sky', 'g_rose', 'c_yel')[q])
     d = 'pdoor'
     add(d, box(x0 - 0.016, 0.285, 0.02, x0 - 0.002, 0.915, 2.04), 'frost')
     add(d, box(x0 - 0.018, 0.282, 0.02, x0, 0.29, 2.04), 'alu_w')
@@ -964,10 +973,10 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 # (t0, t1, (start, end), cut_in)
 ST = [
-    (0.00, 1.30, (look(-2.30, -2.15, 0.50, 1.80, 1.20, 1.25, 82), look(-2.05, -1.90, 0.56, 1.80, 1.20, 1.20, 78)), False),  # 0 hook
-    (1.50, 3.30, (look(-3.70, -0.25, 1.65, 0.00, 1.30, 1.05, 72), look(-3.40, 0.40, 1.60, 0.00, 1.30, 1.05, 68)), False),   # 1 doors
-    (3.50, 6.10, (look(-1.70, -4.70, 1.75, 3.10, 0.70, 0.85, 80), look(-1.05, -4.05, 1.62, 3.10, 0.70, 0.90, 76)), False),  # 2 the side folds
-    (6.30, 8.20, (look(2.30, -1.95, 1.35, 1.60, 2.20, 1.05, 80), look(2.25, 0.55, 1.42, 1.10, 2.30, 0.95, 82)), False),    # 3 glide in
+    (0.00, 1.15, (look(-2.30, -2.15, 0.50, 1.80, 1.20, 1.25, 82), look(-2.05, -1.90, 0.56, 1.80, 1.20, 1.20, 78)), False),  # 0 hook
+    (1.30, 2.55, (look(-3.70, -0.25, 1.65, 0.00, 1.30, 1.05, 72), look(-3.40, 0.40, 1.60, 0.00, 1.30, 1.05, 68)), False),   # 1 doors
+    (2.70, 5.25, (look(-1.70, -4.70, 1.75, 3.10, 0.70, 0.85, 80), look(-1.05, -4.05, 1.62, 3.10, 0.70, 0.90, 76)), False),  # 2 the side folds
+    (5.45, 8.20, (look(2.30, -1.90, 1.25, 3.20, 1.60, 0.95, 82), look(2.25, 0.42, 0.95, 4.30, 1.50, 1.35, 86)), False),    # 3 glide in, low
     (8.40, 10.60, (look(2.45, 0.42, 1.48, 1.00, 2.20, 1.05, 82), look(2.22, 0.62, 1.42, 0.95, 2.20, 1.05, 78)), False),    # 4 kitchen builds
     (10.80, 12.60, (look(2.02, 0.50, 1.50, 1.70, 1.80, 0.36, 76), look(1.90, 0.62, 1.44, 1.70, 1.85, 0.34, 72)), False),   # 5 drawers
     (12.80, 14.60, (look(1.40, 0.12, 1.55, 0.60, 1.95, 1.12, 82), look(1.30, 0.28, 1.50, 0.60, 1.95, 1.15, 78)), False),   # 6 fridge, overhead
@@ -977,10 +986,10 @@ ST = [
     (21.20, 24.40, (look(2.18, 0.34, 1.05, 3.45, 1.75, 0.62, 80), look(2.34, 0.50, 1.10, 3.45, 1.75, 0.62, 76)), False),   # 9 wow: stairs
     (24.60, 27.20, (look(2.52, 0.62, 1.98, 3.50, 1.40, 0.70, 74), look(2.72, 0.74, 1.86, 3.50, 1.40, 0.70, 70)), False),   # 10 wow: drawers
     (27.40, 30.00, (look(3.20, 0.45, 2.18, 5.00, 1.75, 1.45, 80), look(3.45, 0.55, 2.12, 5.00, 1.75, 1.45, 76)), False),   # 11 the loft fills
-    (30.20, 32.20, (look(2.62, 0.50, 1.55, 5.30, 0.62, 1.10, 74), look(2.85, 0.48, 1.50, 5.30, 0.62, 1.10, 70)), False),   # 12 shower pod
-    (32.40, 35.40, (look(1.95, 0.30, 1.55, 3.55, 1.60, 1.20, 80), look(2.12, 0.42, 1.60, 3.60, 1.55, 1.25, 76)), False),   # 13 he climbs
-    (35.60, 38.00, (look(2.35, 0.45, 1.48, 3.40, 1.85, 1.10, 82), look(2.55, -3.00, 1.90, 3.05, 1.20, 1.05, 80)), False),  # 14 pull back
-    (38.00, DUR, (look(-0.95, -4.55, 1.80, 3.05, 0.95, 0.95, 80), look(-0.60, -4.35, 1.72, 3.05, 0.95, 0.95, 78)), False),   # 15 final wide
+    (30.20, 32.20, (look(3.30, 0.52, 1.52, 5.50, 0.60, 1.22, 72), look(3.62, 0.50, 1.48, 5.50, 0.60, 1.22, 66)), False),   # 12 shower pod
+    (32.40, 36.30, (look(1.72, 0.18, 1.62, 3.55, 1.60, 1.20, 80), look(2.12, 0.42, 1.60, 3.60, 1.55, 1.25, 76)), False),   # 13 he climbs
+    (36.50, 38.40, (look(2.35, 0.45, 1.48, 3.40, 1.85, 1.10, 82), look(2.55, -3.00, 1.90, 3.05, 1.20, 1.05, 80)), False),  # 14 pull back
+    (38.40, DUR, (look(-0.95, -4.55, 1.80, 3.05, 0.95, 0.95, 80), look(-0.60, -4.35, 1.72, 3.05, 0.95, 0.95, 78)), False),   # 15 final wide
 ]
 LAND = 0.28
 PAN = 14.0                                       # degrees of pan across each shot
@@ -1043,14 +1052,14 @@ def camera(t):
 
 
 # ------------------------------------------------------------------------------------------- beat sheet (seconds)
-WALK0 = [(0.95, (-1.95, -0.15, 45.0)), (2.05, (-0.55, 1.21, 90.0))]
-DOOR_T = (2.30, 2.75, 3.15)                      # pull starts, he lets go, the doors hit their stops
-FOLD_T = (3.70, 4.70)
-LEG_T = (4.48, 4.74)
-GTRK_T = 4.95
-GP_T = (5.50, 5.35, 5.20, 5.05)                  # sliders 0..3 start (each 0.30 s)
-GOPEN_T = (6.35, 6.75)
-FL_T = (7.15, 7.00, 6.85, 6.70, 6.55)            # oak floor sections 0..4 land
+WALK0 = [(0.65, (-1.95, -0.15, 45.0)), (1.55, (-0.55, 1.21, 90.0))]
+DOOR_T = (1.72, 2.05, 2.40)                      # pull starts, he lets go, the doors hit their stops
+FOLD_T = (2.92, 3.85)
+LEG_T = (3.64, 3.90)
+GTRK_T = 4.10
+GP_T = (4.64, 4.50, 4.36, 4.22)                  # sliders 0..3 start (each 0.30 s)
+GOPEN_T = (5.50, 5.90)
+FL_T = (7.45, 7.20, 6.95, 6.70, 6.45)            # oak floor sections 0..4 land
 CL_T = (7.55, 7.70, 7.85)
 FR_T, KB_T = 8.62, 8.86
 WT_T, SINK_T, TAP_T, HOB_T, SP_T = 9.02, 9.16, 9.28, 9.40, 9.52
@@ -1076,14 +1085,14 @@ ULED_T = 18.86
 SEAT_T = (19.45, 19.90, 20.42, 20.70)
 STEP_T = (21.42, 21.64, 21.86, 22.08)
 SRAIL_T = 22.26
-SD_T = [[(22.55, 22.80, 23.55, 23.75), (24.65, 24.90, 26.78, 26.98)], [(22.95, 23.20, 23.95, 24.15), (24.80, 25.05, 26.58, 26.78)],
+SD_T = [[(22.55, 22.80, 23.55, 23.75), (24.65, 24.90, 26.78, 26.98), (33.08, 33.33, 33.70, 33.90)], [(22.95, 23.20, 23.95, 24.15), (24.80, 25.05, 26.58, 26.78)],
         [(23.35, 23.60, 26.38, 26.58)], [(23.75, 24.00, 26.18, 26.38)]]
 SD_DIST = 0.55
 LMAT_T, LDUV_T, LPIL_T, LTHR_T = 27.62, 27.95, (28.15, 28.28, 28.42), 28.60
 LAMP_T, LAMPON_T, WIN_T, LEDGE_T, LBOOK_T = 28.80, 29.00, 29.20, 29.40, 29.55
 POD_T = (30.35, 30.70)
 PDOOR_T = (31.00, 31.40, 31.85, 32.10)
-FINAL_T = 38.0
+FINAL_T = 38.4
 
 
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
@@ -1117,7 +1126,7 @@ def lights(mats4, vis):
     on = max(R_, ramp(t, KLED_T, r=0.05))
     Ls.append(rect_light((KR[0] + 0.06, 2.14, 1.276), (KR[1] - KR[0] - 0.12, 0, 0), (0, 0.02, 0), kk(LBOX, 2.2 * on)))   # 6 under-shelf strip
     fr = max(R_, ramp(t, FRD_T[0] + 0.05, FRD_T[2] + 0.1, 0.15))
-    Ls.append(facing((0.41, 1.95, 1.90), (0, 0.3, -1), 0.40, 0.30, kk(LBOX, 2.6 * fr)))                           # 7 fridge light
+    Ls.append(facing((0.41, 1.95, 1.90), (0, 0.3, -1), 0.40, 0.30, kk(LBOX, 3.4 * fr)))                           # 7 fridge light
     ko = max(R_, ramp(t, KOF_T[0] + 0.05, KOF_T[2] + 0.1, 0.15))
     Ls.append(facing((1.40, 1.30, 1.70), (0, 1, 0.6), 1.3, 0.4, kk(LFILL, 2.2 * ko)))                              # 8 into the overhead cabinet
     tn = max(R_, ramp(t, TFL_T[0] + 0.25, r=0.06))
@@ -1211,7 +1220,7 @@ def world_hook(bpy, sc, world):
         c = camera(f / FPS)
         x, y = c['pos'][0], c['pos'][1]
         ext = max(c01((-0.1 - y) / 0.9), c01((-0.1 - x) / 0.9))
-        sc.view_settings.exposure = base + EXT_BOOST * ext
+        sc.view_settings.exposure = base + EXT_BOOST * ext * (0.55 if f / FPS > 34 else 1.0)
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
     print(f'world_hook: {HDRI}, image sun at px ({ix}, {iy}), rotation {math.degrees(rot):.1f} deg', flush=True)
 
@@ -1364,7 +1373,7 @@ def timeline():
             return side_M(t) @ SIDE_OPEN_INV @ about(hinge, R('x', a)), t >= FOLD_T[1] - 0.18
         tl.custom(f'leg{k}', leg)
         ev(LEG_T[1] + 0.04 * k, f'leg{k}', 0.45, 'clack')
-    drop('dplant', 5.92, 6.06, 0.30, 0.05, 0.4, 'pip')
+    drop('dplant', 4.92, 5.06, 0.30, 0.05, 0.4, 'pip')
     slide('gtrk', GTRK_T - 0.25, GTRK_T, (6.4, 0, 0), 0.5, 0.45, 'zip')
     for k in range(4):
         off = (6.0, 4.5, 3.0, 1.6)[k]
@@ -1380,7 +1389,7 @@ def timeline():
 
     # ================= 6.3-8.2 inside: oak floor, ceiling lights
     for k in range(5):
-        drop(f'fl{k}', FL_T[k] - 0.14, FL_T[k], 0.22, 0.02, 0.55, 'clack')
+        drop(f'fl{k}', FL_T[k] - 0.18, FL_T[k], 0.60, 0.03, 0.7, 'clack')
 
     # ================= 8.4-10.6 the kitchen run builds and fills
     fr = slide('fr', FR_T - 0.22, FR_T, (0, -0.85, 0), 0.6, 0.85, 'thud')
@@ -1519,7 +1528,7 @@ def timeline():
     drop('lbooks', LBOOK_T - 0.13, LBOOK_T, 0.18, 0.03, 0.4, 'riffle')
 
     # ================= 30.2-32.2 the shower pod slots in; its frosted door opens on the towel niche
-    pod = slide('pod', POD_T[0], POD_T[1], (-0.9, 0, 0), 0.5, 0.9, 'thud')
+    pod = slide('pod', POD_T[0], POD_T[1], (-0.55, 0, 0), 0.5, 0.9, 'thud')
     ev(POD_T[1] - 0.02, 'pod_scrape', 0.4, 'scrape'); tl.events[-1]['len'] = POD_T[1] - POD_T[0]
     ride('pnic', pod)
     pdx, pdy = POD[0] - 0.009, 0.285
@@ -1563,7 +1572,7 @@ def rest_poses(tl):
 # ------------------------------------------------------------------------------------------- the man
 DOOR_AT = (-0.55, 1.21, 90.0)
 BACK_AT = (-1.00, 1.21, 90.0)
-FRIDGE_AT = (1.10, 1.35, -60.0)
+FRIDGE_AT = (1.62, 1.30, -20.0)
 TABLE_AT = (1.92, 1.12, 30.0)
 STOOL_SIT = (STOOL_AT[0], STOOL_AT[1] - 0.02, 0.0)
 LOFT_SIT = (4.08, 1.40, -90.0)
@@ -1572,9 +1581,10 @@ WALK_F = [(14.55, FRIDGE_AT), (14.85, (1.30, 1.10, None)), (15.20, TABLE_AT)]
 WALK_S = [(16.32, TABLE_AT), (16.62, (2.50, 0.92, 0.0))]
 SIT_T = (16.66, 17.06)
 UP_T = (20.70, 20.95)
-WALK_C = [(32.45, (1.55, 1.45, 60.0)), (33.18, (2.70, 1.98, 90.0))]
-CLIMB_T = [(33.20, 33.50), (33.50, 33.80), (33.80, 34.10), (34.10, 34.40)]
-SITL_T = (34.45, 35.15)
+WALK_C = [(32.45, (1.40, 1.15, 100.0)), (32.98, (3.04, 0.80, 0.0))]
+WALK_C2 = [(33.92, (3.04, 0.80, 0.0)), (34.36, (2.70, 1.98, 90.0))]
+CLIMB_T = [(34.38, 34.68), (34.68, 34.98), (34.98, 35.28), (35.28, 35.58)]
+SITL_T = (35.62, 36.42)
 _W = {}
 
 
@@ -1598,6 +1608,8 @@ REACH2 = dict(fg.POSES['stand'], sh_l=62, sh_r=62, sh_l_out=14, sh_r_out=14, elb
 PULL = dict(fg.POSES['stand'], sh_l=58, sh_r=58, sh_l_out=40, sh_r_out=40, elbow_l=28, elbow_r=28, spine=-6, neck=-2, knee_l=10, knee_r=4, hip_l=6)
 REACH_R = dict(fg.POSES['stand'], sh_r=58, sh_r_out=10, elbow_r=26, spine=6, neck=4, sh_l=8, elbow_l=20, knee_l=8, hip_l=4)
 REACH_UP = dict(fg.POSES['stand'], sh_r=150, sh_r_out=12, elbow_r=24, sh_l=10, elbow_l=22, spine=-4, neck=-22, knee_l=6, hip_l=3)
+PULL_LOW = dict(fg.POSES['stand'], sh_l=48, sh_r=48, sh_l_out=10, sh_r_out=10, elbow_l=30, elbow_r=30, spine=34, neck=8, hip_l=30, hip_r=30, knee_l=34, knee_r=34)
+PUSH_LOW = dict(fg.POSES['stand'], sh_l=62, sh_r=62, sh_l_out=10, sh_r_out=10, elbow_l=14, elbow_r=14, spine=36, neck=8, hip_l=32, hip_r=32, knee_l=36, knee_r=36)
 LOOK_IN = dict(fg.POSES['stand'], sh_r=26, sh_r_out=8, elbow_r=40, sh_l=10, elbow_l=26, spine=10, neck=12, knee_l=8, hip_l=4)
 
 
@@ -1619,7 +1631,9 @@ def climb_pose(u, k):
     q[f'hip_{lead}'] = 62 * s; q[f'knee_{lead}'] = 84 * s; q[f'ankle_{lead}'] = 16 * s
     q[f'hip_{trail}'] = -6 * s; q[f'knee_{trail}'] = 10 * s + 16 * c01((u - 0.5) * 2) * (1 - c01((u - 0.85) / 0.15))
     hunch = 0.0 if k < 1 else min(1.0, (k - 0.5 + u) / 1.5)
-    q['spine'] = 8 + 30 * hunch; q['neck'] = 4 + 6 * hunch
+    q['spine'] = 8 + 26 * hunch; q['neck'] = 4 + 6 * hunch
+    for sd_ in 'lr':                                    # knees bend under the low ceiling
+        q[f'knee_{sd_}'] = q.get(f'knee_{sd_}', 0) + 28 * hunch; q[f'hip_{sd_}'] = q.get(f'hip_{sd_}', 0) + 22 * hunch
     q['sh_l'] = 40 + 20 * hunch; q['sh_l_out'] = 18; q['elbow_l'] = 30         # left hand toward the handrail (north wall)
     q['sh_r'] = 22 + 30 * hunch; q['sh_r_out'] = 8; q['elbow_r'] = 34
     return q
@@ -1655,17 +1669,17 @@ def man_state(t):
         if u > 0.75:
             q = fg.lerp_pose(q, idle_pose(t), smooth((u - 0.75) / 0.25))
         return q, w.root(q, at), True
-    if t < 6.25:
+    if t < 5.40:
         q = idle_pose(t)
-        g = smooth(c01((t - 3.5) / 0.4)) * (1 - smooth(c01((t - 5.6) / 0.4)))
+        g = smooth(c01((t - 2.7) / 0.4)) * (1 - smooth(c01((t - 4.6) / 0.4)))
         q['neck_turn'] = -38 * g + q['neck_turn'] * (1 - g)            # he watches the side fold down
         q['spine_twist'] = -10 * g
         return q, w.root(q, BACK_AT), True
     if t < 12.70:
         return 'stand', w.root('stand', BACK_AT), False
     if t < WALK_F[0][0]:                                               # at the fridge
-        keys = [(12.70, idle_pose(12.70)), (12.86, REACH_R), (13.08, REACH_R), (13.30, LOOK_IN), (13.42, REACH_UP), (13.62, REACH_UP),
-                (13.92, LOOK_IN), (14.14, REACH_R), (14.36, REACH_R), (14.54, idle_pose(14.54))]
+        keys = [(12.70, idle_pose(12.70)), (13.30, idle_pose(13.30)), (13.46, REACH_UP), (13.66, REACH_UP), (13.92, LOOK_IN),
+                (14.30, idle_pose(14.30)), (14.54, idle_pose(14.54))]
         q = fg.track(keys)(t)
         return q, w.root(q, FRIDGE_AT), True
     if t < WALK_F[-1][0]:
@@ -1675,6 +1689,13 @@ def man_state(t):
         return 'stand', w.root('stand', WALK_C[0][1]), False
     if t < WALK_C[-1][0]:
         pf, af = _walk('wc', WALK_C)
+        return pf(t), w.root(pf(t), af(t)), True
+    if t < WALK_C2[0][0]:                                             # he pulls out the first tread (shoes) and pushes it back
+        keys = [(32.98, idle_pose(32.98)), (33.06, PULL_LOW), (33.40, PULL_LOW), (33.62, PUSH_LOW), (33.86, PUSH_LOW), (33.92, idle_pose(33.92))]
+        q = fg.track(keys)(t)
+        return q, w.root(q, WALK_C[-1][1]), True
+    if t < WALK_C2[-1][0]:
+        pf, af = _walk('wc2', WALK_C2)
         return pf(t), w.root(pf(t), af(t)), True
     if t < CLIMB_T[-1][1]:
         for k, (a, b) in enumerate(CLIMB_T):
@@ -1713,9 +1734,9 @@ def people(tl):
             cache[t] = man_state(t)
         return cache[t]
     MAN.animate(tl, pose=lambda t: st(t)[0], M=lambda t: st(t)[1], visible=lambda t: st(t)[2])
-    for k in range(5):
-        tl.ev(1.20 + 0.20 * k, f'm_step{k}', 0.16, 'pip')
-    tl.ev(13.05, 'm_reach', 0.3, 'tick')
+    for k in range(4):
+        tl.ev(0.85 + 0.20 * k, f'm_step{k}', 0.16, 'pip')
+    tl.ev(13.50, 'm_reach', 0.3, 'tick')
     for k, (a, b) in enumerate(CLIMB_T):
         tl.ev(b - 0.05, f'm_tread{k}', 0.3, 'pluck_step'); tl.events[-1]['note'] = 2 + k
     tl.ev(SITL_T[1], 'm_sit2', 0.45, 'boing')
@@ -1723,7 +1744,7 @@ def people(tl):
 
 def music_cfg():
     return dict(bpm=BPM, MUSIC=dict(drop_at=0, chords=[[57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 62]],
-                                    roots=[45, 41, 43, 40], pluck_bars=[0, 1], riser=False, hush=[[3.4, 4.7]]))
+                                    roots=[45, 41, 43, 40], pluck_bars=[0, 1], riser=False, hush=[[2.75, 3.85]]))
 
 
 if __name__ == '__main__':

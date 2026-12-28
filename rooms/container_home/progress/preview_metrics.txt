@@ -1,0 +1,15 @@
+.render/container_home/p2_preview.mp4
+  ok  dmed     8.5  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.45  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.75  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      164  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat      0.2  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    23.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:149 1:151 2:139 3:161 4:164 5:175 6:166 7:171 8:169 9:163 10:157 11:156 12:154 13:139 14:145 15:162 16:161 17:164 18:152 19:153 20:153 21:162 22:174 23:169 24:166 25:161 26:165 27:177 28:182 29:179 30:165 31:163 32:170 33:168 34:168 35:170 36:185 37:181 38:183 39:183
+min 138.7 at 13 s; seconds under 140: [2, 13]
+motion per second (median change, clear share):
+0:3.8/0.2 1:14.1/0.8 2:12.2/1.0 3:10.9/0.6 4:18.1/0.8 5:5.8/0.0 6:21.1/1.0 7:3.9/0.2 8:7.4/0.4 9:5.3/0.0 10:9.8/0.4 11:11.8/0.6 12:23.1/0.6 13:15.4/1.0 14:26.2/1.0 15:8.2/0.0 16:4.1/0.0 17:15.7/0.8 18:7.1/0.2 19:16.5/0.8 20:6.4/0.4 21:9.2/0.4 22:4.5/0.0 23:5.9/0.0 24:11.7/0.8 25:7.7/0.0 26:8.0/0.0 27:14.1/0.6 28:5.5/0.0 29:4.5/0.2 30:14.6/1.0 31:7.9/0.4 32:4.8/0.4 33:12.8/0.8 34:13.2/0.8 35:16.1/0.8 36:17.3/1.0 37:8.1/0.4 38:4.5/0.0
+near-still stretches (start s, length s, change < 4): [(0.4, 0.8), (38.8, 1.0)]
