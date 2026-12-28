@@ -76,8 +76,8 @@ I4 = np.eye(4)
 def materials():
     mat('lawn', tex=3, col=srgb(118, 160, 84), p=(0.10,))
     mat('sky', col=(0, 0, 0), emis=(0.78, 0.86, 0.98))
-    mat('blue_out', col=srgb(166, 188, 214), rough=0.42, f0=0.04, glossy=True)       # dusty blue paint
-    mat('blue_dark', col=srgb(142, 164, 190), rough=0.45)
+    mat('blue_out', col=srgb(156, 178, 214), rough=0.42, f0=0.04, glossy=True)       # dusty blue paint
+    mat('blue_dark', col=srgb(140, 160, 192), rough=0.45)
     mat('white_in', col=srgb(246, 246, 245), rough=0.5)
     mat('ceiling', col=srgb(248, 248, 247))
     mat('ply', tex=3, col=srgb(150, 140, 126), p=(0.08,))                            # bare floor before the oak lands
@@ -581,7 +581,10 @@ def build_kitchen(rng):
     add(c0, tube([(1.40, 1.86, z0 + 0.03), (1.60, 1.86, z0 + 0.03)], 0.012, 6), 'wood_board')
     c1, z1 = 'kdc1', KD[1][0] + 0.025
     plates(c1, 1.50, 2.00, z1, 0.12, 9, 'ceramic')
-    plates(c1, 1.50, 2.20, z1, 0.10, 7, 'ceramic_b')
+    plates(c1, 1.50, 2.20, z1, 0.10, 9, 'ceramic_b')
+    plates(c1, 1.50, 1.88, z1, 0.08, 6, 'ceramic_s')
+    for j in range(4):
+        bowl(c1, 1.94, 2.27 - 0.0 * j, z1 + 0.035 * j, 0.055, 'ceramic_b')
     for i, (x, y) in enumerate(((1.80, 1.95), (1.94, 1.95), (1.80, 2.12), (1.94, 2.12))):
         for j in range(3):
             bowl(c1, x, y, z1 + 0.035 * j, 0.06, 'ceramic_s' if i % 2 else 'ceramic')
@@ -673,7 +676,7 @@ def build_table(rng):
     c = 'tcab'
     add(c, box(x0, 2.22, 0.78, x0 + 0.018, 2.36, 1.58), 'white_cab')
     add(c, box(x1 - 0.018, 2.22, 0.78, x1, 2.36, 1.58), 'white_cab')
-    add(c, box(x0 + 0.018, 2.342, 0.78, x1 - 0.018, 2.36, 1.58), 'cork')
+    add(c, box(x0 + 0.018, 2.342, 0.78, x1 - 0.018, 2.36, 1.58), 'white_in')
     add(c, box(x0 + 0.018, 2.22, 0.78, x1 - 0.018, 2.342, 0.798), 'white_cab')
     add(c, box(x0 + 0.018, 2.22, 1.562, x1 - 0.018, 2.342, 1.58), 'white_cab')
     for z in (1.04, 1.30):
@@ -744,7 +747,8 @@ def build_stairs(rng):
     for j, (m, y) in enumerate((('c_wht', 1.76), ('c_coral', 2.02), ('c_navy', 2.26))):
         shoe_pair(c, cx(0), y, zl(0), m, yaw=0, L=0.24, Wd=0.085)
     c = 'sdc1'                                                                   # boots, then a printed tool box and tape rolls
-    shoe_pair(c, cx(1), 1.80, zl(0), 'leather', yaw=0, L=0.26, Wd=0.09, hgt=0.17)
+    kp.boxed(c, (cx(1), 1.80, zl(0)), (0.19, 0.30, 0.12), print_='geo', palette='pastel', seed=93)
+    kp.boxed(c, (cx(1), 1.80, zl(0) + 0.12), (0.19, 0.30, 0.12), print_='dots', palette='earth', seed=94)
     kp.boxed(c, (cx(1), 2.10, zl(0)), (0.19, 0.30, 0.20), print_='check', palette='earth', seed=91)
     kp.boxed(c, (cx(1), 1.82, zl(1)), (0.19, 0.30, 0.16), print_='stripes', palette='kids', seed=92)
     for q in range(3):
@@ -986,16 +990,16 @@ ST = [
     (7.20, 9.80, (look(2.55, 0.32, 1.50, 1.00, 2.20, 1.05, 82), look(2.22, 0.62, 1.42, 0.95, 2.20, 1.05, 78)), False),    # 4 kitchen builds
     (10.00, 12.60, (look(2.02, 0.50, 1.50, 1.70, 1.80, 0.36, 76), look(1.90, 0.62, 1.44, 1.70, 1.85, 0.34, 72)), False),   # 5 drawers
     (12.80, 14.60, (look(1.40, 0.12, 1.55, 0.60, 1.95, 1.12, 82), look(1.30, 0.28, 1.50, 0.60, 1.95, 1.15, 78)), False),   # 6 fridge, overhead
-    (14.80, 17.20, (look(2.95, 0.38, 1.32, 2.40, 2.20, 0.95, 80), look(2.78, 0.58, 1.26, 2.40, 2.20, 0.95, 76)), False),   # 7 table
+    (14.80, 17.20, (look(2.92, 0.45, 1.32, 2.45, 2.20, 0.98, 78), look(2.72, 0.80, 1.24, 2.45, 2.20, 1.00, 70)), False),   # 7 table
     (17.40, 19.10, (look(2.70, 0.50, 1.25, 4.90, 1.85, 0.85, 82), look(2.95, 0.60, 1.20, 4.90, 1.85, 0.80, 78)), False),   # 8a loft + sofa
     (19.30, 21.00, (look(4.25, 0.48, 1.28, 4.95, 1.95, 0.30, 76), look(4.30, 0.62, 1.24, 4.95, 1.95, 0.32, 72)), False),   # 8b seat lifts
     (21.20, 24.40, (look(2.36, 0.48, 0.98, 3.42, 1.72, 0.66, 78), look(2.50, 0.62, 1.02, 3.42, 1.72, 0.66, 74)), False),   # 9 wow: stairs
     (24.60, 27.20, (look(2.52, 0.62, 1.98, 3.50, 1.40, 0.70, 74), look(2.72, 0.74, 1.86, 3.50, 1.40, 0.70, 70)), False),   # 10 wow: drawers
     (27.40, 30.00, (look(3.20, 0.45, 2.18, 5.00, 1.75, 1.45, 80), look(3.45, 0.55, 2.12, 5.00, 1.75, 1.45, 76)), False),   # 11 the loft fills
     (30.20, 32.20, (look(3.62, 0.54, 1.48, 5.60, 0.60, 1.22, 66), look(3.88, 0.52, 1.44, 5.60, 0.60, 1.22, 60)), False),   # 12 shower pod
-    (32.40, 36.30, (look(1.72, 0.18, 1.62, 3.55, 1.60, 1.20, 80), look(2.12, 0.42, 1.60, 3.60, 1.55, 1.25, 76)), False),   # 13 he climbs
-    (36.50, 38.40, (look(2.35, 0.45, 1.48, 3.40, 1.85, 1.10, 82), look(2.55, -3.00, 1.90, 3.05, 1.20, 1.05, 80)), False),  # 14 pull back
-    (38.40, DUR, (look(-1.25, -4.75, 1.95, 3.05, 0.95, 0.95, 80), look(-0.45, -4.30, 1.66, 3.05, 0.95, 0.95, 77)), False),   # 15 final wide
+    (32.40, 36.30, (look(1.72, 0.18, 1.62, 3.55, 1.60, 1.20, 80), look(3.52, 0.12, 1.55, 3.95, 1.45, 1.55, 84)), False),   # 13 he climbs; ends on his left side
+    (36.50, 38.40, (look(2.75, 0.32, 1.58, 3.85, 1.55, 1.25, 80), look(2.55, -3.00, 1.90, 3.05, 1.20, 1.05, 80)), False),  # 14 pull back
+    (38.40, DUR, (look(0.30, -3.30, 1.70, 3.20, 1.20, 1.15, 80), look(1.05, -2.95, 1.52, 3.20, 1.20, 1.15, 78)), False),   # 15 final wide
 ]
 LAND = 0.28
 PAN = 14.0                                       # degrees of pan across each shot
@@ -1091,8 +1095,8 @@ ULED_T = 18.86
 SEAT_T = (19.35, 19.70, 20.62, 20.86)
 STEP_T = (21.42, 21.64, 21.86, 22.08)
 SRAIL_T = 22.26
-SD_T = [[(22.55, 22.80, 23.55, 23.75), (24.65, 24.90, 26.78, 26.98), (33.08, 33.33, 33.70, 33.90)], [(22.95, 23.20, 23.95, 24.15), (24.80, 25.05, 26.58, 26.78)],
-        [(23.35, 23.60, 26.38, 26.58)], [(23.75, 24.00, 26.18, 26.38)]]
+SD_T = [[(22.30, 22.55, 23.40, 23.60), (24.65, 24.90, 26.78, 26.98), (33.08, 33.33, 33.70, 33.90)], [(22.75, 23.00, 23.85, 24.05), (24.80, 25.05, 26.58, 26.78)],
+        [(23.20, 23.45, 26.38, 26.58)], [(23.65, 23.90, 26.18, 26.38)]]
 SD_DIST = 0.55
 LMAT_T, LDUV_T, LPIL_T, LTHR_T = 27.62, 27.95, (28.15, 28.28, 28.42), 28.60
 LAMP_T, LAMPON_T, WIN_T, LEDGE_T, LBOOK_T = 28.80, 29.00, 29.20, 29.40, 29.55
@@ -1147,7 +1151,7 @@ def lights(mats4, vis):
     Ls.append(sphere_light((5.52, 2.21, 2.025), 0.02, kk((60.0, 52.0, 40.0), lo)))                                 # 13 reading light
     po = max(R_, ramp(t, PDOOR_T[0] + 0.05, PDOOR_T[2] + 0.1, 0.15))
     Ls.append(rect_light((5.10, 0.30, 2.28), (0, 0.6, 0), (0.7, 0, 0), kk(LBOX, 1.0 * po)))                         # 14 pod light (down)
-    Ls.append(facing((-3.5, 1.2, 1.3), (1, 0, -0.1), 3.0, 2.5, kk(LFILL, 1.4 * pv)))                                # 15 west end fill (preview)
+    Ls.append(facing((-3.5, 1.0, 0.6), (1, -0.15, -0.05), 3.5, 2.0, kk(LFILL, 1.4 * pv + 1.2 * (1 - pv))))       # 15 west end fill (low)
     so = max(R_, ramp(t, SEAT_T[0] + 0.1, SEAT_T[2] + 0.1, 0.15))
     Ls.append(facing((4.95, 1.10, 1.30), (0, 0.5, -1), 1.4, 0.4, kk(LFILL, 2.4 * so)))                              # 16 into the sofa base
     return Ls
@@ -1211,7 +1215,7 @@ def world_hook(bpy, sc, world):
         pw = dn.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 2.0
         nz = dn.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 4.0; nz.inputs['Detail'].default_value = 4.0
         m1 = dn.new('ShaderNodeMath'); m1.operation = 'MULTIPLY'
-        m2 = dn.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; m2.inputs[1].default_value = float(os.environ.get('CT_DUST', '1.1'))
+        m2 = dn.new('ShaderNodeMath'); m2.operation = 'MULTIPLY'; m2.inputs[1].default_value = float(os.environ.get('CT_DUST', '0.55'))
         mc = dn.new('ShaderNodeMath'); mc.operation = 'MINIMUM'; mc.inputs[1].default_value = 0.85
         mx = dn.new('ShaderNodeMixShader')
         dl.new(tc.outputs['Object'], ln.inputs[0]); dl.new(ln.outputs['Value'], mr.inputs['Value'])
@@ -1498,7 +1502,8 @@ def timeline():
         return 0.0
     tl.custom('sseat', lambda t: (sf(t)[0] @ about(hinge, R('x', -seat_a(t))), sf(t)[1]))
     drop('sback', SBACK_T[0] - 0.14, SBACK_T[0], 0.25, 0.05, 0.5, 'bwomp')
-    drop('spil', SPIL_T - 0.13, SPIL_T, 0.25, 0.10, 0.4, 'boing')
+    sp0 = drop('spil', SPIL_T - 0.13, SPIL_T, 0.25, 0.10, 0.4, 'boing')
+    tl.custom('spil', lambda t: ((tl.anims['sseat'](t)[0] @ sp0(t)[0]) if t > SPIL_T + 0.3 else sp0(t)[0], sp0(t)[1]))
     ev(SEAT_T[0] + 0.03, 'seat_click', 0.45, 'click')
     ev(SEAT_T[0] + 0.08, 'seat_hiss', 0.6, 'bs_hiss'); tl.events[-1]['dur'] = SEAT_T[1] - SEAT_T[0]
     ev(SEAT_T[1] + 0.12, 'seat_wow', 0.45, 'chime2')
@@ -1649,7 +1654,7 @@ def sit_edge(t):
     q = dict(MAN.sit_pose(LZ))
     w = math.sin(2 * math.pi * 0.55 * t)
     q['knee_l'] = q.get('knee_l', 90) - 8 + 9 * w; q['knee_r'] = q.get('knee_r', 90) - 4 - 9 * w   # legs swing gently
-    q['sh_l'] = 18; q['sh_r'] = 20; q['sh_l_out'] = 16; q['sh_r_out'] = 16; q['elbow_l'] = 18; q['elbow_r'] = 20
+    q['sh_l'] = -14; q['sh_r'] = -10; q['sh_l_out'] = 22; q['sh_r_out'] = 20; q['elbow_l'] = 8; q['elbow_r'] = 10   # hands on the deck edge
     q['spine'] = 10; q['neck'] = 6
     q['neck_turn'] = -28 + 10 * math.sin(2 * math.pi * 0.10 * t)        # a slight turn toward the glass side
     return q
@@ -1687,10 +1692,10 @@ def man_state(t):
         keys = [(12.70, idle_pose(12.70)), (13.30, idle_pose(13.30)), (13.46, REACH_UP), (13.66, REACH_UP), (13.92, LOOK_IN),
                 (14.30, idle_pose(14.30)), (14.54, idle_pose(14.54))]
         q = fg.track(keys)(t)
-        return q, w.root(q, FRIDGE_AT), True
+        return q, w.root(q, FRIDGE_AT), False
     if t < WALK_F[-1][0]:
         pf, af = _walk('wf', WALK_F)
-        return pf(t), w.root(pf(t), af(t)), True
+        return pf(t), w.root(pf(t), af(t)), False
     if t < WALK_C[0][0]:
         return 'stand', w.root('stand', WALK_C[0][1]), False
     if t < WALK_C[-1][0]:
@@ -1742,7 +1747,6 @@ def people(tl):
     MAN.animate(tl, pose=lambda t: st(t)[0], M=lambda t: st(t)[1], visible=lambda t: st(t)[2])
     for k in range(4):
         tl.ev(0.85 + 0.20 * k, f'm_step{k}', 0.16, 'pip')
-    tl.ev(13.50, 'm_reach', 0.3, 'tick')
     for k, (a, b) in enumerate(CLIMB_T):
         tl.ev(b - 0.05, f'm_tread{k}', 0.3, 'pluck_step'); tl.events[-1]['note'] = 2 + k
     tl.ev(SITL_T[1], 'm_sit2', 0.45, 'boing')

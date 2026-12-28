@@ -107,3 +107,21 @@ Visual style target (never commit it): https://i.ytimg.com/vi/pFNfCZx6NWs/oar2.j
 9. the stair pull-outs (shoes, tools, clothes, books and games, bags and hats), seen from 2 angles;
 10. the loft;
 11. the shower niche.
+
+### Changes after review gates 1 and 2 (28 Dec); these times supersede the shot list above
+- **Opening tightened.** Hook 0-1.15 s; doors 1.3-2.55 s (pull at 1.72, stops at 2.40); the side folds 2.92-3.85 s; the sliders run in
+  4.2-4.9 s; the glide in runs 5.45-7.0 s, with the floor landing 5.9-6.7 s and the lights at 6.75-7.0 s.
+- **Kitchen.** It builds 7.2-9.8 s, the fridge at 7.42 s. The three drawers open one at a time, 10.35-11.96 s, from a higher camera.
+- **Fridge.** It is shot head-on from the south. The man is hidden from 5.4 to 32.45 s, because at the fridge he only showed as a stray arm.
+- **Sofa.** The seat holds open 19.70-20.62 s, and the throw pillows ride the seat.
+- **Stairs (the wow).** The camera is lower and closer, and the pull-out cascade starts at 22.3 s.
+- **Shower pod.** Shot closer; the niche holds two rows of coloured towels and two shelves of bottles.
+- **The man and the stairs.** He walks in from the left, pulls out the bottom tread (shoes) at 33.1-33.9 s, climbs 34.4-35.6 s (knees bent under
+  the low ceiling) and sits on the loft's west edge, 35.6-36.4 s. The camera tracks east to see him from his left side.
+- **Ending.** Pull back 36.5-38.4 s; final wide 38.4-40 s, closer, so the lit interior fills the middle of the frame.
+- **Every shot.** A 14° pan (4° on the sofa reveal). Outdoor camera positions get +0.8 EV of exposure in Blender, +0.44 after 34 s.
+- **Look.**
+  - Poly Haven HDRI sky (`kloofendal_48d_partly_cloudy_puresky`), turned so the sun comes from the south-west.
+  - Soft camera-facing dust cards at the landing.
+  - The man has a fuller short cut (`ct_hair` in project.py).
+  - The table niche back is white, not cork.
