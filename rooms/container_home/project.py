@@ -68,7 +68,7 @@ _sd = np.array([math.sin(math.radians(SUN_AZ)) * math.cos(math.radians(SUN_EL)),
                 math.cos(math.radians(SUN_AZ)) * math.cos(math.radians(SUN_EL)), math.sin(math.radians(SUN_EL))])
 SUN_DIR = -_sd                                   # direction the sunlight travels
 HDRI = 'kloofendal_48d_partly_cloudy_puresky'
-EXT_BOOST = float(os.environ.get('CT_EXT', '0.55'))   # extra exposure (EV) for outdoor camera positions (Blender)
+EXT_BOOST = float(os.environ.get('CT_EXT', '0.80'))   # extra exposure (EV) for outdoor camera positions (Blender)
 I4 = np.eye(4)
 
 
@@ -80,7 +80,7 @@ def materials():
     mat('blue_dark', col=srgb(142, 164, 190), rough=0.45)
     mat('white_in', col=srgb(246, 246, 245), rough=0.5)
     mat('ceiling', col=srgb(248, 248, 247))
-    mat('ply', tex=3, col=srgb(128, 118, 104), p=(0.08,))                            # bare floor before the oak lands
+    mat('ply', tex=3, col=srgb(96, 88, 78), p=(0.08,))                            # bare floor before the oak lands
     mat('floor', tex=1, col=srgb(226, 204, 172), col2=srgb(208, 184, 150), rough=0.4, f0=0.04, glossy=True, p=(0.19, 1.5))
     wood_mats('oak', srgb(220, 192, 156), seed=3.0)
     wood_mats('deck', srgb(206, 176, 138), seed=7.0)
@@ -983,6 +983,7 @@ ST = [
     (38.00, DUR, (look(-0.95, -4.55, 1.80, 3.05, 0.95, 0.95, 80), look(-0.60, -4.35, 1.72, 3.05, 0.95, 0.95, 78)), False),   # 15 final wide
 ]
 LAND = 0.28
+PAN = 14.0                                       # degrees of pan across each shot
 
 
 def _pose(a, b, s):
@@ -1021,13 +1022,20 @@ def camera(t):
                 s = smooth(u)
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
-            return shake(_pose(a, b, s), t)
+            c = _pose(a, b, s)
+            if 0 < i < len(ST) - 1:                  # a pan inside every shot (pans lift the motion more than glides)
+                c['yaw'] += PAN * (1 if i % 2 else -1) * (s - 0.5)
+            return shake(c, t)
         n0, _, (na, nb), cut = ST[i + 1]
         if t < n0:
             if cut:
                 return _pose(a, b, 1.0 + (t - t1) / (t1 - t0))
             u = smooth((t - t1) / (n0 - t1))
             A, Bc = _pose(a, b, 1.0), _pose(na, nb, 0.0)
+            if 0 < i < len(ST) - 1:
+                A['yaw'] += PAN * (1 if i % 2 else -1) * 0.5
+            if 0 < i + 1 < len(ST) - 1:
+                Bc['yaw'] -= PAN * (1 if (i + 1) % 2 else -1) * 0.5
             c = lerp_cam(A, Bc, u, lift=2.0)
             c['vfov'] = A['vfov'] + (Bc['vfov'] - A['vfov']) * u
             return c
