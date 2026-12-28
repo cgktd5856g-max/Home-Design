@@ -1592,7 +1592,7 @@ WALK_F = [(14.55, FRIDGE_AT), (14.85, (1.30, 1.10, None)), (15.20, TABLE_AT)]
 WALK_S = [(16.32, TABLE_AT), (16.62, (2.50, 0.92, 0.0))]
 SIT_T = (16.66, 17.06)
 UP_T = (20.70, 20.95)
-WALK_C = [(32.45, (1.40, 1.15, 100.0)), (32.98, (3.04, 0.80, 0.0))]
+WALK_C = [(32.45, (2.15, 1.45, 120.0)), (32.98, (3.04, 0.80, 0.0))]
 WALK_C2 = [(33.92, (3.04, 0.80, 0.0)), (34.36, (2.70, 1.98, 90.0))]
 CLIMB_T = [(34.38, 34.68), (34.68, 34.98), (34.98, 35.28), (35.28, 35.58)]
 SITL_T = (35.62, 36.42)
@@ -1654,7 +1654,7 @@ def sit_edge(t):
     q = dict(MAN.sit_pose(LZ))
     w = math.sin(2 * math.pi * 0.55 * t)
     q['knee_l'] = q.get('knee_l', 90) - 8 + 9 * w; q['knee_r'] = q.get('knee_r', 90) - 4 - 9 * w   # legs swing gently
-    q['sh_l'] = -14; q['sh_r'] = -10; q['sh_l_out'] = 22; q['sh_r_out'] = 20; q['elbow_l'] = 8; q['elbow_r'] = 10   # hands on the deck edge
+    q['sh_l'] = -14; q['sh_r'] = -10; q['sh_l_out'] = 22; q['sh_r_out'] = 20; q['elbow_l'] = 20; q['elbow_r'] = 22   # hands on the deck edge, elbows soft
     q['spine'] = 10; q['neck'] = 6
     q['neck_turn'] = -28 + 10 * math.sin(2 * math.pi * 0.10 * t)        # a slight turn toward the glass side
     return q
