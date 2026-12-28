@@ -14,7 +14,8 @@ notes), 'roll' (a soft castor roll), 'clink' (ceramic plates and cups), 'ratchet
 event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; event key 'len' = seconds ending at t)
 'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur'), 'att_latch' (a two-note latch, the attic video's sound logo),
 'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale), 'kr_chalk' (a chalk scratch; 'dur'), 'fr_latch' (a magnetic latch,
-tk-CLUNK), 'bs_hiss' (a gas-strut hiss; event key 'dur'), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one) and 'kw_crack' (plaster cracking).
+tk-CLUNK), 'bs_hiss' (a gas-strut hiss; event key 'dur'), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one) and 'kw_crack' (plaster cracking), and the hillside video's 'hs_rewind' (tape rewind; 'dur'), 'hs_drip' (a water drop; 'note'),
+'hs_gush' (water out of a pipe) and 'hs_rain' (light rain; 'dur').
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out, and "mute": [[t0, t1], ...],
 stretches where drums and music fall silent (0.12 s fade out, 0.08 s back in) while the sound effects play on.
 """
@@ -339,6 +340,42 @@ def kr_chalk(length=0.22):
     return nz * env * 0.55
 
 
+def hs_rewind(length=0.45):
+    """Hillside video: a tape rewind, a fast warbling chirp that rises in pitch (original synthesis)."""
+    n = int(length * SR); t = t_arr(n)
+    f = 300 + 2600 * (t / length) ** 1.5
+    ph_ = 2 * np.pi * np.cumsum(f) / SR
+    x = 0.5 * np.sin(ph_) * (0.6 + 0.4 * np.sin(2 * np.pi * 38 * t)) + 0.35 * bp(rng.standard_normal(n), 900, 5000)
+    return x * np.linspace(0.4, 1, n) * np.minimum(1, (length - t) / 0.05)
+
+
+def hs_drip(note=0):
+    """Hillside video: a water drop, a short sine 'bloop' gliding up."""
+    n = int(0.16 * SR); t = t_arr(n)
+    f0 = 700 + 90 * (note % 5)
+    f = f0 * (1 + 1.6 * t / 0.16)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.035)
+
+
+def hs_gush():
+    """Hillside video: water out of a pipe, a soft splash of filtered noise with bubbles."""
+    n = int(0.45 * SR); t = t_arr(n)
+    x = lp(rng.standard_normal(n), 1800) * np.exp(-t / 0.15) * 0.8
+    for k in range(4):
+        add(x, hs_drip(k) * 0.4, 0.04 + 0.07 * k)
+    return x
+
+
+def hs_rain(length=1.3):
+    """Hillside video: light rain, band-passed patter."""
+    n = int(length * SR)
+    x = bp(rng.standard_normal(n), 2500, 9000) * 0.25
+    for i in rng.integers(0, n - 2000, int(length * 40)):
+        x[i:i + 300] += 0.3 * rng.standard_normal(300) * np.exp(-np.arange(300) / 60)
+    env = np.minimum(1, np.minimum(t_arr(n) / 0.2, (length - t_arr(n)) / 0.3))
+    return x * env
+
+
 def reverb(x, secs=1.6, mix=0.18):
     n = int(secs * SR); t = t_arr(n)
     ir = lp(rng.standard_normal(n) * np.exp(-t / (secs / 5.5)), 6000)
@@ -504,6 +541,14 @@ def build(cfg, sfx_only=False):
             if s.get('muffle'):
                 x = lp(x, 900) * 2.0
             add(sfx, x, t, g)
+        elif k == 'hs_rewind':                 # hillside: tape rewind (event key 'dur')
+            add(sfx, hs_rewind(s.get('dur', 0.45)), t, g)
+        elif k == 'hs_drip':                   # hillside: a water drop (event key 'note')
+            add(sfx, hs_drip(s.get('note', 0)), t, g)
+        elif k == 'hs_gush':                   # hillside: water out of the drain pipe
+            add(sfx, hs_gush(), t, g)
+        elif k == 'hs_rain':                   # hillside: light rain (event key 'dur')
+            add(sfx, hs_rain(s.get('dur', 1.3)), t, g)
     for h0, h1 in M.get('hush', []):
         i0, i1 = int(h0 * SR), int(h1 * SR)
         drums[i0:i1] *= np.linspace(1, 0, max(i1 - i0, 1)) ** 4
@@ -616,6 +661,12 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
         elif k == 'kr_chalk':
             sfx = dict(kind='kr_chalk', gain=0.30 + 0.3 * a, dur=e.get('dur', 0.22))
+        elif k in ('hs_rewind', 'hs_rain'):
+            sfx = dict(kind=k, gain=0.35 + 0.35 * a, dur=e.get('dur', 0.45 if k == 'hs_rewind' else 1.3))
+        elif k == 'hs_drip':
+            sfx = dict(kind=k, gain=0.25 + 0.3 * a, note=e.get('note', 0))
+        elif k == 'hs_gush':
+            sfx = dict(kind=k, gain=0.3 + 0.3 * a)
         elif k == 'pluck_step':
             scale = [0, 2, 4, 7, 9]
             nt = int(e.get('note', 0))
