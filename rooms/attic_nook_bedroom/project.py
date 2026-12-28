@@ -143,8 +143,8 @@ ST = [
     (27.40, 28.70, (look(2.55, 1.55, 1.05, 2.75, 0.55, 0.25, 76), look(2.62, 1.45, 1.00, 2.80, 0.55, 0.25, 72)), True),  # 11 step drawer
     (28.90, 31.90, (look(2.70, 1.00, 1.55, 1.60, 3.80, 0.90, 80), look(2.60, 1.40, 1.50, 1.60, 3.90, 0.90, 76)), False), # 12 he walks, sits
     (32.10, 33.80, (look(1.75, 1.20, 1.45, 1.65, 3.90, 1.55, 84), look(1.75, 1.60, 1.55, 1.65, 3.90, 1.75, 80)), False), # 13 LEDs on
-    (34.00, 36.00, (look(0.95, 0.80, 1.60, 2.60, 2.45, 0.85, 82), look(1.10, 1.15, 1.50, 2.60, 2.55, 0.75, 76)), False), # 14 flop on the bed
-    (36.20, DUR, (look(1.95, 0.25, 1.95, 1.70, 3.70, 0.95, 88), look(1.85, 0.75, 1.80, 1.75, 3.70, 0.95, 82)), False),   # 15 final wide
+    (34.00, 36.00, (look(0.85, 0.55, 1.65, 2.55, 2.40, 0.75, 84), look(1.00, 0.85, 1.55, 2.55, 2.50, 0.70, 80)), False), # 14 flop on the bed
+    (36.20, DUR, (look(1.80, 0.25, 1.95, 2.05, 3.70, 0.90, 88), look(1.70, 0.75, 1.80, 2.05, 3.70, 0.90, 82)), False),   # 15 final wide
 ]
 
 
@@ -261,7 +261,7 @@ def lights(mats4, vis):
 
 BLENDER = dict(
     exposure=-1.10,
-    persistent=True,
+    persistent=False,
     look='AgX - Medium High Contrast',
     separate=['backdrop', 'skypanel'],
     fill_lights=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22],
@@ -627,8 +627,8 @@ def timeline():
 
 
 # ------------------------------------------------------------------------------------------- the young man
-M0 = (0.66, 2.20, 104.0)                          # frame 1: sitting hunched on the floor mattress, facing east-south-east
-M_UP = (1.20, 2.12, 20.0)                        # standing, stepped off the mattress
+M0 = (0.66, 2.20, 70.0)                          # frame 1: sitting hunched on the floor mattress, facing east-south-east
+M_UP = (1.08, 2.24, 20.0)                        # standing, stepped off the mattress
 M_W = (1.48, 2.95, -96.0)                         # watching the west knee wall
 M_E = (1.15, 3.35, 120.0)                         # watching the east side and the bed
 BED_SIT = (2.75, 1.56, 180.0)                     # on the bed foot, facing south
@@ -677,10 +677,10 @@ def idle_pose(t, base=None, amt=1.0):
 
 
 SAD = dict(fg.POSES['sit_knees'], spine=30, neck=26, sh_l=58, sh_r=56, elbow_l=40, elbow_r=44, sh_l_out=12, sh_r_out=12)
-SURPRISE = dict(fg.POSES['stand'], sh_l=6, sh_r=8, sh_l_out=20, sh_r_out=22, elbow_l=34, elbow_r=38, spine=-4, neck=-8, knee_l=10, knee_r=6)
+SURPRISE = dict(fg.POSES['stand'], sh_l=34, sh_r=38, sh_l_out=12, sh_r_out=12, elbow_l=104, elbow_r=98, spine=-6, neck=-18, knee_l=10, knee_r=6)
 WATCH = dict(fg.POSES['stand'], elbow_l=26, elbow_r=30, sh_r=10, neck=2, knee_l=8, hip_l=4, sh_l_out=7, sh_r_out=6)
-PULL = dict(fg.POSES['stand'], sh_r=52, sh_r_out=4, elbow_r=12, sh_l=10, sh_l_out=8, elbow_l=28, spine=6, neck=6, spine_twist=-8, knee_l=10, hip_l=6)
-TAP = dict(fg.POSES['stand'], sh_r=58, sh_r_out=2, elbow_r=14, spine_twist=24, neck_turn=20, sh_l=8, sh_l_out=8, elbow_l=26, spine=6, knee_l=8, hip_l=5)
+PULL = dict(fg.POSES['stand'], sh_r=52, sh_r_out=4, elbow_r=12, sh_l=4, sh_l_out=3, elbow_l=16, spine=6, neck=6, spine_twist=-8, knee_l=10, hip_l=6)
+TAP = dict(fg.POSES['stand'], sh_r=58, sh_r_out=2, elbow_r=14, spine_twist=24, neck_turn=20, sh_l=4, sh_l_out=3, elbow_l=16, spine=6, knee_l=8, hip_l=5)
 LOOKUP = dict(fg.POSES['stand'], neck=-26, spine=-4, sh_l=8, sh_r=8, elbow_l=26, elbow_r=24, sh_l_out=8, sh_r_out=8)
 
 
