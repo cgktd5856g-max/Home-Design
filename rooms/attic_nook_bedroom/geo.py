@@ -59,7 +59,7 @@ COL = dict(blue=(132, 156, 184), dblue=(98, 122, 152), sage=(156, 180, 158), cor
 
 
 def materials():
-    mat('subfloor', tex=1, col=srgb(150, 150, 152), col2=srgb(138, 138, 141), rough=0.8, p=(0.24, 2.2))
+    mat('subfloor', tex=1, col=srgb(172, 170, 168), col2=srgb(160, 158, 156), rough=0.8, p=(0.24, 2.2))
     mat('floor', tex=1, col=srgb(226, 204, 172), col2=srgb(210, 186, 152), rough=0.4, f0=0.04, glossy=True, p=(0.19, 1.5))
     mat('wall', tex=3, col=srgb(246, 246, 245), p=(0.010,))
     mat('slope', tex=3, col=srgb(248, 248, 247), p=(0.010,))
@@ -82,9 +82,9 @@ def materials():
     mat('pil_blue', tex=6, col=srgb(132, 156, 184))
     mat('pil_sand', tex=6, col=srgb(226, 212, 190))
     mat('blue_fab', tex=6, col=srgb(132, 156, 184))
-    mat('rug', tex=7, col=srgb(246, 243, 238), col2=srgb(132, 156, 184), p=(1, 0.12))
+    mat('rug', tex=7, col=srgb(246, 243, 238), col2=srgb(132, 156, 184), p=(1, 0.26))
     mat('backdrop', tex=9, emis=(1.75, 1.75, 1.75), p=(0.0, 0.0))
-    mat('skyp', col=(0, 0, 0), emis=(1.55, 1.68, 1.88))
+    mat('skyp', col=(0, 0, 0), emis=(1.25, 1.36, 1.52))
     mat('blind_glow', col=srgb(246, 246, 244), emis=(1.3, 1.32, 1.36))
     mat('bulb', col=(0, 0, 0), emis=(9.0, 8.2, 6.6))
     mat('led', col=(0, 0, 0), emis=(7.0, 6.4, 5.4))
@@ -291,11 +291,7 @@ def build_shell():
     for k in range(9):
         yy = hy0 + 0.06 + k * (hy1 - hy0 - 0.06) / 8
         add('guard', box(hx0 - 0.032, yy - 0.011, 0.0, hx0 - 0.010, yy + 0.011, 0.92), 'white_cab')
-    for k in range(3):
-        xx = hx0 + 0.12 + k * 0.13
-        add('guard', box(xx - 0.011, hy1 + 0.010, 0.0, xx + 0.011, hy1 + 0.032, 0.92), 'white_cab')
     wood('guard', hx0 - 0.045, hy0 + 0.02, 0.92, hx0 + 0.003, hy1 + 0.045, 0.96, 'oak')
-    wood('guard', hx0 + 0.003, hy1 - 0.003, 0.92, hx0 + 0.42, hy1 + 0.045, 0.96, 'oak')
     add('guard', box(hx0 - 0.045, hy0 + 0.02, 0.0, hx0 + 0.003, hy0 + 0.06, 0.92), 'white_cab')
 
 
@@ -450,12 +446,19 @@ def drawer_contents(rng):
     tees = [[COL['coral'], COL['white']], [COL['blue'], COL['navy']], [COL['mustard'], COL['white']], [COL['sage'], COL['rose']]]
     for k in range(4):
         yy = ya + 0.075 + 0.085 * k
-        kp.folded(f'wdA{k}', -0.13, yy, z0, (0.22, 0.075, 0.035), tees[k], 5, rng, axis='y',
+        kp.folded(f'wdA{k}', -0.13, yy, z0, (0.22, 0.078, 0.032), tees[k] + [COL['white'], COL['sky']], 8, rng, axis='y',
                   prints=[None, 'stripes', None] if k % 2 else [None, None, 'dots'])
     ya, yb = WU_Y[3]
     z0 = WU_Z[0] + 0.032
-    for k, (m, xx, yy) in enumerate((('c_white', -0.33, ya + 0.11), ('c_navy', -0.33, ya + 0.29), ('c_coral', -0.12, ya + 0.11), ('c_blue', -0.12, ya + 0.29))):
+    for k, (m, xx, yy) in enumerate((('c_white', -0.33, ya + 0.11), ('c_navy', -0.33, ya + 0.29))):
         shoe_pair(f'wdB{k}', xx, yy, z0, m, yaw=-90, L=0.24, gap=0.05)
+    rolls = [COL[c] for c in ('coral', 'white', 'blue', 'mustard', 'sage', 'navy', 'rose', 'sky', 'teal', 'white', 'red', 'lilac')]
+    for k in range(2):                                # two layers of rolled tees in the front half
+        for j in range(6):
+            col = rolls[(j + 3 * k) % len(rolls)]
+            m = kp.fabric_mat(f'ff_cotton_jersey_{col[0]}_{col[1]}_{col[2]}', col)
+            yy = ya + 0.055 + j * 0.058
+            add(f'wdB{2 + k}', tube([(-0.205, yy, z0 + 0.03 + 0.058 * k), (-0.05, yy, z0 + 0.03 + 0.058 * k)], 0.028, 12), m)
 
 
 # ------------------------------------------------------------------------------------------- the slope wardrobe
@@ -477,30 +480,35 @@ def build_wardrobe(rng):
         yh = (ya + yb) / 2 if k == 0 else ya + 0.05
         add(p, box(WR_X, yh - 0.006, 0.86, WR_X + 0.014, yh + 0.006, 1.24), 'oak_z')
         add(p, box(0.03, ya + 0.01, 0.012, WR_X - 0.02, yb - 0.01, 0.05), 'white_in')
-        add(p, box(0.03, ya + 0.01, 0.05, 0.05, yb - 0.01, wr_top(0.05) - 0.004), 'white_in')
+        add(p, box(0.03, ya + 0.01, 0.05, 0.05, yb - 0.01, wr_top(0.05) - 0.042), 'oak_z')
         # sloped top rail (follows the roof exactly)
         add(p, prism_y([(0.05, wr_top(0.05) - 0.04), (WR_X - 0.02, wr_top(WR_X - 0.02) - 0.04), (WR_X - 0.02, wr_top(WR_X - 0.02) - 0.004),
-                        (0.05, wr_top(0.05) - 0.004)], ya + 0.01, yb - 0.01), 'white_in')
+                        (0.05, wr_top(0.05) - 0.004)], ya + 0.01, yb - 0.01), 'oak_x')
         # runners on the floor rails
         for yy in (ya + 0.04, yb - 0.04):
             add(p, box(0.06, yy - 0.012, 0.0, WR_X - 0.04, yy + 0.012, 0.012), 'alu')
         if k == 0:
             # hanging rail along x under the top, packed garments (shoulders along y), two levels: long and short
-            zr = 1.52
-            add(p, tube([(0.06, (ya + yb) / 2, zr), (WR_X - 0.03, (ya + yb) / 2, zr)], 0.012, 10), 'alu')
-            add(p, tube([(0.06, (ya + yb) / 2, zr + 0.002), (0.06, (ya + yb) / 2, wr_top(0.06) - 0.04)], 0.01, 8), 'alu')
+            yc = (ya + yb) / 2
             tops = [COL['coral'], COL['white'], COL['blue'], COL['mustard'], COL['sage'], COL['rose'], COL['navy'], COL['sand'], COL['sky'],
-                    COL['teal'], COL['white'], COL['lilac']]
-            prints = [None, 'stripes', None, None, 'dots', None, None, 'stripes', None, None, 'check', None]
-            xs = np.linspace(0.12, WR_X - 0.08, 11)
-            for i, xx in enumerate(xs):
-                placed(lambda nm, i=i: kp.tee(nm, 0.0, 0.0, zr, tops[i], axis='y', print_=prints[i], seed=70 + i,
-                                              length=(0.80, 0.95, 0.70, 1.0, 0.75, 0.90, 0.66, 0.98, 0.72, 0.86, 0.94)[i], width=0.40),
-                       f'wpg{i // 4}', T(xx, (ya + yb) / 2, 0.0) @ R('z', math.radians(rng.uniform(-6, 6))))
+                    COL['teal'], COL['white'], COL['lilac'], COL['red'], COL['blue']]
+            prints = [None, 'stripes', None, None, 'dots', None, None, 'stripes', None, None, None, None, None, 'dots']
+            i = 0
+            for (x0r, x1r, zr, lens) in ((0.46, WR_X - 0.04, 1.40, (0.86, 1.0, 0.78, 0.95, 0.82, 0.92, 0.88)),
+                                         (0.07, 0.40, 0.98, (0.52, 0.48, 0.55, 0.50, 0.46, 0.53))):
+                assert zr + 0.03 < wr_top(x0r) - 0.04
+                add(p, tube([(x0r - 0.02, yc, zr), (x1r, yc, zr)], 0.012, 10), 'alu')
+                add(p, box(x0r - 0.03, ya + 0.01, zr + 0.01, x0r - 0.01, yb - 0.01, wr_top(x0r - 0.01) - 0.041), 'oak_z')
+                for xx, L in zip(np.linspace(x0r + 0.03, x1r - 0.03, len(lens)), lens):
+                    placed(lambda nm, i=i, L=L, zr=zr: kp.tee(nm, 0.0, 0.0, zr, tops[i % 14], axis='y', print_=prints[i % 14], seed=70 + i,
+                                                             length=L, width=0.40),
+                           f'wpg{min(2, i // 5)}', T(xx, yc, 0.0) @ R('z', math.radians(rng.uniform(-6, 6))))
+                    i += 1
             # a shoe shelf under the garments
             add(p, box(0.05, ya + 0.01, 0.30, WR_X - 0.02, yb - 0.01, 0.318), 'white_in')
             for j, mm in enumerate(('c_white', 'leather', 'c_navy', 'c_coral', 'c_sage')):
-                shoe_pair('wpgs', 0.14 + 0.13 * j, (ya + yb) / 2, 0.318, mm, yaw=0, L=0.24, gap=0.05)
+                if j >= 2:
+                    shoe_pair('wpgs', 0.14 + 0.13 * j, (ya + yb) / 2, 0.318, mm, yaw=0, L=0.24, gap=0.05)
             for j, mm in enumerate(('c_blue', 'c_white', 'c_red', 'leather', 'c_grey')):
                 shoe_pair('wpgs', 0.14 + 0.13 * j, (ya + yb) / 2, 0.05, mm, yaw=0, L=0.24, gap=0.05)
         else:
@@ -508,12 +516,13 @@ def build_wardrobe(rng):
             zs = (0.05, 0.40, 0.76, 1.12, 1.46)
             for j, zz in enumerate(zs):
                 if j:
-                    add(p, box(0.05, ya + 0.01, zz - 0.018, WR_X - 0.02, yb - 0.01, zz), 'white_in')
+                    xs0 = max(0.05, (zz + 0.06 - (KW - WR_GAP)) / K)
+                    add(p, box(xs0, ya + 0.01, zz - 0.018, WR_X - 0.02, yb - 0.01, zz), 'white_in')
             cols = [[COL['coral'], COL['white'], COL['sand']], [COL['blue'], COL['navy'], COL['white']], [COL['sage'], COL['rose'], COL['white']],
                     [COL['mustard'], COL['sky'], COL['white']]]
             for j, zz in enumerate(zs[:-1]):
                 top_room = zs[j + 1] - 0.018 - zz
-                xs = [0.20, 0.47, 0.70] if j < 3 else [0.47, 0.70]
+                xs = [0.20, 0.47, 0.70] if j < 2 else [0.36, 0.60] if j == 2 else [0.62]
                 for q, xx in enumerate(xs):
                     if j == 0 and q == 0:
                         kp.boxed('wpss', (xx, (ya + yb) / 2, zz), (0.24, 0.42, 0.30), print_='check', palette='fresh', seed=90)
@@ -590,13 +599,15 @@ def build_bed(rng):
             add(nm, bb, 'white_in')
         c = f'bdc{k}'
         if k == 0:
-            kp.folded(c, BX0 + 0.20, (ya + yb) / 2 - 0.20, 0.052, (0.30, 0.36, 0.05), [COL['white'], COL['blue'], COL['sand']], 3, rng, axis='x', tex='knitted_fleece')
-            kp.folded(c, BX0 + 0.20, (ya + yb) / 2 + 0.20, 0.052, (0.30, 0.36, 0.05), [COL['sage'], COL['white'], COL['rose']], 3, rng, axis='x', tex='knitted_fleece')
+            kp.folded(c, BX0 + 0.20, (ya + yb) / 2 - 0.20, 0.052, (0.30, 0.36, 0.05), [COL['white'], COL['blue'], COL['sand']], 4, rng, axis='x', tex='knitted_fleece')
+            kp.folded(c, BX0 + 0.20, (ya + yb) / 2 + 0.20, 0.052, (0.30, 0.36, 0.05), [COL['sage'], COL['white'], COL['rose']], 4, rng, axis='x', tex='knitted_fleece')
             kp.boxed(c, (BX0 + 0.47, (ya + yb) / 2, 0.052), (0.20, 0.70, 0.16), print_='stripes', palette='pastel', seed=21, yaw=90)
         else:
             add(c, rbox((BX0 + 0.30, (ya + yb) / 2, 0.052 + 0.075), (0.48, 0.78, 0.15), 0.05, 4), 'pil_white')
             for j in range(3):
                 kp.folded(c, BX0 + 0.30, ya + 0.17 + 0.29 * j, 0.20, (0.40, 0.24, 0.035), [COL['navy'], COL['white'], COL['mustard'], COL['blue']], 1, rng, axis='x')
+            for j in range(3):
+                kp.folded(c, BX0 + 0.30, ya + 0.17 + 0.29 * j, 0.24, (0.38, 0.22, 0.035), [COL['coral'], COL['sky'], COL['white']], 1, rng, axis='x')
     add('bmat', rbox(((BX0 + BX1) / 2, (BY0 + BY1) / 2, BZ + 0.11), (BX1 - BX0 - 0.03, BY1 - BY0 - 0.03, 0.22), 0.05, 5), 'mattress')
     duvet('duv', BX0 - 0.02, BX1 - 0.005, BY0 - 0.02, 2.95, MZ + 0.03, BZ + 0.03, 'duvet', 5, 'sw')
     pillow('pil0', (2.78, 3.24, MZ + 0.17), (0.70, 0.17, 0.36), -0.30, 'pil_white')
@@ -699,8 +710,13 @@ def build_bench(rng):
     for bb in (box(x0 + 0.03, y0 + 0.04, 0.04, x1 - 0.004, y0 + 0.052, zt - 0.10), box(x0 + 0.03, y1 - 0.052, 0.04, x1 - 0.004, y1 - 0.04, zt - 0.10),
                box(x0 + 0.03, y0 + 0.052, 0.04, x0 + 0.042, y1 - 0.052, zt - 0.10), box(x0 + 0.042, y0 + 0.052, 0.04, x1 - 0.004, y1 - 0.052, 0.052)):
         add(dr, bb, 'white_in')
-    for j, (mm, yy) in enumerate((('c_white', y0 + 0.16), ('c_navy', y0 + 0.37), ('c_coral', y0 + 0.58), ('c_blue', y0 + 0.79))):
-        shoe_pair('sdrc', (x0 + x1) / 2 + 0.01, yy, 0.052, mm, yaw=90 if j % 2 else -90, L=0.24, gap=0.05)
+    cx = (x0 + x1) / 2 + 0.01
+    for j, (pr, pal, yy) in enumerate((('stripes', 'pastel', y0 + 0.17), ('dots', 'fresh', y0 + 0.43), ('check', 'pastel', y0 + 0.69))):
+        kp.boxed('sdrc', (cx, yy, 0.052), (0.30, 0.22, 0.13 + 0.02 * (j % 2)), print_=pr, palette=pal, seed=60 + j)
+    for j, col in enumerate((COL['blue'], COL['white'], COL['coral'])):
+        m = kp.fabric_mat(f'ff_cotton_jersey_{col[0]}_{col[1]}_{col[2]}', col)
+        add('sdrc', tube([(cx - 0.12, y1 - 0.14 + 0.0, 0.08 + 0.0), (cx + 0.12, y1 - 0.14, 0.08)], 0.03, 12), m) if j == 0 else None
+        add('sdrc', tube([(cx - 0.12, y1 - 0.10 - 0.0, 0.08 + 0.06 * j), (cx + 0.12, y1 - 0.10, 0.08 + 0.06 * j)], 0.028, 12), m)
 
 
 # ------------------------------------------------------------------------------------------- frame 1 props, rug, lights
@@ -723,6 +739,10 @@ def build_frame1(rng):
     add('ofloor', xform(rbox((0, 0, 0.012), (0.34, 0.40, 0.022), 0.01, 3), T(1.45, 1.95, 0.0) @ R('z', 0.5)), 'c_navy')
     shoe('ofloor', 1.62, 2.30, 0.0, 'c_white', yaw=60)
     shoe('ofloor', 1.80, 2.10, 0.0, 'c_white', yaw=-20)
+    # an unopened moving box beside him
+    mat('cardboard', col=srgb(196, 162, 120), rough=0.8)
+    add('obox', rbox((1.05, 3.05, 0.17), (0.46, 0.40, 0.34), 0.008, 2), 'cardboard')
+    add('obox', box(0.83, 3.04, 0.335, 1.27, 3.06, 0.342), 'paper')
     # the bare bulb on its cord (from the ridge)
     add('obulb', tube([(1.10, 2.20, RZ - 0.06), (1.10, 2.20, 1.92)], 0.004, 6), 'cord')
     add('obulb', lathe([(0, 1.92), (0.014, 1.92), (0.014, 1.88), (0, 1.88)], 12, (1.10, 2.20)), 'blackm')
@@ -732,12 +752,12 @@ def build_frame1(rng):
 def build_rug_pendant():
     add('rug', rbox((1.30, 2.40, 0.006), (1.10, 1.90, 0.012), 0.005, 3), 'rug')
     px, py = PEND
-    add('pend', tube([(px, py, RZ - 0.06), (px, py, 2.02)], 0.004, 6), 'cord')
-    add('pend', lathe([(0.0, 2.05), (0.012, 2.05), (0.20, 1.88), (0.215, 1.87), (0.21, 1.86), (0.0, 1.89)], 32, (px, py)), 'shade')
-    add('pend_on', ellipsoid((px, py, 1.90), (0.06, 0.06, 0.05), 10), 'bulb')
+    add('pend', tube([(px, py, RZ - 0.12), (px, py, 2.16)], 0.004, 6), 'cord')
+    add('pend', lathe([(0.0, 2.19), (0.012, 2.19), (0.17, 2.05), (0.185, 2.04), (0.18, 2.03), (0.0, 2.06)], 32, (px, py)), 'shade')
+    add('pend_on', ellipsoid((px, py, 2.07), (0.05, 0.05, 0.04), 10), 'bulb')
 
 
-PEND = (1.25, 2.40)
+PEND = (1.70, 3.00)
 
 
 def build_blinds():

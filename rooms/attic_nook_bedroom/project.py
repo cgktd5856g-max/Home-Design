@@ -127,24 +127,24 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 # (t0, t1, (start, end), cut_in)
 ST = [
-    (0.00, 1.70, (look(2.95, 0.38, 1.30, 1.55, 2.40, 0.62, 80), look(2.85, 0.60, 1.34, 1.45, 2.45, 0.64, 76)), False),   # 0 hook
-    (1.90, 4.30, (look(1.85, 1.25, 1.45, 0.10, 1.20, 0.55, 78), look(1.80, 1.70, 1.40, 0.10, 1.55, 0.55, 74)), False),   # 1 west units
-    (4.50, 6.90, (look(1.00, 1.20, 1.70, -0.10, 1.70, 0.40, 70), look(0.95, 1.55, 1.65, -0.10, 1.75, 0.35, 66)), False),  # 2 drawers A, B
-    (7.10, 7.95, (look(1.35, 2.45, 1.45, 3.40, 2.40, 0.80, 80), look(1.45, 2.20, 1.42, 3.40, 2.30, 0.80, 76)), False),   # 3a east cubbies
+    (0.00, 1.70, (look(2.45, 1.05, 1.15, 0.90, 2.45, 0.50, 80), look(2.60, 0.95, 1.32, 0.95, 2.45, 0.70, 78)), False),   # 0 hook
+    (1.90, 4.30, (look(1.85, 1.25, 1.45, 0.10, 0.70, 0.55, 78), look(1.75, 1.75, 1.40, 0.10, 2.30, 0.55, 74)), False),   # 1 west units
+    (4.50, 6.90, (look(1.05, 0.95, 1.75, -0.10, 1.45, 0.40, 70), look(0.95, 1.90, 1.60, -0.10, 1.55, 0.35, 66)), False),  # 2 drawers A, B
+    (7.10, 7.95, (look(1.95, 2.75, 1.05, 3.40, 2.55, 0.80, 72), look(2.00, 2.25, 1.05, 3.40, 2.25, 0.80, 68)), False),   # 3a east cubbies
     (8.10, 8.85, (look(1.75, 2.05, 1.55, 3.10, 0.55, 0.45, 80), look(1.85, 1.80, 1.50, 3.10, 0.50, 0.45, 76)), False),   # 3b east drawers, bench
-    (9.00, 11.40, (look(0.95, 0.85, 1.55, 2.80, 2.60, 0.55, 80), look(1.10, 1.15, 1.50, 2.80, 2.70, 0.55, 76)), False),  # 4 bed
-    (11.60, 12.70, (look(1.25, 1.55, 0.85, 2.80, 2.40, 0.85, 80), look(1.35, 1.95, 1.05, 2.70, 2.40, 1.60, 76)), False), # 5a skylight, rug
+    (9.00, 11.40, (look(0.95, 0.85, 1.55, 2.80, 2.20, 0.55, 80), look(1.25, 1.25, 1.45, 2.80, 3.10, 0.55, 74)), False),  # 4 bed
+    (11.60, 12.70, (look(1.25, 1.55, 0.85, 2.80, 2.40, 0.85, 80), look(1.35, 1.80, 1.00, 2.70, 2.40, 1.25, 80)), False), # 5a skylight, rug
     (12.90, 14.25, (look(1.05, 1.55, 1.35, 2.25, 2.40, 0.15, 78), look(1.15, 1.85, 1.30, 2.25, 2.45, 0.15, 74)), False), # 5b bed drawers
-    (14.45, 17.10, (look(1.70, 1.80, 1.45, 1.70, 4.40, 0.95, 82), look(1.70, 2.35, 1.42, 1.70, 4.40, 0.95, 78)), False), # 6 dormer desk
-    (17.30, 19.40, (look(1.95, 3.30, 1.70, 1.70, 4.55, 0.85, 72), look(1.85, 3.55, 1.65, 1.70, 4.55, 0.85, 68)), False), # 7 blind, laptop
+    (14.45, 17.10, (look(2.05, 2.00, 1.45, 1.70, 4.40, 0.95, 82), look(1.95, 2.50, 1.42, 1.70, 4.40, 0.95, 78)), False), # 6 dormer desk
+    (17.30, 19.40, (look(2.10, 3.35, 1.70, 1.40, 4.55, 0.85, 72), look(1.75, 3.50, 1.60, 2.00, 4.55, 0.85, 68)), False), # 7 blind, laptop
     (19.60, 21.60, (look(1.60, 0.60, 1.55, 0.40, 3.00, 1.00, 80), look(1.65, 0.95, 1.52, 0.40, 3.00, 1.00, 76)), False), # 8 wardrobe arrives
-    (21.75, 25.30, (look(1.85, 1.20, 1.65, 1.35, 2.75, 1.05, 80), look(1.95, 1.45, 1.62, 1.40, 2.80, 1.05, 76)), False), # 9 wow
-    (25.50, 27.10, (look(1.95, 1.95, 1.50, 1.10, 3.30, 0.95, 78), look(1.90, 2.25, 1.45, 1.10, 3.30, 0.95, 74)), False), # 10 pull-out 2
-    (27.20, 29.40, (look(2.95, 1.75, 1.30, 2.60, 0.55, 0.20, 78), look(2.90, 1.55, 1.25, 2.60, 0.55, 0.20, 74)), True),  # 11 step drawer
-    (29.60, 31.90, (look(2.70, 1.00, 1.55, 1.60, 3.80, 0.90, 80), look(2.60, 1.35, 1.50, 1.60, 3.90, 0.90, 76)), False), # 12 he walks, sits
-    (32.10, 33.80, (look(1.95, 1.55, 1.05, 1.62, 3.95, 1.85, 84), look(1.92, 1.90, 1.02, 1.62, 3.95, 1.90, 80)), False), # 13 LEDs on
-    (34.00, 36.00, (look(0.95, 1.30, 1.45, 2.60, 2.50, 0.60, 80), look(1.05, 1.60, 1.40, 2.60, 2.55, 0.60, 76)), False), # 14 flop on the bed
-    (36.20, DUR, (look(1.70, 0.20, 1.95, 1.70, 3.80, 0.80, 88), look(1.70, 0.55, 1.75, 1.70, 3.80, 0.85, 82)), False),   # 15 final wide
+    (21.75, 25.30, (look(1.15, 1.00, 1.55, 1.30, 2.75, 1.10, 84), look(1.30, 1.20, 1.50, 1.45, 2.80, 1.05, 80)), False), # 9 wow (side-on)
+    (25.45, 27.25, (look(1.00, 1.90, 1.50, 1.15, 3.30, 1.00, 78), look(1.15, 2.05, 1.45, 1.20, 3.30, 0.95, 72)), False), # 10 pull-out 2 (side-on)
+    (27.40, 28.70, (look(2.55, 1.55, 1.05, 2.75, 0.55, 0.25, 76), look(2.62, 1.45, 1.00, 2.80, 0.55, 0.25, 72)), True),  # 11 step drawer
+    (28.90, 31.90, (look(2.70, 1.00, 1.55, 1.60, 3.80, 0.90, 80), look(2.60, 1.40, 1.50, 1.60, 3.90, 0.90, 76)), False), # 12 he walks, sits
+    (32.10, 33.80, (look(1.75, 1.20, 1.45, 1.65, 3.90, 1.55, 84), look(1.75, 1.60, 1.55, 1.65, 3.90, 1.75, 80)), False), # 13 LEDs on
+    (34.00, 36.00, (look(0.95, 0.80, 1.60, 2.60, 2.45, 0.85, 82), look(1.10, 1.15, 1.50, 2.60, 2.55, 0.75, 76)), False), # 14 flop on the bed
+    (36.20, DUR, (look(1.95, 0.25, 1.95, 1.70, 3.70, 0.95, 88), look(1.85, 0.75, 1.80, 1.75, 3.70, 0.95, 82)), False),   # 15 final wide
 ]
 
 
@@ -215,11 +215,11 @@ def facing(center, normal, w, h, L, always=0):
 def light_state(t):
     """Scalar levels for the timed lights (1 in the rest probes)."""
     if REST:
-        return dict(sky=1.0, win=1.0, led=0.0, bulb=0.0, pend=0.0, sc=0.0, wo=1.0, bd=1.0, dr=1.0)
+        return dict(sky=1.0, win=1.0, led=0.0, bulb=0.0, pend=0.0, sc=0.0, wo=1.0, bd=1.0, dr=1.0, sd=1.0)
     return dict(sky=SKYB_STATE(t), win=1.0, led=ramp(t, LED_T, 1e9, 0.12), bulb=1.0 if t < BULB_OFF else 0.0,
                 pend=ramp(t, LED_T + 0.25, 1e9, 0.1), sc=ramp(t, SC_T, 1e9, 0.08),
-                wo=max(ramp(t, WOW_T[0] - 0.3, WOW_CLOSE[1] + 0.3, 0.4), 0.0), bd=ramp(t, BD_T[0], BD_T[3], 0.3),
-                dr=max(ramp(t, DRA_T[0], DRA_T[3] + 0.1, 0.3), ramp(t, DRB_T[0], DRB_T[3] + 0.1, 0.3)))
+                wo=max(ramp(t, WOW_T[0] - 0.3, WOW_CLOSE[1] + 0.3, 0.4), ramp(t, FINAL_OPEN[0], 1e9, 0.5)), bd=ramp(t, BD_T[0], BD_T[3], 0.3),
+                dr=max(ramp(t, DRA_T[0], DRA_T[3] + 0.1, 0.3), ramp(t, DRB_T[0], DRB_T[3] + 0.1, 0.3)), sd=ramp(t, SDR_T[0] - 0.3, SDR_T[3] + 0.2, 0.3))
 
 
 def lights(mats4, vis):
@@ -250,11 +250,12 @@ def lights(mats4, vis):
         x = RX + sg * 0.9
         Ls.append(facing((x, 2.1, zin(x) - 0.12), (-sg * 0.45, 0, -0.89), 0.4, 3.8, kk(LBOX, 0.5 * L['led'])))
     Ls.append(sphere_light((1.10, 2.20, 1.84), 0.03, kk(LLAMP, 0.35 * L['bulb'])))                                           # 16 bare bulb
-    Ls.append(sphere_light((G.PEND[0], G.PEND[1], 1.90), 0.03, kk(LLAMP, 0.8 * L['pend'])))                                 # 17 pendant
+    Ls.append(sphere_light((G.PEND[0], G.PEND[1], 2.07), 0.03, kk(LLAMP, 0.8 * L['pend'])))                                 # 17 pendant
     for k, xx in enumerate((2.40, 3.20)):                                                                                      # 18, 19 sconces
         Ls.append(sphere_light((xx, G.HB[2] - 0.03, G.HB[4] + 0.27), 0.02, kk(LLAMP, 0.45 * L['sc'])))
     Ls.append(facing((0.75, 1.65, 1.55), (-0.55, 0, -0.84), 0.8, 1.2, kk(LFILL, 2.4 * L['dr'])))                              # 20 into the west drawers
     Ls.append(rect_light((0.08, 2.46, 1.22), (0, 1.10, 0), (0.62, 0, 0), kk(LFILL, 1.6 * L['wo'])))                            # 21 inside the wardrobe build-out (down)
+    Ls.append(rect_light((2.20, 0.15, 1.45), (0, 1.0, 0), (0.80, 0, 0), kk(LFILL, 2.2 * L['sd'])))                              # 22 over the bench and step drawer (down)
     return Ls
 
 
@@ -263,11 +264,11 @@ BLENDER = dict(
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop', 'skypanel'],
-    fill_lights=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21],
+    fill_lights=[4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
-    shutter=0.35,
+    shutter=0.22,
     geo_bevel=0.004,
     geo_bevel_skip=('m_', 'room', 'fl', 'ground', 'studio', 'backdrop', 'skypanel', 'skyb', 'duv', 'pil', 'throw', 'bmat', 'omat', 'oblank',
                     'opil', 'oldry', 'ofloor', 'wpg', 'wps', 'wdA', 'wdB', 'bdc', 'ecf', 'sdrc', 'hb_books', 'sh_', 'dbooks', 'wu', 'eu', 'ec',
@@ -309,11 +310,13 @@ WRF_T, WP_T = 19.86, (20.26, 20.56)              # wardrobe build-out, the two p
 GRAB_T = 21.80
 WOW_T = (22.00, 23.30)                           # pull-out 1 slides out (he pulls)
 WOW_SHUT0 = (24.20, 24.80)                       # he pushes pull-out 1 back in
-WOW2_T = (25.00, 25.95)                          # pull-out 2 slides out on its own (touch latch)
-WOW_CLOSE = (26.65, 27.05)                       # pull-out 2 glides shut
-SDR_T = (27.55, 27.92, 28.95, 29.22)             # the step drawer
+WOW2_T = (25.40, 26.35)                          # pull-out 2 slides out on its own (touch latch)
+WOW_CLOSE = (26.85, 27.20)                       # pull-out 2 glides shut
+SDR_T = (27.50, 27.80, 28.40, 28.62)             # the step drawer
 LED_T = 32.60
 FINAL_T = 36.2
+FINAL_OPEN = (36.55, 37.55)                      # both pull-outs slide out together in the final wide (the loop ends on the wow)
+TAP_T = 25.10                                    # he taps pull-out 2's touch latch
 
 
 def SKYB_STATE(t):
@@ -353,6 +356,8 @@ def wow_travel(t):
     if t < c1:
         u = (t - c0) / (c1 - c0)
         return d * (1 - smooth(u))
+    if t >= FINAL_OPEN[0]:
+        return d * smooth(c01((t - FINAL_OPEN[0]) / (FINAL_OPEN[1] - FINAL_OPEN[0])))
     tau = t - c1
     return -0.004 * math.exp(-tau / 0.05) * abs(math.sin(math.pi * tau / 0.10))
 
@@ -382,7 +387,7 @@ def timeline():
     drop, fly, slide, from_camera = tl.drop, tl.fly, tl.slide, tl.from_camera
     if REST:
         MAN.animate(tl, visible=os.environ.get('ROOM_M') == '1')
-        for nm in ('omat', 'oblank', 'opil', 'obask', 'oldry', 'ofloor', 'obulb', 'obulb_on', 'skyb', 'led_on', 'pend_on', 'sc0_on', 'sc1_on'):
+        for nm in ('omat', 'oblank', 'opil', 'obox', 'obask', 'oldry', 'ofloor', 'obulb', 'obulb_on', 'skyb', 'led_on', 'pend_on', 'sc0_on', 'sc1_on'):
             tl.custom(nm, lambda t: (I4, False))
         if os.environ.get('ROOM_OPEN') == '1':        # the pull-outs and drawers open (probe the wow)
             for k in range(2):
@@ -423,6 +428,7 @@ def timeline():
         whip(nm, *WHIP_T, (0, -2.6, 0.0), kind=None)
     whip('obask', *WHIP2_T, (0, -2.2, 0.0), kind='swish', strength=0.35)
     whip('oldry', *WHIP2_T, (0, -2.2, 0.0), kind=None)
+    whip('obox', WHIP2_T[0] + 0.02, WHIP2_T[1] + 0.02, (0, -2.6, 0.0), kind='swish', strength=0.3)
     whip('ofloor', WHIP2_T[0] + 0.04, WHIP2_T[1] + 0.04, (0, -2.6, 0.0), kind=None)
     for k, tk in enumerate(FL_T):
         drop(f'fl{k}', tk - 0.12, tk, 0.10, 0.02, 0.5 if k in (0, 5) else 0.35, 'clack' if k % 2 == 0 else 'tick')
@@ -454,7 +460,7 @@ def timeline():
         d0 = drop(f'wdA{k}', t1 - 0.12, t1, 0.18, 0.03, 0.35, 'tick' if k % 2 else 'pip')
         tl.custom(f'wdA{k}', lambda t, d0=d0: (drA(t)[0] @ d0(t)[0], d0(t)[1]))
     for k in range(4):
-        t1 = DRB_T[1] + 0.10 + 0.08 * k
+        t1 = DRB_T[1] + 0.10 + 0.07 * k
         d0 = drop(f'wdB{k}', t1 - 0.12, t1, 0.18, 0.04, 0.35, 'tick' if k % 2 else 'boing' if k == 3 else 'pip')
         tl.custom(f'wdB{k}', lambda t, d0=d0: (drB(t)[0] @ d0(t)[0], d0(t)[1]))
     for nm, T_ in (('A', DRA_T), ('B', DRB_T)):
@@ -525,7 +531,7 @@ def timeline():
     ev(SKYB_T[0] + 0.03, 'skyb_click', 0.45, 'click')
     ev(SKYB_T[0] + 0.08, 'skyb_run', 0.5, 'zip'); tl.events[-1]['len'] = SKYB_T[1] - SKYB_T[0]
     ev(SKYB_T[1] + 0.05, 'skyb_sun', 0.55, 'chime2')
-    slide('pend', PEND_T - 0.26, PEND_T, (0, 0, 0.55), 0.9, 0.5, 'tink')
+    slide('pend', PEND_T - 0.26, PEND_T, (0, 0, 0.30), 0.9, 0.5, 'tink')
     appear('pend_on', LED_T + 0.25)
 
     # ================= 14.4-19.4 the dormer desk, shelves, blind
@@ -590,7 +596,8 @@ def timeline():
             f = lambda t, s0=s0: (T(wow_travel(t), 0, 0) @ s0(t)[0], s0(t)[1])
             names = [f'wpg{i}' for i in range(3)] + ['wpgs']
         else:
-            f = lambda t, s0=s0: (T(travel(t, WOW2_T[0], WOW2_T[1], WOW_CLOSE[0], WOW_CLOSE[1], G.WR_OUT, back=0.3), 0, 0) @ s0(t)[0], s0(t)[1])
+            f = lambda t, s0=s0: (T(travel(t, WOW2_T[0], WOW2_T[1], WOW_CLOSE[0], WOW_CLOSE[1], G.WR_OUT, back=0.3)
+                                    + G.WR_OUT * smooth(c01((t - FINAL_OPEN[0] - 0.12) / (FINAL_OPEN[1] - FINAL_OPEN[0]))), 0, 0) @ s0(t)[0], s0(t)[1])
             names = ['wpss']
         tl.custom(f'wp{k}', f)
         for nm in names:
@@ -604,6 +611,9 @@ def timeline():
     ev(WOW2_T[1] + 0.12, 'wow2_boing', 0.4, 'boing')
     ev(WOW_SHUT0[1], 'wow1_shut', 0.8, 'thud')
     ev(WOW_CLOSE[1], 'wow2_shut', 0.8, 'deep')
+    ev(TAP_T, 'tap', 0.4, 'click')
+    ev(FINAL_OPEN[0] + 0.05, 'fin_open', 0.5, 'zip'); tl.events[-1]['len'] = FINAL_OPEN[1] - FINAL_OPEN[0]
+    ev(FINAL_OPEN[1] + 0.12, 'fin_stop', 0.6, 'clunk')
 
     # ================= 32.6 lights: rafter LEDs, the pendant
     tl.custom('led_off', lambda t: (I4, t < LED_T))
@@ -618,15 +628,15 @@ def timeline():
 
 # ------------------------------------------------------------------------------------------- the young man
 M0 = (0.66, 2.20, 104.0)                          # frame 1: sitting hunched on the floor mattress, facing east-south-east
-M_UP = (1.28, 2.12, 62.0)                        # standing, stepped off the mattress
+M_UP = (1.20, 2.12, 20.0)                        # standing, stepped off the mattress
 M_W = (1.48, 2.95, -96.0)                         # watching the west knee wall
-M_E = (1.45, 3.15, 120.0)                         # watching the east side and the bed
+M_E = (1.15, 3.35, 120.0)                         # watching the east side and the bed
 BED_SIT = (2.75, 1.56, 180.0)                     # on the bed foot, facing south
 BED_STAND = (2.75, 1.20, 180.0)
 M_DESK = (1.06, 3.78, 30.0)                       # watching the desk build
 M_PULL0 = (G.WR_X + 0.40, 2.715, -90.0)          # at pull-out 1's front, facing it, hand on the handle
 M_PULL1 = (G.WR_X + 0.40 + G.WR_OUT, 2.715, -90.0)
-M_N = (1.95, 3.82, -150.0)                         # north of the pull-outs, watching pull-out 2
+M_N = (2.02, 2.20, -45.0)                          # south-east of the pull-outs, watching pull-out 2
 DESK_STAND = (1.62, 3.40, 0.0)
 DESK_SIT = (1.62, 3.72, 0.0)
 FLOP_SIT = (2.40, 2.45, -90.0)
@@ -640,18 +650,18 @@ def _walk(name, keys):
 
 
 WALK1 = [(1.55, M_UP), (2.05, (1.40, 2.60, None)), (2.45, M_W)]
-WALK2 = [(6.70, M_W), (7.20, M_E)]
+WALK2 = [(6.70, M_W), (7.30, M_E)]
 WALK3 = [(11.10, M_E), (11.55, (2.05, 1.25, None)), (11.95, BED_STAND)]
 SITB_T = (12.00, 12.40)
 UPB_T = (14.05, 14.45)
-WALK4 = [(15.60, M_E), (16.00, (1.18, 3.50, None)), (16.40, M_DESK)]
+WALK4 = [(15.60, (M_E[0], M_E[1], 20.0)), (16.00, (1.18, 3.50, None)), (16.40, M_DESK)]
 WALK5 = [(20.65, M_DESK), (21.05, (1.35, 3.40, None)), (21.55, M_PULL0)]
-WALK6 = [(24.85, M_PULL0), (25.30, (1.80, 3.05, None)), (25.80, M_N)]
-WALK7 = [(29.70, M_N), (30.15, (1.75, 3.30, None)), (30.55, DESK_STAND)]
+WALK6 = [(25.40, M_PULL0), (25.95, M_N)]
+WALK7 = [(28.80, M_N), (29.50, (1.85, 3.05, None)), (30.40, DESK_STAND)]
 SIT_T = (30.85, 31.30)
 UP_T2 = (33.75, 34.10)
-WALK8 = [(34.10, DESK_STAND), (34.55, (1.95, 3.00, None)), (35.05, (2.05, 2.50, None)), (35.35, (2.10, 2.45, 90.0))]
-FLOP_T = (35.40, 35.75, 36.20)                    # sits on the bed edge, falls back, lands
+WALK8 = [(34.10, DESK_STAND), (34.45, (1.95, 3.00, None)), (34.80, (2.05, 2.50, None)), (35.05, (2.10, 2.45, 90.0))]
+FLOP_T = (35.55, 35.90, 36.30)                    # sits on the bed edge, falls back, lands
 
 
 def idle_pose(t, base=None, amt=1.0):
@@ -670,17 +680,23 @@ SAD = dict(fg.POSES['sit_knees'], spine=30, neck=26, sh_l=58, sh_r=56, elbow_l=4
 SURPRISE = dict(fg.POSES['stand'], sh_l=6, sh_r=8, sh_l_out=20, sh_r_out=22, elbow_l=34, elbow_r=38, spine=-4, neck=-8, knee_l=10, knee_r=6)
 WATCH = dict(fg.POSES['stand'], elbow_l=26, elbow_r=30, sh_r=10, neck=2, knee_l=8, hip_l=4, sh_l_out=7, sh_r_out=6)
 PULL = dict(fg.POSES['stand'], sh_r=52, sh_r_out=4, elbow_r=12, sh_l=10, sh_l_out=8, elbow_l=28, spine=6, neck=6, spine_twist=-8, knee_l=10, hip_l=6)
+TAP = dict(fg.POSES['stand'], sh_r=58, sh_r_out=2, elbow_r=14, spine_twist=24, neck_turn=20, sh_l=8, sh_l_out=8, elbow_l=26, spine=6, knee_l=8, hip_l=5)
 LOOKUP = dict(fg.POSES['stand'], neck=-26, spine=-4, sh_l=8, sh_r=8, elbow_l=26, elbow_r=24, sh_l_out=8, sh_r_out=8)
 
 
-def blend_root(qa, at_a, qb, at_b, e, seat_a=None, seat_b=None):
-    Ma, Mb = MAN.root(qa, at_a, seat=seat_a), MAN.root(qb, at_b, seat=seat_b)
-    M = Mb.copy() if e > 0.5 else Ma.copy()
-    M[:3, 3] = Ma[:3, 3] + (Mb[:3, 3] - Ma[:3, 3]) * e
-    ya, yb = math.radians(at_a[2]), math.radians(at_b[2])
-    d = (yb - ya + math.pi) % (2 * math.pi) - math.pi
-    M[:3, :3] = R('z', -(ya + d * e))[:3, :3]
-    return M
+def blend_root(qa, at_a, qb, at_b, e, seat_a=None, seat_b=None, q=None):
+    """Root for a pose q (the blend of qa and qb) between two places: feet never sink below the floor and the thighs
+    never sink below the seat, so the figure neither floats nor passes through the bed."""
+    q = q if q is not None else fg.lerp_pose(qa, qb, e)
+    ya, yb = at_a[2], at_b[2]
+    d = (yb - ya + 180) % 360 - 180
+    at = (at_a[0] + (at_b[0] - at_a[0]) * e, at_a[1] + (at_b[1] - at_a[1]) * e, ya + d * e)
+    Mf = MAN.root(q, at)
+    seat = seat_b if seat_b is not None else seat_a
+    if seat is None:
+        return Mf
+    Ms = MAN.root(q, at, seat=seat)
+    return Mf if Mf[2, 3] >= Ms[2, 3] else Ms
 
 
 def sit_watch(t, seat, turn=0.0):
@@ -715,8 +731,10 @@ def man_state(t):
     if t < UP_T[1]:
         e = smooth(c01((t - UP_T[0]) / (UP_T[1] - UP_T[0])))
         q0 = dict(SAD); q0['neck'] = -4; q0['spine'] = 14; q0['sh_l_out'] = 26; q0['sh_r_out'] = 26
-        q = fg.lerp_pose(q0, SURPRISE, e)
-        return q, blend_root(q0, M0, SURPRISE, M_UP, e, seat_a=0.028)
+        push = dict(fg.POSES['crouch'], spine=42, neck=-10, sh_l=48, sh_r=50, elbow_l=30, elbow_r=30, sh_l_out=14, sh_r_out=14)
+        q = fg.lerp_pose(q0, push, smooth(c01(e / 0.45))) if e < 0.45 else fg.lerp_pose(push, SURPRISE, smooth((e - 0.45) / 0.55))
+        at = tuple(a + (b - a) * e for a, b in zip(M0, (M_UP[0], M_UP[1], M0[2] + ((M_UP[2] - M0[2] + 180) % 360 - 180))))
+        return q, m.root(q, at)
     if t < WALK1[0][0]:
         q = idle_pose(t, SURPRISE, 0.0)
         q['neck_turn'] = track_val([(0.8, 0.0), (1.05, -35.0), (1.35, 20.0), (1.55, 0.0)], t)
@@ -739,7 +757,8 @@ def man_state(t):
         lu = smooth(c01((t - 11.9) / 0.3)) * (1 - smooth(c01((t - 12.8) / 0.3)))
         q['neck'] = q.get('neck', 0) - 28 * lu                # he looks up as the skylight opens
         q['spine'] = q.get('spine', 0) - 6 * lu
-        return q, m.root(q, M_E)
+        yw = M_E[2] + (20.0 - M_E[2]) * smooth(c01((t - 14.0) / 0.5))
+        return q, m.root(q, (M_E[0], M_E[1], yw))
     if t < WALK4[-1][0]:
         pf, af = _walk('w4', WALK4)
         return pf(t), m.root(pf(t), af(t))
@@ -768,7 +787,7 @@ def man_state(t):
     if t < WOW_SHUT0[0] - 0.15:
         q = dict(PULL); q['neck_turn'] = -12 + 10 * math.sin(2 * math.pi * 0.4 * (t - 23.3))
         return q, m.root(q, M_PULL1)
-    if t < WALK6[0][0]:                           # he pushes it back: a slow forward walk with his hand on it
+    if t < WOW_SHUT0[1] + 0.05:                   # he pushes it back: a slow forward walk with his hand on it
         q = dict(PULL)
         u = 1 - wow_travel(t) / G.WR_OUT
         if WOW_SHUT0[0] < t < WOW_SHUT0[1]:
@@ -777,6 +796,10 @@ def man_state(t):
                 q[k] = wq[k]
         at = tuple(b + (a - b) * u for a, b in zip(M_PULL0, M_PULL1))
         return q, m.root(q, at)
+    if t < WALK6[0][0]:                           # he turns and taps pull-out 2 with his right hand
+        e = smooth(c01((t - (TAP_T - 0.25)) / 0.25)) * (1 - smooth(c01((t - (TAP_T + 0.1)) / 0.2)))
+        q = fg.lerp_pose(PULL, TAP, e)
+        return q, m.root(q, M_PULL0)
     if t < WALK6[-1][0]:
         pf, af = _walk('w6', WALK6)
         q = fg.lerp_pose(PULL, pf(t), smooth(c01((t - WALK6[0][0]) / 0.25)))
@@ -827,7 +850,8 @@ def man_state(t):
 def flop_pose(t):
     q = dict(MAN.sit_pose(G.MZ + 0.02))
     q['spine'] = -84; q['neck'] = -6
-    q['sh_l'] = 10; q['sh_r'] = 14; q['sh_l_out'] = 68; q['sh_r_out'] = 72; q['elbow_l'] = 24; q['elbow_r'] = 20
+    q['sh_l'] = -4; q['sh_r'] = 2; q['sh_l_out'] = 30; q['sh_r_out'] = 36; q['elbow_l'] = 36; q['elbow_r'] = 40
+    q['spine'] = -84 + 1.5 * math.sin(2 * math.pi * 0.25 * t)
     q['knee_l'] = q.get('knee_l', 80) - 10; q['knee_r'] = q.get('knee_r', 80) + 4
     q['neck_turn'] = 20 * smooth(c01((t - 36.4) / 0.6))
     return q
@@ -860,6 +884,7 @@ def people(tl):
     tl.ev(DROP_T[1], 'm_drop', 0.55, 'bwomp')
     tl.ev(DROP_T[1] + 0.10, 'm_drop2', 0.4, 'boing')
     tl.ev(SIT_T[1], 'm_sit2', 0.3, 'tick')
+    tl.ev(FLOP_T[0], 'm_sit3', 0.3, 'tick')
     tl.ev(FLOP_T[1], 'm_flop', 0.6, 'bwomp')
     tl.ev(FLOP_T[1] + 0.12, 'm_flop2', 0.4, 'boing')
 
