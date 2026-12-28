@@ -4,3 +4,4 @@ out/*.tmp.mp4
 __pycache__/
 .render/
 .claude/settings.local.json
+__pycache__/
