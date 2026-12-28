@@ -117,8 +117,8 @@ def materials():
     mat('steel', col=srgb(200, 202, 206), rough=0.28, f0=0.07, glossy=True)
     mat('basin', col=srgb(190, 192, 196), rough=0.28, f0=0.07, glossy=True)
     mat('brass', col=srgb(214, 186, 132), rough=0.3, metal=1)
-    mat('hob', col=srgb(236, 236, 236), rough=0.08, f0=0.05, glossy=True)
-    mat('hob_ring', col=srgb(150, 152, 156), rough=0.3)
+    mat('hob', col=srgb(58, 60, 64), rough=0.06, f0=0.05, glossy=True)
+    mat('hob_ring', col=srgb(120, 122, 126), rough=0.3)
     mat('blackm', col=srgb(60, 60, 64), rough=0.4, f0=0.04, glossy=True)
     mat('bulb', col=(0, 0, 0), emis=(9.0, 8.2, 6.6))
     mat('led', col=(0, 0, 0), emis=(7.0, 6.3, 5.2))
@@ -423,17 +423,21 @@ def build_toekicks():
         c = f'tkc{n}'
         if n == 0:                                   # baking sheets, a muffin tin, a round pizza tray standing
             for k in range(4):
-                add(c, box(0.13, y0 + 0.04, 0.016 + 0.012 * k, 0.50, y0 + 0.40, 0.022 + 0.012 * k), 'tray' if k % 2 else 'copper')
+                add(c, box(0.13, y0 + 0.04, 0.016 + 0.012 * k, 0.50, y0 + 0.40, 0.022 + 0.012 * k), ('copper', 'mug_b', 'tray', 'silicone_a')[k])
             add(c, box(0.13, y0 + 0.44, 0.016, 0.50, y1 - 0.03, 0.05), 'tray')
             for i in range(3):
-                for j in range(2):
-                    add(c, lathe([(0, 0.032), (0.03, 0.032), (0.032, 0.05), (0, 0.05)], 16, (0.20 + i * 0.10, y0 + 0.52 + j * 0.10)), 'silicone_a')
+                add(c, lathe([(0, 0.032), (0.03, 0.032), (0.032, 0.05), (0, 0.05)], 16, (0.20 + i * 0.10, y0 + 0.52)), 'silicone_a')
+            for k, (m, r) in enumerate((('enamel_r', 0.12), ('blackm', 0.105))):
+                disc(c, (0.30, y0 + 0.62), r, 0.05 + 0.025 * k, 0.07 + 0.025 * k, m)
+                add(c, tube([(0.30 - r, y0 + 0.62, 0.06 + 0.025 * k), (0.13, y0 + 0.62, 0.065 + 0.025 * k)], 0.011, 8), 'oak_x')
         else:                                        # cutting boards and a cooling rack, a rolling pin
             for k in range(3):
                 wood(c, 0.14, y0 + 0.03 + k * 0.13, 0.016, 0.50, y0 + 0.14 + k * 0.13, 0.040, 'oak')
             for i in range(9):
                 add(c, tube([(0.16, y0 + 0.03 + i * 0.045, 0.06), (0.48, y0 + 0.03 + i * 0.045, 0.06)], 0.003, 5), 'alu')
             add(c, tube([(0.18, y1 - 0.06, 0.07), (0.46, y1 - 0.06, 0.07)], 0.025, 12), 'oak_x')
+            for i, m in enumerate(('mug_a', 'c_yel', 'silicone_c')):
+                add(c, tube([(0.16, y0 + 0.08 + i * 0.13, 0.062), (0.48, y0 + 0.08 + i * 0.13, 0.062)], 0.022, 12), m)
 
 
 def build_tall_left(rng):
@@ -500,7 +504,7 @@ def build_wall_left(rng):
         if k >= 2:
             front_x(nm, WCX, y0, y1, WCZ[0], WCZ[1], groove=False)
         add(nm, box(0.02, y0 + 0.02, (WCZ[0] + WCZ[1]) / 2 - 0.008, WCX - 0.01, y1 - 0.02, (WCZ[0] + WCZ[1]) / 2 + 0.004), 'white_in')
-        add(nm, box(0.0, y0, TOPZ[0], WCX + 0.02, y1, TOPZ[1]), 'white_in')
+        add(nm, box(0.0, y0 + 0.001, TOPZ[0], WCX - 0.001, y1 - 0.001, TOPZ[1]), 'white_in')
         front_x(nm, WCX, y0, y1, TOPZ[0] + 0.003, TOPZ[1], groove=False)
     add('wc2', box(0.02, HBY[0] + 0.03, WCZ[0] - 0.03, WCX + 0.03, HBY[1] - 0.03, WCZ[0]), 'steel')    # slim hood visor
     add('uled', box(WCX - 0.05, SB[0] + 0.02, WCZ[0] - 0.006, WCX - 0.03, NF - 0.02, WCZ[0] - 0.001), 'led_off')
@@ -548,13 +552,21 @@ def build_north(rng):
         if k == 0:
             pot(c, cx - 0.08, cy - 0.06, z + 0.012, 0.085, 0.12, 'enamel_b')
             pot(c, cx + 0.09, cy - 0.04, z + 0.012, 0.065, 0.10, 'enamel_r')
-            bowl(c, cx, cy + 0.10, z + 0.012, 0.10, 0.08, 'plate_sage')
-            bowl(c, cx, cy + 0.10, z + 0.022, 0.085, 0.07, 'ceramic')
+            bowl(c, cx, cy + 0.10, z + 0.012, 0.10, 0.08, 'mug_a')
+            bowl(c, cx, cy + 0.10, z + 0.022, 0.085, 0.07, 'mug_b')
+            bowl(c, cx, cy + 0.10, z + 0.032, 0.07, 0.06, 'c_yel')
+            for i, m in enumerate(('mug_c', 'mug_d', 'mug_a')):
+                mug(c, cx + 0.13 - i * 0.03, cy + 0.11 - i * 0.07, z + 0.012, m, r=0.032, h=0.07)
         else:
             for i, (dx, dy) in enumerate(((-0.10, -0.08), (-0.02, -0.12), (0.07, -0.10), (0.12, -0.02), (0.10, 0.08), (-0.12, 0.04))):
-                kp.jar(c, (cx + dx, cy + dy, z + 0.012), 0.040, 0.17, ('pasta', 'lentils', 'rice', 'beans', 'candy', 'coffee')[i])
-            bottle(c, cx - 0.02, cy + 0.10, z + 0.012, 0.035, 0.24, 'g_gold')
-            bottle(c, cx + 0.02, cy + 0.01, z + 0.012, 0.03, 0.22, 'g_mint')
+                if i % 2:
+                    kp.packet(c, (cx + dx, cy + dy, z + 0.012), (0.10, 0.045, 0.20), print_='confetti', palette=('snack', 'berry', 'fresh')[i // 2], seed=60 + i)
+                else:
+                    kp.jar(c, (cx + dx, cy + dy, z + 0.012), 0.040, 0.17, ('lentils', 'beans', 'candy')[i // 2])
+            bottle(c, cx - 0.02, cy + 0.10, z + 0.012, 0.03, 0.22, 'g_gold')
+            bottle(c, cx + 0.02, cy + 0.01, z + 0.012, 0.026, 0.20, 'g_mint')
+            for i, (dx, dy) in enumerate(((-0.05, -0.02), (0.05, 0.05), (-0.06, 0.11), (0.03, -0.05))):
+                kp.can(c, (cx + dx, cy + dy, z + 0.012), 0.028, 0.09, print_='stripes', palette=('berry', 'fresh', 'snack', 'pastel')[i], seed=70 + i)
     # appliance garage on the worktop: housing (fixed), lift-up door, kettle and toaster inside
     x0, x1, y0, y1, z0, z1 = GAR
     g = 'garage'
@@ -571,6 +583,11 @@ def build_north(rng):
         add(t, box(x0 + 0.29 + dx - 0.008, y0 + 0.09, z0 + 0.179, x0 + 0.29 + dx + 0.008, y0 + 0.29, z0 + 0.1815), 'blackm')
     add(t, box(x0 + 0.29 - 0.004, y0 + 0.055, z0 + 0.12, x0 + 0.29 + 0.004, y0 + 0.062, z0 + 0.14), 'blackm')
     mug(t, x0 + 0.36, y0 + 0.30, z0, 'mug_d')
+    mug(t, x0 + 0.035, y0 + 0.06, z0, 'mug_a', r=0.03, h=0.08)
+    kp.jar(t, (x1 - 0.045, y0 + 0.10, z0), 0.03, 0.15, 'coffee')
+    kp.jar(t, (x0 + 0.20, y1 - 0.05, z0), 0.03, 0.12, 'candy')
+    for dx in (-0.025, 0.025):
+        add('toast', rbox((x0 + 0.29 + dx, y0 + 0.19, z0 + 0.15), (0.012, 0.09, 0.085), 0.012, 3), 'c_tan')
     # north worktop: fruit bowl, a utensil crock, a herb plant on the sill
     add('crock', lathe([(0, CT), (0.055, CT), (0.06, CT + 0.15), (0, CT + 0.15)], 22, (1.00, 3.78)), 'ceramic')
     for i, (dx, dy, m) in enumerate(((-0.02, 0.0, 'oak_z'), (0.02, 0.01, 'silicone_c'), (0.0, -0.02, 'oak_z'), (0.015, 0.02, 'steel'))):
@@ -636,7 +653,7 @@ def build_right(rng):
                ('ladle', 'silicone_b')]
     for side, sg in (('n', 1), ('s', -1)):
         k = 0
-        for row, z in enumerate((1.96, 1.58, 1.20, 0.86)):
+        for row, z in enumerate((1.98, 1.70, 1.42, 1.14, 0.86)):
             for col, x in enumerate((RF + 0.07, RF + 0.17, RF + 0.27)):
                 kind, m = kinds_n[(k + (5 if side == 's' else 0)) % len(kinds_n)]
                 M = T(x, yb + sg * 0.018, z) @ R('z', math.pi / 2)
@@ -653,20 +670,20 @@ def build_right(rng):
             add('shelves', box(W - 0.012, y - 0.01, z - 0.09, W, y + 0.01, z - 0.03), 'brass')
     c = 'sh_c'
     z0 = SHZ[0]
-    plates(c, W - 0.12, 0.98, z0, 0.11, 6, 'plate')
-    plates(c, W - 0.12, 1.22, z0, 0.10, 5, 'plate_sage')
+    plates('sh_c0', W - 0.12, 0.98, z0, 0.11, 6, 'plate')
+    plates('sh_c0', W - 0.12, 1.22, z0, 0.10, 5, 'plate_sage')
     for i in range(4):
-        bowl(c, W - 0.12, 1.45, z0 + i * 0.03, 0.08 - i * 0.004, 0.06, ('ceramic', 'plate_sage', 'ceramic', 'mug_b')[i])
+        bowl('sh_c1', W - 0.12, 1.45, z0 + i * 0.03, 0.08 - i * 0.004, 0.06, ('ceramic', 'plate_sage', 'ceramic', 'mug_b')[i])
     for i in range(3):
-        kp.jar(c, (W - 0.12, 1.66 + i * 0.11, z0), 0.045, 0.18, ('pasta', 'rice', 'lentils')[i])
-    kp.books(c, W - 0.20, 2.02, z0, 9, rng, along='y', depth=0.17, h=(0.20, 0.25))
+        kp.jar('sh_c1', (W - 0.12, 1.66 + i * 0.11, z0), 0.045, 0.18, ('pasta', 'rice', 'lentils')[i])
+    kp.books('sh_c2', W - 0.20, 2.02, z0, 9, rng, along='y', depth=0.17, h=(0.20, 0.25))
     z1 = SHZ[1]
     for i in range(6):
-        glass(c, W - 0.08 - (i % 2) * 0.09, 0.92 + (i // 2) * 0.10, z1, 0.035, 0.12, ('g_clear', 'g_sky')[i % 2])
+        glass('sh_c3', W - 0.08 - (i % 2) * 0.09, 0.92 + (i // 2) * 0.10, z1, 0.035, 0.12, ('g_clear', 'g_sky')[i % 2])
     for i in range(4):
-        mug(c, W - 0.12, 1.30 + i * 0.11, z1, ('mug_a', 'mug_c', 'mug_b', 'mug_d')[i], ang=math.pi)
+        mug('sh_c4', W - 0.12, 1.30 + i * 0.11, z1, ('mug_a', 'mug_c', 'mug_b', 'mug_d')[i], ang=math.pi)
     for i in range(3):
-        kp.jar(c, (W - 0.12, 1.84 + i * 0.11, z1), 0.045, 0.15, ('beans', 'coffee', 'candy')[i])
+        kp.jar('sh_c5', (W - 0.12, 1.84 + i * 0.11, z1), 0.045, 0.15, ('beans', 'coffee', 'candy')[i])
     # the base unit at the north end of the right wall (oak top), an open shelf above
     b = 'b_right'
     carcass_x(b, RF, W, RB[0], RB[1], PLZ, CT - 0.04, front='-x')
@@ -708,6 +725,10 @@ def build_stool(k, sx, sy):
 # ------------------------------------------------------------------------------------------- table props, pendant
 def build_table_props():
     mug('cup', 1.30, 1.45, HINGE_T[1], 'mug_a')
+    plates('tab_c', 1.32, 1.66, HINGE_T[1], 0.10, 1, 'plate_sage')
+    bowl('tab_c', 1.38, 1.95, HINGE_T[1], 0.08, 0.06, 'ceramic')
+    for i, (dx, dy, m) in enumerate(((-0.02, 0.0, 'c_red'), (0.025, 0.01, 'c_yel'), (0.0, -0.025, 'c_grn'))):
+        add('tab_c', ellipsoid((1.38 + dx, 1.95 + dy, HINGE_T[1] + 0.05), (0.03, 0.03, 0.03), 10), m)
     px, py, pz = PEND
     add('pend', tube([(px, py, H), (px, py, pz + 0.16)], 0.004, 6), 'blackm')
     add('pend', lathe([(0.0, pz + 0.19), (0.012, pz + 0.19), (0.15, pz + 0.04), (0.16, pz + 0.03), (0.155, pz + 0.02), (0.0, pz + 0.05)], 32, (px, py)), 'shade')
@@ -737,24 +758,27 @@ def build():
     add('_t', (np.array([[[0, 0, -5.0], [0.001, 0, -5.0], [0, 0.001, -5.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'wall')
     WOMAN = fg.Person('w', 'woman', look=LOOK).build('stand', at=W0)
     x0, x1, y0, y1, z0, z1 = GAR
+    kx, ky = x0 + 0.10, y0 + 0.20
+    add('kettle', lathe([(0, z0), (0.075, z0), (0.08, z0 + 0.02), (0.08, z0 + 0.15), (0.06, z0 + 0.21), (0.035, z0 + 0.225), (0, z0 + 0.225)], 28, (kx, ky)), 'toaster')
+    add('kettle', lathe(rprof(0.085, z0, z0 + 0.018, 0.005, 2), 28, (kx, ky)), 'plate_sage')
+    add('kettle', tube([(kx, ky + 0.06, z0 + 0.19), (kx, ky + 0.12, z0 + 0.17), (kx, ky + 0.12, z0 + 0.07), (kx, ky + 0.075, z0 + 0.06)], 0.012, 8), 'plate_sage')
+    add('kettle', tube([(kx, ky - 0.07, z0 + 0.10), (kx, ky - 0.12, z0 + 0.17)], 0.012, 8), 'toaster')
     if ph is not None and KIT:
         kit_looks()
-        ph.model('kettle', 'vintage_electric_kettle', at=(x0 + 0.10, y0 + 0.20, z0), height=0.24, yaw=200, proxy_mat='toaster')
         ph.model('fbowl', 'wooden_bowl_01', at=(1.38, 3.72, CT), size=0.26, proxy_mat='oak_z')
         for i, (dx, dy) in enumerate(((-0.05, 0.0), (0.05, 0.02), (0.0, -0.05))):
             ph.model('fbowl', 'food_apple_01', at=(1.38 + dx, 3.72 + dy, CT + 0.035), height=0.075, yaw=40 * i, mode='ride')
         ph.model('board', 'wooden_cutting_board', at=(0.30, 2.06, CT), size=0.40, yaw=90, proxy_mat='oak_z')
-        ph.model('pan_h', 'pot_enamel_01', at=(0.20, HBY[0] + 0.18, CT + 0.006), height=0.15, yaw=30, proxy_mat='enamel')
+        ph.model('pan_h', 'pot_enamel_01', at=(0.40, HBY[0] + 0.26, CT + 0.006), height=0.15, yaw=30, proxy_mat='enamel')
         ph.model('shplant', 'potted_plant_04', at=(W - 0.12, 2.42, SHZ[1]), height=0.34, yaw=60, proxy_mat='leaf2')  # alpha plant
-        ph.model('croiss', 'croissant', at=(1.32, 1.62, HINGE_T[1] + 0.012), size=0.13, yaw=30, proxy_mat='c_tan')
+        ph.model('croiss', 'croissant', at=(1.32, 1.66, HINGE_T[1] + 0.018), size=0.13, yaw=30, proxy_mat='c_tan')
         ph.credits(HERE)
     else:
-        add('kettle', lathe([(0, z0), (0.08, z0), (0.085, z0 + 0.16), (0.05, z0 + 0.22), (0, z0 + 0.22)], 20, (x0 + 0.10, y0 + 0.20)), 'toaster')
         bowl('fbowl', 1.38, 3.72, CT, 0.13, 0.07, 'oak_z')
         for i, (dx, dy) in enumerate(((-0.05, 0.0), (0.05, 0.02), (0.0, -0.05))):
             add('fbowl', ellipsoid((1.38 + dx, 3.72 + dy, CT + 0.07), (0.037, 0.037, 0.037), 12), 'c_red')
         wood('board', 0.12, 1.88, CT, 0.48, 2.24, CT + 0.02, 'oak')
-        pot('pan_h', 0.20, HBY[0] + 0.18, CT + 0.006, 0.09, 0.11, 'enamel')
+        pot('pan_h', 0.40, HBY[0] + 0.26, CT + 0.006, 0.09, 0.11, 'enamel')
         plant('shplant', W - 0.12, 2.42, SHZ[1], 0.06, 0.09, rng, n=10)
         add('croiss', ellipsoid((1.32, 1.62, HINGE_T[1] + 0.03), (0.06, 0.035, 0.025), 10), 'c_tan')
 
@@ -769,28 +793,30 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
     return P(x, y, z, math.degrees(math.atan2(dx, dy)), math.degrees(math.atan2(dz, math.hypot(dx, dy))), vf)
 
 
-HOOK_A = look(0.93, 0.10, 1.48, 0.90, 4.0, 1.10, 84)
-HOOK_B = look(0.93, 0.52, 1.42, 0.90, 4.0, 1.08, 78)
+HOOK_A = look(0.88, 0.04, 1.58, 1.08, 4.0, 1.00, 86)
+HOOK_T = 0.22
+HOOK_P = look(0.98, 0.34, 1.40, 0.90, 4.0, 0.95, 80)                     # pushed in and down toward the slam
+HOOK_B = look(1.05, 0.80, 1.38, 0.85, 4.0, 1.05, 74)
 # (t0, t1, (start, end), cut_in): cut_in = True means a hard cut into this station
 ST = [
-    (0.00, 2.30, (HOOK_A, HOOK_B), False),                                                                                   # 0 hook
-    (2.50, 4.40, (look(1.15, 0.72, 1.72, 0.30, 2.30, 0.95, 78), look(1.10, 1.12, 1.62, 0.30, 2.35, 0.98, 72)), False),       # 1 left run
-    (4.60, 6.60, (look(0.70, 0.82, 1.22, 1.50, 2.05, 1.45, 80), look(0.75, 1.22, 1.30, 1.50, 2.15, 1.45, 74)), False),       # 2 right wall
-    (6.80, 8.80, (look(0.95, 1.55, 1.55, 0.78, 4.00, 1.32, 64), look(0.92, 1.95, 1.50, 0.78, 4.00, 1.30, 58)), False),       # 3 window end
+    (HOOK_T, 2.30, (HOOK_P, HOOK_B), False),                                                                                   # 0 hook
+    (2.50, 4.40, (look(1.15, 0.62, 1.80, 0.30, 2.20, 0.95, 78), look(1.05, 1.35, 1.55, 0.30, 2.45, 0.98, 70)), False),       # 1 left run
+    (4.60, 6.60, (look(0.70, 0.70, 1.15, 1.50, 1.85, 1.45, 80), look(0.75, 1.35, 1.40, 1.52, 2.20, 1.45, 70)), False),       # 2 right wall
+    (6.80, 8.80, (look(0.72, 1.15, 1.70, 0.92, 4.00, 1.28, 66), look(0.72, 1.85, 1.48, 0.92, 4.00, 1.25, 58)), False),       # 3 window end
     (9.00, 10.20, (look(1.10, 0.30, 2.05, 0.30, 2.50, 1.70, 82), look(1.10, 0.62, 2.00, 0.30, 2.60, 1.70, 78)), False),      # 4 wall cabs, tall units
     (10.40, 11.80, (look(1.18, 0.10, 1.55, 0.70, 0.85, 1.05, 80), look(1.15, 0.30, 1.45, 0.72, 0.85, 1.00, 74)), False),     # 5a pantry from the door
     (12.00, 13.20, (look(1.05, 2.05, 1.85, 0.75, 0.80, 1.15, 72), look(1.02, 1.80, 1.80, 0.75, 0.80, 1.10, 66)), False),     # 5b pantry from the north
-    (13.40, 16.20, (look(1.16, 3.30, 2.25, 0.80, 3.25, 0.35, 74), look(1.14, 3.16, 2.14, 0.80, 3.22, 0.35, 70)), True),      # 6 carousel, high
-    (16.40, 18.80, (look(0.95, 0.30, 0.42, 0.55, 1.70, 0.06, 76), look(0.95, 0.55, 0.36, 0.55, 1.75, 0.06, 72)), True),      # 7 toe-kicks, floor level
+    (13.40, 16.20, (look(1.20, 2.45, 1.30, 0.78, 3.35, 0.40, 72), look(1.12, 2.70, 1.12, 0.78, 3.30, 0.38, 64)), True),      # 6 carousel, high
+    (16.40, 18.80, (look(1.25, 1.05, 0.32, 0.62, 1.85, 0.03, 70), look(1.16, 1.28, 0.26, 0.60, 1.85, 0.03, 60)), True),      # 7 toe-kicks, floor level
     (19.00, 21.20, (look(0.82, 2.05, 1.45, 1.10, 0.68, 1.20, 72), look(0.85, 1.80, 1.42, 1.10, 0.68, 1.18, 66)), True),      # 8 pegboard from the north
-    (21.40, 23.60, (look(1.14, 2.40, 2.22, 1.38, 3.78, 1.12, 64), look(1.12, 2.62, 2.12, 1.38, 3.78, 1.12, 58)), False),     # 9 garage
+    (21.40, 23.60, (look(1.18, 2.98, 1.32, 1.37, 3.85, 1.10, 62), look(1.22, 3.22, 1.22, 1.37, 3.85, 1.10, 52)), True),     # 9 garage
     (23.80, 25.40, (look(1.18, 1.45, 1.85, 0.55, 2.95, 0.90, 74), look(1.16, 1.70, 1.80, 0.55, 2.95, 0.88, 70)), False),     # 10a hob, behind her
-    (25.60, 26.60, (look(1.20, 3.30, 2.05, 0.75, 2.85, 0.80, 72), look(1.18, 3.20, 1.98, 0.75, 2.85, 0.80, 66)), False),     # 10b spice from above
+    (25.60, 26.60, (look(1.20, 3.32, 1.80, 0.72, 2.95, 0.65, 72), look(1.18, 3.24, 1.70, 0.72, 2.95, 0.65, 64)), False),     # 10b spice from above
     (26.80, 28.80, (look(0.90, 3.15, 1.55, 1.25, 1.75, 0.95, 76), look(0.88, 2.95, 1.50, 1.25, 1.75, 0.92, 70)), True),      # 11a table folds (end-on)
     (29.00, 30.80, (look(0.80, 2.90, 1.95, 1.30, 1.50, 0.60, 76), look(0.82, 2.70, 1.85, 1.30, 1.45, 0.62, 70)), False),     # 11b stools, she sits
-    (31.00, 33.60, (look(0.72, 0.32, 1.50, 1.25, 1.45, 0.95, 74), look(0.74, 0.52, 1.45, 1.25, 1.45, 0.92, 66)), True),      # 12 the cup, lights on
-    (33.80, 37.20, (look(0.95, 1.25, 2.05, 0.80, 3.60, 0.70, 80), look(0.95, 1.55, 1.98, 0.80, 3.60, 0.70, 74)), False),     # 13 cascade close
-    (37.40, DUR, (HOOK_B, HOOK_A), True),                                                                                    # 14 final wide (loops)
+    (31.00, 33.60, (look(0.66, 0.20, 1.72, 1.25, 1.45, 0.95, 76), look(0.70, 0.42, 1.55, 1.28, 1.50, 0.92, 64)), True),      # 12 the cup, lights on
+    (33.80, 37.20, (look(1.10, 1.85, 2.05, 0.45, 3.10, 0.55, 70), look(0.85, 2.30, 1.95, 1.40, 3.75, 1.05, 66)), False),     # 13 cascade close
+    (37.40, DUR, (look(0.90, 0.45, 1.52, 1.10, 4.0, 1.00, 80), HOOK_A), True),                                                                                    # 14 final wide (loops)
 ]
 
 
@@ -809,6 +835,10 @@ def camera(t):
         st = ST[min(len(ST) - 1, int(t))][2]
         c = dict(st[1] if REST_END else st[0])
         c['vfov'] = c.pop('vf')
+        return c
+    if t < HOOK_T:
+        c = lerp_cam(HOOK_A, HOOK_P, eoc(c01(t / HOOK_T)), lift=0.0)
+        c['vfov'] = HOOK_A['vf'] + (HOOK_P['vf'] - HOOK_A['vf']) * eoc(c01(t / HOOK_T))
         return c
     for i, (t0, t1, (a, b), _) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
@@ -851,14 +881,14 @@ FBOWL_T = 8.35
 CROCK_T = 8.55
 WC_T = (9.10, 9.25, 9.40, 9.55)                  # wall cabinet modules slide in
 TALL_T = (9.70, 9.85, 10.00, 10.12)              # fridge, pantry housing, tall unit, pegboard housing (slide from the doorway)
-FLAP_T = (9.62, 9.95, 10.05, 10.30)              # bonus: the two flaps lift (packed) and drop... (kept short)
+FLAP_T = (9.50, 9.80, 10.10, 10.32)              # bonus: the two flaps lift (packed) and drop... (kept short)
 PT_T = (10.75, 11.25, 12.55, 13.00)              # pantry tower: out starts, out, in starts, in
 CCD_T = (13.70, 14.10)                           # carousel door swings open
 TRAY_T = ((14.10, 14.85), (14.25, 15.00))        # trays out
-TK_T = ((16.90, 17.25), (17.10, 17.45))          # toe-kick drawers out
+TK_T = ((16.55, 16.90), (16.75, 17.10))          # toe-kick drawers out
 TK_IN = ((18.30, 18.60), (18.40, 18.70))
 PB_T = (19.40, 19.85, 20.85, 21.25)              # pegboard out / in
-GARD_T = (21.85, 22.35)                          # garage door lifts
+GARD_T = (21.55, 22.05)                          # garage door lifts
 SP_T = (24.55, 25.00)                            # spice pull-out
 PAN_T = 23.95
 TABD_T = (27.70, 28.40)                          # table folds down
@@ -866,7 +896,8 @@ BRK_T = (27.75, 28.15)                           # bracket swings out
 STOOL_T = ((28.95, 29.55), (29.20, 29.80))       # stools hop off the hook and land
 CUP_T = 31.25
 LIGHT_T = 32.55
-CASC = dict(trays=(34.20, 34.75), ccd=(34.75, 35.05), gar=(35.25, 35.60), spice=(35.75, 36.10))
+CASC = dict(spice=(34.10, 34.45), trays=(34.55, 35.10), ccd=(35.10, 35.40), gar=(35.70, 36.05))
+TOAST_T = (22.35, 22.65, 23.05)                  # toast pops up, peaks, settles
 FINAL_T = 37.4
 
 
@@ -912,11 +943,11 @@ def lights(mats4, vis):
     po = max(R_, ramp(t, PT_T[0], PT_T[3], 0.3))
     Ls.append(facing((1.20, 0.80, 1.10), (-1, 0, 0), 0.6, 1.9, kk(LFILL, 2.4 * po)))                                  # 6 pantry tower
     co = max(R_, ramp(t, CCD_T[0], CASC['ccd'][1], 0.3))
-    Ls.append(facing((0.85, 2.90, 0.60), (0, 0.6, -0.8), 0.5, 0.4, kk(LFILL, 2.6 * co)))                              # 7 carousel trays
+    Ls.append(facing((0.85, 2.90, 0.60), (0, 0.6, -0.8), 0.5, 0.4, kk(LFILL, 3.6 * co)))                              # 7 carousel trays
     to = max(R_, ramp(t, TK_T[0][0], TK_IN[1][1], 0.3))
     Ls.append(facing((0.95, 1.65, 0.30), (-0.6, 0, -0.8), 0.4, 1.4, kk(LFILL, 2.2 * to)))                             # 8 toe-kicks (low)
     go = 1.0 if REST else ramp(t, GARD_T[0] + 0.1, CASC['gar'][0] + 0.1, 0.1)
-    Ls.append(facing(((GAR[0] + GAR[1]) / 2, GAR[2] + 0.18, GAR[5] - 0.022), (0, 0, -1), 0.34, 0.25, kk(LBOX, 1.2 * go)))   # 9 garage LED
+    Ls.append(facing(((GAR[0] + GAR[1]) / 2, GAR[2] + 0.18, GAR[5] - 0.022), (0, 0, -1), 0.34, 0.25, kk(LBOX, 2.4 * go)))   # 9 garage LED
     uo = 1.0 if REST else ramp(t, LIGHT_T, 1e9, 0.06)
     Ls.append(rect_light((WCX - 0.05, SB[0] + 0.02, WCZ[0] - 0.007), (0.02, 0, 0), (0, NF - SB[0] - 0.04, 0), kk(LBOX, 1.6 * uo)))  # 10 under-cab strip
     Ls.append(sphere_light((PEND[0], PEND[1], PEND[2] + 0.06), 0.02, kk(LLAMP, 1.0 * uo)))                            # 11 pendant bulb
@@ -926,15 +957,17 @@ def lights(mats4, vis):
     Ls.append(facing((1.10, 2.80, 1.20), (-0.5, 0.4, -0.6), 0.4, 0.5, kk(LFILL, 2.0 * so)))                           # 13 spice rack
     bo = max(R_, ramp(t, PB_T[0], PB_T[3], 0.25))
     Ls.append(facing((0.70, 1.20, 1.20), (0.4, -1, 0), 0.6, 1.8, kk(LFILL, 1.8 * bo)))                                # 14 pegboard (from the north)
+    Ls.append(facing((1.30, 3.05, 1.35), (0.15, 1, -0.35), 0.5, 0.5, kk(LFILL, 2.6 * go)))                          # 15 into the garage
+    Ls.append(facing((0.93, -1.2, 1.3), (0, 1, 0), 1.6, 2.2, kk(LFILL, 0.9)))                                       # 16 hall (through the doorway)
     return Ls
 
 
 BLENDER = dict(
-    exposure=-1.10,
+    exposure=-1.20,
     persistent=True,
     look='AgX - Medium High Contrast',
     separate=['backdrop'],
-    fill_lights=[2, 3, 4, 5, 6, 7, 8, 12, 13, 14],
+    fill_lights=[2, 3, 4, 5, 6, 7, 8, 12, 13, 14, 15, 16],
     wood_scale=(55.0, 1.6),
     bake_rect={'backdrop': (-3.0, 7.0, -2.0, 6.0)},
     bake_px={'backdrop': 0.006, 'floor': 0.0015},
@@ -942,7 +975,7 @@ BLENDER = dict(
     geo_bevel=0.004,
     geo_bevel_skip=('w_', 'room', 'floor', 'ground', 'backdrop', 'ceil', 'pt_c', 'wc_c', 'sh_c', 'wc_c1', 'tray0_c', 'tray1_c', 'gar_c', 'tkc',
                     'spice', 'pboard', 'herb', 'crock', 'tile', 'ledge', 'tap', 'sink', 'cup', 'pend', 'b_right', 'kettle', 'fbowl',
-                    'board', 'pan_h', 'shplant', 'croiss', 'bl_'),
+                    'board', 'pan_h', 'shplant', 'croiss', 'bl_', 'tab_c', 'toast'),
     transparent_bounces=2,
 )
 
@@ -1088,9 +1121,9 @@ def timeline():
     # ================= 4.6-6.6 right wall: shelves, table panel, dishes, stools on the hook
     shl = slide('shelves', SHELF_T[0] - 0.22, SHELF_T[0], (0, 0, 0.35), 0.8, 0.55, 'clack')
     ev(SHELF_T[1], 'shelf2', 0.5, 'clack')
-    shc = drop('sh_c', DISH_T - 0.14, DISH_T, 0.22, 0.03, 0.5, 'clink')
-    for k in range(5):
-        ev(DISH_T + 0.14 * (k + 1), f'dish{k}', 0.35, ('clink', 'tick', 'riffle', 'tick', 'clink')[k])
+    for k in range(6):
+        t1 = DISH_T + 0.16 * k
+        drop(f'sh_c{k}', t1 - 0.14, t1, 0.30, 0.05, 0.45, ('clink', 'clink', 'riffle', 'tink', 'clink', 'tick')[k])
     drop('shplant', DISH_T + 0.80, DISH_T + 0.94, 0.22, 0.05, 0.35, 'pip')
     batt = drop('tab_batt', TABLE_T - 0.14, TABLE_T, 0.25, 0.02, 0.5, 'clack')
     # ================= 6.8-8.8 window end: blind, garage, fruit, crock, herbs
@@ -1219,6 +1252,24 @@ def timeline():
     ev(GARD_T[1] + 0.25, 'gar_wow', 0.4, 'chime2')
     ev(CASC['gar'][1], 'c_gar', 0.6, 'clack')
 
+    def toast(t):
+        M0, v = gar(t)
+        a, b, c = TOAST_T
+        z = 0.0
+        if a <= t < b:
+            z = 0.075 * eoc((t - a) / (b - a))
+        elif b <= t < c:
+            u = (t - b) / (c - b)
+            z = 0.075 - 0.04 * u * u
+        elif t >= c:
+            z = 0.035 + 0.006 * math.exp(-(t - c) / 0.05) * abs(math.sin(math.pi * (t - c) / 0.09))
+        if t >= CASC['gar'][0] - 0.3:
+            z = 0.035 * (1 - smooth(c01((t - (CASC['gar'][0] - 0.3)) / 0.25)))
+        return T(0, 0, z) @ M0, v
+    tl.custom('toast', toast)
+    ev(TOAST_T[0] + 0.02, 'toast_pop', 0.6, 'boing')
+    ev(TOAST_T[2], 'toast_land', 0.3, 'pip')
+
     # ================= 23.8-26.6 spice pull-out beside the hob
     def spice(t):
         M0, v = fb(t)
@@ -1249,6 +1300,7 @@ def timeline():
     ev(TABD_T[1], 'tab_down', 0.75, 'clack')
     ev(TABD_T[1] + 0.12, 'tab_boing', 0.4, 'boing')
     drop('croiss', TABD_T[1] + 0.30, TABD_T[1] + 0.42, 0.20, 0.08, 0.35, 'boing')
+    drop('tab_c', TABD_T[1] + 0.18, TABD_T[1] + 0.30, 0.20, 0.05, 0.35, 'clink')
     for k in range(2):
         stool_anim(tl, k)
         ev(STOOL_T[k][0] + 0.02, f'st_hop{k}', 0.4, 'swish')
@@ -1321,9 +1373,10 @@ def stool_anim(tl, k):
 
 
 # ------------------------------------------------------------------------------------------- the woman
-W0 = (0.80, 2.10, 0.0)                            # frame 1: mid-room, facing the window (rear view), arms out
-NE = (0.98, 3.00, -25.0)                          # the window end, watching the build
-HOB = (0.98, 2.56, -90.0)                         # at the hob, facing west
+W0 = (0.80, 1.75, 0.0)                            # frame 1: mid-room, facing the window (rear view), arms out
+NE = (1.08, 3.28, -25.0)
+R2_AT = (1.36, 1.95, -35.0)                      # aside on the right while the carousel swings out                          # the window end, watching the build
+HOB = (0.90, 2.56, -90.0)                         # at the hob, facing west
 TABLE_AT = (0.90, 1.75, 90.0)                     # in front of the folded table, facing east
 SIT_AT = (1.30, 1.08, 0.0)                        # on stool A, facing north (the table end)
 _W = {}
@@ -1336,14 +1389,15 @@ def _walk(name, keys):
 
 
 ARMS_T = (1.05, 1.45)                             # she lowers her arms
-WALK1 = [(1.55, W0), (2.05, (0.90, 2.55, None)), (2.60, NE)]
-WALK2 = [(12.55, NE), (13.25, HOB)]
+WALK1 = [(1.55, W0), (2.05, (0.92, 2.35, None)), (2.70, NE)]
+WALK2 = [(12.55, NE), (12.95, (1.20, 2.45, None)), (13.30, R2_AT)]
+WALK2B = [(16.15, R2_AT), (16.50, (1.05, 2.30, None)), (16.90, HOB)]
 WALK3 = [(26.30, HOB), (26.75, (0.88, 2.25, None)), (27.30, TABLE_AT)]
-WALK4 = [(29.55, TABLE_AT), (29.95, (1.02, 1.32, None)), (30.30, (1.30, 0.86, 0.0))]
+WALK4 = [(29.55, TABLE_AT), (29.95, (1.02, 1.32, None)), (30.30, (1.30, 0.96, 0.0))]
 SIT_T = (30.35, 30.80)
 SIP_T = (32.20, 32.70, 33.40)                     # lifts the cup to sip, holds, lowers
 
-ARMS_OUT = dict(fg.POSES['stand'], sh_l_out=72, sh_r_out=72, sh_l=8, sh_r=8, elbow_l=44, elbow_r=44, sh_l_rot=70, sh_r_rot=70,
+ARMS_OUT = dict(fg.POSES['stand'], sh_l_out=66, sh_r_out=66, sh_l=10, sh_r=10, elbow_l=58, elbow_r=58, sh_l_rot=80, sh_r_rot=80,
                 spine=-2, neck=-4, knee_l=4, hip_l=2)
 
 
@@ -1374,12 +1428,12 @@ def ne_look(t):
 
 def hob_look(t):
     """At the hob (facing west): carousel to her right, toe-kicks to her left, pegboard behind-left, garage right."""
-    return keyed(t, [(13.3, 0.0), (13.7, -50.0), (16.2, -45.0), (16.6, 35.0), (18.8, 30.0), (19.2, 10.0), (21.5, 0.0),
+    return keyed(t, [(16.9, 0.0), (17.1, 30.0), (18.8, 30.0), (19.2, 10.0), (21.5, 0.0),
                      (21.8, -60.0), (23.6, -55.0), (23.9, 0.0)])
 
 
 def cook_pose(t):
-    q = idle_pose(t, dict(fg.POSES['stand'], sh_l=38, elbow_l=58, sh_r=30, elbow_r=55, sh_l_out=8, sh_r_out=8, spine=10, neck=18))
+    q = idle_pose(t, dict(fg.POSES['stand'], sh_l=58, elbow_l=34, sh_r=30, elbow_r=55, sh_l_out=4, sh_r_out=8, spine=16, neck=20))
     w = math.sin(2 * math.pi * t * 1.8)
     q['sh_r'] = 34 + 6 * w; q['elbow_r'] = 58 + 8 * w
     # she reaches right (north) to the spice pull-out, then back to the pan
@@ -1397,7 +1451,7 @@ def fold_pose(t):
     a = tab_angle(t) / (math.pi / 2)                               # 1 up .. 0 down
     g = smooth(c01((t - (TABD_T[0] - 0.40)) / 0.35))
     sh = 20 + g * (40 + 55 * a)
-    q = dict(fg.POSES['stand'], sh_l=sh, sh_r=sh, elbow_l=22 + 20 * (1 - a), elbow_r=24 + 20 * (1 - a), sh_l_out=10, sh_r_out=10,
+    q = dict(fg.POSES['stand'], sh_l=sh, sh_r=sh, elbow_l=40 + 20 * (1 - a), elbow_r=42 + 20 * (1 - a), sh_l_out=10, sh_r_out=10,
              spine=6 + 14 * (1 - a) * g, neck=4 - 18 * a * g, knee_l=8, hip_l=4)
     return q
 
@@ -1420,7 +1474,7 @@ def woman_state(t):
     if t < WALK1[0][0]:
         e = smooth(c01((t - ARMS_T[0]) / (ARMS_T[1] - ARMS_T[0])))
         q = fg.lerp_pose(ARMS_OUT, idle_pose(t), e)
-        q['neck_turn'] = 14 * smooth(c01((t - 0.35) / 0.3)) * (1 - e)      # a glance as the base slams in
+        q['neck_turn'] = 34 * smooth(c01((t - 0.35) / 0.3)) * (1 - e)      # a glance as the base slams in (a sliver of face)
         return q, w.root(q, W0)
     if t < WALK1[-1][0]:
         pf, af = _walk('w1', WALK1)
@@ -1432,6 +1486,13 @@ def woman_state(t):
         return q, w.root(q, NE)
     if t < WALK2[-1][0]:
         pf, af = _walk('w2', WALK2)
+        return pf(t), w.root(pf(t), af(t))
+    if t < WALK2B[0][0]:
+        q = idle_pose(t)
+        q['neck_turn'] = -20 + 6 * math.sin(2 * math.pi * 0.2 * t)
+        return q, w.root(q, R2_AT)
+    if t < WALK2B[-1][0]:
+        pf, af = _walk('w2b', WALK2B)
         return pf(t), w.root(pf(t), af(t))
     if t < 23.85:
         q = idle_pose(t)

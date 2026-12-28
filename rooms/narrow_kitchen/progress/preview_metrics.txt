@@ -1,0 +1,16 @@
+Preview (code renderer 216x384, calibrated to Blender, graded 1.45,0.02), after two gate-1 rounds and gate 2:
+  OFF dmed     7.1  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.25  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.44  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       4.6  target -0.4       first clear movement in seconds
+  ok  lum      168  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.21  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    36.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:186 1:184 2:185 3:183 4:183 5:180 6:177 7:178 8:176 9:174 10:164 11:163 12:159 13:160 14:160 15:151 16:153 17:156 18:159 19:166 20:168 21:170 22:175 23:176 24:168 25:165 26:161 27:162 28:159 29:159 30:158 31:159 32:158 33:163 34:178 35:179 36:174 37:171 38:166 39:164
+min 150.6 at 15 s; seconds under 140: []
+0s:5.3/0.0  1s:5.1/0.0  2s:4.0/0.0  3s:3.7/0.0  4s:6.1/0.4  5s:4.4/0.0  6s:8.7/0.4  7s:4.9/0.0  8s:3.6/0.4  9s:5.9/0.0  10s:17.9/0.8  11s:9.5/0.4  12s:10.2/0.6  13s:15.4/0.8  14s:15.0/0.8  15s:8.0/0.0  16s:13.3/0.6  17s:7.8/0.0  18s:12.9/0.8  19s:6.9/0.4  20s:7.1/0.2  21s:14.9/0.8  22s:6.4/0.0  23s:6.0/0.4  24s:5.6/0.0  25s:10.6/0.6  26s:9.1/0.4  27s:8.7/0.0  28s:9.9/0.4  29s:8.8/0.4  30s:8.6/0.2  31s:7.9/0.0  32s:6.7/0.0  33s:12.3/0.6  34s:10.0/0.4  35s:9.5/0.0  36s:5.3/0.0  37s:5.7/0.2  38s:6.1/0.0  
+
+Blender check windows (270x480, ungraded): 0-6 s motion per second 11.2 7.7 6.5 11.1 9.3 vs preview 5.7 4.9 3.9 3.4 6.2 (ratio ~1.8x); Blender fb 0.2 s (the preview's washed luma misses the hook); 33.6-37.6 s ratio ~1.25x. Projected final: motion ~10, clear changes ~0.4.
+Gate scores: gate 1 = 6 then 7 (2 rounds), gate 2 = 6 (fixes applied).

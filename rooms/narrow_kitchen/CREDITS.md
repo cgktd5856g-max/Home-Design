@@ -13,7 +13,6 @@ Every asset below is from Poly Haven (https://polyhaven.com) under CC0 (public d
 | oak_veneer_01 | texture | Jenelle van Heerden | https://polyhaven.com/a/oak_veneer_01 |
 | pot_enamel_01 | model | Kuutti Siitonen | https://polyhaven.com/a/pot_enamel_01 |
 | potted_plant_04 | model | James Ray Cock | https://polyhaven.com/a/potted_plant_04 |
-| vintage_electric_kettle | model | SV Garip | https://polyhaven.com/a/vintage_electric_kettle |
 | white_plaster_02 | texture | Rob Tuytel | https://polyhaven.com/a/white_plaster_02 |
 | wooden_bowl_01 | model | Oliver Harries | https://polyhaven.com/a/wooden_bowl_01 |
 | wooden_cutting_board | model | Kuutti Siitonen | https://polyhaven.com/a/wooden_cutting_board |
