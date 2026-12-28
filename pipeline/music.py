@@ -14,7 +14,8 @@ notes), 'roll' (a soft castor roll), 'clink' (ceramic plates and cups), 'ratchet
 event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; event key 'len' = seconds ending at t)
 'clank' (metal), 'click' (a latch), 'creak' (a slow wooden slide; event key 'dur'), 'att_latch' (a two-note latch, the attic video's sound logo),
 'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale), 'kr_chalk' (a chalk scratch; 'dur'), 'fr_latch' (a magnetic latch,
-tk-CLUNK), 'bs_hiss' (a gas-strut hiss; event key 'dur'), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one) and 'kw_crack' (plaster cracking).
+tk-CLUNK), 'bs_hiss' (a gas-strut hiss; event key 'dur'), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one), 'kw_crack' (plaster cracking),
+'tr_rewind' (a tape rewind; 'dur'), 'tr_drill' (a screw pile spinning in; 'dur') and 'tr_wind' (a gust through leaves; 'dur').
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out, and "mute": [[t0, t1], ...],
 stretches where drums and music fall silent (0.12 s fade out, 0.08 s back in) while the sound effects play on.
 """
@@ -495,6 +496,25 @@ def build(cfg, sfx_only=False):
                 x[i0:i0 + n] += gg * hp(rng.standard_normal(n), 1400, 2) * np.exp(-t_arr(n) / 0.004)
             add(sfx, x, t, g)
             add(sfx, thud(60), t, g * 0.45)
+        elif k == 'tr_rewind':                 # tree video: a tape rewind, a falling squeal over a reversed whoosh ('dur')
+            L = s.get('dur', 0.55); n = int(L * SR); tt_ = t_arr(n)
+            f = 2400 * np.exp(-tt_ / L * 1.6) + 300
+            ph_ = 2 * np.pi * np.cumsum(f) / SR
+            x = (0.35 * np.sin(ph_) + 0.25 * np.sin(2.01 * ph_)) * np.sin(np.pi * np.linspace(0, 1, n)) ** 0.7
+            x += 0.6 * bp(rng.standard_normal(n), 600, 5000) * np.linspace(1, 0.2, n) ** 0.5 * np.sin(np.pi * np.linspace(0, 1, n))
+            add(sfx, x, t, g)
+        elif k == 'tr_drill':                  # tree video: a screw pile spinning in ('dur'), a rising buzz
+            L = s.get('dur', 0.32); n = int(L * SR); tt_ = t_arr(n)
+            f = 110 + 90 * tt_ / L
+            ph_ = 2 * np.pi * np.cumsum(f) / SR
+            x = np.sign(np.sin(ph_)) * 0.25 + 0.5 * lp(rng.standard_normal(n), 900)
+            x = lp(x, 1800) * np.sin(np.pi * np.linspace(0, 1, n)) ** 0.6
+            add(sfx, x, t, g)
+        elif k == 'tr_wind':                   # tree video: a gust through leaves ('dur'): filtered noise with a slow swell
+            L = s.get('dur', 1.8); n = int(L * SR)
+            env_ = np.sin(np.pi * np.linspace(0, 1, n)) ** 1.6
+            x = bp(rng.standard_normal(n), 300, 2600) * env_ + 0.35 * hp(rng.standard_normal(n), 4000) * env_ ** 2
+            add(sfx, x, t, g)
         elif k == 'fr_crunch':                 # a cookie bite: three short band-passed noise bursts
             n = int(0.05 * SR)
             x = np.zeros(int(0.2 * SR))
@@ -612,6 +632,12 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='fr_latch', gain=0.45 + 0.35 * a)
         elif k == 'kw_crack':
             sfx = dict(kind='kw_crack', gain=0.45 + 0.4 * a)
+        elif k == 'tr_rewind':
+            sfx = dict(kind='tr_rewind', gain=0.35 + 0.35 * a, dur=e.get('dur', 0.55))
+        elif k == 'tr_drill':
+            sfx = dict(kind='tr_drill', gain=0.25 + 0.3 * a, dur=e.get('dur', 0.32))
+        elif k == 'tr_wind':
+            sfx = dict(kind='tr_wind', gain=0.30 + 0.4 * a, dur=e.get('dur', 1.8))
         elif k == 'fr_crunch':
             sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
         elif k == 'kr_chalk':
