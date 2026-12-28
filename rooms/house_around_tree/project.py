@@ -86,7 +86,7 @@ def materials():
     mat('sand_top', tex=3, col=srgb(214, 190, 150), p=(0.08,))
     mat('base', col=srgb(236, 236, 234))
     mat('mark', col=srgb(250, 250, 248), rough=0.8)
-    mat('peg', col=srgb(232, 132, 110), rough=0.6)
+    mat('peg', col=srgb(214, 216, 218), rough=0.6)
     mat('pile_paint', col=srgb(146, 176, 150), rough=0.45, f0=0.04, glossy=True)
     mat('root', tex=3, col=srgb(128, 94, 70), rough=0.8, p=(0.10,))
     mat('root_hot', col=srgb(236, 120, 104), rough=0.6, emis=(0.35, 0.10, 0.08))
@@ -557,7 +557,6 @@ def fill_drawer(nm, what, M, w, d, h, rng):
         for k, m in enumerate(('c_red', 'c_blue', 'c_yel', 'c_grn', 'c_coral', 'c_navy', 'c_teal', 'c_lilac')):
             hh = rng.uniform(0.035, 0.05)
             put(box(-w / 2 + 0.01 + 0.01 * (k % 2), -d + 0.03, z, w / 2 - 0.02 - 0.01 * (k % 3), -0.02 - 0.01 * (k % 2), z + hh), m)
-            put(box(-w / 2 + 0.06, -d + 0.05, z + hh, -w / 2 + 0.2, -d + 0.2, z + hh + 0.002), 'c_wht')
             z += hh + 0.002
             if z > h - 0.02:
                 break
@@ -645,19 +644,11 @@ def fill_cubby(nm, kind, xa, xb, ya, yb, z0, z1, rng, j, k):
         # what's inside: rolled towels / toys peeking out
         for i in range(3):
             c = COLS[(k * 3 + i + j) % len(COLS)]
-            add(nm, xform(tube([(-0.06, 0, 0), (0.06, 0, 0)], 0.045, n=10), T(xa + w * (0.25 + 0.25 * i), (ya + yb) / 2, z0 + hb - 0.02) @ R('z', 1.5708)), c)
+            add(nm, rbox((xa + w / 2, (ya + yb) / 2, z0 + 0.04 + 0.075 * i), (w - 0.08, yb - ya - 0.05, 0.07), 0.025), c)
         return
-    if kind in (0, 3):                                # books
-        x = xa
-        tilt_done = False
-        while x < xb - 0.04:
-            bw = rng.uniform(0.024, 0.045); bh = rng.uniform(0.62, 0.92) * (z1 - z0)
-            m = COLS[int(rng.integers(0, len(COLS)))]
-            add(nm, box(x, ya + rng.uniform(0, 0.03), z0, x + bw, yb, z0 + bh), m)
-            x += bw + 0.002
-            if not tilt_done and x > xb - 0.16 and rng.uniform() < 0.5:
-                tilt_done = True
-                break
+    if kind in (0, 3):                                # books (kit: spine bands, page edges)
+        n = int((w - 0.02) / 0.034)
+        kp.books(nm, xa + 0.005, ya + 0.01, z0, n, rng, along='x', depth=min(0.24, yb - ya - 0.02), h=(0.62 * (z1 - z0), 0.9 * (z1 - z0)))
     elif kind == 1:                                   # folded stacks
         for s in range(2):
             cx = xa + w * (0.27 + 0.48 * s)
@@ -670,9 +661,7 @@ def fill_cubby(nm, kind, xa, xb, ya, yb, z0, z1, rng, j, k):
     elif kind == 2:                                   # storage boxes and a jar row
         add(nm, box(xa + 0.01, ya + 0.02, z0, xb - 0.01, yb, z0 + (z1 - z0) * 0.55), ('c_teal', 'c_coral', 'c_lilac', 'c_yel')[k % 4])
         for i in range(3):
-            add(nm, lathe([(0.0, 0), (0.045, 0), (0.045, 0.13), (0.0, 0.13)], 14, (xa + w * (0.2 + 0.3 * i), ya + 0.07)) if False else
-                ellipsoid((xa + w * (0.2 + 0.3 * i), ya + 0.08, z0 + (z1 - z0) * 0.55 + 0.06), (0.045, 0.045, 0.06), 10),
-                ('g_rose', 'g_gold', 'g_mint')[i])
+            kp.jar(nm, (xa + w * (0.2 + 0.3 * i), ya + 0.08, z0 + (z1 - z0) * 0.55 + 0.004), r=0.045, h=0.15, fill=('beans', 'rice', 'lentils')[i])
     else:                                             # games and puzzles stacked flat
         z = z0
         for i in range(5):
@@ -829,7 +818,7 @@ def build():
     build_tree()
     build_fx()
     add('_t', (np.array([[[0, 0, -5.0], [0.001, 0, -5.0], [0, 0.001, -5.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'wall_in')
-    MAN = fg.Person('m', 'man', look=LOOK).build('stand', at=(-5.25, -5.45, 30.0))
+    MAN = fg.Person('m', 'man', look=LOOK).build('stand', at=(-4.0, -4.35, 32.0))
     tr_hair(MAN)
     if ph is not None and KIT:
         kit_looks()
@@ -896,7 +885,7 @@ ST = [
     (24.15, 26.80, (look(1.6, -3.55, 2.35, 0.3, -1.95, 0.45, 70), look(-0.9, -3.60, 2.30, -0.4, -1.95, 0.45, 68))), # 12 bench drawers
     (26.95, 29.20, (look(-2.7, 1.55, 1.65, -1.2, 3.6, 1.45, 76), look(-0.4, 2.35, 1.60, 0.6, 3.6, 1.45, 74))),  # 13 storage wall
     (29.35, 31.30, (look(3.3, -2.5, 1.75, 5.2, -0.4, 1.50, 68), look(3.5, -1.3, 1.70, 5.2, 0.9, 1.45, 66))),     # 14 kitchen + pantry
-    (31.45, 35.90, (look(-3.7, -3.5, 1.60, 0.0, -1.4, 1.2, 70), look(-3.1, -3.6, 1.45, 0.0, -1.4, 1.6, 68))),  # 15 he sits, lights on
+    (31.45, 35.90, (look(-3.9, -3.55, 1.65, 0.0, -1.4, 1.2, 70), look(-4.3, -3.65, 1.55, 0.0, -1.4, 1.65, 66))),  # 15 he sits, lights on
     (36.05, DUR, (look(6.4, -14.0, 3.2, 0.3, 0.0, 3.6, 68), look(2.0, -12.6, 7.0, -0.1, 0.0, 4.4, 68))),        # 16 final wide (crane up)
 ]
 LAND = 0.28
@@ -1100,6 +1089,10 @@ def lights(mats4, vis):
     us = ramp(t, SLABS_T[0] - 0.5, REFILL_T[1] + 0.2, 0.3)
     Ls.append(facing((-0.6, -6.2, -0.05), (0, 1, 0.08), 5.0, 0.5, kk(LFILL, 1.6 * us)))                               # 15 under the slab
     Ls.append(facing((3.6, -0.3, 2.6), (1, 0.1, -0.45), 1.4, 4.2, kk(LFILL, 1.8 * kf)))                               # 16 onto the kitchen
+    for k in range(4):                                                                                                # 17-20 inside the atrium
+        th = math.radians(45 + 90 * k)
+        Ls.append(facing((1.30 * math.cos(th), 1.30 * math.sin(th), ZC - 0.25), (-math.cos(th), -math.sin(th), -1.1), 0.5, 0.25,
+                         kk(LFILL, 2.6 * inside)))
     return Ls
 
 
@@ -1110,7 +1103,7 @@ BLENDER = dict(
     separate=[],
     glass=[],
     translucent={},
-    fill_lights=[2, 3, 11, 12, 13, 14, 15, 16],
+    fill_lights=[2, 3, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
     wood_scale=(55.0, 1.6),
     bake_px={'floor': 0.0015},
     shutter=0.35,
@@ -1121,6 +1114,9 @@ BLENDER = dict(
                     'ctable', 'flamp', 'kpend', 'ktap', 'kled', 'cbooks', 'slab', 'oak'),
     transparent_bounces=8,
 )
+
+
+EXP_KEYS = [(0.0, 1.20, 0.20), (15.35, 16.70, 0.70), (29.35, 31.30, -0.22), (24.15, 26.80, -0.12), (36.05, 37.6, 0.30), (16.85, 19.0, 0.62), (21.55, 24.0, 0.60), (11.55, 13.4, 0.45), (37.6, 40.5, 0.50)]
 
 
 def world_hook(bpy, sc, world):
@@ -1193,7 +1189,7 @@ def world_hook(bpy, sc, world):
                 if lk:
                     src = lk[0].from_socket
                     hsv = m.node_tree.nodes.new('ShaderNodeHueSaturation')
-                    hsv.inputs['Value'].default_value = float(os.environ.get('TR_BARK', '1.9'))
+                    hsv.inputs['Value'].default_value = float(os.environ.get('TR_BARK', '2.3'))
                     hsv.inputs['Saturation'].default_value = 0.8
                     m.node_tree.links.new(src, hsv.inputs['Color'])
                     m.node_tree.links.new(hsv.outputs['Color'], bs.inputs['Base Color'])
@@ -1230,6 +1226,16 @@ def world_hook(bpy, sc, world):
         dl.new(mx.outputs['Shader'], o.inputs['Surface'])
     alpha_card('dust', (0.86, 0.83, 0.78), 0.25, 0.55)
     alpha_card('wisp', (0.95, 0.97, 1.0), 0.9, 1.3, stretch=(1.0, 1.0))
+    glm = bpy.data.materials.get('glass')
+    if glm is not None:
+        gn, gl = glm.node_tree.nodes, glm.node_tree.links
+        gn.clear()
+        o = gn.new('ShaderNodeOutputMaterial'); tr = gn.new('ShaderNodeBsdfTransparent')
+        gs = gn.new('ShaderNodeBsdfGlossy'); gs.inputs['Roughness'].default_value = 0.03
+        fr = gn.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 1.5
+        mx = gn.new('ShaderNodeMixShader')
+        gl.new(fr.outputs['Fac'], mx.inputs['Fac']); gl.new(tr.outputs['BSDF'], mx.inputs[1]); gl.new(gs.outputs['BSDF'], mx.inputs[2])
+        gl.new(mx.outputs['Shader'], o.inputs['Surface'])
     gm = bpy.data.materials.get('ghost')              # the ghost slab: pale, see-through
     if gm is not None:
         gn, gl = gm.node_tree.nodes, gm.node_tree.links
@@ -1241,6 +1247,13 @@ def world_hook(bpy, sc, world):
         gl.new(tr.outputs['BSDF'], mx.inputs[1]); gl.new(bs.outputs['BSDF'], mx.inputs[2])
         gl.new(mx.outputs['Shader'], out.inputs['Surface'])
     base = BLENDER['exposure']
+    for f in range(int(round(DUR * FPS))):              # per-shot exposure (EV) from the graded Blender stills
+        tt = f / FPS
+        ev_ = 0.0
+        for (a0, a1, v) in EXP_KEYS:
+            ev_ += v * c01((tt - a0 + 0.15) / 0.15) * c01((a1 + 0.15 - tt) / 0.15)
+        sc.view_settings.exposure = base + ev_
+        sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
     if EXT_BOOST:
         for f in range(int(round(DUR * FPS))):
             c = camera(f / FPS)
@@ -1625,7 +1638,7 @@ def man_state(t):
     w = MAN
     if not REST and t < 15.0:                    # he watches the build from the lawn (hidden once the walls are up)
         q = fg.lerp_pose(LOOKUP, dict(LOOKUP, neck=-30, neck_turn=-6), smooth(c01(t / 1.2)))
-        return q, w.root(q, (-5.25, -5.45, 30.0)), t < 9.6
+        return q, w.root(q, (-4.0, -4.35, 32.0)), t < 9.6
     if not REST and t < WALK_T[0][0]:
         return 'stand', w.root('stand', WALK_T[0][1]), False
     if not REST and t < WALK_T[-1][0]:
@@ -1635,7 +1648,7 @@ def man_state(t):
         return pf(t), w.root(pf(t), a, floor=fz), True
     seat = ZBS + 0.05
     sq = w.sit_pose(seat, floor=ZF)
-    lean = dict(sq, spine=-16, neck=-34, neck_turn=18, sh_l=-34, sh_r=-34, sh_l_out=14, sh_r_out=14, elbow_l=6, elbow_r=6)
+    lean = dict(sq, spine=-10, neck=-18, neck_turn=14, sh_l=-22, sh_r=-22, sh_l_out=12, sh_r_out=12, elbow_l=10, elbow_r=10)
     if not REST and t < SIT_T[1]:
         u = smooth(c01((t - SIT_T[0]) / (SIT_T[1] - SIT_T[0])))
         q = fg.lerp_pose('stand', sq, u)
