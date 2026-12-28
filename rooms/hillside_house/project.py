@@ -129,7 +129,7 @@ def materials():
     mat('ghost_line', col=srgb(170, 200, 232), rough=0.3)
     mat('water', col=srgb(90, 168, 240), rough=0.1, emis=(0.18, 0.42, 0.85))
     mat('rain', col=srgb(150, 196, 240), rough=0.1, emis=(0.12, 0.22, 0.36))
-    mat('pile', col=srgb(118, 146, 178), rough=0.38, f0=0.05, glossy=True)          # dusty-blue steel (the accent)
+    mat('pile', col=srgb(116, 138, 162), rough=0.30, f0=0.08, glossy=True)          # dusty-blue steel (the accent)
     mat('pile_tip', col=srgb(150, 156, 164), rough=0.3, metal=1)
     mat('steel_w', col=srgb(214, 218, 222), rough=0.35, f0=0.05, glossy=True)        # pale grey painted steel frame
     mat('bolt', col=srgb(170, 176, 184), rough=0.3, metal=1)
@@ -137,7 +137,7 @@ def materials():
     mat('gravel', tex=3, col=srgb(226, 224, 218), p=(0.18,))
     mat('pebble1', col=srgb(206, 200, 186), rough=0.7); mat('pebble2', col=srgb(176, 172, 164), rough=0.7)
     mat('pebble3', col=srgb(222, 214, 198), rough=0.7)
-    mat('pipe', col=srgb(150, 156, 164), rough=0.4, f0=0.04, glossy=True)
+    mat('pipe', col=srgb(196, 202, 208), rough=0.4, f0=0.04, glossy=True)
     mat('pipe_in', col=srgb(96, 104, 114), rough=0.4)
     mat('dust', col=srgb(214, 190, 156), rough=0.95)
     mat('chip', col=srgb(196, 198, 198), rough=0.8)
@@ -148,7 +148,7 @@ def materials():
     mat('floor', tex=1, col=srgb(228, 206, 174), col2=srgb(210, 186, 152), rough=0.4, f0=0.04, glossy=True, p=(0.19, 1.5))
     wood_mats('oak', srgb(222, 194, 158), seed=3.0)
     wood_mats('deck', srgb(206, 176, 138), seed=7.0)
-    wood_mats('clad', srgb(214, 186, 150), seed=5.0)
+    wood_mats('clad', srgb(226, 202, 170), seed=5.0)
     mat('white_cab', col=srgb(244, 244, 242), rough=0.42)
     mat('cab_in', col=srgb(238, 238, 236))
     mat('alu_w', col=srgb(222, 224, 226), rough=0.35, f0=0.04, glossy=True)
@@ -173,9 +173,9 @@ def materials():
     mat('throw', tex=5, col=srgb(196, 210, 190), p=(2, 0.015))
     mat('rug', tex=7, col=srgb(240, 238, 232), col2=srgb(160, 180, 200), p=(1, 0.11))
     mat('leaf', col=srgb(74, 122, 66)); mat('leaf2', col=srgb(104, 150, 80))
-    mat('pine', col=srgb(70, 112, 74), rough=0.9); mat('pine2', col=srgb(88, 130, 84), rough=0.9)
+    mat('pine', col=srgb(58, 92, 62), rough=0.9); mat('pine2', col=srgb(74, 110, 72), rough=0.9); mat('pine3', col=srgb(66, 100, 78), rough=0.9)
     mat('bark', col=srgb(120, 96, 76), rough=0.9)
-    mat('pine_c', col=srgb(70, 112, 74), rough=0.9); mat('pine2_c', col=srgb(88, 130, 84), rough=0.9)
+    mat('pine_c', col=srgb(58, 92, 62), rough=0.9); mat('pine2_c', col=srgb(74, 110, 72), rough=0.9); mat('pine3_c', col=srgb(66, 100, 78), rough=0.9)
     mat('bark_c', col=srgb(120, 96, 76), rough=0.9)
     for nm, c in (('c_red', (214, 92, 80)), ('c_blue', (90, 138, 200)), ('c_yel', (240, 196, 80)), ('c_grn', (110, 170, 120)),
                   ('c_pink', (232, 150, 170)), ('c_wht', (246, 244, 240)), ('c_tan', (196, 150, 108)), ('c_navy', (60, 74, 110)),
@@ -194,7 +194,7 @@ def materials():
 def kit_looks():
     if ph is None or not KIT:
         return
-    gr = srgb(128, 172, 90)
+    gr = srgb(120, 156, 94)
     for m in ('grass', 'grass_c', 'grass_s'):
         ph.texture(m, 'grass_ground' if not os.environ.get('HS_GRASS') else os.environ['HS_GRASS'], tile=2.2, tint=gr,
                    tint_amount=0.55, detail=0.8, rough=0.95)
@@ -208,7 +208,7 @@ def kit_looks():
     for i, ax in enumerate('xyz'):
         ph.texture(f'oak_{ax}', 'oak_veneer_01', tile=0.45, tint=srgb(222, 194, 158), tint_amount=0.92, grain=i, rough=0.85, normal=0.4)
         ph.texture(f'deck_{ax}', 'oak_veneer_01', tile=0.9, tint=srgb(206, 176, 138), tint_amount=0.9, grain=i, rough=0.9, normal=0.6)
-        ph.texture(f'clad_{ax}', 'oak_veneer_01', tile=0.9, tint=srgb(214, 186, 150), tint_amount=0.9, grain=i, rough=0.9, normal=0.6)
+        ph.texture(f'clad_{ax}', 'oak_veneer_01', tile=0.9, tint=srgb(226, 202, 170), tint_amount=0.95, grain=i, rough=0.9, normal=0.6)
     for m in ('white_in', 'ceiling', 'render'):
         ph.texture(m, 'white_plaster_02', tile=1.6, tint=rk.MATS[rk.MATIDX[m]][1:4], detail=0.18 if m != 'render' else 0.25, normal=0.25)
     ph.texture('marble', 'marble_01', tile=0.8, tint=srgb(242, 242, 240), tint_amount=0.6, rough=0.6, detail=0.6)
@@ -289,14 +289,23 @@ def bottle(inst, x, y, z, r, h, m, cap='chrome'):
 
 
 def pine(inst, x, y, z, h, rng, sfx=''):
-    """A simple low-poly pine: trunk and four stacked cones."""
-    m = 'pine' + sfx
-    add(inst, lathe([(0, z), (0.05 * h, z), (0.03 * h, z + 0.35 * h), (0, z + 0.35 * h)], 8, (x, y)), 'bark' + sfx)
-    for k in range(4):
-        z0 = z + h * (0.18 + 0.19 * k)
-        r = 0.24 * h * (1 - 0.2 * k)
-        add(inst, lathe([(0, z0), (r, z0), (0, z0 + 0.42 * h * (1 - 0.12 * k))], 9, (x, y), a0=rng.uniform(0, 1.0),
-                        a1=rng.uniform(0, 1.0) + 2 * math.pi), m if k % 2 == 0 else 'pine2' + sfx)
+    """A layered conifer: trunk and seven drooping tiers with ragged, toothed edges."""
+    add(inst, lathe([(0, z), (0.04 * h, z), (0.02 * h, z + 0.9 * h), (0, z + 0.9 * h)], 7, (x, y)), 'bark' + sfx)
+    nt = 7
+    for k in range(nt):
+        f = k / (nt - 1)
+        z0 = z + h * (0.14 + 0.72 * f)
+        r = 0.27 * h * (1 - 0.82 * f) + 0.03 * h
+        n = 14
+        a0 = rng.uniform(0, 6.28)
+        V = np.zeros((n + 1, 3, 3))
+        for i_ in range(n + 1):
+            a = a0 + 2 * math.pi * i_ / n
+            rr = r * (1.0 if i_ % 2 == 0 else 0.72) * rng.uniform(0.9, 1.08)
+            V[i_, 0] = (x, y, z0 + 0.20 * h * (1 - 0.5 * f))
+            V[i_, 1] = (x + 0.6 * rr * math.cos(a), y + 0.6 * rr * math.sin(a), z0 + 0.05 * h)
+            V[i_, 2] = (x + rr * math.cos(a), y + rr * math.sin(a), z0 - 0.04 * h)
+        add(inst, oriented(grid_tris(V), (0, 0, 1)), ('pine', 'pine2', 'pine3')[(k + int(x * 7)) % 3] + sfx)
 
 
 def facing(center, normal, w, h, L, always=0):
@@ -390,7 +399,7 @@ def build_terrain(rng):
         w_, d_ = rng.uniform(18, 40), rng.uniform(12, 26)
         add('room', box(x0, y0, ground(40.0, x0) + 0.02, x0 + w_, y0 + d_, ground(40.0, x0) + 0.05), ('field1', 'field2', 'field3')[k % 3])
     # pines: a forest on the hilltop behind, a few on the slope's flanks, groves in the valley
-    for k in range(70):
+    for k in range(190):
         if k < 6:
             x, y = rng.uniform(-10.0, -3.5), rng.uniform(3.0, 12.0)
         elif k < 34:
@@ -398,7 +407,7 @@ def build_terrain(rng):
         elif k < 46:
             x, y = (rng.uniform(-30, -9) if k % 2 else rng.uniform(19, 36)), rng.uniform(1, 20)
         else:
-            x, y = rng.uniform(-120, 120), rng.uniform(46, 130)
+            x, y = rng.uniform(-200, 200), rng.uniform(46, 240)
         if -7 < x < 22 and y > -14 and y < 40 and k >= 6:
             continue
         h = rng.uniform(5.0, 9.0) if y < 40 else rng.uniform(6.0, 10.0)
@@ -505,14 +514,14 @@ def build_wall_gravel_pipe(rng):
             pts.append((ya + (yb - ya) * s, za + (zb - za) * s))
     pts.append(PIPE_PTS[-1])
     r, xc = 0.16, XC + 0.02
-    na = 10
+    na = 16
     V = np.zeros((len(pts), na, 3)); Vi = np.zeros((len(pts), na, 3))
     for i, (y, z) in enumerate(pts):
         j0 = max(0, i - 1); j1 = min(len(pts) - 1, i + 1)
         ty, tz = pts[j1][0] - pts[j0][0], pts[j1][1] - pts[j0][1]
         L = math.hypot(ty, tz); ty, tz = ty / L, tz / L
         ny, nz = -tz, ty
-        for j, a in enumerate(np.linspace(math.pi / 2, 3 * math.pi / 2, na)):
+        for j, a in enumerate(np.linspace(0.0, 2 * math.pi, na)):
             V[i, j] = (xc + r * math.cos(a), y + ny * r * math.sin(a), z + nz * r * math.sin(a))
             Vi[i, j] = (xc + 0.88 * r * math.cos(a), y + ny * 0.88 * r * math.sin(a), z + nz * 0.88 * r * math.sin(a))
     add('pipe', grid_tris(V), 'pipe')
@@ -667,7 +676,7 @@ def build_storage(rng):
     kp.books(c, SWX[1] + 0.03, y1 - 0.03, SWZ[2], 12, rng, along='x', depth=0.22, h=(0.22, 0.30))
     add(c, rbox((cx(1) + 0.24, ym, SWZ[2] + 0.12), (0.36, 0.30, 0.24), 0.03, 3), 'c_tan')
     kp.boxed(c, (cx(1) - 0.20, ym, SWZ[3]), (0.38, 0.30, 0.22), print_='stripes', palette='pastel', seed=210)
-    kp.boxed(c, (cx(1) - 0.20, ym, SWZ[3] + 0.22), (0.34, 0.28, 0.12), print_='dots', palette='kids', seed=211)
+    kp.boxed(c, (cx(1) - 0.20, ym, SWZ[3] + 0.22), (0.34, 0.28, 0.12), print_='dots', palette='pastel', seed=211)
     kp.books(c, cx(1) + 0.05, y1 - 0.03, SWZ[3], 10, rng, along='x', depth=0.22, h=(0.20, 0.28))
     kp.books(c, SWX[1] + 0.03, y1 - 0.03, SWZ[4], 9, rng, along='x', depth=0.2, h=(0.18, 0.26))
     add(c, lathe([(0, SWZ[4]), (0.07, SWZ[4]), (0.09, SWZ[4] + 0.12), (0.05, SWZ[4] + 0.24), (0.055, SWZ[4] + 0.27), (0, SWZ[4] + 0.27)], 22,
@@ -681,15 +690,15 @@ def build_storage(rng):
         xx = SWX[2] + 0.05 + q * 0.052
         sk = rng.uniform(-0.05, 0.05)
         m = kp.print_mat(f'rec{q % 8}', ('geo', 'dots', 'waves', 'stripes', 'confetti', 'check', 'leaves', 'motif')[q % 8],
-                         ('fresh', 'berry', 'pastel', 'earth', 'kids', 'snack', 'navy', 'pastel')[q % 8], seed=300 + q % 8, tile=(0.31, 0.31))
+                         ('fresh', 'fresh', 'pastel', 'earth', 'pastel', 'earth', 'navy', 'pastel')[q % 8], seed=300 + q % 8, tile=(0.31, 0.31))
         add(c, xform(box(-0.003, -0.155, 0, 0.003, 0.155, 0.31), T(xx, ym, SWZ[2]) @ R('y', sk)), m)
     kp.books(c, SWX[2] + 0.03, y1 - 0.03, SWZ[3], 18, rng, along='x', depth=0.2, h=(0.18, 0.27))
-    kp.boxed(c, (cx(2) - 0.20, ym, SWZ[4]), (0.38, 0.30, 0.20), print_='geo', palette='berry', seed=220)
+    kp.boxed(c, (cx(2) - 0.20, ym, SWZ[4]), (0.38, 0.30, 0.20), print_='geo', palette='fresh', seed=220)
     kp.boxed(c, (cx(2) + 0.21, ym, SWZ[4]), (0.36, 0.30, 0.26), print_='check', palette='fresh', seed=221)
     kp.books(c, SWX[2] + 0.03, y1 - 0.03, SWZ[5], 16, rng, along='x', depth=0.2, h=(0.2, 0.3))
     for q in range(3):
         kp.boxed(c, (cx(2) - 0.29 + 0.29 * q, ym, SWZ[6]), (0.27, 0.30, 0.28), print_=('stripes', 'dots', 'geo')[q],
-                 palette=('pastel', 'earth', 'kids')[q], seed=225 + q)
+                 palette=('pastel', 'earth', 'pastel')[q], seed=225 + q)
     c = 'swc3'
     kp.books(c, SWX[3] + 0.03, y1 - 0.03, SWZ[0], 20, rng, along='x', depth=0.26, h=(0.28, 0.35))
     for q in range(2):
@@ -704,19 +713,19 @@ def build_storage(rng):
         add(c, rbox((cx(3) - 0.21 + 0.42 * q, ym, SWZ[5] + 0.12), (0.38, 0.30, 0.24), 0.03, 3), 'c_tan')
     for q in range(3):
         kp.boxed(c, (cx(3) - 0.29 + 0.29 * q, ym, SWZ[6]), (0.27, 0.30, 0.28), print_=('dots', 'geo', 'check')[q],
-                 palette=('berry', 'fresh', 'pastel')[q], seed=235 + q)
+                 palette=('fresh', 'fresh', 'pastel')[q], seed=235 + q)
     c = 'swc4'                                                                       # behind doors: boxes, games, clothes
     for j in range(1, 6):
         if j % 2:
             for q in range(4):
                 kp.boxed(c, (SWX[4] + 0.13 + 0.225 * q, ym, SWZ[j]), (0.21, 0.30, 0.06 + 0.02 * (q % 2)),
-                         print_=('geo', 'confetti', 'dots', 'stripes')[(q + j) % 4], palette=('kids', 'snack', 'fresh', 'berry')[(q + j) % 4],
+                         print_=('geo', 'confetti', 'dots', 'stripes')[(q + j) % 4], palette=('pastel', 'earth', 'fresh', 'fresh')[(q + j) % 4],
                          seed=240 + 4 * j + q)
                 kp.boxed(c, (SWX[4] + 0.13 + 0.225 * q, ym, SWZ[j] + 0.09), (0.21, 0.30, 0.07),
-                         print_=('stripes', 'dots', 'geo', 'check')[(q + j) % 4], palette=('pastel', 'earth', 'kids', 'fresh')[(q + j) % 4],
+                         print_=('stripes', 'dots', 'geo', 'check')[(q + j) % 4], palette=('pastel', 'earth', 'pastel', 'fresh')[(q + j) % 4],
                          seed=260 + 4 * j + q)
                 kp.boxed(c, (SWX[4] + 0.13 + 0.225 * q, ym, SWZ[j] + 0.17), (0.20, 0.28, 0.12),
-                         print_=('check', 'geo', 'stripes', 'dots')[(q + j) % 4], palette=('fresh', 'berry', 'pastel', 'kids')[(q + j) % 4],
+                         print_=('check', 'geo', 'stripes', 'dots')[(q + j) % 4], palette=('fresh', 'fresh', 'pastel', 'pastel')[(q + j) % 4],
                          seed=280 + 4 * j + q)
         else:
             for q, xx in enumerate((cx(4) - 0.22, cx(4) + 0.22)):
@@ -731,10 +740,10 @@ def build_storage(rng):
     kp.books(c, cx(5) + 0.02, y1 - 0.03, SWZ[3], 9, rng, along='x', depth=0.2, h=(0.2, 0.28))
     kp.books(c, SWX[5] + 0.03, y1 - 0.03, SWZ[4], 20, rng, along='x', depth=0.22, h=(0.22, 0.32))
     kp.boxed(c, (cx(5), ym, SWZ[5]), (0.78, 0.30, 0.14), print_='geo', palette='pastel', seed=311)
-    kp.boxed(c, (cx(5), ym, SWZ[5] + 0.14), (0.70, 0.28, 0.12), print_='stripes', palette='berry', seed=312)
+    kp.boxed(c, (cx(5), ym, SWZ[5] + 0.14), (0.70, 0.28, 0.12), print_='stripes', palette='fresh', seed=312)
     for q in range(3):
         kp.boxed(c, (cx(5) - 0.29 + 0.29 * q, ym, SWZ[6]), (0.27, 0.30, 0.28), print_=('check', 'dots', 'geo')[q],
-                 palette=('fresh', 'kids', 'earth')[q], seed=315 + q)
+                 palette=('fresh', 'pastel', 'earth')[q], seed=315 + q)
     # doors (oak, hinged at the module's outer edges, built closed) and drawers (oak fronts, packed)
     for (k, sd) in SWD:
         xa, xb = SWX[k] + 0.012, SWX[k + 1] - 0.012
@@ -763,11 +772,11 @@ def build_storage(rng):
         elif (k, lv) == (2, 1):                                                    # board games and puzzles
             for q in range(3):
                 kp.boxed(c, (xa + 0.16 + 0.3 * q, ym + 0.02, zc0), (0.28, 0.30, 0.07), print_=('confetti', 'geo', 'dots')[q],
-                         palette=('kids', 'snack', 'fresh')[q], seed=330 + q)
+                         palette=('pastel', 'earth', 'fresh')[q], seed=330 + q)
                 kp.boxed(c, (xa + 0.16 + 0.3 * q, ym + 0.02, zc0 + 0.07), (0.27, 0.29, 0.06), print_=('stripes', 'check', 'waves')[q],
-                         palette=('berry', 'pastel', 'kids')[q], seed=335 + q)
+                         palette=('fresh', 'pastel', 'pastel')[q], seed=335 + q)
                 kp.boxed(c, (xa + 0.16 + 0.3 * q, ym + 0.02, zc0 + 0.13), (0.26, 0.28, 0.08), print_=('dots', 'confetti', 'geo')[q],
-                         palette=('fresh', 'berry', 'snack')[q], seed=340 + q)
+                         palette=('fresh', 'fresh', 'earth')[q], seed=340 + q)
         elif (k, lv) == (5, 0):                                                    # shoes
             for q, m in enumerate(('c_wht', 'c_coral', 'c_navy', 'c_tan')):
                 for s_ in (-0.05, 0.05):
@@ -936,6 +945,10 @@ def build_kitchen(rng):
     for i, (x, y, r) in enumerate(((6.68, ym - 0.18, 0.13), (7.10, ym - 0.18, 0.12), (6.68, ym + 0.20, 0.11), (7.12, ym + 0.20, 0.10))):
         add(c0, lathe([(0, z0), (r, z0), (r, z0 + 0.12 - 0.03 * (i % 2)), (r * 0.94, z0 + 0.12 - 0.03 * (i % 2)), (r * 0.94, z0 + 0.008), (0, z0 + 0.008)], 28, (x, y)),
             ('chrome', 'ceramic_b', 'chrome', 'c_coral')[i])
+    for i, (x, y) in enumerate(((6.88, ym - 0.18), (6.90, ym + 0.20))):                         # lids and a colander
+        add(c0, lathe([(0, z0 + 0.14), (0.10, z0 + 0.14), (0.10, z0 + 0.15), (0.015, z0 + 0.17), (0, z0 + 0.17)], 22, (x, y)), 'chrome')
+    kp.jar(c0, (7.28, ym - 0.18, z0), 0.05, 0.17, 'pasta'); kp.jar(c0, (7.28, ym + 0.02, z0), 0.05, 0.17, 'beans')
+    kp.jar(c0, (7.28, ym + 0.22, z0), 0.05, 0.17, 'rice')
     c1, z1 = 'idc1', IDZ[1][0] + 0.025
     plates(c1, 6.66, ym - 0.17, z1, 0.13, 10, 'ceramic')
     plates(c1, 6.66, ym + 0.19, z1, 0.11, 10, 'ceramic_b')
@@ -1020,7 +1033,7 @@ N_DROP, N_RAIN = 26, 30
 
 # ------------------------------------------------------------------------------------------- build
 MAN = None
-LOOK = dict(skin=(214, 170, 140), top=(196, 120, 96), bottom=(70, 86, 116), shoes=(244, 244, 242), sole=(250, 250, 250),
+LOOK = dict(skin=(214, 170, 140), top=(132, 160, 146), bottom=(70, 86, 116), shoes=(244, 244, 242), sole=(250, 250, 250),
             hair=(58, 44, 34), hair_style='short', sleeves='long', print=None, fabric=True)
 
 
@@ -1057,9 +1070,9 @@ def build():
         for j in range(5):
             add(f'chip{i}_{j}', ellipsoid((0, 0, 0), (0.05, 0.04, 0.035), 6), 'chip')
     for j in range(N_RAIN):
-        add(f'rain{j}', ellipsoid((0, 0, 0), (0.02, 0.02, 0.26), 6), 'rain')
+        add(f'rain{j}', ellipsoid((0, 0, 0), (0.010, 0.010, 0.34), 6), 'rain')
     for j in range(N_DROP):
-        add(f'drop{j}', ellipsoid((0, 0, 0), (0.11, 0.11, 0.12), 10), 'water')
+        add(f'drop{j}', ellipsoid((0, 0, 0), (0.085, 0.085, 0.095), 10), 'water')
     add('_t', (np.array([[[0, 0, -50.0], [0.001, 0, -50.0], [0, 0.001, -50.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'white_in')
     MAN = fg.Person('m', 'man', look=LOOK).build('stand', at=(TOP_AT[0], TOP_AT[1], TOP_AT[2]))
     hs_hair(MAN)
@@ -1129,13 +1142,13 @@ ST = [
     (5.25, 7.65, (look(17.8, 5.0, -1.6, XC, 3.4, -4.8, 64), look(17.0, 2.8, -2.6, XC, 3.2, -5.2, 62)), False),               # 2 piles
     (7.85, 10.45, (look(16.4, -2.2, 0.6, XC, -0.9, -1.0, 66), look(15.8, -1.2, 0.0, XC, -0.4, -1.5, 64)), False),           # 3 wall, rain soaks in
     (10.65, 12.00, (look(15.4, 3.2, -1.8, XC, 3.4, -4.2, 64), look(16.4, 9.4, -4.6, XC, 8.2, -6.4, 66)), False),            # 3b down the drain
-    (12.20, 15.45, (look(30.5, 5.4, 0.8, XC, 4.9, -0.7, 54), look(29.4, 4.4, 0.4, XC, 4.9, -0.8, 52)), False),            # 4 the frame, side-on
+    (12.20, 15.45, (look(30.2, 5.4, 0.0, XC, 4.9, -0.3, 46), look(29.4, 4.4, -0.2, XC, 4.9, -0.4, 45)), False),            # 4 the frame, side-on
     (15.65, 18.05, (look(3.30, 4.95, F + 1.45, 3.0, 0.6, F + 1.20, 80), look(2.70, 4.60, F + 1.40, 2.8, 0.6, F + 1.25, 76)), True),  # 5 storage
-    (18.25, 20.65, (look(0.75, 3.30, F + 1.40, 1.0, 0.9, F + 1.05, 76), look(3.90, 3.30, F + 1.30, 4.4, 0.9, F + 1.00, 72)), False),  # 6 reveals
+    (18.25, 20.65, (look(0.55, 3.40, F + 1.40, 0.7, 0.9, F + 1.05, 76), look(3.90, 3.30, F + 1.30, 4.4, 0.9, F + 1.00, 72)), False),  # 6 reveals
     (20.85, 23.05, (look(2.30, 2.55, F + 1.25, 1.6, 5.4, F + 0.40, 74), look(1.65, 3.05, F + 1.05, 1.6, 5.4, F + 0.35, 70)), True),   # 7 seat
-    (23.25, 25.65, (look(6.30, 4.90, F + 1.65, 2.6, 2.6, F + 0.45, 74), look(4.90, 3.70, F + 1.30, 2.6, 2.6, F + 0.40, 68)), False),  # 8 living
+    (23.25, 25.65, (look(4.10, 4.95, F + 1.60, 2.5, 1.6, F + 0.55, 74), look(3.30, 4.55, F + 1.35, 2.6, 1.6, F + 0.50, 70)), False),  # 8 living
     (25.85, 29.25, (look(6.70, 5.15, F + 1.30, 7.4, 2.0, F + 0.75, 74), look(7.50, 4.55, F + 1.35, 7.1, 2.9, F + 0.35, 68)), False),  # 9 kitchen
-    (29.45, 31.85, (look(21.0, 10.5, -2.8, 5.8, 7.2, -0.4, 54), look(18.5, 8.6, 1.4, 5.8, 7.4, F + 0.3, 56)), True),        # 10 deck, side-on
+    (29.45, 31.85, (look(26.0, 7.6, -1.2, 5.6, 7.0, -0.6, 48), look(25.0, 6.6, 0.4, 5.6, 7.0, -0.3, 47)), True),        # 10 deck, side-on
     (32.05, 35.65, (look(7.65, 5.75, F + 2.30, 5.3, 7.9, F + 0.45, 70), look(7.45, 6.05, F + 2.15, 5.2, 8.0, F + 0.45, 68)), True),   # 11 man
     (35.85, 38.30, (look(6.60, 6.40, F + 1.75, 5.2, 9.0, F + 0.60, 70), look(27.0, 1.4, 1.9, 4.5, 7.0, -1.6, 48)), False),   # 12 pull back
     (38.30, DUR, (look(27.0, 1.4, 1.9, 4.5, 7.0, -1.6, 48), look(26.0, 0.6, 1.7, 4.5, 6.9, -1.6, 47)), False),             # 13 final drift
@@ -1188,6 +1201,9 @@ def camera(t):
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
             c['yaw'] += pan_of(i) * (s - 0.5)
+            if i == 0:                                   # frame 1 tilts down with the falling pile
+                k = 1 - smooth(c01(t / 0.36))
+                c['pitch'] += 7.0 * k; c['yaw'] -= 4.0 * k
             return shake(c, t)
         n0, _, (na, nb), cut = ST[i + 1]
         if t < n0:
@@ -1235,7 +1251,7 @@ SWC_T = dict(swc1=16.34, swc3=16.52, swc5=16.70, swc2=16.90)
 SWLED_T = 17.12
 SWD_T = {('0', 'L'): 17.32, ('0', 'R'): 17.42, ('4', 'L'): 17.54, ('4', 'R'): 17.64}
 SWDR_T0 = 17.76
-SWD_OPEN = {'0': (18.35, 18.70, 19.45, 19.70), '4': (18.95, 19.30, 20.08, 20.33)}
+SWD_OPEN = {'0': (18.28, 18.60, 19.45, 19.70), '4': (18.95, 19.30, 20.08, 20.33)}
 SWDR_OPEN = {(2, 0): (19.50, 19.80, 20.32, 20.55), (2, 1): (19.78, 20.08, 20.40, 20.63), (5, 0): (19.98, 20.28, 20.50, 20.72),
              (5, 1): (20.18, 20.48, 20.58, 20.80)}
 WS_T, WSCU_T, WSPIL_T = 20.96, 21.14, (21.26, 21.36, 21.46)
@@ -1363,6 +1379,8 @@ def _wrap_alpha(m, fac_fn, nfr, name):
 def world_hook(bpy, sc, world):
     """Blender only: HDRI sky, soft dust cards, the x-ray fade, the ghost, and per-shot exposure."""
     nfr = int(round(DUR * FPS))
+    if sc.camera is not None:                         # the valley and far hills lie 80 m-1.3 km out (the bridge clips at 80 m)
+        sc.camera.data.clip_end = 4000.0
     if ph is not None:
         path = os.path.join(ph.ASSETS, 'hdri', f'{HDRI}_1k.hdr')
         if not os.path.exists(path):
@@ -1429,7 +1447,7 @@ def world_hook(bpy, sc, world):
         gl.new(mx.outputs['Shader'], o.inputs['Surface'])
         base = np.array((0.62, 0.80, 0.98) if nm == 'ghost' else (0.40, 0.62, 0.92))
         red = np.array((0.98, 0.50, 0.44))
-        k0 = 0.42 if nm == 'ghost' else 0.75
+        k0 = 0.26 if nm == 'ghost' else 0.85
         for f in range(nfr):
             t = f / FPS
             if t < GHOST_ON - 0.1 or t > GOFF[1] + 0.1:
@@ -1520,13 +1538,13 @@ def ghost_state(t):
         return 0.12 * u, 1.0 * u
     if t < SLIDE[1]:
         u = (t - SLIDE[0]) / (SLIDE[1] - SLIDE[0])
-        return 0.12 + 1.88 * u ** 1.7, 1.0 + 8.0 * u ** 1.4
+        return 0.12 + 2.68 * u ** 1.7, 1.0 + 9.0 * u ** 1.4
     if t < REW[0]:
         tau = t - SLIDE[1]
-        return 2.0 + 0.04 * math.exp(-tau / 0.06) * math.sin(math.pi * tau / 0.12), 9.0
+        return 2.8 + 0.04 * math.exp(-tau / 0.06) * math.sin(math.pi * tau / 0.12), 10.0
     if t < REW[1]:
         u = smooth((t - REW[0]) / (REW[1] - REW[0]))
-        return 2.0 * (1 - u), 9.0 * (1 - u)
+        return 2.8 * (1 - u), 10.0 * (1 - u)
     return 0.0, 0.0
 
 
@@ -1556,8 +1574,8 @@ def drop_path(j):
     (ya, za), (yb, zb), (yc, zc) = PIPE_PTS
     L1, L2 = math.hypot(yb - ya, zb - za), math.hypot(yc - yb, zc - zb)
     tp = t0 + a + b + c
-    pts.append((tp + d * L1 / (L1 + L2), XC + 0.02, yb, zb + 0.02))
-    pts.append((tp + d, XC + 0.02, yc, zc + 0.02))
+    pts.append((tp + d * L1 / (L1 + L2), XC + 0.24, yb, zb + 0.06))
+    pts.append((tp + d, XC + 0.24, yc, zc + 0.06))
     for q in range(1, 4):                                     # out of the pipe in a little arc, onto the slope
         f = q / 3
         yy = yc + 0.9 * f
@@ -1639,7 +1657,8 @@ def timeline():
         ev(T0 + 0.39, f'pile{k}_set', 0.5, 'clunk')
 
     hook = pile_anim(HOOK, LAND, H=2.6, TF=LAND + 0.01)
-    tl.custom(f'pile{HOOK}_h', lambda t: (hook(t)[0], hook(t)[1] and t < 1.55))
+    fat = about((XC - 0.06, PILES[HOOK][1], 0.0), S(1.7, 1.7, 1.0))              # the hook pile reads fatter near the lens
+    tl.custom(f'pile{HOOK}_h', lambda t: (hook(t)[0] @ fat, hook(t)[1] and t < 1.55))
     ev(LAND, 'hook', 1.0, 'deep'); ev(LAND + 0.01, 'hook2', 0.9, 'thud'); ev(LAND + 0.13, 'hook_rock', 0.8, 'clank')
     ev(LAND + 0.39, 'hook_set', 0.5, 'clunk')
     for k in range(len(DUST) if BLENDER_RUN else 0):
