@@ -210,6 +210,10 @@ looks better.
 - Coordinators: before naming a new video branch in a brief, run `git ls-remote origin <branch>`. claude/video-attic already held an older video, so N7 had to move to claude/video-atticnook.
 - At 25 fps, s10 reads about 0.04 lower than in a 5 fps Blender preview, so aim for 0.43 or more in the preview.
 
+- Outdoor scenes: the project defines `world_hook(bpy, scene, world)` (an opt-in in blender_render.py) to load an HDRI sky and keyframe exposure per frame, which keeps the exterior and interior both bright (N9).
+- Glass built from overlapping box panes renders black. Use single-surface panes and set transparent_bounces to 8 or more. Volume dust is about 7x slower, so use soft alpha cards instead.
+- A slow pan in every station (PAN·sign·(s-0.5)) lifted dmed from 6.3 to 8.5 on its own (N9).
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -247,3 +251,4 @@ Fill in the views after posting (7 days).
 | N5 The Secret Gaming Room Under the Bed (original, 26 Dec trend, 40.0 s, realism kit) | 7.0 / 2.0 s / 5.47 / 0.2 s / 174 / 0.19 / 26.2: misses motion (7.0), clear changes (0.37) and calm (2.0); every second 142 or brighter by its measure | 5.5 / 6 | | |
 | N8 Only 1.6 m Wide, But Look at This Kitchen (original, 27 Dec trend, 40.0 s, realism kit) | 8.2 / 2.4 s / 8.24 / 0.8 s / 161 / 0.23 / 36.1: misses calm and fb; s10 0.41; second 15 (overhead carousel) at 136, every other second 144 or brighter; 10.1 h render | 7 / 6 | | |
 | N7 The Sad Attic Nook Becomes a Dream Bedroom (original, 27 Dec trend, 40.0 s, realism kit) | 7.9 / 1.0 s / 6.91 / 0.2 s / 165 / 0.19 / 25.2: misses only clear changes (0.36); every second 145 or brighter; 12.1 h render | 6 / 6 | | |
+| N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
