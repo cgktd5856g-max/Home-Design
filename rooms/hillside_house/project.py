@@ -69,7 +69,7 @@ _sd = np.array([math.sin(math.radians(SUN_AZ)) * math.cos(math.radians(SUN_EL)),
                 math.cos(math.radians(SUN_AZ)) * math.cos(math.radians(SUN_EL)), math.sin(math.radians(SUN_EL))])
 SUN_DIR = -_sd
 HDRI = 'kloofendal_48d_partly_cloudy_puresky'
-EXT_BOOST = float(os.environ.get('HS_EXT', '0.0'))
+EXT_BOOST = float(os.environ.get('HS_EXT', '0.30'))
 
 
 def ground(y, x=None):
@@ -114,7 +114,7 @@ def materials():
     mat('grass_c', tex=3, col=srgb(126, 170, 88), p=(0.10,))          # the fading ground east of the cut
     mat('grass_s', tex=3, col=srgb(126, 170, 88), p=(0.10,))          # the slumping slab
     mat('meadow', tex=3, col=srgb(150, 186, 110), p=(0.10,))
-    mat('hill_far', col=srgb(156, 190, 150), rough=0.9)
+    mat('hill_far', col=srgb(140, 182, 128), rough=0.9)
     mat('hill_far2', col=srgb(176, 204, 190), rough=0.9)
     mat('river', col=srgb(150, 196, 226), rough=0.15, f0=0.04, glossy=True)
     mat('field1', col=srgb(176, 200, 120), rough=0.9); mat('field2', col=srgb(200, 206, 140), rough=0.9)
@@ -122,7 +122,7 @@ def materials():
     mat('soil', tex=3, col=srgb(204, 164, 116), p=(0.05,))
     mat('topsoil', tex=3, col=srgb(150, 112, 78), p=(0.05,))
     mat('soil_s', tex=3, col=srgb(186, 140, 96), p=(0.05,))
-    mat('rock', tex=3, col=srgb(170, 174, 178), p=(0.07,))
+    mat('rock', tex=3, col=srgb(196, 194, 190), p=(0.07,))
     mat('studio', col=srgb(236, 238, 240), rough=0.9)
     mat('sky', col=(0, 0, 0), emis=(0.78, 0.86, 0.98))
     mat('ghost', col=srgb(214, 232, 248), rough=0.3)
@@ -134,11 +134,11 @@ def materials():
     mat('steel_w', col=srgb(214, 218, 222), rough=0.35, f0=0.05, glossy=True)        # pale grey painted steel frame
     mat('bolt', col=srgb(170, 176, 184), rough=0.3, metal=1)
     mat('concrete', tex=3, col=srgb(214, 214, 210), p=(0.04,))
-    mat('gravel', tex=3, col=srgb(196, 190, 176), p=(0.18,))
+    mat('gravel', tex=3, col=srgb(226, 224, 218), p=(0.18,))
     mat('pebble1', col=srgb(206, 200, 186), rough=0.7); mat('pebble2', col=srgb(176, 172, 164), rough=0.7)
     mat('pebble3', col=srgb(222, 214, 198), rough=0.7)
-    mat('pipe', col=srgb(238, 238, 236), rough=0.4, f0=0.04, glossy=True)
-    mat('pipe_in', col=srgb(206, 210, 212), rough=0.4)
+    mat('pipe', col=srgb(150, 156, 164), rough=0.4, f0=0.04, glossy=True)
+    mat('pipe_in', col=srgb(96, 104, 114), rough=0.4)
     mat('dust', col=srgb(214, 190, 156), rough=0.95)
     mat('chip', col=srgb(196, 198, 198), rough=0.8)
     mat('render', col=srgb(244, 244, 243), rough=0.6)                             # exterior white render
@@ -201,7 +201,7 @@ def kit_looks():
     ph.texture('meadow', 'grass_ground', tile=6.0, tint=srgb(150, 186, 110), tint_amount=0.7, detail=0.5, rough=0.95)
     for m in ('soil', 'soil_s', 'topsoil'):
         ph.texture(m, 'brown_mud_dry', tile=1.6, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.85, detail=0.55, rough=0.95)
-    ph.texture('rock', 'marble_cliff_02', tile=5.0, tint=srgb(186, 188, 190), tint_amount=0.75, detail=0.7, rough=0.9)
+    ph.texture('rock', 'marble_cliff_02', tile=5.0, tint=srgb(200, 197, 192), tint_amount=0.8, detail=0.7, rough=0.9)
     ph.texture('concrete', 'concrete_floor_02', tile=1.8, tint=rk.MATS[rk.MATIDX['concrete']][1:4], tint_amount=0.8, detail=0.5)
     ph.texture('gravel', 'sandy_gravel', tile=0.9, tint=rk.MATS[rk.MATIDX['gravel']][1:4], tint_amount=0.6, detail=0.9)
     ph.texture('floor', 'laminate_floor_02', rot=90, tint=srgb(228, 206, 174), tint_amount=0.75, rough=0.9)
@@ -368,7 +368,7 @@ def build_terrain(rng):
             V[i, j] = (x, y, ground(40.0, x) + 0.4 * math.sin(x * 0.07) * math.sin(y * 0.05) + max(0.0, hill))
     add('room', oriented(grid_tris(V), (0, 0, 1)), 'meadow')
     # a ring of soft far hills all round (two bands: nearer sage, farther hazy blue-green)
-    for k, (r0, r1, hgt, m) in enumerate(((520.0, 820.0, 60.0, 'hill_far'), (800.0, 1300.0, 140.0, 'hill_far2'))):
+    for k, (r0, r1, hgt, m) in enumerate(((520.0, 820.0, 120.0, 'hill_far'), (800.0, 1300.0, 260.0, 'hill_far2'))):
         na, nr = 61, 7
         V = np.zeros((na, nr, 3))
         for i_ in range(na):
@@ -392,7 +392,7 @@ def build_terrain(rng):
     # pines: a forest on the hilltop behind, a few on the slope's flanks, groves in the valley
     for k in range(70):
         if k < 6:
-            x, y = rng.uniform(12.0, 19.0), rng.uniform(2.5, 9.5)
+            x, y = rng.uniform(-10.0, -3.5), rng.uniform(3.0, 12.0)
         elif k < 34:
             x, y = rng.uniform(-50, 40), rng.uniform(-60, -10)
         elif k < 46:
@@ -468,6 +468,10 @@ def build_piles():
         add(p, tube([(cx, y, tip + 0.25), (cx, y, top)], PILE_R, 18), 'pile')
         add(p, lathe([(0, tip), (0.03, tip), (PILE_R, tip + 0.25), (0, tip + 0.25)], 18, (cx, y)), 'pile_tip')
         add(p, box(cx - 0.21, y - 0.21, top - 0.03, cx + 0.21, y + 0.21, top), 'pile')        # cap plate
+        if k == HOOK:                                        # the hook's copy (it leaves before the ghost beat)
+            for P_, N_, mi in rk.INST[p]:
+                rk.INST.setdefault(p + '_h', []).append((P_, N_, mi))
+            rk.ORDER.append(p + '_h')
         c = f'col{k}'                                        # the steel column bolted on top
         add(c, box(cx - 0.11, y - 0.11, top, cx + 0.11, y + 0.11, BEAM[0]), 'steel_w')
         add(c, box(cx - 0.20, y - 0.20, top, cx + 0.20, y + 0.20, top + 0.025), 'steel_w')
@@ -489,9 +493,9 @@ def build_wall_gravel_pipe(rng):
     add(w, box(-1.0, y0 - 0.02, z1, XC + 0.03, y1 + 0.02, z1 + 0.04), 'concrete')         # cap
     ga, gb, gz0, gz1 = GRAVEL
     add('gravel', box(-1.0, ga, gz0, XC + 0.015, gb, gz1), 'gravel')
-    for k in range(36):                                                             # pebbles that pour in at the face
+    for k in range(60):                                                             # pebbles that pour in at the face
         yy = rng.uniform(ga + 0.08, gb - 0.08); zz = rng.uniform(gz0 + 0.1, gz1 - 0.1)
-        r = rng.uniform(0.035, 0.07)
+        r = rng.uniform(0.06, 0.11)
         add(f'peb{k % 6}', ellipsoid((XC + 0.03, yy, zz), (r * 0.8, r, r * 0.8), 7), ('pebble1', 'pebble2', 'pebble3')[k % 3])
     # the drain: a half-cut pipe (the channel is open toward the camera), from the gravel's foot through the wall
     pts = []
@@ -577,7 +581,7 @@ def build_house(rng):
     add('blind', box(x0 - 0.075, wy0 + 0.04, wz1 - 0.04, x0 - 0.03, wy1 - 0.04, wz1 - 0.005), 'slat')
     # the glass wall (valley side): frame, fixed panes and the sliding door at x 4.5..6.0
     gw = 'gwall'
-    add(gw, box(HX0, GY0, FZ - 0.03, HX1, GY1, FZ + 0.015), 'alu_w')
+    add(gw, box(HX0 + 0.003, GY0, FZ - 0.027, HX1 - 0.003, GY1, FZ + 0.015), 'alu_w')
     add(gw, box(HX0, GY0, zc - 0.06, HX1, GY1, zc), 'alu_w')
     for x in (HX0 + 0.15, 1.6, 3.05, 4.5, 6.0, 7.45, HX1 - 0.15):
         add(gw, box(x - 0.025, GY0, FZ, x + 0.025, GY1, zc - 0.06), 'alu_w')
@@ -968,7 +972,7 @@ def build_deck(rng):
     n = int((x1 - x0) / 0.145)
     for k in range(n):
         xa = x0 + k * (x1 - x0) / n + 0.004
-        add(d, box(xa, y0, FZ - 0.07, xa + (x1 - x0) / n - 0.008, y1, FZ - 0.02), 'deck_y')
+        add(d, box(xa, y0 + 0.012, FZ - 0.07, xa + (x1 - x0) / n - 0.008, y1, FZ - 0.02), 'deck_y')
     add(d, box(x0, y1 - 0.03, FZ - 0.16, x1, y1, FZ - 0.02), 'deck_x')                     # fascia
     # glass rail: three runs, each a group that slots up
     for g, (axis, at, a0, a1) in enumerate((('y', y1 - 0.06, x0 + 0.03, x1 - 0.03), ('x', x0 + 0.06, y0 + 0.15, y1 - 0.06),
@@ -1039,7 +1043,7 @@ def build():
     build_kitchen(rng)
     build_deck(rng)
     # dust cards, rock chips, rain streaks and water drops (each its own piece)
-    dust_at(0.26, PILES[HOOK][0], PILES[HOOK][1], 3, 1.0)
+    dust_at(0.26, PILES[HOOK][0], PILES[HOOK][1], 3, 1.6)
     for i, (k, tt) in enumerate(zip(CUT_PILES, PILE_T)):
         dust_at(tt, PILES[k][0] + 0.25, PILES[k][1], 2, 0.8)
     for i, k in enumerate(OTHER_PILES):
@@ -1120,21 +1124,21 @@ def look(x, y, z, tx, ty, tz, vf=74.0):
 
 F = FZ
 ST = [
-    (0.00, 1.45, (look(13.0, -1.4, 1.75, 3.4, 1.6, -1.5, 78), look(12.4, -1.1, 1.65, 3.4, 1.7, -1.6, 76)), False),           # 0 hook
-    (1.65, 5.05, (look(21.5, 9.5, 3.0, XC, 3.6, -3.0, 66), look(20.4, 7.2, 2.5, XC, 3.7, -3.2, 64)), False),                  # 1 x-ray, ghost
+    (0.00, 1.45, (look(13.2, -1.6, 1.90, 3.4, 1.6, -1.5, 78), look(11.4, -0.6, 1.50, 3.4, 1.9, -1.8, 76)), False),           # 0 hook
+    (1.65, 5.05, (look(25.5, 11.5, 3.6, XC, 4.6, -2.6, 64), look(24.5, 9.5, 3.0, XC, 4.6, -2.8, 62)), False),               # 1 x-ray, ghost
     (5.25, 7.65, (look(17.8, 5.0, -1.6, XC, 3.4, -4.8, 64), look(17.0, 2.8, -2.6, XC, 3.2, -5.2, 62)), False),               # 2 piles
-    (7.85, 10.45, (look(15.6, -1.4, -0.2, XC, -0.6, -1.9, 64), look(15.2, -0.6, -0.6, XC, -0.2, -2.1, 62)), False),           # 3 wall, rain soaks in
+    (7.85, 10.45, (look(16.4, -2.2, 0.6, XC, -0.9, -1.0, 66), look(15.8, -1.2, 0.0, XC, -0.4, -1.5, 64)), False),           # 3 wall, rain soaks in
     (10.65, 12.00, (look(15.4, 3.2, -1.8, XC, 3.4, -4.2, 64), look(16.4, 9.4, -4.6, XC, 8.2, -6.4, 66)), False),            # 3b down the drain
-    (12.20, 15.45, (look(20.5, 10.0, 3.8, 4.5, 3.6, -0.8, 60), look(18.4, 5.4, 2.4, 4.5, 3.5, -0.4, 58)), False),             # 4 the frame
+    (12.20, 15.45, (look(30.5, 5.4, 0.8, XC, 4.9, -0.7, 54), look(29.4, 4.4, 0.4, XC, 4.9, -0.8, 52)), False),            # 4 the frame, side-on
     (15.65, 18.05, (look(3.30, 4.95, F + 1.45, 3.0, 0.6, F + 1.20, 80), look(2.70, 4.60, F + 1.40, 2.8, 0.6, F + 1.25, 76)), True),  # 5 storage
-    (18.25, 20.65, (look(1.05, 3.20, F + 1.35, 2.3, 0.9, F + 1.00, 74), look(3.70, 3.30, F + 1.30, 3.6, 0.9, F + 1.00, 72)), False),  # 6 reveals
-    (20.85, 23.05, (look(2.30, 2.55, F + 1.25, 1.6, 5.4, F + 0.55, 74), look(1.65, 2.95, F + 1.12, 1.6, 5.4, F + 0.55, 70)), False),  # 7 seat
-    (23.25, 25.65, (look(6.00, 4.65, F + 1.55, 2.6, 2.6, F + 0.45, 74), look(5.55, 4.05, F + 1.45, 2.6, 2.6, F + 0.45, 72)), False),  # 8 living
-    (25.85, 29.25, (look(6.70, 5.15, F + 1.30, 7.4, 2.0, F + 0.75, 74), look(7.70, 4.85, F + 1.25, 7.4, 2.4, F + 0.62, 70)), False),  # 9 kitchen
-    (29.45, 31.85, (look(11.8, 12.8, -5.9, 5.6, 7.0, F + 0.0, 66), look(10.6, 10.6, F + 2.5, 5.4, 6.8, F + 0.2, 64)), True),   # 10 deck
-    (32.05, 35.65, (look(7.95, 5.15, F + 1.75, 5.4, 7.9, F + 0.70, 72), look(7.55, 5.70, F + 1.62, 5.2, 8.1, F + 0.65, 70)), False),  # 11 man
-    (35.85, 38.30, (look(7.20, 6.30, F + 1.70, 5.2, 9.0, F + 0.60, 70), look(15.2, 19.5, -5.6, 4.6, 3.6, -0.9, 60)), False),  # 12 pull back
-    (38.30, DUR, (look(15.2, 19.5, -5.6, 4.6, 3.6, -0.9, 60), look(14.2, 18.8, -5.2, 4.6, 3.6, -0.8, 59)), False),          # 13 final drift
+    (18.25, 20.65, (look(0.75, 3.30, F + 1.40, 1.0, 0.9, F + 1.05, 76), look(3.90, 3.30, F + 1.30, 4.4, 0.9, F + 1.00, 72)), False),  # 6 reveals
+    (20.85, 23.05, (look(2.30, 2.55, F + 1.25, 1.6, 5.4, F + 0.40, 74), look(1.65, 3.05, F + 1.05, 1.6, 5.4, F + 0.35, 70)), True),   # 7 seat
+    (23.25, 25.65, (look(6.30, 4.90, F + 1.65, 2.6, 2.6, F + 0.45, 74), look(4.90, 3.70, F + 1.30, 2.6, 2.6, F + 0.40, 68)), False),  # 8 living
+    (25.85, 29.25, (look(6.70, 5.15, F + 1.30, 7.4, 2.0, F + 0.75, 74), look(7.50, 4.55, F + 1.35, 7.1, 2.9, F + 0.35, 68)), False),  # 9 kitchen
+    (29.45, 31.85, (look(21.0, 10.5, -2.8, 5.8, 7.2, -0.4, 54), look(18.5, 8.6, 1.4, 5.8, 7.4, F + 0.3, 56)), True),        # 10 deck, side-on
+    (32.05, 35.65, (look(7.65, 5.75, F + 2.30, 5.3, 7.9, F + 0.45, 70), look(7.45, 6.05, F + 2.15, 5.2, 8.0, F + 0.45, 68)), True),   # 11 man
+    (35.85, 38.30, (look(6.60, 6.40, F + 1.75, 5.2, 9.0, F + 0.60, 70), look(27.0, 1.4, 1.9, 4.5, 7.0, -1.6, 48)), False),   # 12 pull back
+    (38.30, DUR, (look(27.0, 1.4, 1.9, 4.5, 7.0, -1.6, 48), look(26.0, 0.6, 1.7, 4.5, 6.9, -1.6, 47)), False),             # 13 final drift
 ]
 LAND = 0.26
 PAN = 10.0
@@ -1207,8 +1211,8 @@ CREEP = (2.85, 3.30)
 SLIDE = (3.30, 4.00)
 REW = (4.28, 4.72)
 GOFF = (4.82, 5.02)
-CUT_PILES = [PILES.index((XC, y)) for y in PY[1:]]
-PILE_T = (5.55, 6.10)
+CUT_PILES = [PILES.index((XC, y)) for y in PY]
+PILE_T = (5.40, 5.92, 6.44)
 OTHER_PILES = [k for k in range(len(PILES)) if k not in CUT_PILES and k != HOOK]
 OTHER_T = [6.80 + 0.09 * i for i in range(len(OTHER_PILES))]
 RW_T = (7.98, 8.32)
@@ -1251,7 +1255,7 @@ TURN_T = (34.35, 34.62)
 SIT_T = (34.62, 35.20)
 LIGHTS_T = dict(dl=36.00, pend=36.18, flamp=36.32, swled=36.46)
 FINAL_T = 38.30
-SHAKES = ((0.26, 1.0), (0.39, 0.5), (5.68, 0.5), (6.23, 0.5), (13.92, 0.4), (15.20, 0.4))
+SHAKES = ((0.26, 1.8), (0.39, 0.5), (5.53, 0.5), (6.05, 0.5), (6.57, 0.5), (13.92, 0.4), (15.20, 0.4))
 
 
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
@@ -1319,7 +1323,7 @@ BLENDER = dict(
     transparent_bounces=6,
 )
 
-FADE_MATS = ('grass_c', 'pine_c', 'pine2_c', 'bark_c')                          # materials of the ground east of the cut
+FADE_MATS = ('grass_c',)                          # materials of the ground east of the cut
 GHOST_MATS = ('ghost', 'ghost_line')
 
 
@@ -1444,7 +1448,8 @@ def world_hook(bpy, sc, world):
     for f in range(nfr):
         t = f / FPS
         ins = sum(inside(t + d) for d in (-0.16, -0.08, 0.0, 0.08, 0.16)) / 5.0
-        sc.view_settings.exposure = base + in_boost * ins + EXT_BOOST * (1 - ins)
+        extra = 0.40 * ramp(t, 1.5, 12.1, 0.3) + 0.45 * ramp(t, 29.35, 31.9, 0.15) + 0.45 * c01((t - 36.6) / 1.5)
+        sc.view_settings.exposure = base + in_boost * ins + (EXT_BOOST + extra) * (1 - ins)
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
@@ -1633,7 +1638,8 @@ def timeline():
         ev(T0 + 0.14, f'pile{k}_rock2', 0.8 if cut else 0.4, 'clank')
         ev(T0 + 0.39, f'pile{k}_set', 0.5, 'clunk')
 
-    tl.custom(f'pile{HOOK}', pile_anim(HOOK, LAND, H=2.6, TF=LAND + 0.01))
+    hook = pile_anim(HOOK, LAND, H=2.6, TF=LAND + 0.01)
+    tl.custom(f'pile{HOOK}_h', lambda t: (hook(t)[0], hook(t)[1] and t < 1.55))
     ev(LAND, 'hook', 1.0, 'deep'); ev(LAND + 0.01, 'hook2', 0.9, 'thud'); ev(LAND + 0.13, 'hook_rock', 0.8, 'clank')
     ev(LAND + 0.39, 'hook_set', 0.5, 'clunk')
     for k in range(len(DUST) if BLENDER_RUN else 0):
@@ -1655,7 +1661,7 @@ def timeline():
 
     # ================= 1.7-5.0 x-ray: the ground in front fades; the ghost house slides and rewinds
     tl.custom('chunk', lambda t: (I4, chunk_alpha(t) > (0.002 if BLENDER_RUN else 0.5)))
-    tl.custom('trees_e', lambda t: (I4, chunk_alpha(t) > (0.002 if BLENDER_RUN else 0.5)))
+    tl.custom('trees_e', lambda t: (I4, chunk_alpha(t) > 0.5))
     ev(XRAY_T[0] + 0.05, 'xray', 0.5, 'swish'); ev(XRAY_T[1] - 0.05, 'xray2', 0.45, 'chime2')
     tl.custom('slab', lambda t: (T(*(SLOPE_DIR * ghost_state(t)[0] * 0.96)), GHOST_ON - 0.1 <= t < GOFF[1]))
 

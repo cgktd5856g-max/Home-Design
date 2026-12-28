@@ -67,3 +67,20 @@ Visual style target (never commit it): https://i.ytimg.com/vi/GC5rEwfL1rI/oar2.j
 | 10 | 29.05-31.45 | Outside, low on the slope under the cantilever | the oak deck runs out over the slope, the glass rail slots in, two chairs land |
 | 11 | 31.65-35.25 | Deck, 3/4 rear | the man walks out, sits and looks at the view; the lights come on inside |
 | 12 | 35.45-40.00 | Final | pull back across the valley to a drifting wide of the house on its piles, glowing |
+
+### Changes after probes and review gate 1 (round 1: 5/10)
+- Frame 1 moved to the east end of the plateau, looking along the contour: the slope is a hard diagonal from the man
+  (rear 3/4, at the top edge) down to the right; the hook pile (back-row pile on the cut plane, x 8.7, y 1.2) falls
+  from frame 1 about 3 m from the lens and slams in at 0.26 s with a bigger shake and dust.
+- The hook pile leaves at 1.55 s (during the swing), so no pile stands under the ghost; all three cut-row piles,
+  the hook pile included, drive in at 5.40, 5.92 and 6.44 s.
+- Ghost: the camera pulls back so the ghost is about 40% of the frame and the slope is fully in frame; it sits at
+  y 1.5..6.5 and turns red as it slides.
+- Rain beat split into two shots: 7.85-10.45 s (the wall rises, pale gravel stones pour in, the rain falls from the sky
+  and soaks in) and 10.65-12.0 s (follow the water down the dark grey half-cut pipe to the outlet).
+- The frame (12.2-15.45 s) and the deck (29.45-31.85 s) are level side-on shots on a long lens, so the beams and
+  the deck run out 4 m past the last pile over the falling slope.
+- Final (35.85-40 s): the man's deck pulls back to a side-on wide of the house perched on its piles on the 35°
+  slope, echoing frame 1.
+- Hard cuts replace the swings that wiped through geometry (into the window seat, onto the deck, to the man).
+- Slope pines moved off the swing paths; far hills taller; rock is now a natural pale cliff texture; warmer grade.
