@@ -1,4 +1,4 @@
-You are one of 3 cloud sessions, each making ONE room-build video for the same owner. Yours is "They Could Not Cut the Tree Down, So They Built Around It", an original video on one of this month's strongest premises. It is one video (about 40 s): no separate 15 s cut. Work fully on your own; the owner wants a finished, excellent video, not questions. Take the time it needs.
+You are one of 2 cloud sessions, each making ONE room-build video for the same owner. Yours is "They Could Not Cut the Tree Down, So They Built Around It", an original video on one of this month's strongest premises. It is one video (about 40 s): no separate 15 s cut. Work fully on your own; the owner wants a finished, excellent video, not questions. Take the time it needs.
 
 Repository: this session has cgktd5856g-max/Home-Design checked out at branch claude/new-session-h1qjkk. Commit and push your work only to your own branch, claude/video-aroundtree (create it from the checkout). Never push to any other branch, never force-push.
 
