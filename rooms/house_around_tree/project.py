@@ -70,7 +70,7 @@ HDRI = 'kloofendal_48d_partly_cloudy_puresky'
 TREE_ID = 'island_tree_01'
 TREE_XY, TREE_Z = 2.5, 3.6                       # model scale across and up (Blender stretches the model up in world_hook)
 TREE_AT = (0.36, -0.26, 0.0)                     # puts the model's trunk over (0, 0)
-SWAY_P = np.array([0.0, 0.0, -1.0])              # the sway pivot (below ground, so the collar moves a few cm)
+SWAY_P = np.array([0.0, 0.0, -1.6])              # the sway pivot (below ground, so the collar moves a few cm)
 EXT_BOOST = float(os.environ.get('TR_EXT', '0.0'))
 
 ROOT_TH = [22, 67, 112, 157, 202, 247, 292, 337]  # main root bearings (deg from +x, counter-clockwise)
@@ -85,6 +85,9 @@ def materials():
     mat('sand', tex=3, col=srgb(232, 214, 180), p=(0.07,))
     mat('sand_top', tex=3, col=srgb(214, 190, 150), p=(0.08,))
     mat('base', col=srgb(236, 236, 234))
+    mat('mark', col=srgb(250, 250, 248), rough=0.8)
+    mat('peg', col=srgb(232, 132, 110), rough=0.6)
+    mat('pile_paint', col=srgb(146, 176, 150), rough=0.45, f0=0.04, glossy=True)
     mat('root', tex=3, col=srgb(128, 94, 70), rough=0.8, p=(0.10,))
     mat('root_hot', col=srgb(236, 120, 104), rough=0.6, emis=(0.35, 0.10, 0.08))
     mat('bark', tex=3, col=srgb(168, 160, 150), p=(0.12,))
@@ -299,6 +302,13 @@ def build_ground():
         add(f'lid{k}', star_ring(0, 360, r0, r1, -0.06, 0.0, n=90, sides=False, bottom=False), 'lawn')
         add(f'lid{k}', star_ring(0, 360, r0, r1, PIT_Z + 0.004, -0.06, n=90, top=False), 'sand_top')
     add('scanring', torus(1.0, 0.035, 0.02, n=96, m=8), 'scan')
+    w = 0.07                                                               # the house marked out on the lawn, a ring round the tree
+    for bb in (box(-HX - w, -HY - w, 0.001, HX + w, -HY, 0.006), box(-HX - w, HY, 0.001, HX + w, HY + w, 0.006),
+               box(-HX - w, -HY, 0.001, -HX, HY, 0.006), box(HX, -HY, 0.001, HX + w, HY, 0.006)):
+        add('marks', bb, 'mark')
+    add('marks', star_ring(0, 360, RH, RH + w, 0.001, 0.006, n=90, sides=False, bottom=False), 'mark')
+    for (x, y) in ((-HX, -HY), (HX, -HY), (HX, HY), (-HX, HY)):
+        add('marks', box(x - 0.03, y - 0.03, 0.0, x + 0.03, y + 0.03, 0.45), 'peg')
 
 
 def build_roots(rng):
@@ -352,19 +362,19 @@ def build_ghost():
     x = 0.12
     for k, y in enumerate(np.linspace(-HY + 0.05, -rin + 0.02, 11)):
         pts.append((x + 0.09 * ((-1) ** k) + 0.03 * math.sin(k * 1.7), y, -0.012))
-    add('crack', tube(pts, 0.022, n=6), 'crack')
+    add('crack', tube(pts, 0.055, n=6), 'crack')
     pts2 = [(0.10 + 0.08 * ((-1) ** k) + 0.02 * math.sin(k * 2.3), y, -0.012) for k, y in enumerate(np.linspace(rin - 0.02, HY - 0.05, 11))]
-    add('crack', tube(pts2, 0.018, n=6), 'crack')
+    add('crack', tube(pts2, 0.050, n=6), 'crack')
 
 
 def build_piles():
     for k, (x, y) in enumerate(PILES):
         z_top = ZSB
-        add(f'pile{k}', tube([(x, y, z_top - 0.02), (x, y, PIT_Z - 1.6)], 0.075, n=12), 'steel')
+        add(f'pile{k}', tube([(x, y, z_top - 0.02), (x, y, PIT_Z - 1.6)], 0.085, n=12), 'pile_paint')
         for j in range(3):                                        # the screw: three tilted helix plates near the tip
             zc = PIT_Z - 0.9 - 0.22 * j
             add(f'pile{k}', xform(lathe([(0.0, -0.008), (0.22, -0.008), (0.22, 0.008), (0.0, 0.008)], 18), T(x, y, zc) @ R('x', 0.20) @ R('z', j * 2.1)), 'steel')
-        add(f'pile{k}', box(x - 0.17, y - 0.17, z_top - 0.035, x + 0.17, y + 0.17, z_top - 0.002), 'cap')
+        add(f'pile{k}', box(x - 0.19, y - 0.19, z_top - 0.035, x + 0.19, y + 0.19, z_top - 0.002), 'pile_paint')
 
 
 def build_slab():
@@ -472,7 +482,7 @@ def build_floor():
                                  n=16, extra=CORNERS), 'floor')
 
 
-BENCH_DR = [(-90, 'blankets'), (-60, 'books'), (-120, 'games'), (-30, 'toys')]   # drawer bearings (deg) and contents
+BENCH_DR = [(-30, 'blankets'), (-60, 'books'), (-90, 'games'), (-120, 'toys')]   # drawer bearings (deg) and contents
 
 
 def bench_corner(r, a):
@@ -529,8 +539,8 @@ def fill_drawer(nm, what, M, w, d, h, rng):
         x = -w / 2 + 0.01
         for k, m in enumerate(('sage', 'c_wht', 'c_teal', 'cush_w', 'c_lilac')):
             ww = w / 5 - 0.01
-            for j in range(3):
-                put(rbox((x + ww / 2, -d / 2, 0.02 + 0.055 * j + 0.03), (ww - 0.01, d - 0.04, 0.05), 0.02), m if j % 2 == 0 else ('c_wht' if m != 'c_wht' else 'c_grey'))
+            for j in range(4):
+                put(rbox((x + ww / 2, -d / 2, 0.02 + 0.055 * j + 0.03), (ww - 0.01, d - 0.04, 0.052), 0.02), m if j % 2 == 0 else ('c_wht' if m != 'c_wht' else 'c_grey'))
             x += ww + 0.01
     elif what == 'books':
         for row in range(2):
@@ -552,10 +562,10 @@ def fill_drawer(nm, what, M, w, d, h, rng):
             if z > h - 0.07:
                 break
     elif what == 'toys':
-        for k in range(14):
-            r = rng.uniform(0.035, 0.07)
+        for k in range(22):
+            r = rng.uniform(0.04, 0.07)
             x = rng.uniform(-w / 2 + r, w / 2 - r); y = rng.uniform(-d + r, -r)
-            put(ellipsoid((x, y, 0.012 + r + 0.05 * (k // 7)), (r, r, r), 10), COLS[k % len(COLS)])
+            put(ellipsoid((x, y, 0.012 + r + 0.06 * (k // 8)), (r, r, r), 10), COLS[k % len(COLS)])
         put(rbox((0.0, -d / 2, 0.06), (w * 0.5, 0.12, 0.10), 0.04), 'c_yel')
 
 
@@ -817,7 +827,7 @@ def build():
     build_tree()
     build_fx()
     add('_t', (np.array([[[0, 0, -5.0], [0.001, 0, -5.0], [0, 0.001, -5.0]]]), np.array([[[0, 0, 1.0]] * 3])), 'wall_in')
-    MAN = fg.Person('m', 'man', look=LOOK).build('stand', at=(-6.6, -4.3, 40.0))
+    MAN = fg.Person('m', 'man', look=LOOK).build('stand', at=(-6.05, -5.15, 40.0))
     tr_hair(MAN)
     if ph is not None and KIT:
         kit_looks()
@@ -871,21 +881,21 @@ def look(x, y, z, tx, ty, tz, vf=72.0):
 ST = [
     (0.00, 1.10, (look(-8.1, -6.9, 1.55, -1.2, 0.0, 4.0, 76), look(-7.6, -6.3, 1.55, -1.2, 0.0, 3.7, 72))),       # 0 hook
     (1.25, 2.45, (look(6.2, -6.6, 3.3, -0.3, 0.4, -0.6, 66), look(5.6, -6.0, 3.3, -0.3, 0.4, -0.6, 64))),        # 1 x-ray scan
-    (2.60, 4.70, (look(5.3, -5.5, 2.9, -0.2, 0.3, -0.3, 64), look(4.8, -5.1, 2.6, -0.2, 0.3, -0.2, 62))),        # 2 the wrong way
-    (4.85, 7.40, (look(2.7, -4.8, 1.75, 0.3, 0.2, -0.45, 68), look(1.1, -5.1, 1.60, 0.0, 0.2, -0.45, 66))),      # 3 piles between roots
-    (7.55, 9.35, (look(-1.7, -5.7, 0.12, 0.0, -2.0, 0.28, 66), look(-1.0, -5.4, 0.24, 0.0, -2.0, 0.30, 64))),    # 4 the slab floats on the piles
+    (2.60, 4.70, (look(5.9, -6.0, 3.5, 0.0, 0.2, -0.3, 64), look(4.6, -4.8, 3.3, 0.0, 0.2, -0.2, 60))),        # 2 the wrong way (push-in)
+    (4.85, 7.40, (look(6.9, -6.4, 5.0, 0.9, -0.7, -0.45, 62), look(5.6, -7.4, 5.0, 0.5, -0.9, -0.45, 60))),      # 3 piles between roots (high)
+    (7.55, 9.35, (look(-4.2, -8.6, 1.30, 0.0, -1.2, -0.05, 64), look(-3.0, -8.9, 1.15, 0.0, -1.2, 0.0, 62))),   # 4 the slab floats on the piles
     (9.50, 11.40, (look(10.6, -11.2, 2.9, 0.0, 0.4, 1.7, 62), look(9.7, -10.3, 2.8, 0.0, 0.4, 1.7, 60))),       # 5 walls and glass
     (11.55, 13.40, (look(2.8, -2.9, 2.55, 0.0, 0.0, 1.2, 72), look(2.3, -2.7, 2.35, 0.0, 0.0, 0.9, 70))),       # 6 atrium panes + floor collar
     (13.55, 15.20, (look(7.2, -7.4, 7.6, 0.0, 0.0, 3.0, 64), look(6.4, -6.6, 7.0, 0.0, 0.0, 3.2, 62))),         # 7 roof + roof collar
-    (15.35, 17.00, (look(-2.2, -17.5, 1.6, 0.0, 0.0, 6.4, 70), look(-1.2, -16.6, 1.6, 0.0, 0.0, 6.4, 70))),     # 8 the gust (wide)
-    (17.15, 19.00, (look(1.05, -0.80, 2.05, -0.05, -1.25, ZSL, 70), look(0.70, -1.12, 1.95, -0.25, -1.30, ZSL, 66))),   # 9 floor collar flexes (inside the atrium)
+    (15.35, 16.70, (look(6.5, -9.0, 4.2, 0.0, 0.0, 7.0, 70), look(5.6, -8.4, 4.4, 0.0, 0.0, 7.5, 70))),       # 8 the gust: crown and roof
+    (16.85, 19.00, (look(2.9, -2.6, 1.05, 0.0, 0.0, 1.45, 76), look(2.5, -2.9, 0.95, 0.0, 0.0, 1.55, 74))),   # 9 inside: trunk, floor collar, roof ring
     (19.15, 21.40, (look(-1.1, 2.95, 2.05, -4.2, -0.7, 0.5, 74), look(-1.7, 2.85, 1.95, -4.3, -0.3, 0.5, 72))),  # 10 floor, rug, sofa
-    (21.55, 24.00, (look(3.9, -3.1, 2.75, 0.0, 0.0, 0.6, 72), look(4.3, -1.9, 2.70, 0.0, 0.0, 0.6, 70))),      # 11 the round bench
-    (24.15, 26.80, (look(1.3, -3.45, 1.55, 0.2, -1.6, 0.6, 66), look(0.6, -3.50, 1.45, -0.2, -1.6, 0.6, 64))), # 12 bench drawers
+    (21.55, 24.00, (look(4.4, -1.2, 2.75, 0.0, 0.0, 0.6, 72), look(2.5, -3.5, 2.65, 0.0, 0.0, 0.6, 70))),      # 11 the round bench (orbit)
+    (24.15, 26.80, (look(1.7, -3.55, 1.95, 0.3, -1.9, 0.55, 70), look(-0.9, -3.60, 1.90, -0.4, -1.9, 0.55, 68))), # 12 bench drawers
     (26.95, 29.20, (look(-2.7, 1.55, 1.65, -1.2, 3.6, 1.45, 76), look(-0.4, 2.35, 1.60, 0.6, 3.6, 1.45, 74))),  # 13 storage wall
     (29.35, 31.30, (look(3.3, -2.5, 1.75, 5.2, -0.4, 1.50, 68), look(3.5, -1.3, 1.70, 5.2, 0.9, 1.45, 66))),     # 14 kitchen + pantry
     (31.45, 35.90, (look(-3.7, -3.5, 1.60, 0.0, -1.4, 1.2, 70), look(-3.1, -3.6, 1.45, 0.0, -1.4, 1.6, 68))),  # 15 he sits, lights on
-    (36.05, DUR, (look(7.4, -17.6, 1.3, 0.4, 0.0, 5.0, 70), look(2.2, -15.2, 2.9, -0.2, 0.0, 6.2, 70))),        # 16 final wide
+    (36.05, DUR, (look(6.4, -14.0, 3.2, 0.3, 0.0, 3.6, 68), look(2.0, -12.6, 7.0, -0.1, 0.0, 4.4, 68))),        # 16 final wide (crane up)
 ]
 LAND = 0.28
 CUT_AFTER = {9}                                  # hard cut after these stations (the swing would pass through the trunk)
@@ -970,15 +980,15 @@ FCOL_T = [12.68, 12.84, 13.00, 13.16]
 ROOF_T = (13.72, 13.98)
 RCOL_T = (14.40, 14.60)
 GUST_T = (15.35, 19.00)
-OAK_T = [19.30 + 0.12 * k for k in range(8)]
-RUG_T = 20.35
-SOFA_T = 20.60
-SCUSH_T = 20.86
-SPIL_T = 21.00
-CT_T = 21.10
+OAK_T = [19.02 + 0.10 * k for k in range(8)]
+RUG_T = 19.95
+SOFA_T = 20.30
+SCUSH_T = 20.55
+SPIL_T = 20.72
+CT_T = 20.85
 BENCH_T = [21.75 + 0.11 * k for k in range(NB)]
 BCUSH_T = [23.12 + 0.05 * k for k in range(NB)]
-BDR_T = [(24.30, 24.62, 25.35, 25.60), (24.75, 25.07, 26.35, 26.60), (25.25, 25.57, 26.10, 26.35), (25.70, 26.02, 26.45, 26.70)]
+BDR_T = [(24.30, 24.62, 26.25, 26.50), (24.70, 25.02, 26.33, 26.58), (25.10, 25.42, 26.41, 26.66), (25.50, 25.82, 26.49, 26.74)]
 SWALL_T = 27.05
 CUB_T = [27.35 + 0.22 * j for j in range(5)]
 BASK_T = [(28.40, 28.70, 29.00, 29.25), (28.55, 28.85, 29.10, 29.35)]
@@ -1013,7 +1023,7 @@ def drawer_u(t, o0, o1, c0, c1):
 def gust(t):
     """Wind envelope 0..1 (two gusts in the sway demo)."""
     a = 0.0
-    for (g0, g1) in ((15.50, 17.30), (17.10, 18.90), (36.2, 40.6)):
+    for (g0, g1) in ((15.40, 17.20), (16.90, 18.95), (36.2, 40.6)):
         if g0 < t < g1:
             u = (t - g0) / (g1 - g0)
             a = max(a, (math.sin(math.pi * u) ** 1.5) * (0.45 if g0 > 30 else 1.0))
@@ -1033,8 +1043,8 @@ def tree_M(t):
             lean = 1.0 - smooth((t - REW_T[0]) / (REW_T[1] - REW_T[0]))
     g = gust(t)
     sw = g * (math.sin(2 * math.pi * 0.9 * (t - 15.5)) * 0.8 + 0.35)
-    a_sw = math.radians(2.6 * sw)                # sway east-west (across the screen seen from the south)
-    a_ln = math.radians(4.5 * lean)              # the lean, toward the north-east (sideways seen from the south-east)
+    a_sw = math.radians(3.3 * sw)                # sway east-west (across the screen seen from the south)
+    a_ln = math.radians(7.5 * lean)              # the lean, toward the north-east (sideways seen from the south-east)
     q = math.radians(45.0)
     return about(tuple(SWAY_P), R('y', a_sw) @ R('z', q) @ R('y', a_ln) @ R('z', -q))
 
@@ -1084,8 +1094,10 @@ def lights(mats4, vis):
     Ls.append(facing((0.9, -2.0, 1.8), (-0.3, 0.6, -1), 1.2, 0.8, kk(LFILL, 1.4 * fc)))                              # 13 on the floor collar
     xr = ramp(t, SCAN_T[0] - 0.2, REFILL_T[1] + 0.3, 0.3)
     Ls.append(facing((3.5, -5.0, 2.8), (-0.55, 0.65, -0.55), 4.0, 2.0, kk(LFILL, 1.2 * xr)))                          # 14 into the pit
+    kf = ramp(t, KBASE_T - 0.4, KDR_T[-1][3] + 0.3, 0.3)
     us = ramp(t, SLABS_T[0] - 0.5, REFILL_T[1] + 0.2, 0.3)
     Ls.append(facing((-0.6, -6.2, -0.05), (0, 1, 0.08), 5.0, 0.5, kk(LFILL, 1.6 * us)))                               # 15 under the slab
+    Ls.append(facing((3.6, -0.3, 2.6), (1, 0.1, -0.45), 1.4, 4.2, kk(LFILL, 1.8 * kf)))                               # 16 onto the kitchen
     return Ls
 
 
@@ -1096,7 +1108,7 @@ BLENDER = dict(
     separate=[],
     glass=[],
     translucent={},
-    fill_lights=[2, 3, 11, 12, 13, 14, 15],
+    fill_lights=[2, 3, 11, 12, 13, 14, 15, 16],
     wood_scale=(55.0, 1.6),
     bake_px={'floor': 0.0015},
     shutter=0.35,
@@ -1214,7 +1226,7 @@ def world_hook(bpy, sc, world):
         dl.new(mc.outputs['Value'], mx.inputs['Fac'])
         dl.new(tr.outputs['BSDF'], mx.inputs[1]); dl.new(df.outputs['BSDF'], mx.inputs[2])
         dl.new(mx.outputs['Shader'], o.inputs['Surface'])
-    alpha_card('dust', (0.86, 0.83, 0.78), 0.35, 1.1)
+    alpha_card('dust', (0.86, 0.83, 0.78), 0.25, 0.55)
     alpha_card('wisp', (0.95, 0.97, 1.0), 0.9, 1.3, stretch=(1.0, 1.0))
     gm = bpy.data.materials.get('ghost')              # the ghost slab: pale, see-through
     if gm is not None:
@@ -1292,6 +1304,7 @@ def timeline():
     ev(SCAN_T[1], 'scan_end', 0.5, 'chime2')
     ev(REFILL_T[0], 'refill', 0.45, 'swish'); ev(REFILL_T[1], 'refill_end', 0.4, 'chime2')
     appear('roots', SCAN_T[0] - 0.05)
+    C('marks', lambda t: (I4, t < SCAN_T[0] + 0.12))
 
     # ghost: drop, crack, tilt, rewind
     def ghost_u(t):
@@ -1317,8 +1330,10 @@ def timeline():
             u = ghost_u(t)
             if u is None:
                 return I4, False
-            z = 2.6 * (1 - u)
-            a = math.radians(3.0) * lean_u(t) * side
+            z = 1.6 * (1 - u)
+            if t > REW_T[0] and u < 0.25:
+                return I4, False
+            a = math.radians(6.0) * lean_u(t) * side
             M = T(0, 0, z) @ about((0.12, 0.0, -0.02), R('y', -a))
             return M, True
         return f
@@ -1327,7 +1342,9 @@ def timeline():
         u = ghost_u(t)
         if u is None or t < CRACK_T:
             return I4, False
-        return T(0, 0, 2.6 * (1 - u)), True
+        if t > REW_T[0]:
+            return I4, False
+        return T(0, 0, 1.6 * (1 - u)), True
     C('crack', crack)
     ev(GHOST_T[0] - 0.25, 'ghost_whoosh', 0.4, 'swish')
     ev(GHOST_T[1], 'ghost_land', 1.0, 'deep'); ev(GHOST_T[1] + 0.01, 'ghost_land2', 0.7, 'thud')
@@ -1603,7 +1620,7 @@ def man_state(t):
     w = MAN
     if not REST and t < 15.0:                    # he watches the build from the lawn (hidden once the walls are up)
         q = fg.lerp_pose(LOOKUP, dict(LOOKUP, neck=-30, neck_turn=-6), smooth(c01(t / 1.2)))
-        return q, w.root(q, (-6.6, -4.3, 40.0)), t < 9.6
+        return q, w.root(q, (-6.05, -5.15, 40.0)), t < 9.6
     if not REST and t < WALK_T[0][0]:
         return 'stand', w.root('stand', WALK_T[0][1]), False
     if not REST and t < WALK_T[-1][0]:
