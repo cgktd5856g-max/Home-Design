@@ -1,0 +1,30 @@
+/home/user/Home-Design/out/attic_nook_bedroom_long.mp4
+  ok  dmed     7.9  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.36  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.91  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      165  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.19  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    25.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+brightness per second: 0:156 1:168 2:172 3:177 4:174 5:177 6:175 7:171 8:162 9:166 10:167 11:168 12:171 13:154 14:167 15:171 16:167 17:167 18:157 19:156 20:168 21:169 22:159 23:146 24:154 25:159 26:152 27:163 28:160 29:160 30:159 31:161 32:163 33:166 34:167 35:166 36:170 37:167 38:166 39:165
+min 146.5 at 23 s; seconds under 140: []
+black-patch check (luma<12 over 0.5%): [(555, np.float64(0.68)), (556, np.float64(0.54)), (565, np.float64(0.62)), (566, np.float64(0.61)), (567, np.float64(0.67)), (568, np.float64(0.67)), (569, np.float64(0.54)), (570, np.float64(0.63)), (571, np.float64(0.67)), (572, np.float64(0.67)), (573, np.float64(0.66)), (574, np.float64(0.7)), (575, np.float64(0.67)), (576, np.float64(0.72)), (577, np.float64(0.74)), (578, np.float64(0.73)), (579, np.float64(0.73)), (580, np.float64(0.68)), (581, np.float64(0.68)), (582, np.float64(0.63)), (583, np.float64(0.62)), (584, np.float64(0.7)), (585, np.float64(0.72)), (586, np.float64(0.72)), (587, np.float64(0.73)), (588, np.float64(0.68)), (589, np.float64(0.66)), (590, np.float64(0.71)), (591, np.float64(0.71)), (592, np.float64(0.68)), (593, np.float64(0.7)), (594, np.float64(0.74)), (595, np.float64(0.72)), (596, np.float64(0.68)), (597, np.float64(0.71)), (598, np.float64(0.74)), (599, np.float64(0.73)), (600, np.float64(0.73)), (601, np.float64(0.71)), (602, np.float64(0.78))] max 0.8
+wow2_shut     27.20   27.193       -7 ms
+sdr_click     27.52   27.512       -8 ms
+sdr_out       27.80   27.687     -113 ms
+sdr_boing     27.92   27.917       -3 ms
+sdr_shut      28.62   28.615       -5 ms
+chair_out     31.25   31.244       -6 ms
+m_sit2        31.30   31.294       -6 ms
+leds          32.60   32.591       -9 ms
+pend_on       32.85   32.591     -259 ms
+m_sit3        35.55   35.544       -6 ms
+m_flop        35.90   35.893       -7 ms
+m_flop2       36.02   35.893     -127 ms
+final         36.30   35.893     -407 ms
+fin_open      36.60   35.893     -707 ms
+fin_stop      37.67   37.664       -6 ms
+-rw-r--r-- 1 root root 38874797 Dec 28 12:28 /home/user/Home-Design/out/attic_nook_bedroom_long.mp4
+-rw-r--r-- 1 root root 38789413 Dec 28 12:29 /home/user/Home-Design/out/attic_nook_bedroom_long_sfx_only.mp4
