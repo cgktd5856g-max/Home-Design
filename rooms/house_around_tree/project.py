@@ -890,7 +890,7 @@ ST = [
     (11.55, 13.40, (look(2.8, -2.9, 2.55, 0.0, 0.0, 1.2, 72), look(2.3, -2.7, 2.35, 0.0, 0.0, 0.9, 70))),       # 6 atrium panes + floor collar
     (13.55, 15.20, (look(7.2, -7.4, 7.6, 0.0, 0.0, 3.0, 64), look(6.4, -6.6, 7.0, 0.0, 0.0, 3.2, 62))),         # 7 roof + roof collar
     (15.35, 16.70, (look(6.5, -9.0, 4.2, 0.0, 0.0, 7.0, 70), look(5.6, -8.4, 4.4, 0.0, 0.0, 7.5, 70))),       # 8 the gust: crown and roof
-    (16.85, 19.00, (look(2.25, -1.95, 0.78, 0.0, 0.0, 1.05, 74), look(2.05, -2.20, 0.74, 0.0, 0.0, 1.20, 72))),   # 9 inside: trunk, floor collar, roof ring
+    (16.85, 19.00, (look(2.20, -1.90, 1.45, 0.25, -0.35, 0.62, 74), look(2.00, -2.15, 1.40, 0.15, -0.45, 0.70, 72))),   # 9 inside: trunk, floor collar, roof ring
     (19.15, 21.40, (look(-1.1, 2.95, 2.05, -4.2, -0.7, 0.5, 74), look(-1.7, 2.85, 1.95, -4.3, -0.3, 0.5, 72))),  # 10 floor, rug, sofa
     (21.55, 24.00, (look(4.4, -1.2, 2.75, 0.0, 0.0, 0.6, 72), look(2.5, -3.5, 2.65, 0.0, 0.0, 0.6, 70))),      # 11 the round bench (orbit)
     (24.15, 26.80, (look(1.6, -3.55, 2.35, 0.3, -1.95, 0.45, 70), look(-0.9, -3.60, 2.30, -0.4, -1.95, 0.45, 68))), # 12 bench drawers
@@ -1570,10 +1570,10 @@ def timeline():
                 drop(nm, tk - 0.14, tk, 0.35, 'pip' if k % 2 else 'none', 0.35)
         ev(CUB_T[j] + 0.18, f'cubrow{j}', 0.35, 'riffle')
     # kitchen
-    slide('kbase', KBASE_T - 0.30, KBASE_T, (-2.6, 0, 0), 'thud', 0.8)
+    slide('kbase', KBASE_T - 0.30, KBASE_T, (0, 0, 1.2), 'thud', 0.8)
     for i in range(2):
-        C(f'kdr{i}', lambda t, i=i: (T(-0.42 * drawer_u(t, *KDR_T[i]), 0, 0) @ (slide_hidden(t, KBASE_T)), t >= KBASE_T - 0.30))
-        C(f'kdr{i}c', lambda t, i=i: (T(-0.42 * drawer_u(t, *KDR_T[i]), 0, 0) @ (slide_hidden(t, KBASE_T)), t >= KBASE_T - 0.30))
+        C(f'kdr{i}', lambda t, i=i: (T(-0.42 * drawer_u(t, *KDR_T[i]), 0, 0) @ (slide_hidden(t, KBASE_T, (0, 0, 1.2))), t >= KBASE_T - 0.30))
+        C(f'kdr{i}c', lambda t, i=i: (T(-0.42 * drawer_u(t, *KDR_T[i]), 0, 0) @ (slide_hidden(t, KBASE_T, (0, 0, 1.2))), t >= KBASE_T - 0.30))
         ev(KDR_T[i][0] + 0.02, f'kdr{i}_o', 0.45, 'zip'); tl.events[-1]['len'] = KDR_T[i][1] - KDR_T[i][0]
         ev(KDR_T[i][3], f'kdr{i}_c', 0.45, 'clack')
     drop('ktop', KTOP_T - 0.2, KTOP_T, 0.7, 'thud', 0.7)
