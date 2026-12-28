@@ -543,29 +543,38 @@ def fill_drawer(nm, what, M, w, d, h, rng):
                 put(rbox((x + ww / 2, -d / 2, 0.02 + 0.055 * j + 0.03), (ww - 0.01, d - 0.04, 0.052), 0.02), m if j % 2 == 0 else ('c_wht' if m != 'c_wht' else 'c_grey'))
             x += ww + 0.01
     elif what == 'books':
-        for row in range(2):
-            y0 = -0.03 - row * d / 2
+        for row in range(3):
+            y0 = -0.02 - row * d / 3
             x = -w / 2 + 0.01
             k = 0
             while x < w / 2 - 0.05:
                 bw = rng.uniform(0.028, 0.05); bh = rng.uniform(0.17, min(0.24, h - 0.01))
                 m = COLS[int(rng.integers(0, len(COLS)))]
-                put(box(x, y0 - d / 2 + 0.04, 0.012, x + bw, y0, 0.012 + bh), m)
+                put(box(x, y0 - d / 3 + 0.02, 0.012, x + bw, y0, 0.012 + bh), m)
                 x += bw + 0.003; k += 1
     elif what == 'games':
-        z = 0.012
-        for k, m in enumerate(('c_red', 'c_blue', 'c_yel', 'c_grn', 'c_coral', 'c_navy', 'c_teal', 'c_lilac')):
-            hh = rng.uniform(0.035, 0.05)
-            put(box(-w / 2 + 0.01 + 0.01 * (k % 2), -d + 0.03, z, w / 2 - 0.02 - 0.01 * (k % 3), -0.02 - 0.01 * (k % 2), z + hh), m)
-            z += hh + 0.002
-            if z > h - 0.02:
-                break
+        cols_ = ('c_red', 'c_blue', 'c_yel', 'c_grn', 'c_coral', 'c_navy', 'c_teal', 'c_lilac')
+        i = 0
+        for gx in range(2):
+            for gy in range(2):
+                x0_, x1_ = -w / 2 + 0.01 + gx * w / 2, -w / 2 + (gx + 1) * w / 2 - 0.01
+                y0_, y1_ = -d + 0.02 + gy * d / 2, -d + (gy + 1) * d / 2 - 0.01
+                z = 0.012
+                for k in range(3 + (gx + gy) % 2):
+                    hh = 0.045 + 0.012 * ((i + k) % 3)
+                    if z + hh > h - 0.01:
+                        break
+                    put(box(x0_ + 0.006 * (k % 2), y0_, z, x1_ - 0.006 * ((k + 1) % 2), y1_, z + hh), cols_[(i + k) % len(cols_)])
+                    z += hh + 0.002
+                i += 3
     elif what == 'toys':
         for k in range(22):
             r = rng.uniform(0.04, 0.07)
             x = rng.uniform(-w / 2 + r, w / 2 - r); y = rng.uniform(-d + r, -r)
             put(ellipsoid((x, y, 0.012 + r + 0.06 * (k // 8)), (r, r, r), 10), COLS[k % len(COLS)])
-        put(rbox((0.0, -d / 2, 0.06), (w * 0.5, 0.12, 0.10), 0.04), 'c_yel')
+        put(box(w / 2 - 0.22, -d + 0.02, 0.012, w / 2 - 0.01, -d + 0.20, 0.20), 'basket')
+        for i in range(3):
+            put(rbox((w / 2 - 0.115, -d + 0.11, 0.06 + 0.05 * i), (0.17, 0.14, 0.045), 0.02), ('c_pink', 'c_teal', 'c_yel')[i])
 
 
 SOFA = (-HX + WT + 0.05, -HX + WT + 0.95, -1.35, 1.35)
@@ -689,6 +698,15 @@ def build_kitchen(rng):
     add('ksink', box(KX0 + 0.12, 0.10, ZF + 0.80, KX0 + 0.50, 0.78, ZF + 0.902), 'chrome')
     add('ktap', tube([(KX1 - 0.08, 0.44, ZF + 0.90), (KX1 - 0.08, 0.44, ZF + 1.20), (KX1 - 0.25, 0.44, ZF + 1.22), (KX1 - 0.30, 0.44, ZF + 1.12)], 0.014, n=8), 'chrome')
     add('ksplash', box(KX1 - 0.006, y0, ZF + 0.90, KX1, y1, ZF + 1.50), 'marble')
+    add('kwork', box(KX0 + 0.10, -0.75, ZF + 0.90, KX0 + 0.42, -0.30, ZF + 0.925), 'wood_board')
+    add('kwork', lathe([(0.0, 0), (0.09, 0), (0.15, 0.07), (0.14, 0.07), (0.085, 0.01), (0.0, 0.01)], 24, (KX0 + 0.28, 1.30)) if False else
+         xform(lathe([(0.0, 0), (0.09, 0), (0.15, 0.07), (0.14, 0.07), (0.085, 0.01), (0.0, 0.01)], 24), T(KX0 + 0.28, 1.30, ZF + 0.90)), 'ceramic_s')
+    for i, (dx, dy, m) in enumerate(((0.0, 0.0, 'lemon'), (0.06, 0.05, 'orange'), (-0.05, 0.05, 'lemon'), (0.03, -0.06, 'orange'), (-0.04, -0.05, 'tomato'))):
+        add('kwork', ellipsoid((KX0 + 0.28 + dx, 1.30 + dy, ZF + 0.95 + 0.01 * (i % 2)), (0.035, 0.035, 0.035), 10), m)
+    for i in range(3):
+        kp.jar('kwork', (KX1 - 0.12, -2.25 + 0.13 * i, ZF + 0.90), r=0.05, h=0.22 - 0.03 * i, fill=('pasta', 'rice', 'coffee')[i])
+    for i in range(6):
+        add('kwork', xform(lathe([(0.0, 0), (0.12, 0.004), (0.12, 0.014), (0.0, 0.010)], 24), T(KX1 - 0.18, -1.60, ZF + 0.90 + 0.015 * i)), 'ceramic')
     # two open oak shelves (fill with jars, plates, bowls)
     for k, z in enumerate((ZF + 1.55, ZF + 2.00)):
         add(f'kshelf{k}', box(KX1 - 0.30, y0 + 0.2, z, KX1 - 0.004, y1 - 0.2, z + 0.035), 'oak_y')
@@ -702,6 +720,8 @@ def build_kitchen(rng):
     for i in range(3):
         add('ksh1c', lathe([(0.0, 0), (0.12, 0), (0.12, 0.012), (0.0, 0.012)], 24, (KX1 - 0.16, y0 + 0.45)) if False else
             xform(lathe([(0.0, 0), (0.13, 0.004), (0.13, 0.014), (0.0, 0.010)], 24), T(KX1 - 0.16, y0 + 0.45, ZF + 2.035 + 0.016 * i)), 'ceramic_b')
+    for i in range(6):
+        add('ksh1c', xform(lathe([(0.0, 0), (0.13, 0.004), (0.13, 0.014), (0.0, 0.010)], 24), T(KX1 - 0.16, y0 + 0.62, ZF + 2.035 + 0.016 * i)), 'ceramic')
     for i in range(4):
         add('ksh1c', lathe([(0.0, 0), (0.07, 0), (0.11, 0.08), (0.10, 0.08), (0.065, 0.008), (0.0, 0.008)], 20, (KX1 - 0.16, y0 + 0.85 + 0.0 * i)) if i == 0 else
             xform(lathe([(0.0, 0), (0.07, 0), (0.11, 0.08), (0.10, 0.08), (0.065, 0.008), (0.0, 0.008)], 20), T(KX1 - 0.16, y0 + 0.85, ZF + 2.035 + 0.035 * i)), 'ceramic_s')
@@ -879,12 +899,12 @@ ST = [
     (11.55, 13.40, (look(2.8, -2.9, 2.55, 0.0, 0.0, 1.2, 72), look(2.3, -2.7, 2.35, 0.0, 0.0, 0.9, 70))),       # 6 atrium panes + floor collar
     (13.55, 15.20, (look(7.2, -7.4, 7.6, 0.0, 0.0, 3.0, 64), look(6.4, -6.6, 7.0, 0.0, 0.0, 3.2, 62))),         # 7 roof + roof collar
     (15.35, 16.70, (look(6.5, -9.0, 4.2, 0.0, 0.0, 7.0, 70), look(5.6, -8.4, 4.4, 0.0, 0.0, 7.5, 70))),       # 8 the gust: crown and roof
-    (16.85, 19.00, (look(2.20, -1.90, 1.45, 0.25, -0.35, 0.62, 74), look(2.00, -2.15, 1.40, 0.15, -0.45, 0.70, 72))),   # 9 inside: trunk, floor collar, roof ring
+    (16.85, 19.00, (look(2.45, -1.55, 1.50, 0.25, -0.35, 0.62, 74), look(1.55, -2.45, 1.38, 0.10, -0.50, 0.72, 70))),   # 9 inside: trunk, floor collar, roof ring
     (19.15, 21.40, (look(-1.1, 2.95, 2.05, -4.2, -0.7, 0.5, 74), look(-1.7, 2.85, 1.95, -4.3, -0.3, 0.5, 72))),  # 10 floor, rug, sofa
     (21.55, 24.00, (look(4.4, -1.2, 2.75, 0.0, 0.0, 0.6, 72), look(2.5, -3.5, 2.65, 0.0, 0.0, 0.6, 70))),      # 11 the round bench (orbit)
     (24.15, 26.80, (look(1.6, -3.55, 2.35, 0.3, -1.95, 0.45, 70), look(-0.9, -3.60, 2.30, -0.4, -1.95, 0.45, 68))), # 12 bench drawers
     (26.95, 29.20, (look(-2.7, 1.55, 1.65, -1.2, 3.6, 1.45, 76), look(-0.4, 2.35, 1.60, 0.6, 3.6, 1.45, 74))),  # 13 storage wall
-    (29.35, 31.30, (look(3.3, -2.5, 1.75, 5.2, -0.4, 1.50, 68), look(3.5, -1.3, 1.70, 5.2, 0.9, 1.45, 66))),     # 14 kitchen + pantry
+    (29.35, 31.30, (look(3.3, -2.3, 1.80, 5.2, -1.6, 1.60, 68), look(3.4, -0.9, 1.75, 5.2, -0.5, 1.55, 66))),     # 14 kitchen + pantry
     (31.45, 35.90, (look(-3.9, -3.55, 1.65, 0.0, -1.4, 1.2, 70), look(-4.3, -3.65, 1.55, 0.0, -1.4, 1.65, 66))),  # 15 he sits, lights on
     (36.05, DUR, (look(6.4, -14.0, 3.2, 0.3, 0.0, 3.6, 68), look(2.0, -12.6, 7.0, -0.1, 0.0, 4.4, 68))),        # 16 final wide (crane up)
 ]
@@ -1116,7 +1136,7 @@ BLENDER = dict(
 )
 
 
-EXP_KEYS = [(0.0, 1.20, 0.20), (15.35, 16.70, 0.70), (29.35, 31.30, -0.22), (24.15, 26.80, -0.12), (36.05, 37.6, 0.30), (16.85, 19.0, 0.62), (21.55, 24.0, 0.60), (11.55, 13.4, 0.45), (37.6, 40.5, 0.50)]
+EXP_KEYS = [(0.0, 1.20, 0.20), (15.35, 16.70, 0.70), (29.35, 31.30, -0.22), (24.15, 26.80, -0.12), (36.05, 37.6, 0.30), (16.85, 19.0, 0.62), (21.55, 24.0, 0.78), (11.55, 13.4, 0.45), (31.45, 33.6, 0.30), (37.6, 40.5, 0.50)]
 
 
 def world_hook(bpy, sc, world):
@@ -1477,6 +1497,10 @@ def timeline():
             u = c01((t - (t1 - 0.22)) / 0.22)
             s = 0.6 + 0.4 * eob(u, 1.6)
             Mr = about((0, 0, z), S(s, s, 1.0)) @ T(0, 0, 0.5 * (1 - eoc(u)))
+            if k in (1, 2):                        # the bellows squash as the trunk pushes over
+                dx = abs(float(tree_M(t)[0, 2]) * (z - SWAY_P[2]))
+                q = min(1.0, dx / 0.10)
+                Mr = about((0, 0, z), S(1.0 + 0.06 * q, 1.0, 1.0 - 0.45 * q)) @ Mr
             return ring_follow(t, z, frac) @ Mr, True
         C(f'fcol{k}', col)
         ev(FCOL_T[k], f'fcol{k}_t', 0.5, 'bwomp' if k == 3 else 'boing' if k == 1 else 'clunk')
@@ -1590,6 +1614,7 @@ def timeline():
         ev(KDR_T[i][0] + 0.02, f'kdr{i}_o', 0.45, 'zip'); tl.events[-1]['len'] = KDR_T[i][1] - KDR_T[i][0]
         ev(KDR_T[i][3], f'kdr{i}_c', 0.45, 'clack')
     drop('ktop', KTOP_T - 0.2, KTOP_T, 0.7, 'thud', 0.7)
+    drop('kwork', KSINK_T + 0.30, KSINK_T + 0.46, 0.35, 'clink', 0.45)
     drop('ksink', KSINK_T - 0.14, KSINK_T, 0.4, 'tink', 0.5)
     drop('ktap', KSINK_T + 0.04, KSINK_T + 0.16, 0.4, 'tink', 0.4)
     drop('ksplash', KTOP_T - 0.05, KTOP_T + 0.10, 0.6, 'clack', 0.4)
