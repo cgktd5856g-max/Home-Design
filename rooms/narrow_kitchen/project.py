@@ -795,8 +795,8 @@ def look(x, y, z, tx, ty, tz, vf=84.0):
 
 HOOK_A = look(0.88, 0.04, 1.58, 1.08, 4.0, 1.00, 86)
 HOOK_T = 0.22
-HOOK_P = look(0.98, 0.34, 1.40, 0.90, 4.0, 0.95, 80)                     # pushed in and down toward the slam
-HOOK_B = look(1.05, 0.80, 1.38, 0.85, 4.0, 1.05, 74)
+HOOK_P = look(0.98, 0.22, 1.48, 0.90, 4.0, 0.98, 82)                     # pushed in and down toward the slam
+HOOK_B = look(1.05, 0.52, 1.45, 0.85, 4.0, 1.05, 78)
 # (t0, t1, (start, end), cut_in): cut_in = True means a hard cut into this station
 ST = [
     (HOOK_T, 2.30, (HOOK_P, HOOK_B), False),                                                                                   # 0 hook
@@ -810,13 +810,13 @@ ST = [
     (16.40, 18.80, (look(1.25, 1.05, 0.32, 0.62, 1.85, 0.03, 70), look(1.16, 1.28, 0.26, 0.60, 1.85, 0.03, 60)), True),      # 7 toe-kicks, floor level
     (19.00, 21.20, (look(0.82, 2.05, 1.45, 1.10, 0.68, 1.20, 72), look(0.85, 1.80, 1.42, 1.10, 0.68, 1.18, 66)), True),      # 8 pegboard from the north
     (21.40, 23.60, (look(1.18, 2.98, 1.32, 1.37, 3.85, 1.10, 62), look(1.22, 3.22, 1.22, 1.37, 3.85, 1.10, 52)), True),     # 9 garage
-    (23.80, 25.40, (look(1.18, 1.45, 1.85, 0.55, 2.95, 0.90, 74), look(1.16, 1.70, 1.80, 0.55, 2.95, 0.88, 70)), False),     # 10a hob, behind her
-    (25.60, 26.60, (look(1.20, 3.32, 1.80, 0.72, 2.95, 0.65, 72), look(1.18, 3.24, 1.70, 0.72, 2.95, 0.65, 64)), False),     # 10b spice from above
+    (23.80, 25.40, (look(1.20, 1.05, 1.95, 0.60, 2.90, 0.90, 62), look(1.18, 1.35, 1.92, 0.60, 2.92, 0.88, 58)), False),     # 10a hob, behind her
+    (25.60, 26.60, (look(1.24, 3.34, 2.10, 0.92, 3.04, 0.50, 46), look(1.22, 3.30, 2.00, 0.92, 3.04, 0.50, 40)), False),     # 10b spice from above
     (26.80, 28.80, (look(0.90, 3.15, 1.55, 1.25, 1.75, 0.95, 76), look(0.88, 2.95, 1.50, 1.25, 1.75, 0.92, 70)), True),      # 11a table folds (end-on)
     (29.00, 30.80, (look(0.80, 2.90, 1.95, 1.30, 1.50, 0.60, 76), look(0.82, 2.70, 1.85, 1.30, 1.45, 0.62, 70)), False),     # 11b stools, she sits
-    (31.00, 33.60, (look(0.66, 0.20, 1.72, 1.25, 1.45, 0.95, 76), look(0.70, 0.42, 1.55, 1.28, 1.50, 0.92, 64)), True),      # 12 the cup, lights on
+    (31.00, 33.60, (look(0.72, 2.95, 1.78, 1.30, 1.20, 0.85, 62), look(0.78, 2.62, 1.62, 1.30, 1.20, 0.85, 56)), True),      # 12 the cup, lights on
     (33.80, 37.20, (look(1.10, 1.85, 2.05, 0.45, 3.10, 0.55, 70), look(0.85, 2.30, 1.95, 1.40, 3.75, 1.05, 66)), False),     # 13 cascade close
-    (37.40, DUR, (look(0.90, 0.45, 1.52, 1.10, 4.0, 1.00, 80), HOOK_A), True),                                                                                    # 14 final wide (loops)
+    (37.40, DUR, (look(0.80, 3.32, 1.90, 1.00, 0.0, 0.80, 80), look(0.84, 3.10, 1.80, 1.00, 0.0, 0.85, 76)), True),                                                                                    # 14 final wide (loops)
 ]
 
 
@@ -868,9 +868,9 @@ LEFT_T = (0.44, 0.62, 0.78)                      # drawer base, hob base, filler
 NRUN_T = 1.00
 RBASE_T = 1.22
 WTOP_T = (1.48, 1.72)                            # left worktop, north worktop
-SINK_T, TAP_T, HOB_T = 2.70, 2.92, 3.12
-TILE_T = (3.40, 3.58, 3.76, 3.94)
-LEDGE_T = 4.15
+SINK_T, TAP_T, HOB_T = 1.95, 2.18, 2.70
+TILE_T = (3.32, 3.54, 3.76, 3.98)
+LEDGE_T = 4.20
 SHELF_T = (4.78, 4.98)
 TABLE_T = 5.18
 DISH_T = 5.38
@@ -1113,8 +1113,8 @@ def timeline():
     drop('sink', SINK_T - 0.15, SINK_T, 0.30, 0.02, 0.6, 'clink')
     drop('tap', TAP_T - 0.14, TAP_T, 0.25, 0.04, 0.45, 'tink')
     drop('hob', HOB_T - 0.14, HOB_T, 0.25, 0.02, 0.55, 'clack')
-    drop('pan_h', HOB_T + 0.30, HOB_T + 0.42, 0.20, 0.05, 0.4, 'clank')
-    drop('board', HOB_T + 0.12, HOB_T + 0.24, 0.18, 0.04, 0.35, 'clack')
+    drop('pan_h', HOB_T + 0.40, HOB_T + 0.52, 0.20, 0.05, 0.4, 'clank')
+    drop('board', HOB_T + 0.20, HOB_T + 0.32, 0.18, 0.04, 0.35, 'clack')
     for i, t1 in enumerate(TILE_T):
         fly(f'tile{i}', t1 - 0.14, t1, (0.10, 0.0, 0.0), 0.0, 0.40, 'tick' if i % 2 else 'clack')
     drop('ledge', LEDGE_T - 0.14, LEDGE_T, 0.22, 0.04, 0.45, 'tink')
@@ -1397,7 +1397,7 @@ WALK4 = [(29.55, TABLE_AT), (29.95, (1.02, 1.32, None)), (30.30, (1.30, 0.96, 0.
 SIT_T = (30.35, 30.80)
 SIP_T = (32.20, 32.70, 33.40)                     # lifts the cup to sip, holds, lowers
 
-ARMS_OUT = dict(fg.POSES['stand'], sh_l_out=66, sh_r_out=66, sh_l=10, sh_r=10, elbow_l=58, elbow_r=58, sh_l_rot=80, sh_r_rot=80,
+ARMS_OUT = dict(fg.POSES['stand'], sh_l_out=60, sh_r_out=60, sh_l=12, sh_r=12, elbow_l=68, elbow_r=68, sh_l_rot=72, sh_r_rot=72,
                 spine=-2, neck=-4, knee_l=4, hip_l=2)
 
 
@@ -1446,7 +1446,44 @@ def cook_pose(t):
     return q
 
 
+def arm_ik(q, at, target_fn):
+    """Set sh/elbow (both arms) so each hand reaches target_fn(side) = world point, in the figure's sagittal plane."""
+    w = WOMAN
+    q = dict(q)
+    for sd in ('l', 'r'):
+        q[f'sh_{sd}'] = 0.0; q[f'elbow_{sd}'] = 0.0; q[f'sh_{sd}_out'] = 6.0
+    Ms = w.fk(q, w.root(q, at))
+    yaw = math.radians(at[2])
+    fwd = np.array([math.sin(yaw), math.cos(yaw), 0.0])
+    L1, L2 = w.p['upper'], w.p['fore'] + 0.07
+    for sd in ('l', 'r'):
+        S0 = Ms[f'uarm_{sd}'][:3, 3]
+        d = np.array(target_fn(sd)) - S0
+        f, dz = float(d @ fwd), float(d[2])
+        dist = min(math.hypot(f, dz), L1 + L2 - 1e-4)
+        e = math.pi - math.acos(max(-1.0, min(1.0, (L1 * L1 + L2 * L2 - dist * dist) / (2 * L1 * L2))))
+        th = math.atan2(f, -dz)
+        sh = th - math.atan2(L2 * math.sin(e), L1 + L2 * math.cos(e))
+        q[f'sh_{sd}'] = math.degrees(sh); q[f'elbow_{sd}'] = math.degrees(e)
+    return q
+
+
+def edge_pt(t, sd):
+    a = tab_angle(t)
+    hx, hz = HINGE_T
+    L = hx - TAB_X0
+    return (hx - L * math.cos(a) - 0.01, TABLE_AT[1] + (0.17 if sd == 'l' else -0.17), hz + L * math.sin(a) + 0.01)
+
+
 def fold_pose(t):
+    """Guiding the table down: both hands on its free edge (arm IK), following it down to waist height."""
+    base = dict(fg.POSES['stand'], spine=8, neck=6, knee_l=8, hip_l=4)
+    g = smooth(c01((t - (TABD_T[0] - 0.45)) / 0.40))
+    tgt = arm_ik(base, TABLE_AT, lambda sd: edge_pt(max(t, TABD_T[0]), sd))
+    return fg.lerp_pose(idle_pose(t), tgt, g)
+
+
+def _old_fold_pose(t):
     """Guiding the table down: arms up to its top edge, following it down to waist height."""
     a = tab_angle(t) / (math.pi / 2)                               # 1 up .. 0 down
     g = smooth(c01((t - (TABD_T[0] - 0.40)) / 0.35))

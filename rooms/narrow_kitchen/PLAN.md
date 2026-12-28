@@ -66,6 +66,14 @@ Visual style target (never commit it): https://i.ytimg.com/vi/bOECPmgeP6I/oar2.j
 | 21.40-23.60 | 5 Appliance garage | The lift-up door rises (hiss) on a kettle and toaster |
 | 23.80-26.60 | 6 Hob + spice pull-out, two angles | She cooks; she pulls the spice rack out beside the hob (three packed tiers) |
 | 26.80-30.80 | 7 Fold-down table, two angles | She folds the table down from the wall, its leg swings down; the stools hop off the hooks, unfold, land |
-| 31.00-33.60 | She sits with a cup | Mug lands; lights on (under-cabinet strip, pendant) |
+| 31.00-33.60 | She sits with a cup, from the north, 3/4 at mid-distance | Mug lands; lights on (under-cabinet strip, pendant) |
 | 33.80-37.20 | Cascade, high down the aisle | Carousel, garage and spice rack close |
-| 37.40-40.00 | Final wide | Drifts back to the hook pose (loops) |
+| 37.40-40.00 | Final wide from the window end, looking south (hard cut) | The whole tidy kitchen, her small and complete at the table (coordinator note; the loop back to frame 1 is dropped) |
+
+### Changes after review (gates 1-2 and the coordinator)
+- Sage lower fronts instead of sage tiles (white square tiles now): the hook slam reads against the white walls.
+- Hook: elbows bent ~68 deg, forearms up, hands just short of both walls; a gentle push-in as the sink base slams.
+- Carousel from a 3/4 view at worktop height (she stands aside on the right); toe-kicks from floor level; garage close
+  across the worktop, packed (kettle, toaster with toast pop, mugs, jars); modern procedural kettle; dark glass hob.
+- She guides the table down with her hands on its edge (arm IK); the table is laid (plate, croissant, fruit bowl).
+- Build landings 0.2-0.3 s apart; sink and tap moved into the hook shot.
