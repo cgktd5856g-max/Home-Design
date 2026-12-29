@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "text": "How does a tiny metal pin... hold an entire airplane together?",
+  "t0": 0.15,
+  "t1": 4.075
+ },
+ {
+  "i": 1,
+  "text": "It starts as a coil of aluminum wire.",
+  "t0": 4.425,
+  "t1": 6.815
+ },
+ {
+  "i": 2,
+  "text": "A machine snips off a short piece, and slams one end flat into a head.",
+  "t0": 7.165,
+  "t1": 11.794
+ },
+ {
+  "i": 3,
+  "text": "Now it looks like a nail, without the point.",
+  "t0": 12.144,
+  "t1": 14.704
+ },
+ {
+  "i": 4,
+  "text": "On the wing, a hole is drilled through two sheets of metal, and the rivet slides in.",
+  "t0": 15.054,
+  "t1": 19.961
+ },
+ {
+  "i": 5,
+  "text": "Then a rivet gun hammers the head, while a heavy steel bar pushes back from the other side.",
+  "t0": 20.311,
+  "t1": 25.623
+ },
+ {
+  "i": 6,
+  "text": "The tail squashes flat into a second head.",
+  "t0": 25.973,
+  "t1": 28.575
+ },
+ {
+  "i": 7,
+  "text": "Now it can't come out either way.",
+  "t0": 28.925,
+  "t1": 30.845
+ },
+ {
+  "i": 8,
+  "text": "It clamps the sheets together so tightly, they act like one piece of metal.",
+  "t0": 31.195,
+  "t1": 35.718
+ },
+ {
+  "i": 9,
+  "text": "And a big airliner is held together by hundreds of thousands of them.",
+  "t0": 36.068,
+  "t1": 40.121
+ }
+]

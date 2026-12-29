@@ -1,0 +1,38 @@
+{
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.35,
+ "start": 0.15,
+ "lines": [
+  {
+   "text": "How does a tiny metal pin... hold an entire airplane together?"
+  },
+  {
+   "text": "It starts as a coil of aluminum wire."
+  },
+  {
+   "text": "A machine snips off a short piece, and slams one end flat into a head."
+  },
+  {
+   "text": "Now it looks like a nail, without the point."
+  },
+  {
+   "text": "On the wing, a hole is drilled through two sheets of metal, and the rivet slides in."
+  },
+  {
+   "text": "Then a rivet gun hammers the head, while a heavy steel bar pushes back from the other side."
+  },
+  {
+   "text": "The tail squashes flat into a second head."
+  },
+  {
+   "text": "Now it can't come out either way."
+  },
+  {
+   "text": "It clamps the sheets together so tightly, they act like one piece of metal."
+  },
+  {
+   "text": "And a big airliner is held together by hundreds of thousands of them."
+  }
+ ]
+}
