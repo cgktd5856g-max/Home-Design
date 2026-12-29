@@ -68,7 +68,7 @@ COL_R, CAP_R = 1.5, 3.5
 HEAD_Z = (5.2, 6.4)
 PILES_XY = [(0.0, 0.0), (0.0, -2.1), (0.0, 2.1), (-2.1, 0.0), (-2.1, -2.1), (-2.1, 2.1)]
 PILE_R, PILE_TOP, PILE_BOT = 0.42, -6.4, -15.0
-P1X = -11.0                                      # the existing pier
+P1X = -15.0                                      # the existing pier
 TIP = np.array([0.0, 0.0, 21.0])                 # crane boom tip (over the ring centre)
 PIV = np.array([-7.6, -12.2, 2.6])               # crane boom foot
 SUN_AZ, SUN_EL = 118.0, 50.0                     # sun from the east-south-east: the section face is sunlit
@@ -245,13 +245,13 @@ def materials():
     mat('gravel_e', tex=3, col=srgb(196, 186, 170), p=(0.18,))
     mat('rock', tex=3, col=srgb(200, 200, 198), p=(0.07,))
     mat('base', col=srgb(234, 236, 238), rough=0.9)
-    mat('steel', col=srgb(112, 140, 168), rough=0.42, f0=0.05, glossy=True)          # dusty-blue sheet piles (the accent)
-    mat('steel_e', col=srgb(112, 140, 168), rough=0.42, f0=0.05, glossy=True)
+    mat('steel', col=srgb(112, 140, 168), rough=0.30, f0=0.08, glossy=True)          # dusty-blue sheet piles (the accent)
+    mat('steel_e', col=srgb(112, 140, 168), rough=0.30, f0=0.08, glossy=True)
     mat('waler', col=srgb(96, 122, 150), rough=0.45, f0=0.05, glossy=True)
     mat('waler_e', col=srgb(96, 122, 150), rough=0.45, f0=0.05, glossy=True)
-    mat('conc', tex=3, col=srgb(222, 222, 218), p=(0.04,))
-    mat('conc_e', tex=3, col=srgb(222, 222, 218), p=(0.04,))
-    mat('conc_old', tex=3, col=srgb(214, 214, 210), p=(0.04,))
+    mat('conc', tex=3, col=srgb(228, 229, 230), p=(0.04,))
+    mat('conc_e', tex=3, col=srgb(228, 229, 230), p=(0.04,))
+    mat('conc_old', tex=3, col=srgb(222, 223, 224), p=(0.04,))
     mat('rebar', col=srgb(150, 118, 96), rough=0.6)
     mat('rebar_e', col=srgb(150, 118, 96), rough=0.6)
     mat('asphalt', tex=3, col=srgb(150, 152, 156), p=(0.08,))
@@ -300,13 +300,11 @@ def kit_looks():
     for m in ('shore', 'shore_e'):
         ph.texture(m, 'clean_pebbles', tile=1.6, tint=srgb(210, 200, 182), tint_amount=0.6, detail=0.8, rough=0.9)
     for m in ('gravel', 'gravel_e'):
-        ph.texture(m, 'sandy_gravel', tile=1.1, tint=srgb(200, 190, 172), tint_amount=0.6, detail=0.9)
-    ph.texture('rock', 'marble_cliff_02', tile=5.0, tint=srgb(204, 202, 198), tint_amount=0.8, detail=0.7, rough=0.9)
+        ph.texture(m, 'sandy_gravel', tile=1.1, tint=srgb(206, 176, 136), tint_amount=0.8, detail=0.9)
+    ph.texture('rock', 'marble_cliff_02', tile=5.0, tint=srgb(208, 212, 218), tint_amount=0.85, detail=0.7, rough=0.9)
     for m in ('conc', 'conc_e', 'conc_old', 'parapet'):
-        ph.texture(m, 'concrete_floor_02', tile=2.0, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.85, detail=0.45)
+        ph.texture(m, 'concrete_floor_02', tile=2.0, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.97, detail=0.4)
     ph.texture('asphalt', 'asphalt_02', tile=3.0, tint=srgb(150, 152, 156), tint_amount=0.8, detail=0.6)
-    for m in ('steel', 'steel_e'):
-        ph.texture(m, 'painted_metal_shutter', tile=2.0, tint=srgb(112, 140, 168), tint_amount=0.9, detail=0.35, normal=0.3)
     ph.texture('deckw', 'brown_planks_09', tile=1.5, tint=srgb(214, 206, 192), tint_amount=0.9, detail=0.5)
 
 
@@ -455,7 +453,7 @@ def build_sheets():
         add('waler' if side < 0 else 'walerE', (P, N), 'waler' if side < 0 else 'waler_e')
 
 
-HOOK_AT = (4.4, -11.0)
+HOOK_AT = (1.7, -7.4)
 
 # ------------------------------------------------------------------------------------------- foundation and pier
 CAP_L = [(SILT_B, -5.8), (-5.8, BED)]
@@ -766,14 +764,14 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 
 ST = [
-    (0.00, 1.40, (look(6.6, -16.2, 1.25, -3.0, -2.0, 4.6, 72), look(6.2, -15.4, 1.45, -3.2, -1.6, 4.8, 70)), False),      # 0 hook
+    (0.00, 1.40, (look(9.0, -16.0, 9.0, -4.8, 0.0, 3.4, 68), look(8.4, -15.0, 9.4, -4.9, 0.2, 3.4, 66)), False),          # 0 hook
     (1.55, 3.55, (look(26.0, -25.0, 13.0, -3.0, 0.0, 4.0, 54), look(24.0, -24.0, 14.5, -3.0, 0.0, 4.0, 52)), False),      # 1 wide
-    (3.70, 5.75, (look(22.0, -22.0, 6.0, -2.0, -1.0, -4.0, 52), look(19.0, -18.0, 4.0, -1.5, -0.5, -4.2, 52)), True),      # 2 x-ray, ghost
+    (3.70, 5.75, (look(17.0, -20.0, 7.0, -2.0, -1.0, -4.0, 52), look(15.0, -17.0, 4.5, -1.5, -0.5, -4.2, 52)), True),      # 2 x-ray, ghost
     (5.90, 8.20, (look(16.0, -10.0, 0.0, -1.5, 2.0, -3.8, 54), look(15.0, -4.0, -0.5, -1.5, 5.5, -4.0, 52)), False),       # 3 the cloud
     (8.35, 10.10, (look(9.2, -11.2, 2.8, 2.2, -3.0, 0.0, 66), look(8.2, -10.2, 3.6, 2.0, -2.5, 0.0, 64)), False),         # 4 first sheets
     (10.25, 13.95, (look(15.0, -16.0, 15.0, 0.0, 0.0, -1.0, 54), look(12.0, -16.0, 17.0, 0.0, 0.0, -1.5, 52)), False),    # 5 the ring
-    (14.10, 16.40, (look(13.0, -10.0, 6.0, 3.0, -2.0, -1.0, 58), look(12.0, -8.0, 8.0, 1.5, -1.0, -2.5, 56)), False),     # 6 pump
-    (16.55, 19.25, (look(11.0, -11.0, 18.0, 0.0, 0.0, -4.0, 56), look(-4.0, -14.0, 23.0, 0.0, 0.0, -4.0, 54)), False),    # 7 dry hole
+    (14.10, 15.20, (look(13.0, -10.0, 6.0, 3.0, -2.0, -1.0, 58), look(12.0, -8.5, 7.5, 2.0, -1.5, -2.0, 56)), False),     # 6 pump
+    (15.35, 19.25, (look(7.0, -10.0, 21.0, 0.0, 0.0, -4.0, 54), look(1.5, -7.5, 18.5, 0.0, 0.0, -4.5, 54)), False),      # 7 the drain, near overhead
     (19.40, 21.40, (look(13.0, -4.0, -3.0, -1.5, 0.0, -6.0, 60), look(10.5, 2.0, -3.5, -1.5, 0.3, -6.0, 58)), True),      # 8 dig (x-ray)
     (21.55, 23.75, (look(17.0, -1.0, -7.0, -0.5, 0.0, -10.5, 58), look(15.5, 1.5, -6.0, -0.5, 0.0, -10.0, 56)), True),    # 9 piles
     (23.90, 25.85, (look(15.0, -7.0, 3.0, -0.5, 0.0, -3.0, 58), look(13.5, -5.0, 1.5, -0.5, 0.0, -3.5, 56)), False),      # 10 cage
@@ -849,16 +847,16 @@ def camera(t):
 
 
 # ------------------------------------------------------------------------------------------- beat sheet (seconds)
-XA = (3.72, 4.32, 8.05, 8.55)                     # x-ray A: fade in, full, fade out
-XB_ = (19.30, 19.90, 29.10, 29.70)                # x-ray B
+XA = (3.72, 4.32, 8.30, 8.65)                     # x-ray A: fade in, full, fade out
+XB_ = (18.75, 19.30, 29.15, 29.55)                # x-ray B
 HOOK_T = 0.28
 G_T = dict(hop=4.30, pour=4.62, hit=4.90, bed=5.20, stop=5.55, wash=5.90, rew0=7.40, rew1=7.92, off=8.05)
 SH_ORDER = [8, 9, 10, 11, 12, 13, 0, 1, 2, 3, 4, 5, 6, 7]
 SH_T = {k: 8.62 + 0.29 * i for i, k in enumerate(SH_ORDER)}
 WALER_T = 13.20
 PONT_T, HOSE_T, PUMP_ON = 14.30, 14.55, 14.75
-JET = (14.85, 17.55)
-DRAIN = (15.00, 17.25)
+JET = (14.85, 18.40)
+DRAIN = (15.40, 18.30)
 EXC_T, EXC_OUT = 19.62, (21.20, 21.55)
 DIG_T = (20.05, 20.50, 20.95)
 PILE_T = [21.62 + 0.34 * k for k in range(len(PILES_XY))]
@@ -1142,7 +1140,7 @@ def world_hook(bpy, sc, world):
         _wsec_shader(m)
         if not REST:
             _wrap_alpha(m, xray, nfr, fps, 'wsec')
-    for nm, col, em, ka in (('cloud', (0.95, 0.55, 0.45), 0.45, 0.95), ('splash', (0.95, 0.98, 1.0), 0.45, 0.85),
+    for nm, col, em, ka in (('cloud', (0.97, 0.46, 0.36), 0.6, 1.0), ('splash', (0.95, 0.98, 1.0), 0.45, 0.85),
                             ('dust', (0.70, 0.58, 0.42), 0.25, 0.75)):
         m = bpy.data.materials.get(nm)
         if m is not None:
@@ -1188,7 +1186,7 @@ def world_hook(bpy, sc, world):
 
 FADE_MATS = ('water_e', 'bed_e', 'shore_e', 'grass_e', 'silt_e', 'gravel_e', 'steel_e', 'waler_e', 'conc_e', 'rebar_e',
              'pontoon_e', 'pump_e', 'pumpb_e', 'hose_e')
-EXPO = [(0.0, 0.0), (13.8, 0.0), (14.2, 0.28), (16.4, 0.22), (16.7, 0.0), (31.2, 0.0), (31.5, 0.15), (35.8, 0.12), (36.1, 0.0)]                               # (t, extra exposure) keys, linear in between (tuned on look tests)
+EXPO = [(0.0, 0.0), (13.8, 0.0), (14.2, 0.40), (15.2, 0.45), (15.5, 0.30), (16.3, 0.40), (17.6, 0.40), (18.4, 0.20), (19.3, 0.0), (31.2, 0.0), (31.5, 0.22), (35.8, 0.12), (36.1, 0.0)]                               # (t, extra exposure) keys, linear in between (tuned on look tests)
 
 
 def exposure_extra(t):
@@ -1383,7 +1381,7 @@ def timeline():
         g = smooth(c01((tau - G_T['bed']) / (G_T['stop'] + 0.2 - G_T['bed'])))
         w = c01((tau - G_T['wash']) / (G_T['rew0'] - G_T['wash']))
         cx, cy = GH_X, GH_Y + 3.2 * eoc(w) * 1.0
-        rx, ry, rz = 0.9 * g, 0.9 * g * (1 + 1.2 * w), 0.45 * g * (1 - 0.6 * w)
+        rx, ry, rz = 1.5 * g, 1.5 * g * (1 + 1.4 * w), 0.7 * g * (1 - 0.6 * w)
         sc_ = 1 - 0.85 * smooth(c01((w - 0.35) / 0.65))
         return (cx, cy, BED + rz * sc_ * 0.7), (rx * sc_, ry * sc_, rz * sc_)
 
@@ -1510,8 +1508,8 @@ def timeline():
     for nm in ('plug', 'plugE'):
         def pl(t, nm=nm):
             h = plug_h(t)
-            if t > BACKFILL:
-                h = 1.0
+            if t > 34.0:
+                h = max(h, 0.96 * smooth(c01((t - 34.0) / 1.1)))
             return about((0, 0, SILT_B), S(1, 1, max(h, 1e-3))), h > 0.01 and (ch(t) if nm.endswith('E') else True)
         tl.custom(nm, pl)
     tl.custom('pitE', lambda t: (I4, ch(t)))

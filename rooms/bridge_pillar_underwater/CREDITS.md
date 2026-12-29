@@ -15,7 +15,6 @@ Every asset below is from Poly Haven (https://polyhaven.com) under CC0 (public d
 | fir_sapling | model | Rob Tuytel, Rico Cilliers | https://polyhaven.com/a/fir_sapling |
 | grass_ground | texture | Charlotte Baglioni | https://polyhaven.com/a/grass_ground |
 | marble_cliff_02 | texture | Amal Kumar | https://polyhaven.com/a/marble_cliff_02 |
-| painted_metal_shutter | texture | Dario Barresi, Rico Cilliers, Charlotte Baglioni | https://polyhaven.com/a/painted_metal_shutter |
 | pine_sapling_small | model | Rob Tuytel, Rico Cilliers | https://polyhaven.com/a/pine_sapling_small |
 | sandy_gravel | texture | Charlotte Baglioni | https://polyhaven.com/a/sandy_gravel |
 | shrub_02 | model | Rico Cilliers | https://polyhaven.com/a/shrub_02 |
