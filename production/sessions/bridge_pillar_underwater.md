@@ -5,7 +5,7 @@ Repository: this session has cgktd5856g-max/Home-Design checked out at branch cl
 READ FIRST, fully:
 0. production/LESSONS.md: everything 10 earlier sessions learned the hard way. Apply all of it. It is the most important file.
 1. HANDOFF.md (repo root): the production process, pipeline and conventions (sections 4-8).
-2. production/plans/V1_bridge_pillar_underwater.md: your video's full plan. Copy it to rooms/bridge_pillar_underwater/PLAN.md and keep that copy up to date as you make changes.
+2. production/plans/V3_bridge_pillar_underwater.md: your video's full plan. Copy it to rooms/bridge_pillar_underwater/PLAN.md and keep that copy up to date as you make changes.
 3. rooms/bedroom/project.py and the finished replicas (rooms/loft_hidden_closet with its realkit.py, rooms/bedroom_blue_door, rooms/kitchen_wall_break): copy the structure (HOLDS camera from pipeline/camkit.py, fixed light slots, door_z / drawer_fn / appear, cloth / pillow / garment / stack / plant, BLENDER dict, ROOM_REST probes).
 4. pipeline/figure.py: use the realism kit's people kinds (see REALISM KIT below).
 5. pipeline/music.py: the sound kinds already exist (thud, tick, swish, chime, bonk, clack, scrape, zip, chime2, clunk, deep, tink, riffle, bip, boing, hum, pip, bwomp, roll, clink, ratchet, pluck, bell, rumble, clank, click, creak, pluck_step). Reuse them. If you add a new sound, give it a NEW name and never change what an existing name means.
@@ -65,6 +65,13 @@ COORDINATOR NOTES (apply these on top of the plan)
 - Read research/trends_dec29_2026_voiced.md for why this premise was chosen. Follow the plan's beat sheet. Where a beat doesn't read on a phone, improve how it is shot, and note any change in rooms/bridge_pillar_underwater/PLAN.md.
 - Shared code: never change what an existing name in figure.py, music.py, animkit.py, camkit.py, polyhaven.py or kitprops.py means. Give every new pose, sound or helper the prefix bp_, or keep it inside rooms/bridge_pillar_underwater/project.py (preferred). Two sister sessions are building other videos and will be merged with yours.
 - music.json: any MUSIC key replaces music.py's default MUSIC dict, so copy the whole default dict in before adding keys.
+- BETTER THAN THE ORIGINAL (the owner's words: "replicate them but better"). The original proved the idea. We beat it on:
+  - clarity: one idea per line, with the picture showing exactly that;
+  - satisfaction: a crisp close-up and a sound for every mechanical step, plus a slow-motion money shot;
+  - pace: something new every 1-2 s and no dead air;
+  - look: brighter and cleaner, a smoother camera;
+  - the ending: a payoff wide that could loop.
+  Look at the style-target thumbnail only for the subject, and make ours prettier.
 - Not a room: the owner asked for explainers like the ones they sent, so the "whole room" and "packed storage" rules don't apply here. Keep the clean, bright look: bright blue-green water, pale concrete, a white-blue sky, dusty blue steel and green banks. It must never be grey or murky.
 - Water is the hard part.
   - River surface: a principled BSDF with low roughness and slight transmission, and gentle animated ripples (a displaced noise texture moving downstream).
