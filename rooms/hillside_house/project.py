@@ -410,6 +410,8 @@ def build_terrain(rng):
             x, y = rng.uniform(-200, 200), rng.uniform(46, 240)
         if -7 < x < 22 and y > -14 and y < 40 and k >= 6:
             continue
+        if -18 < x < 28 and -30 < y < -9:
+            continue
         h = rng.uniform(5.0, 9.0) if y < 40 else rng.uniform(6.0, 10.0)
         pine('trees_w' if x < XC else 'trees_e', x, y, ground(y, x) - 0.2, h, rng, '' if x < XC else '_c')
 
@@ -559,8 +561,8 @@ def build_house(rng):
     w = 'wwest'
     add(w, box(HX0, WY1, FZ - 0.03, HX0 + 0.15, GY0, zc), 'render')
     add(w, box(HX0 + 0.15, WY1 + 0.004, FZ, HX0 + 0.154, GY0, zc), 'white_in')
-    for k in range(18):                                                             # oak cladding boards outside
-        y = WY0 + 0.02 + k * 0.285
+    for k in range(5):                                                              # oak strip by the glass corner
+        y = 4.12 + k * 0.285
         add(w, box(HX0 - 0.03, y, FZ - 0.03, HX0, y + 0.27, zc + 0.10), 'clad_z')
     # east gable with the kitchen window (opening y 1.70..3.40, z FZ+1.00..FZ+2.35)
     e = 'weast'
@@ -572,13 +574,9 @@ def build_house(rng):
     for (ya, yb) in ((WY1, wy0), (wy1, GY0)):
         add(e, box(x0 - 0.004, ya, FZ, x0, yb, zc), 'white_in')
     add(e, box(x0 - 0.004, wy0, FZ, x0, wy1, wz0), 'white_in'); add(e, box(x0 - 0.004, wy0, wz1, x0, wy1, zc), 'white_in')
-    for k in range(18):
-        y = WY0 + 0.02 + k * 0.285
-        if y + 0.27 < wy0 - 0.02 or y > wy1 + 0.02:
-            add(e, box(x1, y, FZ - 0.03, x1 + 0.03, y + 0.27, zc + 0.10), 'clad_z')
-        else:
-            add(e, box(x1, y, FZ - 0.03, x1 + 0.03, y + 0.27, wz0 - 0.02), 'clad_z')
-            add(e, box(x1, y, wz1 + 0.02, x1 + 0.03, y + 0.27, zc + 0.10), 'clad_z')
+    for k in range(5):                                                              # oak strip by the glass corner
+        y = 4.12 + k * 0.285
+        add(e, box(x1, y, FZ - 0.03, x1 + 0.03, y + 0.27, zc + 0.10), 'clad_z')
     for bb in (box(x0, wy0, wz0, x1, wy0 + 0.04, wz1), box(x0, wy1 - 0.04, wz0, x1, wy1, wz1), box(x0, wy0, wz0, x1, wy1, wz0 + 0.04),
                box(x0, wy0, wz1 - 0.04, x1, wy1, wz1)):
         add(e, bb, 'alu_w')
@@ -609,7 +607,7 @@ def build_house(rng):
     # roof: slab with an overhang, white fascia and a ceiling
     r = 'roof'
     add(r, box(HX0 - 0.30, WY0 - 0.30, zc, HX1 + 0.30, GY1 + 0.70, zc + 0.10), 'render')
-    add(r, box(HX0 - 0.30, WY0 - 0.30, zc + 0.10, HX1 + 0.30, GY1 + 0.70, zc + 0.28), 'render')
+    add(r, box(HX0 - 0.30, WY0 - 0.30, zc + 0.10, HX1 + 0.30, GY1 + 0.70, zc + 0.18), 'render')
     add(r, box(HX0 + 0.15, WY1, zc - 0.012, HX1 - 0.15, GY0, zc), 'ceiling')
     add(r, box(HX0 - 0.30, GY1, zc - 0.02, HX1 + 0.30, GY1 + 0.70, zc), 'clad_x')                   # oak soffit outside
     # downlights (off; on at the lights-on beat)
@@ -1088,6 +1086,9 @@ def build():
         ph.model('svase', 'ceramic_vase_01', at=(SWX[3] + 0.20, (SWY[0] + SWY[1]) / 2, SWZ[2]), height=0.30, proxy_mat='ceramic')
         ph.model('sbask', 'wicker_basket_02', at=((SWX[1] + SWX[2]) / 2 + 0.24, (SWY[0] + SWY[1]) / 2, SWZ[2]), size=0.36, mode='new',
                  proxy_mat='c_tan')
+        ph.model('grove_w', 'fir_sapling', at=(-1.0, -14.5, ground(-14.5)), height=6.5, yaw=8, proxy_mat='pine')
+        ph.model('grove_w2', 'pine_sapling_small', at=(-9.0, -19.0, ground(-19.0)), height=6.0, yaw=40, proxy_mat='pine')
+        ph.model('grove_e', 'fir_sapling', at=(16.0, -13.5, ground(-13.5)), height=6.0, yaw=-12, proxy_mat='pine')
         ph.model('dplant', 'potted_plant_02', at=(8.55, 8.55, FZ + 0.43), height=0.75, yaw=60, proxy_mat='leaf2')
         ph.credits(HERE)
     else:
@@ -1137,7 +1138,7 @@ def look(x, y, z, tx, ty, tz, vf=74.0):
 
 F = FZ
 ST = [
-    (0.00, 1.45, (look(13.2, -1.6, 1.90, 3.4, 1.6, -1.5, 78), look(11.4, -0.6, 1.50, 3.4, 1.9, -1.8, 76)), False),           # 0 hook
+    (0.00, 1.45, (look(13.4, -1.2, 1.20, 3.4, 1.8, -1.2, 78), look(11.6, -0.3, 0.95, 3.4, 2.1, -1.5, 76)), False),           # 0 hook
     (1.65, 5.05, (look(25.5, 11.5, 3.6, XC, 4.6, -2.6, 64), look(24.5, 9.5, 3.0, XC, 4.6, -2.8, 62)), False),               # 1 x-ray, ghost
     (5.25, 7.65, (look(17.8, 5.0, -1.6, XC, 3.4, -4.8, 64), look(17.0, 2.8, -2.6, XC, 3.2, -5.2, 62)), False),               # 2 piles
     (7.85, 10.45, (look(16.4, -2.2, 0.6, XC, -0.9, -1.0, 66), look(15.8, -1.2, 0.0, XC, -0.4, -1.5, 64)), False),           # 3 wall, rain soaks in
@@ -1148,10 +1149,10 @@ ST = [
     (20.85, 23.05, (look(2.30, 2.55, F + 1.25, 1.6, 5.4, F + 0.40, 74), look(1.65, 3.05, F + 1.05, 1.6, 5.4, F + 0.35, 70)), True),   # 7 seat
     (23.25, 25.65, (look(4.10, 4.95, F + 1.60, 2.5, 1.6, F + 0.55, 74), look(3.30, 4.55, F + 1.35, 2.6, 1.6, F + 0.50, 70)), False),  # 8 living
     (25.85, 29.25, (look(6.70, 5.15, F + 1.30, 7.4, 2.0, F + 0.75, 74), look(7.50, 4.55, F + 1.35, 7.1, 2.9, F + 0.35, 68)), False),  # 9 kitchen
-    (29.45, 31.85, (look(26.0, 7.6, -1.2, 5.6, 7.0, -0.6, 48), look(25.0, 6.6, 0.4, 5.6, 7.0, -0.3, 47)), True),        # 10 deck, side-on
+    (29.45, 31.85, (look(19.5, 16.5, -4.6, 5.2, 6.4, -0.2, 52), look(18.0, 14.8, -2.2, 5.2, 6.6, 0.2, 52)), True),        # 10 deck, side-on
     (32.05, 35.65, (look(7.65, 5.75, F + 2.30, 5.3, 7.9, F + 0.45, 70), look(7.45, 6.05, F + 2.15, 5.2, 8.0, F + 0.45, 68)), True),   # 11 man
-    (35.85, 38.30, (look(6.60, 6.40, F + 1.75, 5.2, 9.0, F + 0.60, 70), look(23.5, 1.8, 0.8, 4.6, 5.2, -2.4, 56)), False),   # 12 pull back
-    (38.30, DUR, (look(23.5, 1.8, 0.8, 4.6, 5.2, -2.4, 56), look(22.6, 1.1, 0.5, 4.6, 5.1, -2.5, 54)), False),             # 13 final drift
+    (35.85, 38.30, (look(6.10, 5.70, F + 2.10, 5.0, 8.4, F + 0.45, 70), look(22.5, 17.0, -2.6, 5.2, 4.6, -0.6, 54)), False),   # 12 pull back
+    (38.30, DUR, (look(22.5, 17.0, -2.6, 5.2, 4.6, -0.6, 54), look(21.6, 16.1, -2.5, 5.2, 4.6, -0.7, 53)), False),             # 13 final drift
 ]
 LAND = 0.26
 PAN = 10.0
@@ -1685,6 +1686,7 @@ def timeline():
     # ================= 1.7-5.0 x-ray: the ground in front fades; the ghost house slides and rewinds
     tl.custom('chunk', lambda t: (I4, chunk_alpha(t) > (0.002 if BLENDER_RUN else 0.5)))
     tl.custom('trees_e', lambda t: (I4, chunk_alpha(t) > 0.5))
+    tl.custom('grove_e', lambda t: (I4, chunk_alpha(t) > 0.5))
     ev(XRAY_T[0] + 0.05, 'xray', 0.5, 'swish'); ev(XRAY_T[1] - 0.05, 'xray2', 0.45, 'chime2')
     tl.custom('slab', lambda t: (T(*(SLOPE_DIR * ghost_state(t)[0] * 0.96)), GHOST_ON - 0.1 <= t < GOFF[1]))
 

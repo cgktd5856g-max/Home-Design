@@ -84,3 +84,12 @@ Visual style target (never commit it): https://i.ytimg.com/vi/GC5rEwfL1rI/oar2.j
   slope, echoing frame 1.
 - Hard cuts replace the swings that wiped through geometry (into the window seat, onto the deck, to the man).
 - Slope pines moved off the swing paths; far hills taller; rock is now a natural pale cliff texture; warmer grade.
+
+### Coordinator fixes (29 Dec), applied before the final render
+- The house reads as the dream home from outside: both gables white render with an oak strip by the glass corner, a
+  slimmer roof edge; the deck shot (29.45 s) and the final wide are now 3/4 from downhill, so the full-height glass,
+  the lit interior and the man on the deck show.
+- The final wide turns x-ray again at 37.4-38.4 s: the piles in rock, the wall and the drain under the finished house.
+- The nearest cone pines on the hilltop are replaced by Poly Haven fir and pine sapling groups scaled to young trees
+  (fir_tree_01 and pine_tree_01 are 0.5-0.9 GB each and ran this 15 GB machine out of memory).
+- 36 s: the pull-back starts higher and further from the man, so he is not cropped. Frame 1 is a little lower.
