@@ -303,7 +303,7 @@ def kit_looks():
         ph.texture(m, 'sandy_gravel', tile=1.1, tint=srgb(206, 176, 136), tint_amount=0.8, detail=0.9)
     ph.texture('rock', 'marble_cliff_02', tile=5.0, tint=srgb(208, 212, 218), tint_amount=0.85, detail=0.7, rough=0.9)
     for m in ('conc', 'conc_e', 'conc_old', 'parapet'):
-        ph.texture(m, 'concrete_floor_02', tile=2.0, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.97, detail=0.4)
+        ph.texture(m, 'concrete_floor_02', tile=2.0, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.97, detail=0.25)
     ph.texture('asphalt', 'asphalt_02', tile=3.0, tint=srgb(150, 152, 156), tint_amount=0.8, detail=0.6)
     ph.texture('deckw', 'brown_planks_09', tile=1.5, tint=srgb(214, 206, 192), tint_amount=0.9, detail=0.5)
 
@@ -456,8 +456,8 @@ def build_sheets():
 HOOK_AT = (1.7, -7.4)
 
 # ------------------------------------------------------------------------------------------- foundation and pier
-CAP_L = [(SILT_B, -5.8), (-5.8, BED)]
-COL_L = [(BED, -3.0), (-3.0, -1.0), (-1.0, 1.0), (1.0, 3.1), (3.1, HEAD_Z[0])]
+CAP_L = [(SILT_B, -5.8), (-5.8, BED - 0.06)]
+COL_L = [(BED - 0.06, -3.0), (-3.0, -1.0), (-1.0, 1.0), (1.0, 3.1), (3.1, HEAD_Z[0])]
 
 
 def build_foundation():
@@ -701,7 +701,7 @@ GH_X, GH_Y = -1.6, -2.0
 
 
 def build_ghost():
-    add('g_hop', lathe([(0.15, 7.2), (0.9, 8.4), (0.9, 9.4), (0.0, 9.4)], n=24, c=(GH_X, GH_Y)), 'ghost')
+    add('g_hop', lathe([(0.15, 4.0), (0.9, 5.2), (0.9, 6.2), (0.0, 6.2)], n=24, c=(GH_X, GH_Y)), 'ghost')
     add('g_str', tube([(GH_X, GH_Y, 0.0), (GH_X, GH_Y, 1.0)], 0.32, n=12), 'ghost')
     add('g_lump', ellipsoid((0, 0, 0), (1.0, 1.0, 1.0), 14), 'ghost')
     if BLENDER_RUN:
@@ -771,7 +771,7 @@ ST = [
     (8.35, 10.10, (look(9.2, -11.2, 2.8, 2.2, -3.0, 0.0, 66), look(8.2, -10.2, 3.6, 2.0, -2.5, 0.0, 64)), False),         # 4 first sheets
     (10.25, 13.95, (look(15.0, -16.0, 15.0, 0.0, 0.0, -1.0, 54), look(12.0, -16.0, 17.0, 0.0, 0.0, -1.5, 52)), False),    # 5 the ring
     (14.10, 15.20, (look(13.0, -10.0, 6.0, 3.0, -2.0, -1.0, 58), look(12.0, -8.5, 7.5, 2.0, -1.5, -2.0, 56)), False),     # 6 pump
-    (15.35, 19.25, (look(7.0, -10.0, 21.0, 0.0, 0.0, -4.0, 54), look(1.5, -7.5, 18.5, 0.0, 0.0, -4.5, 54)), False),      # 7 the drain, near overhead
+    (15.35, 19.25, (look(9.5, -9.5, 5.2, 0.0, 0.0, -3.2, 56), look(6.0, -13.0, 16.5, 0.0, 0.0, -4.0, 54)), False),       # 7 the drain: rim level, craning up
     (19.40, 21.40, (look(13.0, -4.0, -3.0, -1.5, 0.0, -6.0, 60), look(10.5, 2.0, -3.5, -1.5, 0.3, -6.0, 58)), True),      # 8 dig (x-ray)
     (21.55, 23.75, (look(17.0, -1.0, -7.0, -0.5, 0.0, -10.5, 58), look(15.5, 1.5, -6.0, -0.5, 0.0, -10.0, 56)), True),    # 9 piles
     (23.90, 25.85, (look(15.0, -7.0, 3.0, -0.5, 0.0, -3.0, 58), look(13.5, -5.0, 1.5, -0.5, 0.0, -3.5, 56)), False),      # 10 cage
@@ -779,8 +779,8 @@ ST = [
     (29.20, 31.20, (look(13.0, -13.0, 3.0, 0.0, 0.0, 3.0, 58), look(11.0, -12.0, 4.5, 0.0, 0.0, 3.5, 56)), False),        # 12 above water
     (31.35, 33.65, (look(14.0, -15.0, 13.0, 0.0, 0.0, 0.0, 54), look(12.0, -14.0, 14.0, 0.0, 0.0, 0.0, 52)), False),      # 13 walls out
     (33.80, 35.90, (look(10.0, -12.0, 11.0, 0.0, 0.0, -2.0, 54), look(8.0, -11.0, 9.0, 0.0, 0.0, -1.5, 54)), False),     # 14 the river back
-    (36.05, 38.55, (look(21.0, -19.0, 10.5, 3.0, 0.0, 6.5, 52), look(17.0, -16.0, 12.0, 1.0, 0.0, 6.5, 52)), False),      # 15 the deck
-    (38.55, DUR, (look(17.0, -16.0, 12.0, 1.0, 0.0, 6.5, 52), look(25.0, -27.0, 15.0, -1.0, 0.0, 5.0, 50)), False),       # 16 final drift
+    (36.05, 38.55, (look(14.0, -14.0, 9.5, 1.0, 0.0, 6.5, 54), look(11.5, -12.0, 10.0, -0.5, 0.0, 6.6, 54)), False),      # 15 the deck
+    (38.55, DUR, (look(11.5, -12.0, 10.0, -0.5, 0.0, 6.6, 54), look(25.0, -27.0, 15.0, -1.0, 0.0, 5.0, 50)), False),       # 16 final drift
 ]
 PAN = 12.0
 SHAKES = []                                      # (t, amplitude)
@@ -848,15 +848,15 @@ def camera(t):
 
 # ------------------------------------------------------------------------------------------- beat sheet (seconds)
 XA = (3.72, 4.32, 8.30, 8.65)                     # x-ray A: fade in, full, fade out
-XB_ = (18.75, 19.30, 29.15, 29.55)                # x-ray B
+XB_ = (18.75, 19.30, 29.08, 29.28)                # x-ray B
 HOOK_T = 0.28
 G_T = dict(hop=4.30, pour=4.62, hit=4.90, bed=5.20, stop=5.55, wash=5.90, rew0=7.40, rew1=7.92, off=8.05)
 SH_ORDER = [8, 9, 10, 11, 12, 13, 0, 1, 2, 3, 4, 5, 6, 7]
 SH_T = {k: 8.62 + 0.29 * i for i, k in enumerate(SH_ORDER)}
 WALER_T = 13.20
 PONT_T, HOSE_T, PUMP_ON = 14.30, 14.55, 14.75
-JET = (14.85, 18.40)
-DRAIN = (15.40, 18.30)
+JET = (14.85, 17.40)
+DRAIN = (15.15, 17.15)
 EXC_T, EXC_OUT = 19.62, (21.20, 21.55)
 DIG_T = (20.05, 20.50, 20.95)
 PILE_T = [21.62 + 0.34 * k for k in range(len(PILES_XY))]
@@ -1042,10 +1042,10 @@ def _wsec_shader(m):
     nt, N, L = _nodes(m)
     N.clear()
     o = N.new('ShaderNodeOutputMaterial')
-    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.56, 0.84, 0.92, 1.0)
-    em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.40, 0.78, 0.92, 1.0); em.inputs['Strength'].default_value = 0.55
+    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.44, 0.78, 0.90, 1.0)
+    em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.28, 0.70, 0.90, 1.0); em.inputs['Strength'].default_value = 0.6
     ad = N.new('ShaderNodeAddShader')
-    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.22
+    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.30
     L.new(tr.outputs['BSDF'], ad.inputs[0]); L.new(em.outputs['Emission'], ad.inputs[1])
     L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(ad.outputs['Shader'], mx.inputs[2])
     lp = N.new('ShaderNodeLightPath')
@@ -1158,7 +1158,7 @@ def world_hook(bpy, sc, world):
         gl.new(pr.outputs['BSDF'], ad.inputs[0]); gl.new(em.outputs['Emission'], ad.inputs[1])
         gl.new(tr.outputs['BSDF'], mx.inputs[1]); gl.new(ad.outputs['Shader'], mx.inputs[2])
         gl.new(mx.outputs['Shader'], o.inputs['Surface'])
-        base = np.array((0.62, 0.80, 0.98)); red = np.array((0.98, 0.52, 0.44))
+        base = np.array((0.62, 0.80, 0.98)); red = np.array((0.92, 0.56, 0.48))
         k0 = 0.42
         for f in range(nfr):
             t = f / fps
@@ -1186,7 +1186,7 @@ def world_hook(bpy, sc, world):
 
 FADE_MATS = ('water_e', 'bed_e', 'shore_e', 'grass_e', 'silt_e', 'gravel_e', 'steel_e', 'waler_e', 'conc_e', 'rebar_e',
              'pontoon_e', 'pump_e', 'pumpb_e', 'hose_e')
-EXPO = [(0.0, 0.0), (13.8, 0.0), (14.2, 0.40), (15.2, 0.45), (15.5, 0.30), (16.3, 0.40), (17.6, 0.40), (18.4, 0.20), (19.3, 0.0), (31.2, 0.0), (31.5, 0.22), (35.8, 0.12), (36.1, 0.0)]                               # (t, extra exposure) keys, linear in between (tuned on look tests)
+EXPO = [(0.0, 0.0), (13.8, 0.0), (14.2, 0.40), (15.2, 0.45), (15.3, 0.60), (16.4, 0.62), (17.1, 0.40), (18.4, 0.20), (19.3, 0.0), (31.2, 0.0), (31.5, 0.22), (35.8, 0.12), (36.1, 0.0)]                               # (t, extra exposure) keys, linear in between (tuned on look tests)
 
 
 def exposure_extra(t):
@@ -1369,9 +1369,9 @@ def timeline():
         tau = ghost_tau(t)
         if tau < G_T['pour']:
             return I4, False
-        zb = 7.2 - 13.5 * c01((tau - G_T['pour']) / (G_T['bed'] - G_T['pour'])) ** 1.6
+        zb = 4.0 - 10.3 * c01((tau - G_T['pour']) / (G_T['bed'] - G_T['pour'])) ** 1.6
         zb = max(BED + 0.3, zb)
-        zt = 7.2 - 13.0 * c01((tau - G_T['stop']) / 0.35) ** 1.4
+        zt = 4.0 - 9.8 * c01((tau - G_T['stop']) / 0.35) ** 1.4
         if zt <= zb + 0.05:
             return I4, False
         return T(0, 0, zb) @ S(1, 1, zt - zb), gvis(t)
@@ -1509,7 +1509,7 @@ def timeline():
         def pl(t, nm=nm):
             h = plug_h(t)
             if t > 34.0:
-                h = max(h, 0.96 * smooth(c01((t - 34.0) / 1.1)))
+                h = max(h, smooth(c01((t - 34.0) / 1.1)))
             return about((0, 0, SILT_B), S(1, 1, max(h, 1e-3))), h > 0.01 and (ch(t) if nm.endswith('E') else True)
         tl.custom(nm, pl)
     tl.custom('pitE', lambda t: (I4, ch(t)))
