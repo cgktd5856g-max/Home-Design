@@ -78,3 +78,9 @@ break so each sentence has its own timing. Spoken "aluminum" (US voice). Voice e
 | 36.00-38.20 | 8 "And a big airliner is held together..." | Close along the fuselage side: rows of rivets zip across the panels in cascades (pluck ticks). |
 | 38.20-40.20 | 8 "...by hundreds of thousands of them." | Fast pull back and up to the whole airliner; glint cascades sweep over the wing and fuselage. |
 | 40.20-42.20 | (end) | Final drifting wide of the airliner and hangar. |
+
+**Changes after the coordinator check (29 Dec):** zinc-chromate primer green on the ribs, spar and doubler (sheet 2) with its
+cut face; anodised gold/blue/violet rivets in the tray and bins; a dusty-blue header machine with bevelled edges and
+satin steel tooling; a feed close-up (7.10-8.40) and a snip close-up (8.40-9.30) before the punch; brushed-grey metal
+cut faces on the rivet and skin; the bucking-bar shot (22.55-24.10) is a side-on macro between the ribs with the hands
+out of frame; a gun-tip close-up at 21.40; the hook camera 6.5 cm from the hole with the rivet spinning at the lens.

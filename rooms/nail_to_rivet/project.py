@@ -205,20 +205,20 @@ def materials():
     mat('lip', col=srgb(214, 218, 224), rough=0.15, metal=1)
     mat('alu', tex=14, col=srgb(222, 226, 230), rough=0.34, metal=1, p=(0,))         # brushed aluminium
     mat('alu_f', tex=14, col=srgb(222, 226, 230), rough=0.34, metal=1, p=(0,))       # the x-ray front of the skin
-    mat('dbl', tex=14, col=srgb(204, 210, 218), rough=0.28, metal=1, p=(0,))         # sheet 2 (doubler)
-    mat('dbl_f', tex=14, col=srgb(204, 210, 218), rough=0.28, metal=1, p=(0,))
-    mat('cut1', col=srgb(140, 166, 200), rough=0.32, f0=0.05, glossy=True)          # cut face of sheet 1
-    mat('cut2', col=srgb(104, 136, 180), rough=0.32, f0=0.05, glossy=True)          # cut face of sheet 2 (blue tint)
+    mat('dbl', col=srgb(184, 196, 104), rough=0.55, f0=0.04, glossy=True)         # sheet 2 (doubler)
+    mat('dbl_f', col=srgb(184, 196, 104), rough=0.55, f0=0.04, glossy=True)
+    mat('cut1', tex=14, col=srgb(150, 160, 176), rough=0.30, f0=0.06, glossy=True, p=(0,))          # cut face of sheet 1
+    mat('cut2', col=srgb(170, 186, 88), rough=0.45, f0=0.05, glossy=True)          # cut face of sheet 2 (blue tint)
     mat('rivet', col=srgb(232, 234, 238), rough=0.24, metal=1)                         # shiny rivet
     mat('riv_f', col=srgb(232, 234, 238), rough=0.24, metal=1)                         # the x-ray front halves
-    mat('rcut', col=srgb(236, 238, 242), rough=0.25, f0=0.05, glossy=True)          # rivet cut face (lightest)
-    mat('steel', col=srgb(196, 202, 210), rough=0.32, metal=1)
+    mat('rcut', tex=14, col=srgb(206, 210, 218), rough=0.22, f0=0.08, glossy=True, p=(0,))          # rivet cut face (lightest)
+    mat('steel', col=srgb(214, 218, 224), rough=0.20, metal=1)
     mat('steel_d', col=srgb(160, 166, 176), rough=0.38, metal=1)
     mat('scut', col=srgb(206, 210, 216), rough=0.35, f0=0.05, glossy=True)          # cut face of steel tooling
-    mat('mach', col=srgb(228, 230, 232), rough=0.42, f0=0.04, glossy=True)          # machine body
-    mat('mach_b', col=srgb(124, 150, 180), rough=0.4, f0=0.04, glossy=True)         # the machine's dusty-blue band
+    mat('mach', col=srgb(132, 158, 188), rough=0.40, f0=0.04, glossy=True)          # machine body
+    mat('mach_b', col=srgb(236, 238, 240), rough=0.4, f0=0.04, glossy=True)         # the machine's dusty-blue band
     mat('mach_in', col=srgb(238, 240, 242), rough=0.6)
-    mat('hm_cover', col=srgb(228, 230, 232), rough=0.42, f0=0.04, glossy=True)      # front cover (x-ray fade)
+    mat('hm_cover', col=srgb(132, 158, 188), rough=0.40, f0=0.04, glossy=True)      # front cover (x-ray fade)
     mat('rubber', col=srgb(70, 74, 80), rough=0.6)
     mat('gun', col=srgb(212, 216, 220), rough=0.3, f0=0.05, glossy=True)
     mat('gun_b', col=srgb(118, 146, 178), rough=0.4, f0=0.04, glossy=True)
@@ -232,8 +232,12 @@ def materials():
     mat('rline', col=(0, 0, 0), emis=(1.4, 2.0, 2.9))
     mat('glint', col=(0, 0, 0), emis=(2.6, 4.6, 8.0))
     mat('wire', col=srgb(222, 226, 232), rough=0.18, metal=1)
-    mat('die_f', col=srgb(176, 182, 190), rough=0.28, metal=1)
+    mat('die_f', col=srgb(214, 218, 224), rough=0.20, metal=1)
     mat('set_f', col=srgb(176, 182, 190), rough=0.28, metal=1)
+    mat('primer', col=srgb(184, 196, 104), rough=0.55, f0=0.04, glossy=True)          # zinc-chromate primer
+    mat('ano_g', col=srgb(214, 178, 92), rough=0.22, metal=1)
+    mat('ano_b', col=srgb(92, 140, 206), rough=0.22, metal=1)
+    mat('ano_v', col=srgb(150, 112, 196), rough=0.22, metal=1)
     mat('swarf', col=srgb(226, 230, 236), rough=0.15, metal=1)
     mat('oak', tex=2, col=srgb(222, 196, 160), p=(0, 3.0))
     mat('slat', col=srgb(244, 244, 242), rough=0.5)
@@ -713,18 +717,18 @@ def build_machine():
     for (lx, ly) in ((tx0, ty0), (tx1 - 0.03, ty0), (tx0, ty1 - 0.03), (tx1 - 0.03, ty1 - 0.03)):
         slab('stand', lx, ly, 0.0, lx + 0.03, ly + 0.03, tz0 - 0.03, 'mach')
     rng = np.random.default_rng(5)
-    for k in range(420):
+    for k in range(520):
         x = rng.uniform(tx0 + 0.012, tx1 - 0.012); y = rng.uniform(ty0 + 0.012, ty1 - 0.012)
         dx = (x - (tx0 + tx1) / 2) / ((tx1 - tx0) / 2); dy = (y - (ty0 + ty1) / 2) / ((ty1 - ty0) / 2)
         hz = tz0 + 0.008 + 0.032 * max(0.0, 1 - 0.55 * dx * dx - 0.55 * dy * dy) * rng.uniform(0.55, 1.0)
         M = T(x, y, hz) @ R('z', rng.uniform(0, 2 * PI)) @ R('x', rng.uniform(0.9, 2.2)) @ T(0, 0, 0.0015)
-        full_rivet('tr_pile', 0.0, 0.0, G, 'rivet', u=0.0, n=8, M=M, lite=True)
+        full_rivet('tr_pile', 0.0, 0.0, G, ('ano_g', 'ano_b', 'ano_v', 'rivet')[k % 4], u=0.0, n=8, M=M, lite=True)
     # rivets that pour into the tray (each built where it lands)
     for k in range(POUR_N):
         x = rng.uniform(tx0 + 0.05, tx1 - 0.05); y = rng.uniform(ty0 + 0.05, ty1 - 0.05)
         POUR_AT.append((x, y))
         M = T(x, y, tz0 + 0.040 + 0.004 * (k % 3)) @ R('z', rng.uniform(0, 2 * PI)) @ R('x', PI / 2 + rng.uniform(-0.3, 0.3)) @ T(0, 0, 0.0015)
-        full_rivet(f'tr_r{k}', 0.0, 0.0, G, 'rivet', u=0.0, n=14, M=M)
+        full_rivet(f'tr_r{k}', 0.0, 0.0, G, ('ano_g', 'ano_b', 'ano_v')[k % 3], u=0.0, n=14, M=M)
     # the shelf of coloured rivet bins behind the machine (colour from filled storage)
     sx0, sx1, sy = -38.6, -33.4, 29.6
     for z in (0.0, 0.55, 1.10, 1.65):
@@ -740,7 +744,7 @@ def build_machine():
             slab('bins', bx + 0.04, sy + 0.02, zb + 0.04, bx + 0.30, sy + 0.04 - 0.001, zb + 0.20, m)
             for j in range(10):
                 M = T(bx + 0.06 + 0.043 * j, sy + 0.23, zb + 0.30 - 0.002) @ R('z', 0.3 * j) @ R('x', PI / 2 * (j % 2)) @ T(0, 0, -(G + TAIL_L) / 2)
-                full_rivet('bins', 0.0, 0.0, G, 'rivet', u=0.0, n=6, M=M, lite=True)
+                full_rivet('bins', 0.0, 0.0, G, ('ano_g', 'ano_b', 'ano_v', 'rivet')[(k + row) % 4], u=0.0, n=6, M=M, lite=True)
 
 
 # ------------------------------------------------------------------------------------------- the wing workstation
@@ -833,9 +837,9 @@ def build_panel():
     """The open wing-skin panel on its jig: skin + doubler (split for the x-ray), ribs, rear spar, posts, rows of rivets."""
     build_joint()
     for x in RIBS:
-        slab('wp_ribs', x - 0.0015, PY0 + 0.01, ZS - T1 - 0.12, x + 0.0015, PY1 - 0.01, ZS - T1 - 0.0004, 'alu')
-        slab('wp_ribs', x - 0.012, PY0 + 0.01, ZS - T1 - 0.12, x + 0.012, PY1 - 0.01, ZS - T1 - 0.117, 'alu')
-    slab('wp_ribs', PX0 + 0.02, 30.598, ZS - T1 - 0.15, PX1 - 0.02, 30.602, ZS - T1 - 0.0004, 'alu')
+        slab('wp_ribs', x - 0.0015, PY0 + 0.01, ZS - T1 - 0.12, x + 0.0015, PY1 - 0.01, ZS - T1 - 0.0004, 'primer')
+        slab('wp_ribs', x - 0.012, PY0 + 0.01, ZS - T1 - 0.12, x + 0.012, PY1 - 0.01, ZS - T1 - 0.117, 'primer')
+    slab('wp_ribs', PX0 + 0.02, 30.598, ZS - T1 - 0.15, PX1 - 0.02, 30.602, ZS - T1 - 0.0004, 'primer')
     for (x, y) in ((RIBS[0], PY0 + 0.12), (RIBS[0], PY1 - 0.12), (RIBS[-1], PY0 + 0.12), (RIBS[-1], PY1 - 0.12)):
         slab('wp_jig', x - 0.04, y - 0.04, 0.03, x + 0.04, y + 0.04, ZS - T1 - 0.12 - 0.0005, 'jig')
         slab('wp_jig', x - 0.16, y - 0.16, 0.0, x + 0.16, y + 0.16, 0.03, 'jig')
@@ -1200,7 +1204,7 @@ _HP = wing_upper(HOOK_S, HOOK_XI, -1)
 _HN = wing_normal(HOOK_S, HOOK_XI, -1)
 _HD = wing_upper(HOOK_S - 0.05, HOOK_XI, -1) - wing_upper(HOOK_S + 0.05, HOOK_XI, -1)
 _HD = _HD / np.linalg.norm(_HD)
-HOOK_A = lookv(_HP - _HD * 0.09 + _HN * 0.030, _HP + _HN * 0.075 + _HD * 0.03, 64)
+HOOK_A = lookv(_HP - _HD * 0.065 + _HN * 0.022, _HP + _HN * 0.060 + _HD * 0.02, 60)
 HOOK_M = lookv(_HP - _HD * 0.10 + _HN * 0.030, _HP + _HD * 3.0 + _HN * 0.42, 62)
 HOOK_B = lookv(_HP - _HD * 0.55 + _HN * 0.30, _HP + _HD * 2.4 + _HN * 0.40, 60)
 WIDE1 = look(-14.0, -44.0, 7.5, 0.5, 0.5, 3.2, 32)
@@ -1213,7 +1217,8 @@ ST = [  # (t0, t1, (start, end), ease)
     (0.00, 1.75, (HOOK_M, HOOK_B), 'hook'),                                                                                  # 0 hook
     (1.75, 4.30, (HOOK_B, WIDE1), 'crane'),                                                                                 # 1 crane out
     (4.30, 7.10, (look(-36.05, 26.30, 1.05, -37.05, 27.33, 0.66, 56), look(-35.85, 26.30, 1.28, -35.30, DY, 1.18, 52)), 'lin'),  # 2 coil
-    (7.10, 9.30, (look(-34.925, 26.60, 1.105, WX + 0.022, DY, 1.068, 30), look(-34.945, 26.78, 1.095, WX + 0.024, DY, 1.068, 27)), 'lin'),  # 3 x-ray
+    (7.10, 8.40, (look(-34.925, 26.60, 1.105, WX + 0.022, DY, 1.075, 30), look(-34.985, 27.08, 1.098, WX, DY, 1.088, 22)), 'lin'),  # 3 x-ray, feed
+    (8.40, 9.30, (look(WX + 0.035, 27.13, 1.098, WX + 0.020, DY, 1.080, 26), look(WX + 0.045, 27.15, 1.085, XD - 0.005, DY, 1.055, 28)), 'lin'),  # 3b snip
     (9.30, 12.00, (look(XD + 0.025, DY - 0.185, ZD + 0.038, XD, DY, ZD + 0.006, 24), look(XD - 0.012, DY - 0.160, ZD + 0.030, XD, DY, ZD + 0.006, 23)), 'lin'),  # 4 die
     (12.00, 13.45, (look(XD + 0.010, 27.095, ZD + 0.040, XD, 27.22, ZD + 0.022, 30), look(XD - 0.008, 27.105, ZD + 0.040, XD, 27.22, ZD + 0.022, 29)), 'lin'),  # 5 ghost nail
     (13.45, 15.00, (look(-35.00, 26.34, 1.13, -35.0, 26.70, 0.86, 48), look(-34.94, 26.41, 1.06, -35.0, 26.70, 0.87, 45)), 'lin'),  # 6 tray
@@ -1222,7 +1227,7 @@ ST = [  # (t0, t1, (start, end), ease)
     (18.40, 20.20, (look(XJ + 0.008, YJ - 0.080, ZS + 0.006, XJ, YJ, ZS + 0.000, 32), look(XJ + 0.004, YJ - 0.068, ZS + 0.002, XJ, YJ, ZS - 0.003, 32)), 'lin'),  # 9 slide in
     (20.20, 21.40, (look(12.85, 26.75, 2.05, 10.78, 28.55, 1.60, 50), look(12.55, 26.95, 2.10, 10.78, 28.60, 1.65, 48)), 'lin'),  # 10 gun
     (21.40, 22.55, (look(XJ + 0.13, YJ + 0.11, ZS + 0.07, XJ, YJ, ZS + 0.025, 42), look(XJ + 0.08, YJ + 0.08, ZS + 0.045, XJ, YJ, ZS + 0.018, 40)), 'lin'),  # 10b gun tip
-    (22.55, 24.10, (look(12.75, 29.70, 1.32, 10.82, 29.05, 1.58, 46), look(12.45, 29.45, 1.36, 10.82, 29.05, 1.60, 44)), 'lin'),  # 11 bucker
+    (22.55, 24.10, (look(11.14, 28.90, 1.722, 10.80, 28.96, 1.735, 32), look(11.10, 28.86, 1.718, 10.80, 28.96, 1.735, 30)), 'lin'),  # 11 bucker
     (24.10, 25.85, (look(XJ + 0.010, YJ - 0.100, ZS - 0.002, XJ, YJ, ZS - 0.004, 36), look(XJ + 0.006, YJ - 0.088, ZS - 0.003, XJ, YJ, ZS - 0.004, 36)), 'lin'),  # 12 forces
     (25.85, 28.85, (look(XJ + 0.024, YJ - 0.052, ZS - 0.0060, XJ, YJ, ZS - 0.0065, 30), look(XJ - 0.020, YJ - 0.054, ZS - 0.0065, XJ, YJ, ZS - 0.0065, 30)), 'ease'),  # 13 MONEY
     (28.85, 31.10, (look(XJ + 0.006, YJ - 0.066, ZS + 0.001, XJ, YJ, ZS - 0.004, 32), look(XJ - 0.004, YJ - 0.058, ZS - 0.001, XJ, YJ, ZS - 0.004, 32)), 'lin'),  # 14 ghost
@@ -1430,6 +1435,8 @@ def timeline():
 
     def macro(t):
         c = camera(t)['pos']
+        if 22.55 <= t < 24.10:
+            return True
         return math.hypot(c[0] - XJ, c[1] - YJ) < 0.14 and abs(c[2] - ZS) < 0.1
 
     # ================= 0-4.3 hook rivet and the airliner
@@ -1442,7 +1449,7 @@ def timeline():
             b = 0.0012 * math.exp(-tau / 0.05) * abs(math.sin(PI * tau / 0.09))
             return T(*(n0 * b)), True
         u = c01(t / HOOK_LAND)
-        off = n0 * 0.085 * (1 - u * u) - _HD * 0.010 * (1 - u) + side_ax * 0.012 * (1 - u)
+        off = n0 * 0.065 * (1 - u * u) - _HD * 0.010 * (1 - u) + side_ax * 0.012 * (1 - u)
         ang = 2.6 * PI * (1 - u) ** 1.3
         K = np.array([[0, -_HD[2], _HD[1]], [_HD[2], 0, -_HD[0]], [-_HD[1], _HD[0], 0]])
         Rm = np.eye(4); Rm[:3, :3] = np.eye(3) + math.sin(ang) * K + (1 - math.cos(ang)) * K @ K
@@ -1813,8 +1820,8 @@ BLENDER = dict(
     fill_lights=[2, 3, 6, 8, 9],
     shutter=0.35,
     geo_bevel=0.004,
-    geo_bevel_skip=('room', 'skybox', 'skyl', 'glass', 'blinds', 'pl_', 'wr_', 'wc_', 'fr_', 'ff_', 'ln', 'hook', 'hm_', 'gh_',
-                    'tr_', 'bins', 'sk_', 'db_', 'plug', 'rv_', 'gn_', 'dr_', 'bk_', 'ga_', 'gp_', 'fl_', 'sw', 'wp_rivets',
+    geo_bevel_skip=('room', 'skybox', 'skyl', 'glass', 'blinds', 'pl_', 'wr_', 'wc_', 'fr_', 'ff_', 'ln', 'hook', 'gh_',
+                    'hm_coil', 'hm_reel', 'hm_wire', 'hm_pulley', 'hm_roll', 'hm_guide', 'hm_stop', 'hm_jaw', 'hm_cutter', 'hm_punch', 'hm_wend', 'hm_slug', 'hm_cover', 'tr_', 'bins', 'sk_', 'db_', 'plug', 'rv_', 'gn_', 'dr_', 'bk_', 'ga_', 'gp_', 'fl_', 'sw', 'wp_rivets',
                     'wp_ribs', 'tech', 'buck', 'pm_', 'stand', 'tray'),
     transparent_bounces=8,
 )
