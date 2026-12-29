@@ -86,3 +86,16 @@ that runs diagonally, up the slope." Line 9 is pinned at 38.95 s so the interior
 
 **Storage reveals (8):** two pairs of oak doors (linen; jars and games), two deep drawers (toys; knitwear), the open
 shelf modules (books, records, boxes), the kitchen's lift-up cabinet (packets and tins), a kitchen drawer.
+
+**Changes after the review gates (gate 1: 6, 5.5, 6; gate 2: 6).**
+- Frame 1 now looks across the street-level car park (cars under the gardens) up the stepped hill, with a person on a
+  terrace, and the garden tree on tier 0 pops in by 0.3 s; it swoops to a higher 3/4 of the whole hill.
+- Line 3: a real soil section (layered, pale), the pit's top opens with the x-ray, ghost cars sink in, two scoops
+  empty the pit, the pit blushes coral with a crack and a shake, then everything rewinds. Shot from higher.
+- Line 4: the car park is darker concrete than the homes; the slab lands 0.2 s after the cut, cars roll in from 16.2 s.
+- Line 5: homes drop 3.5 m with a firmer bounce, filmed closer from the street corner.
+- Line 6: a front-on section through the west end of tiers 1 and 2: a man on the sofa in the lower home, its roof
+  lights up (25.35 s), turf rolls out (26.35 s), planter, tree, chairs, the door slides and a woman steps out (27.6 s).
+- Line 8: the room is mid-build when we arrive; doors, drawers, the lift-up cabinet and a kitchen drawer open on
+  camera and stay open.
+- Line 9: the camera tracks the (bigger) cabin and its rider at 3/4 up the diagonal truss.

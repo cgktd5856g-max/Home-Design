@@ -96,18 +96,21 @@ def materials():
     mat('ceiling', col=srgb(248, 248, 247))
     mat('glow', col=(0, 0, 0), emis=(2.6, 2.45, 2.2))              # soft ceiling panels (interiors glow through the glass)
     mat('slab', col=srgb(232, 232, 230), rough=0.7)
-    mat('concrete', tex=3, col=srgb(218, 218, 214), p=(0.04,))
-    mat('cp_floor', tex=3, col=srgb(196, 198, 198), p=(0.05,))
+    mat('concrete', tex=3, col=srgb(186, 188, 190), p=(0.04,))
+    mat('cp_slab', tex=3, col=srgb(192, 194, 196), p=(0.04,))
+    mat('cp_floor', tex=3, col=srgb(208, 210, 210), p=(0.05,))
     mat('cp_line', col=srgb(244, 244, 240), rough=0.6)
     mat('asphalt', tex=3, col=srgb(150, 154, 160), p=(0.05,))
     mat('pave', tex=3, col=srgb(226, 224, 218), p=(0.04,))
     mat('kerb', col=srgb(232, 232, 228), rough=0.7)
-    mat('plot', tex=3, col=srgb(214, 198, 170), p=(0.06,))
-    mat('soil', tex=3, col=srgb(196, 160, 118), p=(0.05,))
-    mat('soil_x', tex=3, col=srgb(196, 160, 118), p=(0.05,))      # the x-ray soil under the plot (fades)
+    mat('plot', tex=3, col=srgb(216, 214, 208), p=(0.06,))
+    mat('soil', tex=3, col=srgb(196, 184, 166), p=(0.05,))
+    mat('soil_x', tex=3, col=srgb(204, 194, 178), p=(0.05,))      # the x-ray soil under the plot (fades)
     mat('soil_f', tex=3, col=srgb(186, 148, 108), p=(0.05,))      # the street chunk in front (fades)
     mat('asphalt_f', tex=3, col=srgb(150, 154, 160), p=(0.05,))
     mat('pave_f', tex=3, col=srgb(226, 224, 218), p=(0.04,))
+    mat('topsoil', tex=3, col=srgb(150, 132, 116), p=(0.05,))
+    mat('clay', tex=3, col=srgb(218, 212, 200), p=(0.05,))
     mat('dirt', tex=3, col=srgb(170, 130, 92), p=(0.06,))
     mat('studio', col=srgb(236, 238, 240), rough=0.9)
     mat('sky', col=(0, 0, 0), emis=(0.78, 0.86, 0.98))
@@ -134,8 +137,8 @@ def materials():
     mat('dust', col=srgb(214, 196, 168), rough=0.95)
     for nm, c in CAR_COLS.items():
         mat(nm, col=srgb(*c), rough=0.22, f0=0.06, glossy=True)
-    mat('car_glass', col=srgb(96, 110, 124), rough=0.08, f0=0.06, glossy=True)
-    mat('tyre', col=srgb(64, 66, 70), rough=0.8)
+    mat('car_glass', col=srgb(62, 72, 84), rough=0.06, f0=0.08, glossy=True)
+    mat('tyre', col=srgb(92, 94, 98), rough=0.8)
     mat('hub', col=srgb(206, 208, 212), rough=0.3, metal=1)
     mat('lamp_f', col=srgb(250, 250, 246), emis=(0.6, 0.6, 0.55))
     mat('lamp_r', col=srgb(206, 110, 100), rough=0.3)
@@ -152,7 +155,7 @@ def materials():
     mat('cush_b', tex=6, col=srgb(150, 172, 196))
     mat('cush_w', tex=3, col=srgb(246, 246, 244), rough=0.9, p=(0.04,))
     mat('throw', tex=5, col=srgb(196, 210, 190), p=(2, 0.015))
-    mat('rug', tex=7, col=srgb(240, 238, 232), col2=srgb(150, 172, 196), p=(1, 0.11))
+    mat('rug', tex=7, col=srgb(240, 238, 232), col2=srgb(184, 198, 212), p=(1, 0.11))
     mat('rug2', tex=7, col=srgb(238, 236, 230), col2=srgb(196, 160, 140), p=(0, 0.09))
     mat('white_cab', col=srgb(244, 244, 242), rough=0.42)
     mat('cab_in', col=srgb(238, 238, 236))
@@ -181,10 +184,10 @@ def kit_looks():
         return
     for m in ('grass', 'turf'):
         ph.texture(m, 'grass_ground', tile=2.0, tint=srgb(118, 160, 86), tint_amount=0.55, detail=0.8, rough=0.95)
-    for m in ('soil', 'soil_x', 'soil_f', 'dirt'):
+    for m in ('soil', 'soil_x', 'soil_f', 'dirt', 'topsoil', 'clay'):
         ph.texture(m, 'brown_mud_dry', tile=1.8, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.85, detail=0.55, rough=0.95)
     ph.texture('plot', 'brown_mud_dry', tile=3.0, tint=rk.MATS[rk.MATIDX['plot']][1:4], tint_amount=0.9, detail=0.4, rough=0.95)
-    for m in ('concrete', 'cp_floor', 'slab'):
+    for m in ('concrete', 'cp_floor', 'slab', 'cp_slab'):
         ph.texture(m, 'concrete_floor_02', tile=2.2, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.85, detail=0.45)
     for m in ('asphalt', 'asphalt_f'):
         ph.texture(m, 'clean_asphalt', tile=2.5, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.7, detail=0.6)
@@ -261,6 +264,13 @@ def plant(inst, cx, cy, z0, r, h, rng, n=9, pot='ceramic'):
             'leaf' if k % 2 else 'leaf2')
 
 
+def plates(inst, x, y, z, r, n, m, gap=0.016):
+    for i in range(n):
+        zz = z + i * gap
+        add(inst, lathe([(0, zz), (r * 0.6, zz), (r * 0.72, zz + 0.004), (r, zz + 0.012), (r * 0.97, zz + 0.014), (r * 0.7, zz + 0.007),
+                         (0, zz + 0.007)], 26, (x, y)), m)
+
+
 def hedge_row(inst, x0, x1, y0, y1, z0, h, rng, m='hedge'):
     """A clipped leafy hedge: a row of overlapping soft mounds."""
     L = x1 - x0
@@ -298,6 +308,7 @@ def car(inst, x, y, z, yaw, col, ghost=False):
     add(inst, xform(rbox((0, 0, 0.58), (1.80, 4.20, 0.66), 0.24, 4), M), col)
     add(inst, xform(rbox((0, -0.22, 1.08), (1.58, 2.30, 0.58), 0.24, 4), M), col)
     add(inst, xform(rbox((0, -0.22, 1.10), (1.62, 2.18, 0.40), 0.18, 3), M), 'car_glass')
+    add(inst, xform(box(-0.92, -2.0, 0.40, 0.92, 2.0, 0.44), M), 'tyre')                  # a dark sill line
     for sx in (-1, 1):
         add(inst, xform(rbox((sx * 0.62, 2.07, 0.70), (0.34, 0.08, 0.12), 0.04, 2), M), 'lamp_f')
         add(inst, xform(rbox((sx * 0.64, -2.08, 0.74), (0.30, 0.06, 0.12), 0.03, 2), M), 'lamp_r')
@@ -307,7 +318,8 @@ def car(inst, x, y, z, yaw, col, ghost=False):
 
 
 # ------------------------------------------------------------------------------------------- ground and city
-GX0, GX1, GY0, GY1 = -6.0, 60.0, -17.0, 40.0     # the cut-out diorama block (street chunk + plot) for the x-ray
+GX0, GX1, GY0, GY1 = -6.0, 60.0, -17.0, 40.0
+PIT = (1.5, 52.5, -5.0, 33.0, -7.4)              # the pit x0, x1, y0, y1, bottom z     # the cut-out diorama block (street chunk + plot) for the x-ray
 ZS = -8.0                                        # depth of the section
 
 
@@ -317,7 +329,7 @@ def build_ground(rng):
     for bb in ((-200, -200, GX0, 260), (GX1, -200, 260, 260), (GX0, -200, GX1, GY0), (GX0, GY1, GX1, 260)):
         x0, y0, x1, y1 = bb
         add(g, box(x0, y0, ZS, x1, y1, -0.02), 'soil')
-        add(g, box(x0, y0, -0.02, x1, y1, 0.0), 'pave' if (y0 < -20 and y1 <= GY0) else 'plot')
+        add(g, box(x0, y0, -0.02, x1, y1, 0.0), 'pave')
     add(g, box(-400, -400, ZS - 0.4, 400, 400, ZS - 0.2), 'studio')
     # the street chunk in front of the plot (fades for the x-ray)
     add('chunk', box(GX0, GY0, ZS, GX1, -5.0, -0.06), 'soil_f')
@@ -329,11 +341,22 @@ def build_ground(rng):
         add(g, box(x0, -12.0, -0.005, x1, -8.2, 0.016), 'asphalt')
         add(g, box(x0, -8.2, 0.0, x1, -5.0, 0.03), 'pave')
     # the soil under the plot (x-ray) and the plot surface on top
-    add('soilx', box(GX0, -5.0, ZS, GX1, GY1, -0.07), 'soil_x')
-    add('plotsurf', box(GX0, -5.0, -0.07, GX1, GY1, -0.01), 'plot')
+    px0, px1, py0, py1, pz = PIT
+    for (z0, z1, m) in ((-1.2, -0.07, 'topsoil'), (-4.6, -1.2, 'soil'), (ZS, -4.6, 'clay')):    # layered soil around the pit
+        add('soilx', box(GX0, -5.0, z0, px0, GY1, z1), m)
+        add('soilx', box(px1, -5.0, z0, GX1, GY1, z1), m)
+        add('soilx', box(px0, py1, z0, px1, GY1, z1), m)
+        if z0 < pz:
+            add('soilx', box(px0, -5.0, z0, px1, py1, min(z1, pz)), m)
+    add('pit0', box(px0, -5.0, -3.7, px1, py1, -0.07), 'soil_x')         # the soil still in the pit (x-ray), dug in two scoops
+    add('pit1', box(px0, -5.0, pz, px1, py1, -3.7), 'soil_x')
+    add('plotsurf', box(GX0, -5.0, -0.07, px0, GY1, -0.01), 'plot')
+    add('plotsurf', box(px1, -5.0, -0.07, GX1, GY1, -0.01), 'plot')
+    add('plotsurf', box(px0, py1, -0.07, px1, GY1, -0.01), 'plot')
+    add('pittop', box(px0, -5.0, -0.07, px1, py1, -0.01), 'plot')
     # neighbouring blocks (pale, simple, no signs)
     blocks = [(-40, -60, -10, -24, 9.5), (-6, -64, 22, -24, 12.0), (26, -66, 54, -36, 8.0), (92, -66, 124, -30, 14.5),
-              (-46, -6, -14, 26, 10.5), (-48, 32, -12, 70, 15.0), (88, -4, 120, 22, 9.0), (66, 30, 104, 64, 12.5),
+              (-72, -6, -40, 26, 10.5), (-48, 32, -12, 70, 15.0), (88, -4, 120, 22, 9.0), (66, 30, 104, 64, 12.5),
               (-4, 48, 30, 80, 13.5), (34, 48, 62, 84, 11.0)]
     for j, (x0, y0, x1, y1, h) in enumerate(blocks):
         m = 'nb_wall' if j % 2 else 'nb_wall2'
@@ -348,7 +371,7 @@ def build_ground(rng):
                 add('city', box(xa - 0.03, ya, z0, xa + 0.03, yb, z0 + 1.5), 'nb_win')
 
 
-STREET_TREES = [(x, -6.6) for x in (-14.0, -2.0, 10.0, 22.0, 34.0, 46.0, 58.0, 70.0)] + [(x, -13.6) for x in (-8.0, 4.0, 16.0, 28.0, 76.0)]
+STREET_TREES = [(x, -6.6) for x in (-14.0, -2.0, 10.0, 22.0, 34.0)] + [(x, -13.6) for x in (-8.0, 4.0, 16.0, 28.0)]
 
 
 # ------------------------------------------------------------------------------------------- car park
@@ -368,7 +391,7 @@ def build_carpark(rng):
         p = f'cp{m}'
         y0 = cp_slab_y0(m)
         zt = m * HT
-        add(p, box(-0.3, y0, zt - 0.32, XW + 0.3, YB + 0.3, zt - 0.004), 'slab')
+        add(p, box(-0.3, y0, zt - 0.32, XW + 0.3, YB + 0.3, zt - 0.004), 'cp_slab')
         add(p, box(-0.3, y0 - 0.08, zt - 0.42, XW + 0.3, y0 - 0.002, zt - 0.004), 'render')         # white edge band
         j = m - 1                                                # the level under this slab
         ly0 = -5.0 if j == 0 else SB * j + SB
@@ -454,7 +477,7 @@ def home_interior(p, k, i, rng):
     y0, y1 = hy(k)
     z0 = FZ(k)
     zc = z0 + CH
-    v = (k * 7 + i * 3) % len(SOFA_COLS)
+    v = (k * 7 + i * 3) % len(SOFA_COLS) if i != SEC[1] else (0 if k == 1 else 3)
     add(p, box(x0 + 0.9, y0 + 1.2, zc - 0.03, x1 - 0.9, y0 + 4.2, zc - 0.012), 'glow')
     sx = x0 + 0.7 if (i + k) % 2 else x1 - 3.1
     add(p, rbox((sx + 1.2, y0 + 4.3, z0 + 0.24), (2.4, 0.9, 0.42), 0.08, 3), f'sofa{v}')
@@ -603,11 +626,11 @@ def build_ghosts():
             car(p, hx(i)[0] + HW / 2, 1.6 + 5.4 * r, 0.0, 0.0, None, ghost=True)
         GHOST_CARS.append(p)
     # the ghost basement under the plot (two levels)
-    add('gbase', box(1.0, -3.6, -7.2, XW - 1.0, 34.0, -0.12), 'ghost_b')
-    add('gbase', box(1.2, -3.4, -3.75, XW - 1.2, 33.8, -3.45), 'ghost_line')
+    add('gbase', box(PIT[0] + 0.1, -4.95, PIT[4] + 0.1, PIT[1] - 0.1, PIT[3] - 0.1, -0.12), 'ghost_b')
+    add('gbase', box(PIT[0] + 0.2, -4.9, -3.75, PIT[1] - 0.2, PIT[3] - 0.2, -3.45), 'ghost_line')
 
 
-EXC = dict(x=44.0, y=-1.2, yaw=-90.0)            # the excavator stands at the front of the plot, facing west
+EXC = dict(x=56.2, y=-1.2, yaw=-90.0)            # the excavator stands at the front of the plot, facing west
 
 
 def build_excavator():
@@ -625,7 +648,7 @@ def build_excavator():
     add('exc_bucket', rbox((x - 3.70, y - 0.55, 0.45), (0.70, 0.80, 0.55), 0.10, 3), 'exc_track')
     add('exc_load', ellipsoid((x - 3.70, y - 0.55, 0.78), (0.32, 0.36, 0.20), 8), 'dirt')
     for q in range(3):                                           # the spoil heap grows by landing loads
-        add(f'heap{q}', ellipsoid((x - 6.0 + 0.3 * q, y + 3.2 + 0.2 * q, 0.0), (1.2 - 0.25 * q, 1.0 - 0.2 * q, 0.55 + 0.3 * q), 10), 'dirt')
+        add(f'heap{q}', ellipsoid((x - 2.0 + 0.3 * q, y + 3.8 + 0.2 * q, 0.0), (1.2 - 0.25 * q, 1.0 - 0.2 * q, 0.55 + 0.3 * q), 10), 'dirt')
 
 
 EXC_PIV = (EXC['x'] - 0.65, EXC['y'] - 0.55, 2.2)          # boom pivot
@@ -779,6 +802,18 @@ def build_hero(rng):
     for q in range(4):
         kp.jar(kk_, (x1k - 0.15, y0k + 0.12 + 0.17 * q, HZ + 1.45), r=0.055, h=0.18, fill=('pasta', 'beans', 'coffee', 'lentils')[q])
     add(kk_, box(x1k - 0.30, KUC[1] + 0.05, HZ + 1.42, x1k - 0.004, y1k, HZ + 1.45), 'oak_y')
+    for (ya, yb) in ((y0k, KUC[0] - 0.05), (KUC[1] + 0.05, y1k)):                   # a second open shelf, full
+        add(kk_, box(x1k - 0.30, ya, HZ + 1.92, x1k - 0.004, yb, HZ + 1.95), 'oak_y')
+        n_ = int((yb - ya) / 0.15)
+        for q in range(n_):
+            yy = ya + 0.08 + 0.15 * q
+            if q % 3 == 2:
+                plates(kk_, x1k - 0.15, yy, HZ + 1.95, 0.065, 4, ('ceramic_b', 'ceramic_s', 'ceramic')[q % 3])
+            else:
+                kp.jar(kk_, (x1k - 0.15, yy, HZ + 1.95), r=0.05, h=0.17, fill=('rice', 'candy', 'beans', 'pasta', 'coffee', 'lentils')[q % 6])
+    for q in range(6):                                                              # utensils on a rail
+        add(kk_, tube([(x1k - 0.03, KY[0] + 0.3 + 0.12 * q, HZ + 1.30), (x1k - 0.03, KY[0] + 0.3 + 0.12 * q, HZ + 1.08)], 0.008, 5),
+            ('oak_z', 'chrome', 'oak_z', 'chrome', 'ceramic_s', 'oak_z')[q])
     for q in range(5):
         add(kk_, lathe([(0, HZ + 1.45), (0.07, HZ + 1.45), (0.09, HZ + 1.55), (0, HZ + 1.55)], 16, (x1k - 0.15, KUC[1] + 0.20 + 0.18 * q)),
             ('ceramic', 'ceramic_b', 'ceramic_s', 'ceramic', 'ceramic_b')[q])
@@ -858,9 +893,9 @@ def build_lift(rng):
     # the cabin (built at the bottom stop, level floor), glass on all four sides
     y, z = lift_at(0.0)
     c = 'cabin'
-    cx0, cx1, cy0, cy1 = LIFT_X - 0.85, LIFT_X + 0.85, y - 1.0, y + 1.0
+    cx0, cx1, cy0, cy1 = LIFT_X - 1.25, LIFT_X + 1.25, y - 1.35, y + 1.35
     add(c, box(cx0, cy0, z, cx1, cy1, z + 0.12), 'accent')
-    add(c, box(cx0, cy0, z + 2.38, cx1, cy1, z + 2.50), 'accent')
+    add(c, box(cx0, cy0, z + 2.38, cx1, cy1, z + 2.56), 'accent')
     for (xx, yy) in ((cx0, cy0), (cx1 - 0.08, cy0), (cx0, cy1 - 0.08), (cx1 - 0.08, cy1 - 0.08)):
         add(c, box(xx, yy, z + 0.12, xx + 0.08, yy + 0.08, z + 2.38), 'accent')
     pane(c, 'x', cx0 + 0.04, cy0 + 0.08, cy1 - 0.08, z + 0.12, z + 2.38)
@@ -871,10 +906,10 @@ def build_lift(rng):
 
 
 # ------------------------------------------------------------------------------------------- people
-W1 = W2 = M1 = None
+W1 = W2 = M1 = P4 = None
 LOOK_W1 = dict(skin=(226, 186, 156), top=(150, 172, 196), bottom=(236, 232, 224), shoes=(244, 244, 242), sole=(250, 250, 250),
                hair=(92, 64, 46), hair_style='long', sleeves='long')
-LOOK_W2 = dict(skin=(196, 150, 118), top=(236, 128, 110), bottom=(70, 86, 116), shoes=(244, 244, 242), sole=(250, 250, 250),
+LOOK_W2 = dict(skin=(196, 150, 118), top=(176, 196, 168), bottom=(70, 86, 116), shoes=(244, 244, 242), sole=(250, 250, 250),
                hair=(40, 32, 28), hair_style='bun', sleeves='short')
 LOOK_M1 = dict(skin=(214, 170, 140), top=(196, 210, 190), bottom=(150, 140, 126), shoes=(240, 238, 234), sole=(250, 250, 250),
                hair=(70, 54, 42), hair_style='short', sleeves='short')
@@ -886,10 +921,16 @@ def build_people():
     W1 = fg.Person('w1', 'woman', look=LOOK_W1).build('stand', at=(hx(SEC[1])[0] + 4.2, SB * SEC[0] + 1.2, 180.0), floor=FZ(SEC[0]) + 0.022)
     W2 = fg.Person('w2', 'woman', look=LOOK_W2).build('stand', at=(HX1 - 0.95, HY0 + 4.8, 70.0), floor=HZ + 0.022)
     M1 = fg.Person('m1', 'man', look=LOOK_M1).build('stand', at=(hx(HI)[0] + 2.0, HY0 - 1.0, 160.0), floor=HZ + 0.07)
+    global P4
+    k1, i1 = 1, SEC[1]
+    P4 = fg.Person('p4', 'man', look=dict(skin=(200, 160, 128), top=(240, 214, 140), bottom=(80, 90, 110), shoes=(244, 244, 242),
+                                         sole=(250, 250, 250), hair=(50, 40, 32), hair_style='short'))
+    P4.build(P4.sit_pose(0.45), at=(hx(i1)[0] + 1.9, hy(k1)[0] + 4.30, 180.0), seat=FZ(k1) + 0.45)
     looks = [dict(top=(214, 170, 150), bottom=(236, 232, 224), hair=(60, 46, 36), hair_style='pony'),
              dict(top=(120, 150, 180), bottom=(80, 86, 96), hair=(48, 40, 34), hair_style='short'),
-             dict(top=(240, 214, 140), bottom=(236, 236, 230), hair=(110, 80, 56), hair_style='long')]
-    spots = [((4, 2), 'woman', 200.0, 'stand'), ((1, 3), 'man', 160.0, 'sit'), ((3, 7), 'girl', 190.0, 'stand')]
+             dict(top=(240, 214, 140), bottom=(236, 236, 230), hair=(110, 80, 56), hair_style='long'),
+             dict(top=(150, 172, 196), bottom=(236, 232, 224), hair=(70, 50, 38), hair_style='bun')]
+    spots = [((4, 2), 'woman', 200.0, 'stand'), ((1, 3), 'man', 160.0, 'sit'), ((3, 7), 'girl', 190.0, 'stand'), ((1, 8), 'woman', 215.0, 'stand')]
     for j, ((k, i), kind, yaw, pose) in enumerate(spots):
         x0, x1 = hx(i)
         x = x0 + (3.4 if (i + k) % 2 == 0 else 2.6)
@@ -953,21 +994,28 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 # stations: (t0, t1, (start, end), cut-in?)
 HK_ = FZ(HK)
 ST = [
-    (0.00, 4.55, (look(52.5, 2.2, 12.6, 22.0, 16.0, 9.0, 64), look(76.0, -34.0, 4.5, 26.0, 14.0, 9.5, 56)), False),      # 0 hook
-    (4.75, 8.50, (look(70.0, -36.0, 26.0, 27.0, 14.0, 4.0, 58), look(64.0, -30.0, 22.0, 27.0, 14.0, 5.0, 56)), True),      # 1 the plot
-    (8.70, 13.55, (look(57.0, -15.5, 4.0, 38.0, 6.0, -2.0, 60), look(55.0, -15.8, 1.0, 38.0, 6.0, -2.8, 60)), True),       # 2 x-ray dig
-    (13.75, 18.30, (look(72.0, -30.0, 20.0, 27.0, 14.0, 4.0, 56), look(62.0, -24.0, 12.0, 26.0, 8.0, 3.0, 56)), False),    # 3 car park
-    (18.50, 23.90, (look(64.0, -24.0, 3.0, 28.0, 14.0, 9.0, 60), look(78.0, -34.0, 8.0, 26.0, 15.0, 10.0, 56)), False),    # 4 homes land
-    (24.05, 29.00, (look(-9.0, 1.5, 16.5, 3.0, 9.5, 10.4, 58), look(-8.0, 2.8, 15.8, 3.0, 10.0, 10.6, 56)), True),     # 5 section
-    (29.15, 31.40, (look(80.0, -36.0, 26.0, 26.0, 16.0, 8.0, 54), look(76.0, -34.0, 6.0, 26.0, 15.0, 9.5, 56)), False),    # 6 cascade
+    (0.00, 4.55, (look(50.0, -10.0, 5.0, 25.0, 15.0, 5.5, 64), look(72.0, -30.0, 11.0, 24.0, 16.0, 10.0, 52)), False),      # 0 hook
+    (4.75, 8.50, (look(72.0, -38.0, 28.0, 27.0, 14.0, 4.0, 58), look(56.0, -24.0, 17.0, 27.0, 14.0, 5.0, 56)), True),      # 1 the plot
+    (8.70, 13.55, (look(62.0, -16.0, 9.5, 44.0, 8.0, -3.0, 60), look(58.0, -15.5, 7.0, 42.0, 8.0, -4.0, 58)), True),       # 2 x-ray dig
+    (13.60, 18.30, (look(74.0, -32.0, 24.0, 27.0, 14.0, 3.0, 56), look(60.0, -22.0, 14.0, 26.0, 8.0, 2.5, 56)), True),    # 3 car park
+    (18.50, 23.90, (look(50.0, -14.0, 4.0, 34.0, 10.0, 9.0, 62), look(74.0, -32.0, 12.0, 26.0, 15.0, 9.0, 56)), False),    # 4 homes land
+    (24.05, 29.00, (look(-17.5, 8.4, 11.6, 4.0, 9.2, 10.1, 34), look(-15.0, 9.6, 11.3, 4.0, 9.5, 10.2, 32)), True),     # 5 section
+    (29.15, 31.40, (look(66.0, -26.0, 30.0, 26.0, 16.0, 9.0, 52), look(72.0, -30.0, 12.0, 24.0, 16.0, 10.0, 52)), False),    # 6 cascade
     (31.55, 33.40, (look(38.6, 5.4, HK_ + 1.75, 33.4, 9.6, HK_ + 0.7, 64), look(36.6, 6.9, HK_ + 1.6, 35.2, 14.0, HK_ + 1.2, 64)), True),  # 7 garden
     (33.55, 35.80, (look(35.1, 10.3, HK_ + 1.5, 35.1, 16.0, HK_ + 1.25, 86), look(35.0, 10.8, HK_ + 1.45, 35.1, 16.0, HK_ + 1.15, 80)), False),  # 8 storage
-    (35.95, 37.00, (look(34.2, 12.1, HK_ + 1.5, 37.8, 13.8, HK_ + 1.0, 68), look(34.6, 12.3, HK_ + 1.45, 37.8, 14.4, HK_ + 1.1, 66)), False),  # 9 kitchen
+    (35.95, 37.00, (look(34.9, 11.7, HK_ + 1.45, 37.4, 13.9, HK_ + 1.0, 66), look(35.3, 12.0, HK_ + 1.40, 37.4, 14.5, HK_ + 1.0, 64)), False),  # 9 kitchen
     (37.15, 38.80, (look(34.0, 15.0, HK_ + 1.6, 35.0, 8.0, HK_ + 0.9, 68), look(33.9, 14.4, HK_ + 1.55, 35.4, 8.0, HK_ + 0.9, 66)), False),    # 10 out to the garden
-    (38.95, 42.90, (look(80.0, -6.0, 5.0, LIFT_X, -6.0, 3.0, 52), look(80.0, 14.0, 20.0, LIFT_X, 26.0, 22.0, 52)), True),  # 11 the lift
-    (43.05, DUR, (look(78.0, -36.0, 5.0, 26.0, 15.0, 9.5, 56), look(74.0, -33.0, 5.5, 26.0, 15.0, 9.8, 55)), False),        # 12 final wide
+    (38.95, 42.90, (look(84.0, -22.0, 7.0, LIFT_X, -5.0, 2.5, 58), look(84.0, 8.0, 27.0, LIFT_X, 25.0, 23.0, 58)), True),  # 11 the lift
+    (43.05, DUR, (look(74.0, -31.0, 11.5, 24.0, 16.0, 10.0, 52), look(69.0, -27.5, 12.0, 24.0, 16.0, 10.2, 51)), True),        # 12 final wide
 ]
-SHAKES = ((0.22, 1.2), (14.08, 0.9), (12.45, 0.5))
+SHAKES = ((0.22, 1.2), (13.88, 0.9), (12.30, 1.0))
+PAN = 14.0
+
+
+def pan_of(i):
+    if i in (0, len(ST) - 1, 7, 8, 9, 10):            # the hook, the final wide and the interior keep their framing
+        return 0.0
+    return PAN * (1 if i % 2 else -1)
 
 
 def _pose(a, b, s):
@@ -997,6 +1045,13 @@ def camera(t):
         c = dict(st[1] if REST_END else st[0])
         c['vfov'] = c.pop('vf')
         return c
+    if ST[11][0] <= t < ST[11][1]:                    # the lift: track the cabin at 3/4, close
+        s = smooth(c01((t - LIFT_T[0]) / (LIFT_T[1] - LIFT_T[0])))
+        y, z = lift_at(s)
+        u = c01((t - ST[11][0]) / (ST[11][1] - ST[11][0]))
+        c = look(LIFT_X + 14.5 - 2.0 * u, y - 10.5 + 3.0 * u, z + 2.8, LIFT_X - 1.5, y + 2.0, z + 1.0, 50)
+        c['vfov'] = c.pop('vf')
+        return c
     for i, (t0, t1, (a, b), _) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
@@ -1006,13 +1061,17 @@ def camera(t):
                 s = 1 - (1 - u) ** 2.2                       # the hook swoops in fast, then settles
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
-            return shake(_pose(a, b, s), t)
+            c = _pose(a, b, s)
+            c['yaw'] += pan_of(i) * (s - 0.5)
+            return shake(c, t)
         n0, _, (na, nb), cut = ST[i + 1]
         if t < n0:
-            if cut:
-                return _pose(a, b, 1.0) if t < (t1 + n0) / 2 else _pose(na, nb, 0.0)
-            u = smooth((t - t1) / (n0 - t1))
             A, Bc = _pose(a, b, 1.0), _pose(na, nb, 0.0)
+            A['yaw'] += pan_of(i) * 0.5
+            Bc['yaw'] -= pan_of(i + 1) * 0.5
+            if cut:
+                return A if t < (t1 + n0) / 2 else Bc
+            u = smooth((t - t1) / (n0 - t1))
             c = lerp_cam(A, Bc, u, lift=1.0)
             c['vfov'] = A['vfov'] + (Bc['vfov'] - A['vfov']) * u
             return c
@@ -1028,26 +1087,26 @@ GC_T = [6.95 + 0.17 * r for r in range(NT)]      # ghost cars appear ("parking f
 XRAY_T = (8.75, 9.25)                            # the street chunk fades: section view
 SINK_T = (9.35, 10.30)                           # ghost cars sink into the ghost basement
 DIG = [(10.40, 11.70), (11.75, 12.95)]           # two slow scoops (down, up, swing, dump)
-RED_T = (12.35, 12.80)                           # the basement turns coral ("really expensive")
+RED_T = (12.25, 12.55)                           # the basement turns coral ("really expensive")
 REW_T = (13.05, 13.55)                           # rewind: ghosts lift and fade, the excavator leaves
 XRAY_END = (13.40, 13.75)
-CP0_T = 14.08                                    # the ground slab
-CPL_T = [14.75 + 0.42 * m for m in range(NT)]    # each level (columns + slab) lands
-FRONT_CARS_T = 17.15                             # the front row rolls in
+CP0_T = 13.88                                    # the ground slab
+CPL_T = [14.55 + 0.32 * m for m in range(NT)]    # each level (columns + slab) lands
+FRONT_CARS_T = 16.20                             # the front row rolls in
 TIER_T = [18.80 + 0.80 * k for k in range(NT)]   # the homes land tier by tier
-EW_FADE = (24.35, 24.85)                         # the section's end walls fade
-GLOW_T = (26.05, 26.95)                          # "the roof of each home"
-TURF_T = (26.95, 27.55)                          # the turf rolls out
-SECF_T = (27.75, 28.05, 28.25)                   # planter base, tree, chairs
-SECDOOR_T = (28.30, 28.75)
-W1_WALK = [(28.45, (hx(SEC[1])[0] + 4.25, SB * SEC[0] + 0.85, 180.0)), (29.25, (hx(SEC[1])[0] + 3.6, SB * SEC[0] - 1.6, 200.0))]
+EW_FADE = (24.15, 24.65)                         # the section's end walls fade
+GLOW_T = (25.35, 26.35)                          # "the roof of each home"
+TURF_T = (26.35, 26.95)                          # the turf rolls out
+SECF_T = (27.05, 27.30, 27.50)                   # planter base, tree, chairs
+SECDOOR_T = (27.60, 28.05)
+W1_WALK = [(27.75, (hx(SEC[1])[0] + 4.25, SB * SEC[0] + 0.85, 180.0)), (28.65, (hx(SEC[1])[0] + 3.6, SB * SEC[0] - 1.6, 200.0))]
 CASCADE_T = (29.30, 31.30)                       # every other garden lands, west from the east end
 SUN_SWEEP = (29.20, 31.40)
-HERO_T = dict(sofa=34.00, rug=34.10, ctable=34.20, sw=34.35, kit=34.50, flamp=34.62, blind=34.70)
-SWD_OPEN = {'0': (34.85, 35.15, 35.55, 35.75), '4': (35.05, 35.35, 35.65, 35.85)}
-SWDR_OPEN = {(2, 0): (35.15, 35.40, 35.62, 35.80), (2, 1): (35.30, 35.55, 35.70, 35.88)}
-KUF_OPEN = (36.05, 36.35, 36.75, 36.95)
-KD_OPEN = (36.25, 36.50, 36.80, 36.98)
+HERO_T = dict(sofa=33.75, rug=33.85, ctable=33.95, sw=33.50, kit=33.65, flamp=34.05, blind=34.15)
+SWD_OPEN = {'0': (34.30, 34.60, 39.6, 39.8), '4': (34.65, 34.95, 39.6, 39.8)}
+SWDR_OPEN = {(2, 0): (35.00, 35.25, 39.6, 39.8), (2, 1): (35.30, 35.55, 39.6, 39.8)}
+KUF_OPEN = (36.25, 36.55, 39.6, 39.8)
+KD_OPEN = (36.50, 36.75, 39.6, 39.8)
 HDOOR_T = (37.55, 37.95)
 W2_WALK = [(37.15, (HX1 - 0.95, HY0 + 4.8, 70.0)), (38.10, (HX0 + 3.9, HY0 + 0.9, 180.0)), (38.95, (HX0 + 4.1, HY0 - 0.8, 200.0))]
 LIFT_T = (39.40, 42.80)
@@ -1085,14 +1144,14 @@ def lights(mats4, vis):
     cp = max(R_, c01((t - CPL_T[0]) / 0.3))
     for j in range(NT):                                                                                            # 2-7 car park levels
         ly0 = -5.0 if j == 0 else SB * j + SB
-        Ls.append(rect_light((1.0, ly0 + 0.6, (j + 1) * HT - 0.34), (XW - 2.0, 0, 0), (0, YB - ly0 - 1.2, 0), kk(LFILL, 0.55 * cp)))
+        Ls.append(rect_light((1.0, ly0 + 0.6, (j + 1) * HT - 0.34), (XW - 2.0, 0, 0), (0, YB - ly0 - 1.2, 0), kk(LFILL, (1.3 if j == 0 else 0.8) * cp)))
     hero_on = max(R_, max(c01((t - 33.3) / 0.3) * (1 - c01((t - 39.2) / 0.3)), 0.0))
-    Ls.append(facing(((HX0 + HX1) / 2, HY0 + 1.0, HZC - 0.3), (0, 1, -0.5), 4.0, 1.4, kk(LFILL, 0.9 * hero_on)))     # 8 hero: fill on the storage wall
+    Ls.append(facing(((HX0 + HX1) / 2, HY0 + 1.0, HZC - 0.3), (0, 1, -0.5), 4.0, 1.4, kk(LFILL, 1.6 * hero_on)))     # 8 hero: fill on the storage wall
     Ls.append(facing((HX0 + 2.6, HY0 + 4.6, HZC - 0.25), (0, -0.3, -1), 3.0, 1.6, kk(LFILL, 0.7 * hero_on)))          # 9 hero: down fill
     sec_on = max(R_, ramp(t, 23.9, 29.3, 0.3))
     x0s = hx(SEC[1])[0]
     for k in (1, 2):                                                                                               # 10-11 section fills
-        Ls.append(facing((x0s - 1.2, SB * k + 4.5, FZ(k) + 1.6), (1, 0, -0.2), 6.0, 2.2, kk(LFILL, 0.8 * sec_on)))
+        Ls.append(facing((x0s - 1.2, SB * k + 4.5, FZ(k) + 1.6), (1, 0, -0.2), 6.0, 2.2, kk(LFILL, 1.5 * sec_on)))
     return Ls
 
 
@@ -1111,8 +1170,8 @@ BLENDER = dict(
     geo_bevel_skip=('room', 'chunk', 'soilx', 'plotsurf', 'city', 'skybox', 'gh', 'gc', 'gbase', 'tr', 'st', 'dust', 'heap', 'exc_load',
                     'w1_', 'w2_', 'm1_', 'ex', 'turf', 'roofglow', 'g', 'sec_', 'swc', 'swdrc', 'kucc', 'kdc', 'hplant', 'gplant', 'hbowl',
                     'hfruit', 'hvase', 'hbask', 'splant', 'blind', 'car', 'cabin', 'lift_rail', 'h', 'hero', 'sofa', 'rug'),
-    transparent_bounces=8,
-    sun=dict(strength=4.2, color=(1.0, 0.97, 0.92), dir=tuple(SUN_DIR), angle=1.5),
+    transparent_bounces=10,
+    sun=dict(strength=4.6, color=(1.0, 0.92, 0.82), dir=tuple(SUN_DIR), angle=1.5),
 )
 
 GHOST_MATS = ('ghost', 'ghost_line', 'ghost_car', 'ghost_b')
@@ -1123,7 +1182,7 @@ def chunk_alpha(t):
 
 
 def soilx_alpha(t):
-    return 1.0 - 0.45 * (smooth(c01((t - XRAY_T[0]) / (XRAY_T[1] - XRAY_T[0]))) - smooth(c01((t - XRAY_END[0]) / (XRAY_END[1] - XRAY_END[0]))))
+    return 1.0 - 0.5 * (smooth(c01((t - XRAY_T[0]) / (XRAY_T[1] - XRAY_T[0]))) - smooth(c01((t - XRAY_END[0]) / (XRAY_END[1] - XRAY_END[0]))))
 
 
 def ew_alpha(t):
@@ -1151,7 +1210,7 @@ def _wrap_alpha(m, fac_fn, nfr, name):
     nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
     last = None
     for f in range(nfr):
-        v = round(float(fac_fn(f / FPS)), 4)
+        v = round(float(fac_fn(f / FPS_R)), 4)
         if v != last or f == nfr - 1:
             mx.inputs['Fac'].default_value = v
             mx.inputs['Fac'].keyframe_insert('default_value', frame=f + 1)
@@ -1159,13 +1218,16 @@ def _wrap_alpha(m, fac_fn, nfr, name):
     print(f'world_hook: alpha fade on {name}', flush=True)
 
 
-EXP_KEYS = []                                    # (t0, t1, extra EV) per shot, set from the Blender look test
+FPS_R = FPS
+EXP_KEYS = [(31.45, 33.55, 0.8), (-0.2, 1.3, 0.25), (24.05, 29.0, -0.15), (4.75, 8.6, -0.25), (38.95, 40.8, 0.3)]               # (t0, t1, extra EV) per shot, set from the Blender look test
 
 
 def world_hook(bpy, sc, world):
     """Blender only: HDRI sky, instanced trees, glass, ghosts, x-ray fades, the sun sweep, per-shot exposure."""
     from mathutils import Matrix
-    nfr = int(round(DUR * FPS))
+    global FPS_R
+    FPS_R = sc.render.fps                             # the render's frame rate (a 5 fps preview keys frames differently)
+    nfr = sc.frame_end
     if sc.camera is not None:
         sc.camera.data.clip_end = 3000.0
     if ph is not None:
@@ -1187,7 +1249,7 @@ def world_hook(bpy, sc, world):
         nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
         nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
         nt.links.new(env.outputs['Color'], bg.inputs['Color'])
-        bg.inputs['Strength'].default_value = float(os.environ.get('GP_HDRI', '1.4'))
+        bg.inputs['Strength'].default_value = float(os.environ.get('GP_HDRI', '1.2'))
     # instanced trees: one imported island tree, linked copies parented to each (emptied) proxy piece
     if ph is not None and KIT:
         meta = ph.fetch_model('island_tree_02')
@@ -1247,12 +1309,12 @@ def world_hook(bpy, sc, world):
         gl.new(pr.outputs['BSDF'], ad.inputs[0]); gl.new(em.outputs['Emission'], ad.inputs[1])
         gl.new(tr.outputs['BSDF'], mx.inputs[1]); gl.new(ad.outputs['Shader'], mx.inputs[2])
         gl.new(mx.outputs['Shader'], o.inputs['Surface'])
-        base_c = np.array({'ghost': (0.66, 0.82, 0.98), 'ghost_line': (0.40, 0.62, 0.92), 'ghost_car': (0.55, 0.74, 0.96),
+        base_c = np.array({'ghost': (0.40, 0.56, 0.84), 'ghost_line': (0.22, 0.40, 0.76), 'ghost_car': (0.42, 0.56, 0.76),
                            'ghost_b': (0.62, 0.80, 0.98)}[nm])
         red = np.array((0.98, 0.50, 0.44))
-        k0 = {'ghost': 0.30, 'ghost_line': 0.8, 'ghost_car': 0.75, 'ghost_b': 0.10}[nm]
+        k0 = {'ghost': 0.70, 'ghost_line': 0.95, 'ghost_car': 0.92, 'ghost_b': 0.05}[nm]
         for f in range(nfr):
-            t = f / FPS
+            t = f / FPS_R
             if (t < GH_T[0] - 0.4 or t > REW_T[1] + 0.3) and f not in (0, nfr - 1):
                 continue
             rr = ghost_red(t) if nm in ('ghost_b', 'ghost_car') else 0.0
@@ -1286,7 +1348,7 @@ def world_hook(bpy, sc, world):
     if so is not None and not REST:
         from mathutils import Vector
         for f in range(nfr):
-            t = f / FPS
+            t = f / FPS_R
             if f not in (0, nfr - 1) and not (SUN_SWEEP[0] - 0.1 < t < SUN_SWEEP[1] + 0.1):
                 continue
             u = smooth(c01((t - SUN_SWEEP[0]) / (SUN_SWEEP[1] - SUN_SWEEP[0])))
@@ -1300,12 +1362,12 @@ def world_hook(bpy, sc, world):
             so.keyframe_insert('rotation_quaternion', frame=f + 1)
     base_ev = BLENDER['exposure']
     for f in range(nfr):
-        t = f / FPS
+        t = f / FPS_R
         ins = sum(inside(t + d) for d in (-0.16, -0.08, 0.0, 0.08, 0.16)) / 5.0
         ev_ = 0.0
         for (a0, a1, v) in EXP_KEYS:
             ev_ += v * c01((t - a0 + 0.15) / 0.15) * c01((a1 + 0.15 - t) / 0.15)
-        sc.view_settings.exposure = base_ev + ev_ + float(os.environ.get('GP_IN', '0.7')) * ins
+        sc.view_settings.exposure = base_ev + ev_ + float(os.environ.get('GP_IN', '1.35')) * ins
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
@@ -1407,7 +1469,7 @@ def timeline():
         b = TREES[f'st{j}'][:3]
         tl.custom(f'st{j}', lambda t, oc=on_chunk, b=b: (about(b, S(*((0.001 if (oc and ST[2][0] - 0.1 < t < ST[3][0] - 0.1) else 1.0),) * 3)), True))
     # ---------------- 0-4.6: the hook (the finished hill); a garden tree pops in close to the lens, a car rolls in
-    hook_tree = 'tr2_9'
+    hook_tree = 'tr0_8'
     # ---------------- the car park: ground slab, levels, cars
     def cp_fn(m, t1):
         def f(t):
@@ -1455,7 +1517,7 @@ def timeline():
                     return I4, True
                 if t < t1 - 0.24:
                     return I4, False
-                return T(0, 0, land_z(t, t1, 0.24, 2.2, 0.05)), True
+                return T(0, 0, land_z(t, t1, 0.24, 3.5, 0.12)), True
             tl.custom(nm, f)
         ev(TIER_T[k] + 0.17, f'tier{k}', 0.75, 'thud')
         ev(TIER_T[k] + 0.02, f'tier{k}a', 0.4, 'tick')
@@ -1516,12 +1578,12 @@ def timeline():
         return T(0, y, zt + 0.06 + r) @ S(1, r / 0.16, r / 0.16), True
     tl.custom('turfroll', roll_f)
     ev(TURF_T[0] + 0.05, 'turf', 0.5, 'scrape')
-    tl.custom('roofglow', lambda t: (I4, GLOW_T[0] <= t < GLOW_T[1]))
+    tl.custom('roofglow', lambda t: (about((0, yg, 0), S(1, max(0.01, smooth(c01((t - GLOW_T[0]) / 0.45))), 1)), GLOW_T[0] <= t < GLOW_T[1] + 0.1))
     ev(GLOW_T[0] + 0.02, 'roofglow', 0.5, 'chime2')
+    tl.custom('roofglow', lambda t: (about((0, yg, 0), S(1, max(0.01, smooth(c01((t - GLOW_T[0]) / 0.45))), 1)), GLOW_T[0] <= t < GLOW_T[1] + 0.1))
     sd_f = lambda t: (T(-1.62 * travel(t, SECDOOR_T[0], SECDOOR_T[1], 60, 61, 1.0), 0, 0), t < BUILD_GONE[0] or t >= TIER_T[SEC[0]])
     tl.custom('secdoor', sd_f)
     ev(SECDOOR_T[0] + 0.05, 'secdoor', 0.4, 'zip')
-    tl.custom('roofglow', lambda t: (I4, GLOW_T[0] <= t < GLOW_T[1]))
     # ---------------- ghosts and digging
     for r, p in enumerate(GHOST_HOMES):
         t0 = GH_T[r]
@@ -1550,6 +1612,10 @@ def timeline():
     tl.events[-1]['dur'] = 0.5 if isinstance(tl.events[-1], dict) else None
     tl.custom('chunk', lambda t: (I4, True))
     tl.custom('soilx', lambda t: (I4, True))
+    d0 = DIG[0][0] + 0.86 * (DIG[0][1] - DIG[0][0]); d1 = DIG[1][0] + 0.86 * (DIG[1][1] - DIG[1][0])
+    tl.custom('pittop', lambda t: (I4, not (XRAY_T[1] <= t < REW_T[0] + 0.25)))
+    tl.custom('pit0', lambda t: (I4, not (DIG[0][0] + 0.45 * (DIG[0][1] - DIG[0][0]) <= t < REW_T[0] + 0.35)))
+    tl.custom('pit1', lambda t: (I4, not (DIG[1][0] + 0.45 * (DIG[1][1] - DIG[1][0]) <= t < REW_T[0] + 0.45)))
     tl.custom('plotsurf', lambda t: (I4, True))
     exc_on = (XRAY_T[0] - 0.4, REW_T[1])
     ex = EXC['x']
@@ -1679,7 +1745,23 @@ def timeline():
     ev(LIFT_T[1] + 0.02, 'lift_top', 0.5, 'bell')
     # ---------------- the plot surface and city are static; the old ghosts are off in the finished state
     people(tl)
+    duck_under_voice(tl)
     return tl
+
+
+def duck_under_voice(tl):
+    """Keep the words clear: landing sounds inside a spoken line play softer (the hook's first landings stay full)."""
+    vt = os.path.join(HERE, 'voice_timing.json')
+    if not os.path.exists(vt):
+        return
+    lines = [(v['t0'], v['t1']) for v in json.load(open(vt))]
+    for e in tl.events:
+        if e['t'] < 0.5:
+            continue
+        if any(a - 0.05 <= e['t'] <= b + 0.05 for a, b in lines):
+            if e['kind'] == 'deep':
+                e['kind'] = 'thud'
+            e['strength'] = round(e['strength'] * 0.6, 3)
 
 
 def rest_poses(tl):
@@ -1788,6 +1870,7 @@ def people(tl):
         fig.animate(tl, pose=lambda t, st=st: st(t)[0], M=lambda t, st=st: st(t)[1], visible=lambda t, st=st: st(t)[2])
     for f in EXTRAS:
         f.animate(tl, visible=lambda t: t < BUILD_GONE[0] or t >= CASCADE_T[1] + 0.2)
+    P4.animate(tl, visible=lambda t: ST[5][0] - 0.1 <= t < ST[6][0])
     for q in range(3):
         tl.ev(W1_WALK[0][0] + 0.18 + 0.36 * q, f'w1_step{q}', 0.14, 'pip')
     for q in range(4):
@@ -1801,6 +1884,7 @@ def people_rest(tl):
     W2.animate(tl, pose=q2, M=W2.root(q2, W2_WALK[0][1], floor=HZ + 0.022), visible=True)
     q3 = lounge(M1, 0.0, M1_SEAT)
     M1.animate(tl, pose=q3, M=M1.root(q3, M1_AT, seat=M1_SEAT), visible=True)
+    P4.animate(tl, visible=True)
 
 
 def music_cfg():
