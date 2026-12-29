@@ -59,12 +59,12 @@ Visual style target (never commit it): https://i.ytimg.com/vi/uTA0DR0vC3s/oar2.j
 | 5 | 9.50-11.40 | wide from the SE | Walls slide in (W, N, E), window, blind, the south glass frames and panes |
 | 6 | 11.55-13.40 | inside, no roof yet | Six curved atrium panes slide down; the floor collar rings land (12.68-13.16) |
 | 7 | 13.55-15.20 | high from the SE | Roof halves slide in from E and W; opening ring; roof collar rings |
-| 8 | 15.35-17.00 | wide from the S | The gust: wisps streak past, the crown sways |
-| 9 | 17.15-19.00 | close on the floor collar | The bellows flex as the trunk sways |
-| 10 | 19.15-21.40 | from the N looking SW | Oak floor sectors cascade round the trunk, rug unrolls, sofa, cushions, coffee table, lamp, plant |
+| 8 | 15.35-16.70 | low from the S, looking up | The gust: wisps streak past, the crown sways |
+| 9 | 16.85-19.00 | inside, close on the trunk, drifting | The floor collar squashes and stretches as the trunk sways (hard cut out) |
+| 10 | 19.15-21.40 | from the N looking SW | Oak floor sectors cascade round the trunk, rug unrolls, sofa, cushions, coffee table, lamp, plant (hard cut out) |
 | 11 | 21.55-24.00 | high from the SE | 12 bench facets land round the atrium, then the cushions |
 | 12 | 24.15-26.80 | low from the S | Four bench drawers pull out packed (blankets, books, games, toys) |
-| 13 | 26.95-29.20 | from the NW, sliding E | Storage wall: carcass, five rows of packed cubbies fill, two baskets pull out |
+| 13 | 26.95-29.20 | from the NW, sliding E | Storage wall: carcass, five rows of packed cubbies fill, two baskets pull out (hard cut out) |
 | 14 | 29.35-31.30 | facing the E wall | Kitchen run, marble top, sink, open shelves fill, pantry door opens on packed shelves, two drawers open |
 | 15 | 31.45-35.90 | 3/4 from the SW inside | The slider opens; the man walks in, sits on the bench, leans back and looks up the trunk; lights on (34.6) |
-| 16 | 36.05-40.00 | wide from the S, drifting | The house with the crown rising from its middle, lights glowing |
+| 16 | 36.05-40.00 | wide from the S, craning up | The house with the crown rising from its middle, lights glowing, crown in a light breeze |
