@@ -16,7 +16,9 @@ event key 'note' = MIDI number), 'bell' (two-note doorbell), 'rumble' (rolling; 
 'pluck_step' (a rising plucked note; event key 'note' = step on a pentatonic scale), 'kr_chalk' (a chalk scratch; 'dur'), 'fr_latch' (a magnetic latch,
 tk-CLUNK), 'bs_hiss' (a gas-strut hiss; event key 'dur'), 'fr_crunch' (a cookie bite; event key 'muffle' = true for a muffled one), 'kw_crack' (plaster cracking),
 the tree video's 'tr_rewind' (a tape rewind; 'dur'), 'tr_drill' (a screw pile spinning in; 'dur') and 'tr_wind' (a gust through leaves; 'dur'), and the hillside video's
-'hs_rewind' (tape rewind; 'dur'), 'hs_drip' (a water drop; 'note'), 'hs_gush' (water out of a pipe) and 'hs_rain' (light rain; 'dur').
+'hs_rewind' (tape rewind; 'dur'), 'hs_drip' (a water drop; 'note'), 'hs_gush' (water out of a pipe) and 'hs_rain' (light rain; 'dur'), and the bridge video's 'bp_splash' (a
+splash into a river), 'bp_clang' (a steel sheet pile ringing as it bites), 'bp_pour' (concrete pouring; 'dur'), 'bp_drain'
+(a cofferdam draining, a deep gurgle; 'dur') and 'bp_rush' (water rushing back in; 'dur').
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out, and "mute": [[t0, t1], ...],
 stretches where drums and music fall silent (0.12 s fade out, 0.08 s back in) while the sound effects play on.
 """
@@ -367,6 +369,60 @@ def hs_gush():
     return x
 
 
+def bp_splash():
+    """Bridge video: a splash into a river, a low plunge, a bright spray and a few drops."""
+    n = int(0.6 * SR); t = t_arr(n)
+    x = lp(rng.standard_normal(n), 700) * np.exp(-t / 0.10) * 0.9
+    x += bp(rng.standard_normal(n), 1500, 7000) * np.exp(-t / 0.06) * 0.5 * np.clip(t / 0.01, 0, 1)
+    x += 0.25 * np.sin(2 * np.pi * (90 - 40 * t) * t) * np.exp(-t / 0.08)
+    for k in range(3):
+        add(x, hs_drip(k + 1) * 0.25, 0.12 + 0.09 * k)
+    return x
+
+
+def bp_clang():
+    """Bridge video: a steel sheet pile biting into the riverbed, a deep knock with a short metallic ring."""
+    n = int(0.9 * SR); t = t_arr(n)
+    x = np.zeros(n)
+    for f, g, d in ((142.0, 0.5, 0.25), (318.0, 0.28, 0.18), (527.0, 0.18, 0.12), (1180.0, 0.08, 0.06)):
+        x += g * np.sin(2 * np.pi * f * t) * np.exp(-t / d)
+    x += 0.5 * lp(rng.standard_normal(n), 400) * np.exp(-t / 0.03)
+    return x
+
+
+def bp_pour(length=0.9):
+    """Bridge video: wet concrete pouring, a thick low gloop with slow bubbles."""
+    n = int(length * SR); t = t_arr(n)
+    env = np.sin(np.pi * np.linspace(0, 1, n)) ** 0.6
+    x = lp(rng.standard_normal(n), 380) * env * 0.9
+    for k in range(int(length * 7)):
+        f0 = 120 + 60 * ((k * 37) % 5)
+        m = int(0.07 * SR); tt = t_arr(m)
+        add(x, 0.25 * np.sin(2 * np.pi * (f0 + 300 * tt) * tt) * np.exp(-tt / 0.03), 0.04 + k / 7.0)
+    return x
+
+
+def bp_drain(length=2.3):
+    """Bridge video: a cofferdam draining, a deep gurgle that falls as the water goes."""
+    n = int(length * SR); t = t_arr(n)
+    env = np.clip(t / 0.25, 0, 1) * np.clip((length - t) / 0.5, 0, 1)
+    x = (lp(rng.standard_normal(n), 260) * (1 - 0.4 * t / length) + 0.4 * lp(rng.standard_normal(n), 140) * t / length) * env * 1.1
+    for k in range(int(length * 9)):
+        f0 = 160 + 50 * ((k * 13) % 4) - 40 * k / (length * 9)
+        m = int(0.06 * SR); tt = t_arr(m)
+        add(x, 0.18 * np.sin(2 * np.pi * (f0 + 500 * tt) * tt) * np.exp(-tt / 0.025), 0.05 + k / 9.0)
+    return x
+
+
+def bp_rush(length=2.8):
+    """Bridge video: water rushing back in, a broad swell of filtered noise."""
+    n = int(length * SR); t = t_arr(n)
+    env = np.clip(t / 0.35, 0, 1) ** 1.5 * np.clip((length - t) / 1.2, 0, 1)
+    x = (bp(rng.standard_normal(n), 200, 2200) * 0.8 + 0.3 * hp(rng.standard_normal(n), 3500)) * env
+    x += 0.4 * lp(rng.standard_normal(n), 150) * env
+    return x
+
+
 def hs_rain(length=1.3):
     """Hillside video: light rain, band-passed patter."""
     n = int(length * SR)
@@ -561,6 +617,16 @@ def build(cfg, sfx_only=False):
             if s.get('muffle'):
                 x = lp(x, 900) * 2.0
             add(sfx, x, t, g)
+        elif k == 'bp_splash':                 # bridge video: a splash into the river
+            add(sfx, bp_splash(), t - 0.01, g)
+        elif k == 'bp_clang':                  # bridge video: a sheet pile biting in
+            add(sfx, bp_clang(), t, g)
+        elif k == 'bp_pour':                   # bridge video: concrete pouring ('dur')
+            add(sfx, bp_pour(s.get('dur', 0.9)), t, g)
+        elif k == 'bp_drain':                  # bridge video: the cofferdam draining ('dur')
+            add(sfx, bp_drain(s.get('dur', 2.3)), t, g)
+        elif k == 'bp_rush':                   # bridge video: water rushing back ('dur')
+            add(sfx, bp_rush(s.get('dur', 2.8)), t, g)
         elif k == 'hs_rewind':                 # hillside: tape rewind (event key 'dur')
             add(sfx, hs_rewind(s.get('dur', 0.45)), t, g)
         elif k == 'hs_drip':                   # hillside: a water drop (event key 'note')
@@ -687,6 +753,10 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
         elif k == 'kr_chalk':
             sfx = dict(kind='kr_chalk', gain=0.30 + 0.3 * a, dur=e.get('dur', 0.22))
+        elif k in ('bp_splash', 'bp_clang'):
+            sfx = dict(kind=k, gain=0.25 + 0.5 * a)
+        elif k in ('bp_pour', 'bp_drain', 'bp_rush'):
+            sfx = dict(kind=k, gain=0.25 + 0.4 * a, dur=e.get('dur', {'bp_pour': 0.9, 'bp_drain': 2.3, 'bp_rush': 2.8}[k]))
         elif k in ('hs_rewind', 'hs_rain'):
             sfx = dict(kind=k, gain=0.35 + 0.35 * a, dur=e.get('dur', 0.45 if k == 'hs_rewind' else 1.3))
         elif k == 'hs_drip':
