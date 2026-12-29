@@ -401,7 +401,7 @@ def build_terrain(rng):
     # pines: a forest on the hilltop behind, a few on the slope's flanks, groves in the valley
     for k in range(190):
         if k < 6:
-            x, y = rng.uniform(-10.0, -3.5), rng.uniform(3.0, 12.0)
+            continue
         elif k < 34:
             x, y = rng.uniform(-50, 40), rng.uniform(-60, -10)
         elif k < 46:
@@ -474,7 +474,7 @@ def build_piles():
         tip, top = pile_geom(x, y)
         cx = x - 0.06 if x == XC else x                     # the cut row sits half proud of the section face
         p = f'pile{k}'
-        add(p, tube([(cx, y, tip + 0.25), (cx, y, top)], PILE_R, 18), 'pile')
+        add(p, tube([(cx, y, tip + 0.25), (cx, y, top - 0.035)], PILE_R, 18), 'pile')
         add(p, lathe([(0, tip), (0.03, tip), (PILE_R, tip + 0.25), (0, tip + 0.25)], 18, (cx, y)), 'pile_tip')
         add(p, box(cx - 0.21, y - 0.21, top - 0.03, cx + 0.21, y + 0.21, top), 'pile')        # cap plate
         if k == HOOK:                                        # the hook's copy (it leaves before the ghost beat)
@@ -1150,8 +1150,8 @@ ST = [
     (25.85, 29.25, (look(6.70, 5.15, F + 1.30, 7.4, 2.0, F + 0.75, 74), look(7.50, 4.55, F + 1.35, 7.1, 2.9, F + 0.35, 68)), False),  # 9 kitchen
     (29.45, 31.85, (look(26.0, 7.6, -1.2, 5.6, 7.0, -0.6, 48), look(25.0, 6.6, 0.4, 5.6, 7.0, -0.3, 47)), True),        # 10 deck, side-on
     (32.05, 35.65, (look(7.65, 5.75, F + 2.30, 5.3, 7.9, F + 0.45, 70), look(7.45, 6.05, F + 2.15, 5.2, 8.0, F + 0.45, 68)), True),   # 11 man
-    (35.85, 38.30, (look(6.60, 6.40, F + 1.75, 5.2, 9.0, F + 0.60, 70), look(27.0, 1.4, 1.9, 4.5, 7.0, -1.6, 48)), False),   # 12 pull back
-    (38.30, DUR, (look(27.0, 1.4, 1.9, 4.5, 7.0, -1.6, 48), look(26.0, 0.6, 1.7, 4.5, 6.9, -1.6, 47)), False),             # 13 final drift
+    (35.85, 38.30, (look(6.60, 6.40, F + 1.75, 5.2, 9.0, F + 0.60, 70), look(23.5, 1.8, 0.8, 4.6, 5.2, -2.4, 56)), False),   # 12 pull back
+    (38.30, DUR, (look(23.5, 1.8, 0.8, 4.6, 5.2, -2.4, 56), look(22.6, 1.1, 0.5, 4.6, 5.1, -2.5, 54)), False),             # 13 final drift
 ]
 LAND = 0.26
 PAN = 10.0
@@ -1266,7 +1266,7 @@ RAIL_T = (30.30, 30.42, 30.54)
 CHAIR_T = (30.80, 30.95)
 DTAB_T, DPOT_T, DPLANT_T = 31.10, 31.24, 31.36
 GDOOR_T = (31.95, 32.30)
-WALK_D = [(32.10, (5.25, 4.85, 0.0)), (32.55, (5.30, 5.45, None)), (33.50, (5.85, 6.70, None)), (34.35, (5.20, 7.78, -15.0))]
+WALK_D = [(32.10, (5.25, 4.85, 0.0)), (32.55, (5.25, 5.50, None)), (33.45, (4.30, 6.95, None)), (34.35, (5.15, 7.80, 30.0))]
 TURN_T = (34.35, 34.62)
 SIT_T = (34.62, 35.20)
 LIGHTS_T = dict(dl=36.00, pend=36.18, flamp=36.32, swled=36.46)
@@ -1343,8 +1343,12 @@ FADE_MATS = ('grass_c',)                          # materials of the ground east
 GHOST_MATS = ('ghost', 'ghost_line')
 
 
+XRAY2_T = (37.40, 38.40)                         # the final wide turns x-ray again: what's under it
+
+
 def chunk_alpha(t):
-    return 1.0 - smooth(c01((t - XRAY_T[0]) / (XRAY_T[1] - XRAY_T[0]))) + smooth(c01((t - BACK_T[0]) / (BACK_T[1] - BACK_T[0])))
+    return (1.0 - smooth(c01((t - XRAY_T[0]) / (XRAY_T[1] - XRAY_T[0]))) + smooth(c01((t - BACK_T[0]) / (BACK_T[1] - BACK_T[0])))
+            - smooth(c01((t - XRAY2_T[0]) / (XRAY2_T[1] - XRAY2_T[0]))))
 
 
 def ghost_alpha(t):
@@ -1793,6 +1797,7 @@ def timeline():
     appear('blind', WALL_T['weast'])
     land('roof', WALL_T['roof'], h=1.0, dur=0.17, strength=1.0, kind='deep')
     ev(BACK_T[0] + 0.1, 'grass_back', 0.4, 'swish')
+    ev(XRAY2_T[0] + 0.05, 'xray_end', 0.45, 'swish'); ev(XRAY2_T[1] - 0.05, 'xray_end2', 0.5, 'chime2')
 
     # ================= 15.7-20.7 inside: floor, storage wall fills, reveals
     for k in range(6):
@@ -2016,7 +2021,7 @@ def man_state(t):
     if t < TURN_T[1]:
         u = smooth(c01((t - TURN_T[0]) / (TURN_T[1] - TURN_T[0])))
         q = fg.lerp_pose('stand', dict(fg.POSES['stand'], neck=6), u)
-        return q, w.root(q, (x, y, -15.0 * (1 - u))), True
+        return q, w.root(q, (x, y, 30.0 * (1 - u))), True
     sq = sit_chair(t)
     if t < SIT_T[1]:
         u = c01((t - SIT_T[0]) / (SIT_T[1] - SIT_T[0]))
