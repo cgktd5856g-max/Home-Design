@@ -1,0 +1,14 @@
+.render/hillside_house/hs_preview.mp4
+  ok  dmed     8.8  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.42  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.85  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      163  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.25  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    28.5  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second luma: 0:162 1:160 2:162 3:165 4:166 5:153 6:150 7:155 8:165 9:166 10:159 11:152 12:158 13:156 14:157 15:167 16:165 17:159 18:143 19:141 20:156 21:175 22:168 23:166 24:158 25:161 26:171 27:169 28:169 29:160 30:155 31:160 32:164 33:158 34:159 35:163 36:176 37:167 38:170 39:171
+near-still (0.8 s+) ending near: [39.32]
+
+Gate 1: 5/10, 5/10, 6/10 (3 rounds, cap). Gate 2 (Blender look test): 6/10. Look test 540x960: luma 137-170, black share <= 0.52%. 720x1280 16 spp: 34-52 s a frame.

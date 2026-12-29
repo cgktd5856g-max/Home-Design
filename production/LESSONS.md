@@ -218,6 +218,10 @@ looks better.
 - Thin curved glass: use a Fresnel mix of Transparent and Glossy (roughness 0.03). A single refracting surface fogs whatever is behind it.
 - Put a ramped-gamma brightness lift for dim seconds into the encode script from the start, so a dim second never needs a re-render. Use crf 23 for grainy 720p upscales (34 MB for 40 s).
 
+- Exteriors with distant hills: blender_render.py clips the camera at 80 m, so raise `clip_end` in world_hook. Poly Haven fir_tree_01 and pine_tree_01 (0.5-0.9 GB) run out of memory on a 15 GB host, so use scaled-up saplings.
+- A slope reads steep only when the camera looks along the contour, so the slope is a diagonal in frame. Check that the exterior of a home matches its dream interior: a full glass front, not a shed (E2 coordinator fix).
+- Two sessions adding sfx to pipeline/music.py conflict only in the docstring. Merge both lists.
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -257,3 +261,4 @@ Fill in the views after posting (7 days).
 | N7 The Sad Attic Nook Becomes a Dream Bedroom (original, 27 Dec trend, 40.0 s, realism kit) | 7.9 / 1.0 s / 6.91 / 0.2 s / 165 / 0.19 / 25.2: misses only clear changes (0.36); every second 145 or brighter; 12.1 h render | 6 / 6 | | |
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
+| E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
