@@ -978,6 +978,7 @@ def build():
         ph.model('splant', 'potted_plant_04', at=(KX[0] + 0.25, KY[0] + 0.25, KWT), height=0.30, yaw=20, proxy_mat='leaf2')
         ph.fetch_model('island_tree_02')
         ph.USED['island_tree_02'] = 'model'
+        ph.USED[HDRI] = 'hdri'
         ph.credits(HERE)
 
 
