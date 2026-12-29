@@ -1,0 +1,45 @@
+== hh_metrics
+out/hillside_house_long.mp4
+  ok  dmed     7.9  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.38  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.29  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      164  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.23  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    26.0  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+
+== per-second grey luma and black-patch share
+0:167 1:164 2:163 3:165 4:165 5:161 6:159 7:160 8:169 9:170 10:166 11:163 12:163 13:159 14:160 15:168 16:164 17:158 18:142 19:141 20:156 21:175 22:168 23:165 24:157 25:160 26:171 27:168 28:168 29:160 30:157 31:162 32:161 33:159 34:157 35:158 36:174 37:165 38:169 39:168
+frames over 0.5% black: 18 [550, 551, 554, 555, 556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 572, 734]
+
+== qa
+id0_shut      29.28   29.278       -2 ms
+deck_scrape   30.13   30.141      +11 ms
+deck          30.15   30.141       -9 ms
+rail0         30.30   30.216      -84 ms
+rail1         30.42   30.216     -204 ms
+rail2         30.54   30.795     +255 ms
+chair0        30.80   30.795       -5 ms
+chair1        30.95   30.945       -5 ms
+dtab          31.10   30.975     -125 ms
+dpot          31.24   31.244       +4 ms
+dplant        31.36   31.444      +84 ms
+gdoor         32.30   32.292       -8 ms
+m_step0       32.30   32.292       -8 ms
+m_step1       32.72   32.716       -4 ms
+m_step2       33.14   33.135       -5 ms
+m_step3       33.56   33.554       -6 ms
+m_step4       33.98   33.973       -7 ms
+m_sit         35.20   35.195       -5 ms
+lights_dl     36.00   35.993       -7 ms
+lights_pend   36.18   35.993     -187 ms
+lights_flamp  36.32   35.993     -327 ms
+lights_swled  36.46   35.993     -467 ms
+xray_end      37.45   38.343     +893 ms
+xray_end2     38.35   38.343       -7 ms
+final         38.45   38.343     -107 ms
+
+== render
+done in 27545s
