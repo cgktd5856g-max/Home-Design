@@ -1,0 +1,119 @@
+grade 1.30,0.03,1.22
+/home/user/Home-Design/out/house_around_tree_long.mp4
+  ok  dmed    11.6  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.59  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.64  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      159  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.21  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    26.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second grey luma: 0:146 1:167 2:179 3:182 4:180 5:185 6:183 7:171 8:154 9:156 10:157 11:155 12:138 13:149 14:157 15:147 16:142 17:144 18:150 19:156 20:155 21:135 22:144 23:152 24:162 25:159 26:150 27:167 28:155 29:192 30:193 31:176 32:167 33:166 34:162 35:163 36:146 37:146 38:145 39:141
+seconds under 140: [12, 21]
+near-still stretches >= 0.8 s (start, length): []
+
+flagged 73
+300 2.33
+301 3.83
+302 4.13
+303 4.16
+304 3.99
+305 2.96
+306 2.93
+307 2.91
+308 2.17
+337 3.98
+611 2.09
+612 2.24
+613 2.31
+614 2.29
+615 2.35
+616 2.48
+617 2.49
+618 2.48
+619 2.47
+620 2.44
+621 2.38
+622 2.34
+623 2.35
+624 2.34
+625 2.29
+626 2.19
+627 2.24
+628 2.26
+629 2.21
+630 2.23
+631 2.19
+632 2.27
+633 2.18
+634 2.17
+635 2.12
+636 2.12
+637 2.18
+638 2.1
+639 2.14
+640 2.17
+641 2.26
+642 2.23
+643 2.2
+644 2.16
+645 2.17
+646 2.1
+647 2.05
+648 2.14
+649 2.17
+650 2.26
+651 2.39
+652 2.43
+653 2.46
+654 2.41
+655 2.45
+656 2.42
+657 2.5
+658 2.49
+659 2.54
+660 2.6
+661 2.61
+662 2.69
+663 2.71
+664 2.69
+665 2.69
+666 2.72
+667 2.69
+668 2.79
+669 2.73
+670 2.75
+671 2.66
+672 3.14
+673 2.65
+
+pantry        29.83   29.668     -162 ms
+kshelf0       29.92   29.668     -252 ms
+ktap          29.96   29.668     -292 ms
+pdoor_o       29.97   29.668     -302 ms
+kbowl         30.04   29.668     -372 ms
+kshelf1       30.10   30.416     +316 ms
+kfruit        30.16   30.416     +256 ms
+ksh0c         30.20   30.416     +216 ms
+kplant        30.22   30.416     +196 ms
+kwork         30.26   30.416     +156 ms
+ksh1c         30.42   30.416       -4 ms
+kdr0_o        30.57   30.665      +95 ms
+kpend         30.67   30.665       -5 ms
+kdr1_o        30.82   30.815       -5 ms
+pdoor_c       31.30   31.294       -6 ms
+kdr0_c        31.40   31.294     -106 ms
+kdr1_c        31.55   31.543       -7 ms
+door_open     31.57   31.543      -27 ms
+m_step0       31.95   32.242     +292 ms
+m_step1       32.25   32.242       -8 ms
+m_step2       32.55   32.541       -9 ms
+m_step3       32.85   32.840      -10 ms
+m_step4       33.15   33.145       -5 ms
+lights        34.60   34.591       -9 ms
+m_sit         34.70   34.591     -109 ms
+coordinator black-patch check: frames over 0.5% luma<12: 101 worst 2.95%
+-rw-r--r-- 1 root root 63493840 Dec 29 06:19 /home/user/Home-Design/out/house_around_tree_long.mp4
+-rw-r--r-- 1 root root 63399673 Dec 29 06:23 /home/user/Home-Design/out/house_around_tree_long_sfx_only.mp4
+-rw-r--r-- 1 root root   455782 Dec 29 06:23 /home/user/Home-Design/out/house_around_tree_still.jpg
