@@ -5,3 +5,6 @@ __pycache__/
 .render/
 .claude/settings.local.json
 __pycache__/
+
+# per-line narration clips (pipeline/voice.py make regenerates them)
+rooms/*/voice/
