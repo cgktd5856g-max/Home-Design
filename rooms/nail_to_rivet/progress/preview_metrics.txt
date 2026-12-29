@@ -1,0 +1,21 @@
+.render/nail_to_rivet/rivet_preview.mp4
+  ok  dmed    12.4  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10      0.6  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  OFF calm     2.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   8.61  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       3.0  target -0.4       first clear movement in seconds
+  ok  lum      165  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  OFF sat     0.06  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    -5.7  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     42.2  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second luma:
+0:231 1:231 2:230 3:208 4:161 5:135 6:148 7:124 8:104 9:82 10:106 11:74 12:92 13:104 14:109 15:221 16:106 17:121 18:128 19:141 20:164 21:157 22:187 23:210 24:183 25:177 26:183 27:191 28:173 29:170 30:169 31:157 32:159 33:162 34:124 35:144 36:226 37:232 38:234 39:229 40:226 41:222
+change per 0.2 s step (x10 rounded):
+9 4 3 3 3 4 4 4 3 3 5 6 6 7 15 17 17 17 13 10 5 84 35 36 36 35 36 36 36 30 28 25 25 23 21 68 15 15 16 16 15 15 16 15 15 14 39 10 10 10 10 64 12 9 50 30 14 13 11 29 17 21 13 13 16 27 59 23 22 21 20 18 20 16 116 6 6 6 6 136 12 50 13 16 17 17 20 23 23 23 23 46 35 27 18 18 17 16 16 15 63 10 10 10 9 10 77 23 29 39 14 14 57 6 6 6 6 6 6 6 60 14 10 10 13 14 11 11 54 14 14 21 16 20 16 15 13 12 16 11 9 60 35 50 12 10 21 10 20 14 18 10 17 13 12 43 13 12 12 11 11 11 11 11 11 10 11 10 30 22 21 21 22 52 17 21 51 78 9 20 6 6 6 5 4 3 3 2 1 2 1 2 3 3 4 9 17 18 15 9 3 3 3 3 3 3 2 2 2 2
+near-still stretches >= 0.8 s (change < 4): [(0.2, 2.0), (37.0, 39.0), (40.0, 42.0)]
+
+== Blender calibration (270x480, same 45x80 grid, change per 0.2 s)
+hook 0-1.8 s: 20 10 2 2 2 2 2 2 (first movement 0.2 s; the rise-off after the slam was strengthened after this test)
+fuselage rows 36.2-39.0 s: 7 7 7 8 9 10 8 6 4 4 4 11 12 15
+Blender look-test luma per still: 189 182 165 154 148 160 164 199 173 176 (no black patches over 1.3%)
+The code preview reads white-on-white (no sky, no textures), so its fb, sat and warm are not representative.

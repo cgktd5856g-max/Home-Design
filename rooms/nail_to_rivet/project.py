@@ -126,9 +126,21 @@ def half(inst, cx, cy, prof, m, side, cut_m=None, n=20):
         cut_face(inst, cx, cy, prof, cut_m)
 
 
-def full_rivet(inst, cx, cy, z0, m, u=1.0, n=18, M=None):
+def lite_profile(z0, u=0.0):
+    """A light outline (12 points) for the many background rivets."""
+    zr = z0 - G
+    if u > 0.5:
+        rb, hb = RV_R * BUCK_K * 1.05, BUCK_H
+        tail = [(0.0, zr - hb), (rb * 0.85, zr - hb), (rb, zr - hb * 0.5), (rb * 0.9, zr)]
+    else:
+        tail = [(0.0, zr - TAIL_L), (RV_R * 0.8, zr - TAIL_L), (RV_R, zr - TAIL_L + 0.0007)]
+    head = [(RV_R, z0), (HEAD_A, z0 + HEAD_LIFT), (HEAD_A * 0.85, z0 + HEAD_H * 0.55), (HEAD_A * 0.5, z0 + HEAD_H * 0.9), (0.0, z0 + HEAD_H)]
+    return tail + [(RV_R, zr)] + head
+
+
+def full_rivet(inst, cx, cy, z0, m, u=1.0, n=18, M=None, lite=False):
     """A whole rivet (factory head on top) with its tail squashed by u, optionally placed by M."""
-    prof = tail_profile(z0, u) + top_profile(z0, swell=u)[1:]
+    prof = lite_profile(z0, u) if lite else tail_profile(z0, u) + top_profile(z0, swell=u)[1:]
     PN = lathe(prof, n, (cx, cy))
     add(inst, PN if M is None else xform(PN, M), m)
 
@@ -159,10 +171,10 @@ def slug_profile(zd, u=0.0):
 def nail_profile(z0):
     """A ghost nail: the same head and shank, but the shank runs on to a point (split at the rivet's tail end)."""
     zb = z0 - G - TAIL_L
-    pt = [(0.0, zb - 0.030)]
+    pt = [(0.0, zb - 0.013)]
     for k in range(1, 9):
         f = k / 8
-        pt.append((RV_R * f ** 0.8, zb - 0.030 * (1 - f)))
+        pt.append((RV_R * 1.07 * f ** 0.9, zb - 0.013 * (1 - f)))
     body = [(RV_R, zb + (z0 - zb) * k / 8) for k in range(0, 9)]
     return pt, body + top_profile(z0, head=True)[5:]
 
@@ -191,17 +203,17 @@ def materials():
     mat('inlet', col=srgb(70, 74, 80), rough=0.5)
     mat('fan', col=srgb(170, 176, 184), rough=0.3, metal=1)
     mat('lip', col=srgb(214, 218, 224), rough=0.15, metal=1)
-    mat('alu', tex=14, col=srgb(214, 218, 223), rough=0.26, metal=1, p=(0,))         # brushed aluminium
-    mat('alu_f', tex=14, col=srgb(214, 218, 223), rough=0.26, metal=1, p=(0,))       # the x-ray front of the skin
+    mat('alu', tex=14, col=srgb(222, 226, 230), rough=0.34, metal=1, p=(0,))         # brushed aluminium
+    mat('alu_f', tex=14, col=srgb(222, 226, 230), rough=0.34, metal=1, p=(0,))       # the x-ray front of the skin
     mat('dbl', tex=14, col=srgb(204, 210, 218), rough=0.28, metal=1, p=(0,))         # sheet 2 (doubler)
     mat('dbl_f', tex=14, col=srgb(204, 210, 218), rough=0.28, metal=1, p=(0,))
-    mat('cut1', col=srgb(236, 240, 245), rough=0.32, f0=0.05, glossy=True)          # cut face of sheet 1
-    mat('cut2', col=srgb(196, 212, 230), rough=0.32, f0=0.05, glossy=True)          # cut face of sheet 2 (blue tint)
-    mat('rivet', col=srgb(232, 234, 238), rough=0.12, metal=1)                         # shiny rivet
-    mat('riv_f', col=srgb(232, 234, 238), rough=0.12, metal=1)                         # the x-ray front halves
-    mat('rcut', col=srgb(250, 248, 244), rough=0.25, f0=0.05, glossy=True)          # rivet cut face (lightest)
-    mat('steel', col=srgb(176, 182, 190), rough=0.28, metal=1)
-    mat('steel_d', col=srgb(132, 138, 148), rough=0.35, metal=1)
+    mat('cut1', col=srgb(140, 166, 200), rough=0.32, f0=0.05, glossy=True)          # cut face of sheet 1
+    mat('cut2', col=srgb(104, 136, 180), rough=0.32, f0=0.05, glossy=True)          # cut face of sheet 2 (blue tint)
+    mat('rivet', col=srgb(232, 234, 238), rough=0.24, metal=1)                         # shiny rivet
+    mat('riv_f', col=srgb(232, 234, 238), rough=0.24, metal=1)                         # the x-ray front halves
+    mat('rcut', col=srgb(236, 238, 242), rough=0.25, f0=0.05, glossy=True)          # rivet cut face (lightest)
+    mat('steel', col=srgb(196, 202, 210), rough=0.32, metal=1)
+    mat('steel_d', col=srgb(160, 166, 176), rough=0.38, metal=1)
     mat('scut', col=srgb(206, 210, 216), rough=0.35, f0=0.05, glossy=True)          # cut face of steel tooling
     mat('mach', col=srgb(228, 230, 232), rough=0.42, f0=0.04, glossy=True)          # machine body
     mat('mach_b', col=srgb(124, 150, 180), rough=0.4, f0=0.04, glossy=True)         # the machine's dusty-blue band
@@ -215,10 +227,10 @@ def materials():
     mat('ghost_pt', col=srgb(214, 232, 248), rough=0.3)
     mat('ghost_r', col=srgb(214, 232, 248), rough=0.3)
     mat('amber', col=(0, 0, 0), emis=(3.2, 1.7, 0.45))
-    mat('blueglow', col=(0, 0, 0), emis=(0.55, 1.2, 2.6))
+    mat('blueglow', col=(0, 0, 0), emis=(0.9, 2.0, 4.4))
     mat('coral', col=(0, 0, 0), emis=(3.0, 0.9, 0.7))
     mat('rline', col=(0, 0, 0), emis=(1.4, 2.0, 2.9))
-    mat('glint', col=(0, 0, 0), emis=(6.0, 6.0, 6.2))
+    mat('glint', col=(0, 0, 0), emis=(2.6, 4.6, 8.0))
     mat('wire', col=srgb(222, 226, 232), rough=0.18, metal=1)
     mat('die_f', col=srgb(176, 182, 190), rough=0.28, metal=1)
     mat('set_f', col=srgb(176, 182, 190), rough=0.28, metal=1)
@@ -374,8 +386,9 @@ def build_plane():
             if abs(x + 8.0) < 0.5 or abs(x - 6.0) < 0.4:
                 continue
             th = 0.30 if sgn > 0 else PI - 0.30
-            Vw = np.array([[fus_pt(x + dx, th + dth, 0.006) for dth in np.linspace(-0.07, 0.07, 3)]
-                           for dx in np.linspace(-0.12, 0.12, 3)])
+            g5 = np.linspace(-1, 1, 5)
+            Vw = np.array([[fus_pt(x + 0.10 * u * math.sqrt(1 - v * v / 2), th + 0.085 * v * math.sqrt(1 - u * u / 2), 0.006)
+                            for v in g5] for u in g5])
             add('pl_body', grid_tris(Vw), 'pwin')
         # doors: thin grey outlines
         for xd in (-8.0, 6.0):
@@ -705,7 +718,7 @@ def build_machine():
         dx = (x - (tx0 + tx1) / 2) / ((tx1 - tx0) / 2); dy = (y - (ty0 + ty1) / 2) / ((ty1 - ty0) / 2)
         hz = tz0 + 0.008 + 0.032 * max(0.0, 1 - 0.55 * dx * dx - 0.55 * dy * dy) * rng.uniform(0.55, 1.0)
         M = T(x, y, hz) @ R('z', rng.uniform(0, 2 * PI)) @ R('x', rng.uniform(0.9, 2.2)) @ T(0, 0, 0.0015)
-        full_rivet('tr_pile', 0.0, 0.0, G, 'rivet', u=0.0, n=10, M=M)
+        full_rivet('tr_pile', 0.0, 0.0, G, 'rivet', u=0.0, n=8, M=M, lite=True)
     # rivets that pour into the tray (each built where it lands)
     for k in range(POUR_N):
         x = rng.uniform(tx0 + 0.05, tx1 - 0.05); y = rng.uniform(ty0 + 0.05, ty1 - 0.05)
@@ -727,7 +740,7 @@ def build_machine():
             slab('bins', bx + 0.04, sy + 0.02, zb + 0.04, bx + 0.30, sy + 0.04 - 0.001, zb + 0.20, m)
             for j in range(10):
                 M = T(bx + 0.06 + 0.043 * j, sy + 0.23, zb + 0.30 - 0.002) @ R('z', 0.3 * j) @ R('x', PI / 2 * (j % 2)) @ T(0, 0, -(G + TAIL_L) / 2)
-                full_rivet('bins', 0.0, 0.0, G, 'rivet', u=0.0, n=8, M=M)
+                full_rivet('bins', 0.0, 0.0, G, 'rivet', u=0.0, n=6, M=M, lite=True)
 
 
 # ------------------------------------------------------------------------------------------- the wing workstation
@@ -835,8 +848,7 @@ def build_panel():
         pts += [(xr, y) for y in np.arange(PY0 + 0.05, PY1 - 0.04, 0.03) if abs(y - YJ) > 0.04]
     pts += [(x, 30.60) for x in np.arange(PX0 + 0.05, PX1 - 0.04, 0.03)]
     for (x, y) in pts:
-        prof = tail_profile(ZS, 1.0) + top_profile(ZS, swell=1.0)[1:]
-        add('wp_rivets', lathe(prof, 12, (x, y)), 'rivet')
+        add('wp_rivets', lathe(lite_profile(ZS, 1.0), 10, (x, y)), 'rivet')
     # step platform for the technician (south of the panel)
     px0, px1, py0, py1, pz = 10.40, 11.20, 27.70, 28.42, 0.55
     slab('wp_plat', px0, py0, pz - 0.04, px1, py1, pz, 'plat', fm={'+z': 'plat_t'})
@@ -929,7 +941,7 @@ def build_graphics():
     # clamp: pressure cones under each head through both sheets (flat, just in front of the cut face)
     yb = YJ - 0.00035
     for sgn in (-1, 1):
-        for (za, zb, wa, wb) in ((ZS, ZS - G, HEAD_A, HEAD_A + 0.0042), (ZS - G, ZS, RV_R * BUCK_K * 1.06, RV_R * BUCK_K * 1.06 + 0.0042)):
+        for (za, zb, wa, wb) in ((ZS, ZS - G, HEAD_A, HEAD_A + 0.0060), (ZS - G, ZS, RV_R * BUCK_K * 1.06, RV_R * BUCK_K * 1.06 + 0.0060)):
             pa = (XJ + sgn * HOLE_R, yb, za); pb = (XJ + sgn * wa, yb, za); pc = (XJ + sgn * wb, yb, zb); pd = (XJ + sgn * HOLE_R, yb, zb)
             if sgn > 0:
                 quad('gp_cone', pa, pb, pc, pd, 'blueglow', (0, -1, 0))
@@ -1006,15 +1018,15 @@ def build_plane_rivets():
                     if xi == HOOK_XI and abs(s - HOOK_S) < 0.0012:
                         continue
                     c = wing_upper(s, xi, side); n = wing_normal(s, xi, side)
-                    add(nm, head_mesh(c, n), 'rivet')
-                    add(nm + 'g', head_mesh(c + n * 0.0004, n, 1.25), 'glint')
+                    add(nm, head_mesh(c, n, 1.0, 7), 'rivet')
+                    add(nm + 'g', head_mesh(c + n * 0.0004, n, 1.9, 5), 'glint')
                 ym = float(np.mean(seg))
                 GROUPS.append((nm, nm + 'g', ym, 'wing'))
         for s0 in np.arange(0.06, 0.99, 0.045):
             nm = f'wc_{int(s0 * 1000)}'
             for xi in np.arange(0.08, 0.86, 0.022 / max(0.5, wing_geo(s0)[2]) * 2):
                 c = wing_upper(s0, xi, side); n = wing_normal(s0, xi, side)
-                add(nm, head_mesh(c, n), 'rivet')
+                add(nm, head_mesh(c, n, 1.0, 7), 'rivet')
             GROUPS.append((nm, None, wing_geo(s0)[0], 'rib'))
     # the hook rivet's hole (a dark disc, covered when the rivet lands)
     c = wing_upper(HOOK_S, HOOK_XI, -1); n = wing_normal(HOOK_S, HOOK_XI, -1)
@@ -1028,15 +1040,15 @@ def build_plane_rivets():
             nm = f'fr_{ri}_{gk}'
             for x in seg:
                 c = fus_pt(x, th); n = (c - np.array([x, 0.0, fus_zc(x)])); n /= np.linalg.norm(n)
-                add(nm, head_mesh(c, n), 'rivet')
-                add(nm + 'g', head_mesh(c + n * 0.0004, n, 1.25), 'glint')
+                add(nm, head_mesh(c, n, 1.0, 7), 'rivet')
+                add(nm + 'g', head_mesh(c + n * 0.0004, n, 1.9, 5), 'glint')
             GROUPS.append((nm, nm + 'g', float(np.mean(seg)), 'fus'))
     for fk, x in enumerate(np.arange(-9.3, 6.4, 0.53)):
         nm = f'ff_{fk}'
         for th in np.arange(PI - 0.95, PI + 0.62, 0.04 / RF):
             c = fus_pt(x, th); n = (c - np.array([x, 0.0, fus_zc(x)])); n /= np.linalg.norm(n)
-            add(nm, head_mesh(c, n), 'rivet')
-            add(nm + 'g', head_mesh(c + n * 0.0004, n, 1.25), 'glint')
+            add(nm, head_mesh(c, n, 1.0, 7), 'rivet')
+            add(nm + 'g', head_mesh(c + n * 0.0004, n, 1.9, 5), 'glint')
         GROUPS.append((nm, nm + 'g', x, 'frame'))
     # glowing rivet lines over the whole airliner (the final wide): fuselage rows + rings, wing spars + ribs
     k = 0
@@ -1126,9 +1138,11 @@ def tech_pose(t, tool=True):
 
 def buck_pose(t):
     q = dict(fg.POSES['stand'])
-    q.update(spine=-6, neck=-22, sh_r=128, sh_l=122, sh_r_out=8, sh_l_out=10, elbow_r=52, elbow_l=58,
+    q.update(spine=-6, neck=-22, sh_r=106, sh_l=102, sh_r_out=8, sh_l_out=10, elbow_r=78, elbow_l=82,
              hip_l=4, hip_r=-2, knee_l=6, knee_r=2, neck_turn=8)
     q['spine_side'] = 1.2 * math.sin(2 * PI * 0.33 * t)
+    if t > BAR_OFF[1]:
+        q.update(sh_r=14, sh_l=12, elbow_r=24, elbow_l=20, neck=-4, spine=2)
     return q
 
 
@@ -1186,37 +1200,39 @@ _HP = wing_upper(HOOK_S, HOOK_XI, -1)
 _HN = wing_normal(HOOK_S, HOOK_XI, -1)
 _HD = wing_upper(HOOK_S - 0.05, HOOK_XI, -1) - wing_upper(HOOK_S + 0.05, HOOK_XI, -1)
 _HD = _HD / np.linalg.norm(_HD)
-HOOK_A = lookv(_HP - _HD * 0.20 + _HN * 0.040, _HP + _HD * 3.0 + _HN * 0.62, 62)
-HOOK_B = lookv(_HP - _HD * 0.165 + _HN * 0.046, _HP + _HD * 3.0 + _HN * 0.66, 61)
-WIDE1 = look(-26.0, -50.0, 11.0, 0.5, 2.0, 3.6, 38)
-FUS_A = look(-7.2, -RF - 0.55, ZF + 0.30, 0.5, -RF + 0.10, ZF - 0.05, 46)
-FUS_B = look(-5.9, -RF - 0.70, ZF + 0.22, 2.5, -RF + 0.10, ZF - 0.10, 46)
-WIDE2 = look(-47.0, -30.0, 9.5, -1.0, 1.0, 3.4, 33)
-WIDE3 = look(-45.0, -32.5, 9.2, -1.0, 1.0, 3.4, 33)
+HOOK_A = lookv(_HP - _HD * 0.09 + _HN * 0.030, _HP + _HN * 0.075 + _HD * 0.03, 64)
+HOOK_M = lookv(_HP - _HD * 0.10 + _HN * 0.030, _HP + _HD * 3.0 + _HN * 0.42, 62)
+HOOK_B = lookv(_HP - _HD * 0.55 + _HN * 0.30, _HP + _HD * 2.4 + _HN * 0.40, 60)
+WIDE1 = look(-14.0, -44.0, 7.5, 0.5, 0.5, 3.2, 32)
+FUS_A = look(-10.0, -RF - 0.55, ZF + 0.55, -2.0, -RF + 0.10, ZF - 0.05, 46)
+FUS_B = look(-3.6, -RF - 0.95, ZF - 0.10, 4.5, -RF + 0.40, ZF - 0.20, 46)
+WIDE2 = look(-38.0, -31.0, 6.5, -1.5, 0.5, 3.4, 30)
+WIDE3 = look(-31.0, -38.0, 6.2, -1.5, 0.5, 3.4, 30)
 Z8 = ZS - 0.008
 ST = [  # (t0, t1, (start, end), ease)
-    (0.00, 1.75, (HOOK_A, HOOK_B), 'lin'),                                                                                  # 0 hook
+    (0.00, 1.75, (HOOK_M, HOOK_B), 'hook'),                                                                                  # 0 hook
     (1.75, 4.30, (HOOK_B, WIDE1), 'crane'),                                                                                 # 1 crane out
     (4.30, 7.10, (look(-36.05, 26.30, 1.05, -37.05, 27.33, 0.66, 56), look(-35.85, 26.30, 1.28, -35.30, DY, 1.18, 52)), 'lin'),  # 2 coil
     (7.10, 9.30, (look(-34.925, 26.60, 1.105, WX + 0.022, DY, 1.068, 30), look(-34.945, 26.78, 1.095, WX + 0.024, DY, 1.068, 27)), 'lin'),  # 3 x-ray
     (9.30, 12.00, (look(XD + 0.025, DY - 0.185, ZD + 0.038, XD, DY, ZD + 0.006, 24), look(XD - 0.012, DY - 0.160, ZD + 0.030, XD, DY, ZD + 0.006, 23)), 'lin'),  # 4 die
     (12.00, 13.45, (look(XD + 0.010, 27.095, ZD + 0.040, XD, 27.22, ZD + 0.022, 30), look(XD - 0.008, 27.105, ZD + 0.040, XD, 27.22, ZD + 0.022, 29)), 'lin'),  # 5 ghost nail
     (13.45, 15.00, (look(-35.00, 26.34, 1.13, -35.0, 26.70, 0.86, 48), look(-34.94, 26.41, 1.06, -35.0, 26.70, 0.87, 45)), 'lin'),  # 6 tray
-    (15.00, 16.00, (look(13.30, 31.90, 2.75, 10.7, 28.7, 1.55, 58), look(12.95, 31.62, 2.66, 10.7, 28.75, 1.60, 56)), 'lin'),  # 7 wing station
+    (15.00, 16.00, (look(13.70, 32.20, 1.50, 10.7, 28.7, 1.62, 56), look(12.80, 31.50, 1.42, 10.6, 28.75, 1.66, 54)), 'lin'),  # 7 wing station
     (16.00, 18.40, (look(XJ - 0.006, YJ - 0.086, ZS + 0.010, XJ, YJ, ZS + 0.0005, 30), look(XJ - 0.003, YJ - 0.072, ZS + 0.006, XJ, YJ, ZS - 0.001, 30)), 'lin'),  # 8 drill
     (18.40, 20.20, (look(XJ + 0.008, YJ - 0.080, ZS + 0.006, XJ, YJ, ZS + 0.000, 32), look(XJ + 0.004, YJ - 0.068, ZS + 0.002, XJ, YJ, ZS - 0.003, 32)), 'lin'),  # 9 slide in
-    (20.20, 22.55, (look(12.85, 26.75, 2.05, 10.78, 28.55, 1.60, 50), look(12.55, 26.95, 2.10, 10.78, 28.60, 1.65, 48)), 'lin'),  # 10 gun
-    (22.55, 24.10, (look(12.95, 29.10, 1.30, 10.80, 28.75, 1.45, 52), look(12.60, 28.85, 1.32, 10.80, 28.75, 1.46, 50)), 'lin'),  # 11 bucker
+    (20.20, 21.40, (look(12.85, 26.75, 2.05, 10.78, 28.55, 1.60, 50), look(12.55, 26.95, 2.10, 10.78, 28.60, 1.65, 48)), 'lin'),  # 10 gun
+    (21.40, 22.55, (look(XJ + 0.13, YJ + 0.11, ZS + 0.07, XJ, YJ, ZS + 0.025, 42), look(XJ + 0.08, YJ + 0.08, ZS + 0.045, XJ, YJ, ZS + 0.018, 40)), 'lin'),  # 10b gun tip
+    (22.55, 24.10, (look(12.75, 29.70, 1.32, 10.82, 29.05, 1.58, 46), look(12.45, 29.45, 1.36, 10.82, 29.05, 1.60, 44)), 'lin'),  # 11 bucker
     (24.10, 25.85, (look(XJ + 0.010, YJ - 0.100, ZS - 0.002, XJ, YJ, ZS - 0.004, 36), look(XJ + 0.006, YJ - 0.088, ZS - 0.003, XJ, YJ, ZS - 0.004, 36)), 'lin'),  # 12 forces
-    (25.85, 28.85, (look(XJ + 0.028, YJ - 0.058, Z8 + 0.004, XJ, YJ, Z8, 30), look(XJ - 0.024, YJ - 0.060, Z8 + 0.002, XJ, YJ, Z8, 30)), 'ease'),  # 13 MONEY
-    (28.85, 31.10, (look(XJ + 0.006, YJ - 0.090, ZS + 0.002, XJ, YJ, ZS - 0.002, 34), look(XJ - 0.004, YJ - 0.084, ZS + 0.000, XJ, YJ, ZS - 0.002, 34)), 'lin'),  # 14 ghost
-    (31.10, 33.70, (look(XJ - 0.012, YJ - 0.090, ZS + 0.004, XJ, YJ, ZS - 0.002, 38), look(XJ + 0.010, YJ - 0.096, ZS + 0.006, XJ, YJ, ZS - 0.002, 40)), 'lin'),  # 15 clamp
+    (25.85, 28.85, (look(XJ + 0.024, YJ - 0.052, ZS - 0.0060, XJ, YJ, ZS - 0.0065, 30), look(XJ - 0.020, YJ - 0.054, ZS - 0.0065, XJ, YJ, ZS - 0.0065, 30)), 'ease'),  # 13 MONEY
+    (28.85, 31.10, (look(XJ + 0.006, YJ - 0.066, ZS + 0.001, XJ, YJ, ZS - 0.004, 32), look(XJ - 0.004, YJ - 0.058, ZS - 0.001, XJ, YJ, ZS - 0.004, 32)), 'lin'),  # 14 ghost
+    (31.10, 33.70, (look(XJ - 0.014, YJ - 0.100, ZS + 0.006, XJ, YJ, ZS - 0.002, 38), look(XJ + 0.006, YJ - 0.062, ZS + 0.003, XJ, YJ, ZS - 0.002, 34)), 'lin'),  # 15 clamp
     (33.70, 36.00, (look(XJ + 0.010, YJ - 0.096, ZS + 0.006, XJ, YJ, ZS - 0.002, 40), look(XJ + 0.42, YJ + 0.58, ZS + 0.42, XJ - 0.02, YJ - 0.06, ZS, 50)), 'late'),  # 16 one piece
     (36.00, 38.20, (FUS_A, FUS_B), 'lin'),                                                                                  # 17 fuselage rows
     (38.20, 40.20, (FUS_B, WIDE2), 'crane'),                                                                                # 18 pull back
     (40.20, DUR, (WIDE2, WIDE3), 'drift'),                                                                                  # 19 final drift
 ]
-SHAKES = ((0.28, 1.0), (10.40, 0.7), (26.35, 0.25), (26.80, 0.25), (27.25, 0.25), (27.70, 0.3), (28.15, 0.5))
+SHAKES = ((0.28, 1.0), (10.40, 0.7), (28.15, 0.5))
 
 
 def _pose(a, b, s):
@@ -1264,6 +1280,10 @@ def camera(t):
             u = c01((t - t0) / (t1 - t0))
             if ease == 'crane':
                 return shake(_crane(a, b, u), t)
+            if ease == 'hook':
+                if t < HOOK_LAND:
+                    return _pose(HOOK_A, HOOK_M, smooth(t / HOOK_LAND))
+                return shake(_pose(a, b, c01((t - HOOK_LAND) / (t1 - HOOK_LAND))), t)
             if ease == 'drift':
                 s = math.sin(PI * u / 2)
             elif ease == 'ease':
@@ -1280,7 +1300,7 @@ def camera(t):
 HOOK_LAND = 0.28
 GLINT_WING = (2.35, 3.60)                          # glints run inboard along the wing rows during the crane
 COIL_SPIN = (4.30, 8.35)
-XRAY_M = (7.25, 7.75)                              # machine cover fades (x-ray)
+XRAY_M = (7.00, 7.45)                              # machine cover fades (x-ray)
 FEED = (7.80, 8.30)
 SNIP = (8.50, 8.62)
 SDROP = (8.66, 8.80)
@@ -1299,7 +1319,7 @@ SW_T = (16.70, 16.86, 17.02, 17.32, 17.46, 17.60, 17.74)
 RIV_IN = (18.40, 18.55, 18.98)                     # appears above, starts to slide, seats
 GUN_ON = 20.20
 HAMMER = ((20.70, 21.30), (21.50, 22.20), (22.75, 23.55), (24.40, 24.98), (25.18, 25.78))
-SQ_HITS = (26.35, 26.80, 27.25, 27.70)             # slow-motion hits, each advancing the squash by a quarter
+SQ_HITS = (26.30, 26.66, 27.02, 27.38, 27.74)             # slow-motion hits, each advancing the squash by a quarter
 SNAP = 28.15                                       # real speed again: one last hit
 GUN_OFF = (28.40, 28.62)
 BAR_OFF = (28.42, 28.66)
@@ -1337,7 +1357,7 @@ def squash_u(t):
     u = 0.0
     for k, th in enumerate(SQ_HITS):
         if t >= th:
-            u = k / len(SQ_HITS) + (1 / len(SQ_HITS)) * eoc(c01((t - th) / 0.30))
+            u = k / len(SQ_HITS) + (1 / len(SQ_HITS)) * eoc(c01((t - th) / 0.34))
     return min(1.0, u)
 
 
@@ -1410,7 +1430,7 @@ def timeline():
 
     def macro(t):
         c = camera(t)['pos']
-        return math.hypot(c[0] - XJ, c[1] - YJ) < 0.45 and abs(c[2] - ZS) < 0.4
+        return math.hypot(c[0] - XJ, c[1] - YJ) < 0.14 and abs(c[2] - ZS) < 0.1
 
     # ================= 0-4.3 hook rivet and the airliner
     c0, n0 = wing_upper(HOOK_S, HOOK_XI, -1), wing_normal(HOOK_S, HOOK_XI, -1)
@@ -1656,7 +1676,7 @@ def timeline():
                 p = max(p, math.sin(PI * tau / 0.4))
         z = 0.0015 * p
         return I4 if True else None, CLAMP['cones'][0] <= t < ONE['cones_off'][0]
-    tl.custom('gp_arrow', lambda t: (I4, CLAMP['cones'][0] <= t < ONE['cones_off'][0]))
+    tl.custom('gp_arrow', lambda t: (I4, False))
     for k, tp in enumerate(CLAMP['pulses']):
         ev(tp, f'clamp{k}', 0.45, 'clunk')
     ev(CLAMP['cones'][0] + 0.05, 'cones', 0.4, 'hum'); tl.events[-1]['dur'] = 1.6
@@ -1670,17 +1690,17 @@ def timeline():
             return I4, False
         dz = 0.0
         if t < g['up'][1]:
-            dz = 0.0035 * smooth(c01((t - g['up'][0]) / (g['up'][1] - g['up'][0])))
+            dz = 0.0050 * smooth(c01((t - g['up'][0]) / (g['up'][1] - g['up'][0])))
         elif t < g['back1'][0]:
-            tau = t - g['up'][1]; dz = 0.0035 + 0.0004 * math.sin(2 * PI * 14 * tau) * math.exp(-tau / 0.1)
+            tau = t - g['up'][1]; dz = 0.0050 + 0.0004 * math.sin(2 * PI * 14 * tau) * math.exp(-tau / 0.1)
         elif t < g['down'][0]:
-            dz = 0.0035 * (1 - smooth(c01((t - g['back1'][0]) / (g['back1'][1] - g['back1'][0]))))
+            dz = 0.0050 * (1 - smooth(c01((t - g['back1'][0]) / (g['back1'][1] - g['back1'][0]))))
         elif t < g['down'][1]:
-            dz = -0.0035 * smooth(c01((t - g['down'][0]) / (g['down'][1] - g['down'][0])))
+            dz = -0.0050 * smooth(c01((t - g['down'][0]) / (g['down'][1] - g['down'][0])))
         elif t < g['back2'][0]:
-            tau = t - g['down'][1]; dz = -0.0035 + 0.0004 * math.sin(2 * PI * 14 * tau) * math.exp(-tau / 0.1)
+            tau = t - g['down'][1]; dz = -0.0050 + 0.0004 * math.sin(2 * PI * 14 * tau) * math.exp(-tau / 0.1)
         else:
-            dz = -0.0035 * (1 - smooth(c01((t - g['back2'][0]) / (g['back2'][1] - g['back2'][0]))))
+            dz = -0.0050 * (1 - smooth(c01((t - g['back2'][0]) / (g['back2'][1] - g['back2'][0]))))
         return T(0, 0, dz), True
     tl.custom('gh_rivet', ghost_r)
     appear('fl_tail', GH_R['up'][1] - 0.04, GH_R['back1'][0] + 0.12)
@@ -1810,7 +1830,7 @@ def blue_alpha(t):
 
 def expo(t):
     """Per-shot exposure offsets (Blender), tuned from the look tests."""
-    offs = [(0.0, 4.30, 0.0), (4.30, 15.0, 0.35), (15.0, 16.0, 0.25), (16.0, 20.2, 0.35), (20.2, 24.1, 0.25),
+    offs = [(0.0, 4.30, 0.0), (4.30, 15.0, 0.60), (15.0, 16.0, 0.25), (16.0, 20.2, 0.35), (20.2, 24.1, 0.25),
             (24.1, 36.0, 0.35), (36.0, DUR + 1, 0.0)]
     for a, b, v in offs:
         if a <= t < b:
@@ -1910,7 +1930,7 @@ def world_hook(bpy, sc, world):
     gm = bpy.data.materials.get('ghost')
     nail_a = lambda t: smooth(c01((t - GH_NAIL[0]) / (GH_NAIL[1] - GH_NAIL[0]))) * (1 - smooth(c01((t - GH_NAIL[3]) / (GH_NAIL[4] - GH_NAIL[3]))))
     if gm is not None:
-        _ghost_mat(gm, nail_a, lambda t: 0.0, nfr, 0.26)
+        _ghost_mat(gm, nail_a, lambda t: 0.0, nfr, 0.45)
     gp = bpy.data.materials.get('ghost_pt')
     if gp is not None:
         _ghost_mat(gp, nail_a, lambda t: smooth(c01((t - GH_NAIL[1]) / (GH_NAIL[2] - GH_NAIL[1]))), nfr, 0.55)
@@ -1923,7 +1943,7 @@ def world_hook(bpy, sc, world):
     for nm, fn in (('blueglow', lambda t: 0.85 * blue_alpha(t)),
                    ('rline', lambda t: smooth(c01((t - LINES_T[0]) / 0.3)) * (1 - smooth(c01((t - LINES_T[2]) / (LINES_T[3] - LINES_T[2]))))),
                    ('seam2', lambda t: 1 - smooth(c01((t - ONE['seam'][0]) / (ONE['seam'][1] - ONE['seam'][0])))),
-                   ('amber', lambda t: 0.9), ('coral', lambda t: 0.9), ('glint', lambda t: 1.0)):
+                   ('amber', lambda t: 0.9), ('coral', lambda t: 0.9)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _wrap_alpha(m, fn, nfr)
