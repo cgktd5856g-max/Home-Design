@@ -1,0 +1,36 @@
+{
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.35,
+ "start": 0.15,
+ "lines": [
+  {
+   "text": "Why would anyone build sixty gardens... on top of a car park?"
+  },
+  {
+   "text": "This plot needed lots of homes, and parking for every one."
+  },
+  {
+   "text": "Normally, the cars go underground. But digging is slow, and really expensive."
+  },
+  {
+   "text": "So they did the opposite. The car park goes first, right on the ground."
+  },
+  {
+   "text": "Then the homes go on top, stepping back floor by floor, like a giant staircase."
+  },
+  {
+   "text": "And that's the trick. The roof of each home becomes the garden of the one above."
+  },
+  {
+   "text": "So every home gets sunlight, a view, and its own private garden."
+  },
+  {
+   "text": "Inside, it's a normal home. With a garden outside the living room."
+  },
+  {
+   "text": "And to get to the top? A lift that runs diagonally, up the slope.",
+   "t": 38.95
+  }
+ ]
+}
