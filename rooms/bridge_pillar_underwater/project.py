@@ -714,7 +714,7 @@ def build_ghost():
             add(f'cl{k}', ellipsoid((0, 0, 0), (0.5, 0.5, 0.5), 8), 'cloud')
 
 
-N_CLOUD = 20
+N_CLOUD = 30
 
 
 def card(inst, m):
@@ -768,23 +768,23 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 ST = [
     (0.00, 1.40, (look(6.6, -16.2, 1.25, -3.0, -2.0, 4.6, 72), look(6.2, -15.4, 1.45, -3.2, -1.6, 4.8, 70)), False),      # 0 hook
     (1.55, 3.55, (look(26.0, -25.0, 13.0, -3.0, 0.0, 4.0, 54), look(24.0, -24.0, 14.5, -3.0, 0.0, 4.0, 52)), False),      # 1 wide
-    (3.70, 5.75, (look(17.0, -18.0, 3.0, -1.5, -1.0, -4.2, 54), look(15.5, -16.0, 2.2, -1.5, -0.5, -4.5, 52)), False),     # 2 x-ray, ghost
-    (5.90, 8.20, (look(12.0, -6.0, -1.0, -1.5, 2.0, -3.6, 54), look(11.5, -2.0, -1.4, -1.5, 5.0, -3.8, 52)), False),       # 3 the cloud
+    (3.70, 5.75, (look(22.0, -22.0, 6.0, -2.0, -1.0, -4.0, 52), look(19.0, -18.0, 4.0, -1.5, -0.5, -4.2, 52)), True),      # 2 x-ray, ghost
+    (5.90, 8.20, (look(16.0, -10.0, 0.0, -1.5, 2.0, -3.8, 54), look(15.0, -4.0, -0.5, -1.5, 5.5, -4.0, 52)), False),       # 3 the cloud
     (8.35, 10.10, (look(9.2, -11.2, 2.8, 2.2, -3.0, 0.0, 66), look(8.2, -10.2, 3.6, 2.0, -2.5, 0.0, 64)), False),         # 4 first sheets
     (10.25, 13.95, (look(15.0, -16.0, 15.0, 0.0, 0.0, -1.0, 54), look(12.0, -16.0, 17.0, 0.0, 0.0, -1.5, 52)), False),    # 5 the ring
     (14.10, 16.40, (look(13.0, -10.0, 6.0, 3.0, -2.0, -1.0, 58), look(12.0, -8.0, 8.0, 1.5, -1.0, -2.5, 56)), False),     # 6 pump
-    (16.55, 19.25, (look(9.0, -13.0, 20.0, 0.0, 0.0, -4.0, 56), look(5.0, -11.0, 23.0, 0.0, 0.0, -4.0, 54)), False),     # 7 dry hole
-    (19.40, 21.40, (look(12.0, -3.0, -3.5, -1.5, 0.0, -6.0, 60), look(11.0, 1.0, -3.0, -1.5, 0.3, -6.0, 58)), False),     # 8 dig (x-ray)
+    (16.55, 19.25, (look(11.0, -11.0, 18.0, 0.0, 0.0, -4.0, 56), look(-4.0, -14.0, 23.0, 0.0, 0.0, -4.0, 54)), False),    # 7 dry hole
+    (19.40, 21.40, (look(13.0, -4.0, -3.0, -1.5, 0.0, -6.0, 60), look(10.5, 2.0, -3.5, -1.5, 0.3, -6.0, 58)), True),      # 8 dig (x-ray)
     (21.55, 23.75, (look(17.0, -1.0, -7.0, -0.5, 0.0, -10.5, 58), look(15.5, 1.5, -6.0, -0.5, 0.0, -10.0, 56)), True),    # 9 piles
     (23.90, 25.85, (look(15.0, -7.0, 3.0, -0.5, 0.0, -3.0, 58), look(13.5, -5.0, 1.5, -0.5, 0.0, -3.5, 56)), False),      # 10 cage
     (26.00, 29.05, (look(14.0, 5.0, -2.0, -0.5, 0.0, -3.5, 58), look(15.0, 2.5, 0.5, -0.5, 0.0, -2.0, 56)), False),       # 11 pour
     (29.20, 31.20, (look(13.0, -13.0, 3.0, 0.0, 0.0, 3.0, 58), look(11.0, -12.0, 4.5, 0.0, 0.0, 3.5, 56)), False),        # 12 above water
     (31.35, 33.65, (look(14.0, -15.0, 13.0, 0.0, 0.0, 0.0, 54), look(12.0, -14.0, 14.0, 0.0, 0.0, 0.0, 52)), False),      # 13 walls out
     (33.80, 35.90, (look(10.0, -12.0, 11.0, 0.0, 0.0, -2.0, 54), look(8.0, -11.0, 9.0, 0.0, 0.0, -1.5, 54)), False),     # 14 the river back
-    (36.05, 38.55, (look(30.0, -26.0, 15.0, 0.0, 0.0, 6.0, 50), look(27.0, -24.0, 16.0, -1.0, 0.0, 6.0, 50)), False),     # 15 the deck
-    (38.55, DUR, (look(27.0, -24.0, 16.0, -1.0, 0.0, 6.0, 50), look(24.0, -28.0, 14.0, -1.0, 0.0, 5.0, 50)), False),       # 16 final drift
+    (36.05, 38.55, (look(21.0, -19.0, 10.5, 3.0, 0.0, 6.5, 52), look(17.0, -16.0, 12.0, 1.0, 0.0, 6.5, 52)), False),      # 15 the deck
+    (38.55, DUR, (look(17.0, -16.0, 12.0, 1.0, 0.0, 6.5, 52), look(25.0, -27.0, 15.0, -1.0, 0.0, 5.0, 50)), False),       # 16 final drift
 ]
-PAN = 6.0
+PAN = 12.0
 SHAKES = []                                      # (t, amplitude)
 
 
@@ -1044,10 +1044,10 @@ def _wsec_shader(m):
     nt, N, L = _nodes(m)
     N.clear()
     o = N.new('ShaderNodeOutputMaterial')
-    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.78, 0.93, 0.95, 1.0)
-    em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.62, 0.86, 0.94, 1.0); em.inputs['Strength'].default_value = 0.35
+    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.56, 0.84, 0.92, 1.0)
+    em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.40, 0.78, 0.92, 1.0); em.inputs['Strength'].default_value = 0.55
     ad = N.new('ShaderNodeAddShader')
-    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.10
+    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.22
     L.new(tr.outputs['BSDF'], ad.inputs[0]); L.new(em.outputs['Emission'], ad.inputs[1])
     L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(ad.outputs['Shader'], mx.inputs[2])
     lp = N.new('ShaderNodeLightPath')
@@ -1188,7 +1188,7 @@ def world_hook(bpy, sc, world):
 
 FADE_MATS = ('water_e', 'bed_e', 'shore_e', 'grass_e', 'silt_e', 'gravel_e', 'steel_e', 'waler_e', 'conc_e', 'rebar_e',
              'pontoon_e', 'pump_e', 'pumpb_e', 'hose_e')
-EXPO = [(0.0, 0.0)]                               # (t, extra exposure) keys, linear in between (tuned on look tests)
+EXPO = [(0.0, 0.0), (13.8, 0.0), (14.2, 0.28), (16.4, 0.22), (16.7, 0.0), (31.2, 0.0), (31.5, 0.15), (35.8, 0.12), (36.1, 0.0)]                               # (t, extra exposure) keys, linear in between (tuned on look tests)
 
 
 def exposure_extra(t):
@@ -1397,7 +1397,7 @@ def timeline():
         return T(*c) @ S(*r), gvis(t)
     tl.custom('g_lump', g_lump)
     rng = np.random.default_rng(5)
-    CL = [(G_T['bed'] + 1.6 * k / N_CLOUD, rng.uniform(-1.0, 0.8), rng.uniform(-0.3, 0.8), rng.uniform(1.4, 2.4)) for k in range(N_CLOUD)]
+    CL = [(G_T['bed'] + 1.6 * k / N_CLOUD, rng.uniform(-1.4, 0.9), rng.uniform(-0.4, 1.4), rng.uniform(0.8, 1.6)) for k in range(N_CLOUD)]
     for k, (t0, ox, oz, sz) in enumerate(CL):
         def cloud(t, t0=t0, ox=ox, oz=oz, sz=sz):
             tau = ghost_tau(t)
@@ -1405,8 +1405,8 @@ def timeline():
             if a < 0 or not gvis(t):
                 return I4, False
             c0, _ = lump_state(max(t0, G_T['bed'] + 0.01))
-            c = np.array([GH_X + ox, c0[1] + FLOW * 2.4 * a + 0.4, BED + 0.5 + oz + 0.9 * eoc(c01(a / 1.2))])
-            g = sz * (0.4 + 1.4 * eoc(c01(a / 1.0))) * (1 - 0.9 * smooth(c01((a - 1.2) / 0.8)))
+            c = np.array([GH_X + ox, c0[1] + FLOW * 3.2 * a + 0.4, BED + 0.4 + oz + 0.8 * eoc(c01(a / 1.2))])
+            g = sz * (0.4 + 1.3 * eoc(c01(a / 0.9))) * (1 - 0.9 * smooth(c01((a - 1.0) / 1.0)))
             if g < 0.03:
                 return I4, False
             if BLENDER_RUN:
