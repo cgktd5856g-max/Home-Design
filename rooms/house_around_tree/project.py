@@ -909,7 +909,7 @@ ST = [
     (36.05, DUR, (look(6.4, -14.0, 3.2, 0.3, 0.0, 3.6, 68), look(2.0, -12.6, 7.0, -0.1, 0.0, 4.4, 68))),        # 16 final wide (crane up)
 ]
 LAND = 0.28
-CUT_AFTER = {9, 13}                                  # hard cut after these stations (the swing would pass through the trunk)
+CUT_AFTER = {9, 10, 13}                                  # hard cut after these stations (the swing would pass through the trunk)
 PANDEG = 12.0
 
 
