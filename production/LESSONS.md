@@ -214,6 +214,10 @@ looks better.
 - Glass built from overlapping box panes renders black. Use single-surface panes and set transparent_bounces to 8 or more. Volume dust is about 7x slower, so use soft alpha cards instead.
 - A slow pan in every station (PAN·sign·(s-0.5)) lifted dmed from 6.3 to 8.5 on its own (N9).
 
+- Explainers without words work. Use x-ray ground, a translucent wrong-way ghost that fails (a soft coral flash, a crack) and rewinds, then the right way piece by piece; an overhead view reads better than a section for "piles between the roots" (E1).
+- Thin curved glass: use a Fresnel mix of Transparent and Glossy (roughness 0.03). A single refracting surface fogs whatever is behind it.
+- Put a ramped-gamma brightness lift for dim seconds into the encode script from the start, so a dim second never needs a re-render. Use crf 23 for grainy 720p upscales (34 MB for 40 s).
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -252,3 +256,4 @@ Fill in the views after posting (7 days).
 | N8 Only 1.6 m Wide, But Look at This Kitchen (original, 27 Dec trend, 40.0 s, realism kit) | 8.2 / 2.4 s / 8.24 / 0.8 s / 161 / 0.23 / 36.1: misses calm and fb; s10 0.41; second 15 (overhead carousel) at 136, every other second 144 or brighter; 10.1 h render | 7 / 6 | | |
 | N7 The Sad Attic Nook Becomes a Dream Bedroom (original, 27 Dec trend, 40.0 s, realism kit) | 7.9 / 1.0 s / 6.91 / 0.2 s / 165 / 0.19 / 25.2: misses only clear changes (0.36); every second 145 or brighter; 12.1 h render | 6 / 6 | | |
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
+| E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
