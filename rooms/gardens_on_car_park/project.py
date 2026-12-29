@@ -995,12 +995,12 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 # stations: (t0, t1, (start, end), cut-in?)
 HK_ = FZ(HK)
 ST = [
-    (0.00, 4.55, (look(50.0, -10.0, 5.0, 25.0, 15.0, 5.5, 64), look(72.0, -30.0, 11.0, 24.0, 16.0, 10.0, 52)), False),      # 0 hook
+    (0.00, 4.55, (look(47.5, -7.0, 5.0, 38.0, 8.0, 6.0, 66), look(72.0, -30.0, 11.0, 24.0, 16.0, 10.0, 52)), False),      # 0 hook
     (4.75, 8.50, (look(72.0, -38.0, 28.0, 27.0, 14.0, 4.0, 58), look(56.0, -24.0, 17.0, 27.0, 14.0, 5.0, 56)), True),      # 1 the plot
-    (8.70, 13.55, (look(62.0, -16.0, 9.5, 44.0, 8.0, -3.0, 60), look(58.0, -15.5, 7.0, 42.0, 8.0, -4.0, 58)), True),       # 2 x-ray dig
-    (13.60, 18.30, (look(74.0, -32.0, 24.0, 27.0, 14.0, 3.0, 56), look(60.0, -22.0, 14.0, 26.0, 8.0, 2.5, 56)), True),    # 3 car park
+    (8.70, 13.55, (look(63.0, -16.0, 10.0, 45.0, 8.0, -3.0, 60), look(52.0, -14.5, 5.5, 40.0, 8.0, -4.0, 58)), True),       # 2 x-ray dig
+    (13.60, 18.30, (look(68.0, -27.0, 19.0, 28.0, 12.0, 3.0, 58), look(50.0, -15.5, 7.0, 30.0, 4.0, 1.5, 58)), True),    # 3 car park
     (18.50, 23.90, (look(50.0, -14.0, 4.0, 34.0, 10.0, 9.0, 62), look(74.0, -32.0, 12.0, 26.0, 15.0, 9.0, 56)), False),    # 4 homes land
-    (24.05, 29.00, (look(-17.5, 8.4, 11.6, 4.0, 9.2, 10.1, 34), look(-15.0, 9.6, 11.3, 4.0, 9.5, 10.2, 32)), True),     # 5 section
+    (24.05, 29.00, (look(-16.5, 8.2, 11.6, 4.0, 8.8, 10.2, 31), look(-13.5, 8.6, 11.3, 4.0, 8.4, 10.4, 27)), True),     # 5 section
     (29.15, 31.40, (look(66.0, -26.0, 30.0, 26.0, 16.0, 9.0, 52), look(72.0, -30.0, 12.0, 24.0, 16.0, 10.0, 52)), False),    # 6 cascade
     (31.55, 33.40, (look(38.6, 5.4, HK_ + 1.75, 33.4, 9.6, HK_ + 0.7, 64), look(36.6, 6.9, HK_ + 1.6, 35.2, 14.0, HK_ + 1.2, 64)), True),  # 7 garden
     (33.55, 35.80, (look(35.1, 10.3, HK_ + 1.5, 35.1, 16.0, HK_ + 1.25, 86), look(35.0, 10.8, HK_ + 1.45, 35.1, 16.0, HK_ + 1.15, 80)), False),  # 8 storage
@@ -1058,8 +1058,8 @@ def camera(t):
             u = c01((t - t0) / (t1 - t0))
             if i == len(ST) - 1:
                 s = math.sin(math.pi * u / 2)
-            elif i == 0:
-                s = 1 - (1 - u) ** 2.2                       # the hook swoops in fast, then settles
+            elif i == 0:                                     # the hook: a fast swoop up and back (85% by 3 s), then a slow drift
+                s = 0.86 * (1 - (1 - min(1.0, u / 0.66)) ** 2.6) + 0.14 * u
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
@@ -1086,7 +1086,7 @@ CAR_IN = 3.30                                    # a car rolls into the car park
 GH_T = [5.35 + 0.20 * r for r in range(NT)]      # ghost homes appear row by row ("lots of homes")
 GC_T = [6.95 + 0.17 * r for r in range(NT)]      # ghost cars appear ("parking for every one")
 XRAY_T = (8.75, 9.25)                            # the street chunk fades: section view
-SINK_T = (9.35, 10.30)                           # ghost cars sink into the ghost basement
+SINK_T = (9.30, 10.75)                           # ghost cars sink into the ghost basement
 DIG = [(10.40, 11.70), (11.75, 12.95)]           # two slow scoops (down, up, swing, dump)
 RED_T = (12.25, 12.55)                           # the basement turns coral ("really expensive")
 REW_T = (13.05, 13.55)                           # rewind: ghosts lift and fade, the excavator leaves
@@ -1097,10 +1097,10 @@ FRONT_CARS_T = 16.20                             # the front row rolls in
 TIER_T = [18.80 + 0.80 * k for k in range(NT)]   # the homes land tier by tier
 EW_FADE = (24.15, 24.65)                         # the section's end walls fade
 GLOW_T = (25.35, 26.35)                          # "the roof of each home"
-TURF_T = (26.35, 26.95)                          # the turf rolls out
-SECF_T = (27.05, 27.30, 27.50)                   # planter base, tree, chairs
-SECDOOR_T = (27.60, 28.05)
-W1_WALK = [(27.75, (hx(SEC[1])[0] + 4.25, SB * SEC[0] + 0.85, 180.0)), (28.65, (hx(SEC[1])[0] + 3.6, SB * SEC[0] - 1.6, 200.0))]
+TURF_T = (26.35, 27.55)                          # the turf rolls out
+SECF_T = (27.60, 27.75, 28.05)                   # planter base, tree, chairs
+SECDOOR_T = (28.15, 28.55)
+W1_WALK = [(28.30, (hx(SEC[1])[0] + 4.25, SB * SEC[0] + 0.85, 180.0)), (29.05, (hx(SEC[1])[0] + 3.8, SB * SEC[0] - 0.6, 200.0))]
 CASCADE_T = (29.30, 31.30)                       # every other garden lands, west from the east end
 SUN_SWEEP = (29.20, 31.40)
 HERO_T = dict(sofa=33.75, rug=33.85, ctable=33.95, sw=33.50, kit=33.65, flamp=34.05, blind=34.15)
@@ -1405,6 +1405,11 @@ def land_z(t, t1, dur, h, bounce=0.04):
     return h * (1 - u * u)
 
 
+def sway(t, x, y):
+    ph_ = (x * 0.37 + y * 0.61) % 6.283
+    return R('x', math.radians(1.3 * math.sin(2 * math.pi * t / 3.1 + ph_))) @ R('y', math.radians(1.0 * math.sin(2 * math.pi * t / 3.7 + 1.3 * ph_)))
+
+
 def pop_s(t, t0, dur=0.28):
     """Scale for a pop-in with a small overshoot (trees)."""
     if t < t0:
@@ -1468,7 +1473,7 @@ def timeline():
     for j, (x, y) in enumerate(STREET_TREES):
         on_chunk = GX0 < x < GX1
         b = TREES[f'st{j}'][:3]
-        tl.custom(f'st{j}', lambda t, oc=on_chunk, b=b: (about(b, S(*((0.001 if (oc and ST[2][0] - 0.1 < t < ST[3][0] - 0.1) else 1.0),) * 3)), True))
+        tl.custom(f'st{j}', lambda t, oc=on_chunk, b=b: (about(b, S(*((0.001 if (oc and ST[2][0] - 0.1 < t < ST[3][0] - 0.1) else 1.0),) * 3) @ sway(t, b[0], b[1])), True))
     # ---------------- 0-4.6: the hook (the finished hill); a garden tree pops in close to the lens, a car rolls in
     hook_tree = 'tr0_8'
     # ---------------- the car park: ground slab, levels, cars
@@ -1488,7 +1493,7 @@ def timeline():
     front = [c for c in CARS if c[5] == 'front']
     end_ = [c for c in CARS if c[5] == 'end']
     for j, (nm, x, y, z, yaw, kind) in enumerate(front):
-        t1 = FRONT_CARS_T + 0.055 * j
+        t1 = FRONT_CARS_T + 0.11 * (len(front) - 1 - j)
 
         def f(t, t1=t1, j=j):
             if t < BUILD_GONE[0]:
@@ -1501,8 +1506,7 @@ def timeline():
             u = c01((t - (t1 - 0.6)) / 0.6)
             return T(0, -9.0 * (1 - eoc(u)), 0), True
         tl.custom(nm, f)
-        if j % 3 == 0:
-            ev(t1, nm, 0.35, 'roll')
+        ev(t1, nm, 0.30, 'roll' if j % 2 else 'thud')
     ev(CAR_IN, 'hook_car', 0.4, 'roll')
     for j, (nm, x, y, z, yaw, kind) in enumerate(end_):
         t1 = FRONT_CARS_T + 0.25 + 0.04 * j
@@ -1538,7 +1542,8 @@ def timeline():
             tl.custom(tr_, lambda t, t1=t1: (about(TREES[hook_tree][:3], S(*(pop_s(t, HOOK_T - 0.20, 0.30),) * 3)), True) if t < BUILD_GONE[0]
                       else (about(TREES[hook_tree][:3], S(*(pop_s(t, t1 + 0.08, 0.26),) * 3)), True))
         else:
-            tl.custom(tr_, lambda t, t1=t1, tr_=tr_: (about(TREES[tr_][:3], S(*((1.0 if t < BUILD_GONE[0] else pop_s(t, t1 + 0.08, 0.26)),) * 3)), True))
+            tl.custom(tr_, lambda t, t1=t1, tr_=tr_: (about(TREES[tr_][:3], S(*((1.0 if t < BUILD_GONE[0] else pop_s(t, t1 + 0.08, 0.26)),) * 3)
+                                                                @ sway(t, TREES[tr_][0], TREES[tr_][1])), True))
         if j % 4 == 0:
             ev(t1, f'gd{j}', 0.32, 'pluck_step' if j % 8 == 0 else 'pip')
     ev(HOOK_T, 'hook_tree', 0.9, 'thud')
@@ -1547,8 +1552,8 @@ def timeline():
     f_base = land('sec_base', SECF_T[0], h=0.6, dur=0.14, strength=0.55, kind='thud')
     tl.custom('sec_base', lambda t: (I4, True) if t < BUILD_GONE[0] else f_base(t))
     st_tr = f'tr{SEC[0]}_{SEC[1]}'
-    tl.custom(st_tr, lambda t: (about(TREES[st_tr][:3], S(*((1.0 if t < BUILD_GONE[0] else pop_s(t, SECF_T[1], 0.30)),) * 3)), True))
-    ev(SECF_T[1] + 0.18, 'sec_tree', 0.55, 'boing')
+    tl.custom(st_tr, lambda t: (about(TREES[st_tr][:3], S(*((1.0 if t < BUILD_GONE[0] else pop_s(t, SECF_T[1], 0.60)),) * 3)), True))
+    ev(SECF_T[1] + 0.36, 'sec_tree', 0.55, 'boing')
     f_furn = land('sec_furn', SECF_T[2], h=0.5, dur=0.14, strength=0.4, kind='clack')
     tl.custom('sec_furn', lambda t: (I4, True) if t < BUILD_GONE[0] else f_furn(t))
     k, i = SEC
@@ -1588,25 +1593,25 @@ def timeline():
     # ---------------- ghosts and digging
     for r, p in enumerate(GHOST_HOMES):
         t0 = GH_T[r]
-        tl.custom(p, (lambda t0: lambda t: (T(0, 0, land_z(t, t0, 0.18, 0.8, 0.03)), t0 - 0.18 <= t < REW_T[1]))(t0))
+        tl.custom(p, (lambda t0: lambda t: (T(0, 0, land_z(t, t0, 0.45, 3.0, 0.05)), t0 - 0.45 <= t < REW_T[1]))(t0))
         ev(t0, p, 0.35, 'pip')
     for r, p in enumerate(GHOST_CARS):
         t0 = GC_T[r]
 
         def gcf(t, t0=t0, r=r):
-            if t < t0 - 0.18 or t >= REW_T[1]:
+            if t < t0 - 0.30 or t >= REW_T[1]:
                 return I4, False
-            zz = land_z(t, t0, 0.18, 0.6, 0.03)
+            zz = land_z(t, t0, 0.30, 2.0, 0.04)
             depth = -3.45 if r < 3 else -7.05
-            s = smooth(c01((t - SINK_T[0] - 0.08 * r) / (SINK_T[1] - SINK_T[0] - 0.4)))
+            s = smooth(c01((t - SINK_T[0] - 0.22 * r) / 0.45))
             back = smooth(c01((t - REW_T[0]) / (REW_T[1] - REW_T[0])))
             return T(0, 0, zz + depth * s * (1 - back)), True
         tl.custom(p, gcf)
         ev(t0, p, 0.3, 'bip')
     tl.custom('gbase', lambda t: (I4, XRAY_T[0] <= t < REW_T[1]))
     ev(SINK_T[0] + 0.1, 'sink', 0.5, 'swish')
-    for r in range(3):
-        ev(SINK_T[0] + 0.25 + 0.2 * r, f'sink{r}', 0.35, 'clunk')
+    for r in range(NT):
+        ev(SINK_T[0] + 0.40 + 0.22 * r, f'sink{r}', 0.35, 'clunk')
     ev(RED_T[0] + 0.05, 'expensive', 0.7, 'kw_crack')
     ev(RED_T[0] + 0.20, 'expensive_b', 0.6, 'bwomp')
     ev(REW_T[0], 'rewind', 0.6, 'hs_rewind')

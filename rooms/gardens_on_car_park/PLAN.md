@@ -99,3 +99,10 @@ shelf modules (books, records, boxes), the kitchen's lift-up cabinet (packets an
 - Line 8: the room is mid-build when we arrive; doors, drawers, the lift-up cabinet and a kitchen drawer open on
   camera and stay open.
 - Line 9: the camera tracks the (bigger) cabin and its rider at 3/4 up the diagonal truss.
+
+**Coordinator fixes (29 Dec, applied before the final).** The hook starts close over the tier-0 garden (tree pop by 0.3 s)
+and swoops up and back to the whole hill by about 3 s; every tree sways gently. Ghost homes drift down 3 m, ghost cars
+drop 2 m and sink one row at a time (0.22 s apart, a clunk each). The x-ray and car-park cameras move closer and
+faster; the 18 front cars roll in one after another, 0.11 s apart, each with its own roll or thud. The section is
+closer, and the turf rolls out and the tree grows in at half speed. The encode adds contrast 1.05 and the ramped
+lift (target 150) for dim stretches.
