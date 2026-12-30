@@ -39,22 +39,28 @@ Shot list with times: see `PLAN.md`, "Session build notes".
   - a camera bump on every pile and pour layer.
 
 ## Final hh_metrics
-(filled in after the final render; the full output is in `final_metrics.txt`)
+Measured on `out/bridge_pillar_underwater_long.mp4`. The full output is in `final_metrics.txt`.
+- motion 7.7 (ok, target 7.5 or more);
+- **clear changes 0.35 (OFF, target 0.39)**;
+- longest still 0.8 s (ok);
+- camera 5.26 (ok);
+- first movement 0.2 s (ok);
+- brightness 157 (ok);
+- saturation 0.28 (ok);
+- **warmth -6.6 (OFF, room band 22-57)**: up from -23 in the preview; the sky stays white-blue, with no cream cast;
+- length 41.0 s (ok).
 
-The last preview measured:
-- motion 8.0 (target 7.5 or more);
-- clear changes 0.36 (target 0.39);
-- longest still 0.8 s;
-- camera 6.37;
-- first movement 0.2 s;
-- brightness 157;
-- saturation 0.28;
-- warmth -23 before the warmth fix;
-- length 41.0 s;
-- every second 141 or brighter.
+Other checks:
+- every second is 143 or brighter (the darkest is at 10 s);
+- no near-still stretch of 0.8 s or longer;
+- no frame has more than 0.5% of its pixels under luma 12 (the worst is 0.09%);
+- no frames were flagged and none needed a re-render;
+- 159 of 1,025 frames got a slight lift (the largest gamma was 1.036);
+- both cuts are 39 MB, 1080x1920, H.264 at 25 fps with AAC audio;
+- the qa landing offsets are within 0.1 s except during the sheet pull (31.4-33.2 s), which is covered by one continuous rush sound, and a few dig and ghost beats.
 
 ## Render
-720x1280, 16 samples, adaptive 0.04, bounces 4,2,2, `--nobevel`. About 31 s a frame, 1,025 frames, an estimated 9 h. The run is resumable through `autopipe.sh`.
+720x1280, 16 samples, adaptive 0.04, bounces 4,2,2, `--nobevel`. 1,025 frames at an average of 31.7 s each: the render ran from 00:34 to 09:37 UTC on 30 Dec (9 h 3 min), and the encodes and push finished at 09:51. The run is resumable through `autopipe.sh`.
 
 ## Honest notes
 - **Warmth:** this is a blue river scene, so the room-video warmth band (22-57) doesn't fit it. The fix warms only the light on surfaces, so the sky doesn't turn cream.
