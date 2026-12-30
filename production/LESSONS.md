@@ -228,6 +228,11 @@ looks better.
 - Hide the `figure.py` people in macro shots: their raised arms poke through thin panels. (V4)
 - Frames with x-ray fades and many small metal parts cost 30-45 s each, against about 19 s for exteriors: plan the render time from the share of close-ups. (V4)
 
+- For a transparent-water explainer, use a Blender preview at 216x384 and 10 fps (about 28 min for 41 s) instead of the code preview: hh_metrics reads it directly. (V3)
+- To warm a cold outdoor scene without a cream sky, tint the HDRI warm for diffuse rays only (Light Path, Is Diffuse Ray). A grade warm of 0.12 turns the sky yellow. (V3)
+- In an x-ray cut, fade the cut in while the camera is above the water, then hard-cut to the low station. A camera below the waterline during the fade renders a dark frame. (V3)
+- Under transparent water, a surface coplanar with another renders as a dark disc, and an open-ended lathe segment shows a black square at the x-ray cut. Offset surfaces by 6 cm and cap the ends. (V3)
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -269,3 +274,4 @@ Fill in the views after posting (7 days).
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
 | E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
 | V4 How a Nail Becomes an Airplane Rivet (voiced explainer, top-viewed replica, 42.2 s, Kokoro voice) | 6.3 / 1.8 s / 3.75 / 0.2 s / 168 / 0.11 / -7.4: misses dmed, s10 (0.37), sat and warm; 8-14 s at 119-152 (colour tray, machine close-ups); 9.2 h render | 5 / 5 | | |
+| V3 How Do You Build a Bridge Pillar Underwater? (voiced explainer, top-viewed replica, 41.0 s, Kokoro voice, outdoors) | 7.7 / 0.8 s / 5.26 / 0.2 s / 157 / 0.28 / -6.6: misses s10 (0.35) and warm (blue river); every second 143 or brighter; about 9 h render | 6 / 6 | | |
