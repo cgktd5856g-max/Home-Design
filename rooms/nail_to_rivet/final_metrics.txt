@@ -1,0 +1,64 @@
+== hh_metrics (voice + music + sfx)
+out/nail_to_rivet_long.mp4
+  OFF dmed     6.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.37  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   3.75  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      168  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  OFF sat     0.11  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    -7.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     42.2  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== per-second luma / still stretches
+per-second luma:
+0:189 1:191 2:188 3:165 4:177 5:180 6:168 7:155 8:141 9:137 10:151 11:140 12:147 13:138 14:121 15:156 16:174 17:170 18:172 19:173 20:166 21:151 22:162 23:161 24:165 25:164 26:162 27:160 28:170 29:199 30:199 31:195 32:200 33:200 34:192 35:180 36:147 37:160 38:166 39:169 40:181 41:179
+change per 0.2 s step (x10 rounded):
+20 6 4 6 5 5 5 5 3 4 5 6 6 11 34 21 25 21 14 10 8 28 25 25 23 21 19 19 18 16 15 13 12 11 7 23 17 17 15 14 15 27 17 15 14 13 15 3 2 2 2 26 5 2 22 11 6 3 3 20 6 7 3 2 4 23 44 21 19 19 16 15 15 11 52 10 10 10 9 36 8 16 3 2 2 2 3 3 2 3 2 17 6 6 4 5 4 4 4 3 30 7 6 6 6 6 39 18 18 22 8 8 34 7 8 5 5 5 4 3 38 3 2 2 3 3 2 2 22 4 5 13 7 12 9 9 9 7 11 6 3 30 15 30 2 3 4 1 4 2 3 2 4 2 5 12 9 5 4 2 1 2 1 1 1 1 1 2 8 3 4 4 6 11 5 9 7 9 22 51 11 11 11 11 12 11 8 6 6 5 4 9 13 16 20 33 27 31 24 14 7 6 6 5 5 4 4 3 2 1
+near-still stretches >= 0.8 s (change < 4): [(9.4, 10.2), (16.4, 18.2), (24.2, 25.6), (29.8, 30.8), (31.8, 33.6), (41.2, 42.0)]
+== black-patch check on the encode (share of luma < 12 per frame; frames over 0.5%)
+frames over 0.5%: 149 max 0.0111 at [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 225, 226, 227, 228, 229, 230, 231, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250]
+== frame scan
+BAD 
+== qa
+snap          28.15   28.141       -9 ms
+snap2         28.16   28.141      -19 ms
+gun_off       28.42   28.141     -279 ms
+gr_on         29.10   29.094       -6 ms
+gr_block1     29.50   29.498       -2 ms
+gr_rew1       29.72   29.498     -222 ms
+gr_block2     30.32   30.311       -9 ms
+gr_rew2       30.52   30.311     -209 ms
+cones         31.40   31.404       +4 ms
+clamp0        31.85   31.848       -2 ms
+clamp1        32.45   32.451       +1 ms
+clamp2        33.05   33.045       -5 ms
+merge         33.95   33.943       -7 ms
+sweep         35.05   36.033     +983 ms
+rz0           36.10   36.093       -7 ms
+rz1           36.24   36.233       -7 ms
+rz2           36.38   36.377       -3 ms
+rz3           36.52   36.657     +137 ms
+rz4           36.66   36.657       -3 ms
+rz5           36.80   36.796       -4 ms
+rz6           36.94   37.076     +136 ms
+rz7           37.08   37.076       -4 ms
+rz8           37.22   37.215       -5 ms
+rz9           37.36   37.355       -5 ms
+rz10          37.50   37.495       -5 ms
+rz11          37.64   37.634       -6 ms
+rz12          37.78   37.774       -6 ms
+rz13          37.92   37.914       -6 ms
+pullback      38.25   38.293      +43 ms
+ln0           38.30   38.293       -7 ms
+ln1           38.44   38.438       -2 ms
+ln2           38.58   38.577       -3 ms
+ln3           38.72   38.712       -8 ms
+ln4           38.86   38.857       -3 ms
+ln5           39.00   38.996       -4 ms
+ln6           39.14   39.276     +136 ms
+ln7           39.28   39.276       -4 ms
+ln8           39.42   39.415       -5 ms
+ln9           39.56   39.555       -5 ms
+final         40.45   40.443       -7 ms
+== render log
+done in 33060s
