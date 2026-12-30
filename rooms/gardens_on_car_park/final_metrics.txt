@@ -147,3 +147,6 @@ lift_top      42.82   42.813       -7 ms
 -rw-r--r-- 1 root root   265423 Dec 30 09:51 out/gardens_on_car_park_still.jpg
 
 done in 35566s
+
+== size fix (after autopipe)
+crf 20 left both cuts at 51.4 MB; re-encoded both at crf 21 (preset slow): 40.9 MB each. hh_metrics unchanged (dmed 7.7, s10 0.38, calm 2.0, camera 5.63, fb 0.2, lum 173, sat 0.18, warm 19.1, len 45.2).
