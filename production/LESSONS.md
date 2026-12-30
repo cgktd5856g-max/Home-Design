@@ -222,6 +222,12 @@ looks better.
 - A slope reads steep only when the camera looks along the contour, so the slope is a diagonal in frame. Check that the exterior of a home matches its dream interior: a full glass front, not a shed (E2 coordinator fix).
 - Two sessions adding sfx to pipeline/music.py conflict only in the docstring. Merge both lists.
 
+- Voiced explainers: narrated holds drag dmed to about 6. Give every hold over 0.8 s a slow push or orbit, and cut on the line breaks. (V4)
+- A white factory and hangar reads colourless (sat 0.11), even with primer and anodised rivets: put one big coloured surface in every wide shot (primer-green ribs filling the frame, a coloured floor zone). (V4)
+- For a squash or deformation, swap one pre-built stage mesh per frame instead of using shape keys: it matches between the preview and Blender. (V4)
+- Hide the `figure.py` people in macro shots: their raised arms poke through thin panels. (V4)
+- Frames with x-ray fades and many small metal parts cost 30-45 s each, against about 19 s for exteriors: plan the render time from the share of close-ups. (V4)
+
 ## Results so far
 
 Fill in the views after posting (7 days).
@@ -262,3 +268,4 @@ Fill in the views after posting (7 days).
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
 | E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
+| V4 How a Nail Becomes an Airplane Rivet (voiced explainer, top-viewed replica, 42.2 s, Kokoro voice) | 6.3 / 1.8 s / 3.75 / 0.2 s / 168 / 0.11 / -7.4: misses dmed, s10 (0.37), sat and warm; 8-14 s at 119-152 (colour tray, machine close-ups); 9.2 h render | 5 / 5 | | |
