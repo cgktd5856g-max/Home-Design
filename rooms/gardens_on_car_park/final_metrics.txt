@@ -1,0 +1,149 @@
+== hh_metrics (voice + music cut)
+out/gardens_on_car_park_long.mp4
+  ok  dmed     7.7  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.38  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  OFF calm     2.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.62  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      173  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.18  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    19.1  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     45.2  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+
+== per-second grey luma and black-patch share (luma < 12)
+0:158 1:162 2:162 3:163 4:176 5:192 6:184 7:184 8:186 9:172 10:167 11:180 12:181 13:186 14:194 15:184 16:175 17:173 18:168 19:171 20:176 21:179 22:182 23:184 24:184 25:169 26:165 27:159 28:150 29:182 30:172 31:164 32:153 33:162 34:170 35:165 36:166 37:185 38:187 39:181 40:167 41:160 42:176 43:167 44:162
+frames over 0.5% black: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63] max 0.0188
+
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 45.200000 s
+wrote qa_sequence.jpg and qa_events.jpg in /home/user/Home-Design/.render/gardens_on_car_park/work
+landing        time   nearest sound   offset
+hook_tree      0.22    0.215       -5 ms
+hook_tree_b    0.27    0.309      +39 ms
+hook_car       3.30    3.263      -37 ms
+gh0            5.35    5.343       -7 ms
+gh1            5.55    5.542       -8 ms
+gh2            5.75    5.742       -8 ms
+gh3            5.95    5.941       -9 ms
+gh4            6.15    6.141       -9 ms
+gh5            6.35    6.341       -9 ms
+gc0            6.95    6.944       -6 ms
+gc1            7.12    7.074      -46 ms
+gc2            7.29    7.249      -41 ms
+gc3            7.46    7.418      -42 ms
+gc4            7.63    7.588      -42 ms
+gc5            7.80    7.757      -43 ms
+exc_in         9.20    9.199       -1 ms
+sink           9.40    9.244     -156 ms
+sink0          9.70    9.693       -7 ms
+sink1          9.92    9.917       -3 ms
+sink2         10.14   10.137       -3 ms
+sink3         10.36   10.356       -4 ms
+sink4         10.58   10.576       -4 ms
+sink5         10.80   10.795       -5 ms
+scoop0        10.86   10.865      +10 ms
+dump0         11.52   11.514       -4 ms
+scoop1        12.17   12.172       +2 ms
+expensive     12.30   12.292       -8 ms
+expensive_b   12.45   12.447       -3 ms
+dump1         12.78   12.796      +14 ms
+rewind        13.05   12.796     -254 ms
+cp0           13.88   13.873       -7 ms
+cp1           14.55   14.542       -8 ms
+cp2           14.87   14.866       -4 ms
+cp3           15.19   15.185       -5 ms
+cp4           15.51   15.505       -5 ms
+cp5           15.83   15.824       -6 ms
+cp6           16.15   16.143       -7 ms
+car17         16.20   16.143      -57 ms
+car16         16.31   16.258      -52 ms
+car15         16.42   16.537     +117 ms
+car14         16.53   16.537       +7 ms
+car13         16.64   16.537     -103 ms
+car12         16.75   16.757       +7 ms
+car11         16.86   16.757     -103 ms
+car10         16.97   16.976       +6 ms
+car9          17.08   16.976     -104 ms
+car8          17.19   17.201      +11 ms
+car7          17.30   17.201      -99 ms
+car6          17.41   17.415       +5 ms
+car5          17.52   17.415     -105 ms
+car4          17.63   17.415     -215 ms
+car3          17.74   17.415     -325 ms
+car2          17.85   17.415     -435 ms
+car1          17.96   17.415     -545 ms
+car0          18.07   18.633     +563 ms
+tier0a        18.82   18.812       -8 ms
+tier0         18.97   18.962       -8 ms
+tier1a        19.62   19.610      -10 ms
+tier1         19.77   19.765       -5 ms
+tier2a        20.42   20.414       -6 ms
+tier2         20.57   20.563       -7 ms
+tier3a        21.22   21.212       -8 ms
+tier3         21.37   21.361       -9 ms
+tier4a        22.02   22.015       -5 ms
+tier4         22.17   22.165       -5 ms
+tier5a        22.82   22.813       -7 ms
+tier5         22.97   22.963       -7 ms
+lift_rail     23.25   23.242       -8 ms
+roofglow      25.37   25.362       -8 ms
+turf          26.40   25.362    -1038 ms
+sec_base      27.60   27.592       -8 ms
+sec_furn      28.05   28.041       -9 ms
+sec_tree      28.11   28.106       -4 ms
+secdoor       28.20   28.226      +26 ms
+w1_step0      28.48   28.276     -204 ms
+w1_step1      28.84   28.834       -6 ms
+w1_step2      29.20   29.194       -6 ms
+gd0           29.30   29.293       -7 ms
+gd4           29.44   29.433       -5 ms
+gd8           29.58   29.568       -8 ms
+gd12          29.71   29.707       -7 ms
+gd16          29.85   29.847       -5 ms
+gd20          29.99   29.987       -3 ms
+gd24          30.13   30.122       -6 ms
+gd28          30.27   30.261       -5 ms
+gd32          30.40   30.396       -7 ms
+gd36          30.54   30.536       -5 ms
+gd40          30.68   30.675       -4 ms
+gd44          30.82   30.810       -7 ms
+gd48          30.95   30.950       -5 ms
+gd52          31.09   31.089       -4 ms
+gd56          31.23   31.224       -7 ms
+sw            33.50   33.494       -6 ms
+kit           33.65   33.649       -1 ms
+sofa          33.75   33.778      +28 ms
+rug           33.85   33.868      +18 ms
+ctable        33.95   33.868      -82 ms
+flamp         34.05   34.043       -7 ms
+blind         34.15   34.142       -8 ms
+swd0L         34.35   34.142     -208 ms
+swd0R         34.35   34.142     -208 ms
+swd4L         34.70   35.150     +450 ms
+swd4R         34.70   35.150     +450 ms
+swdr20        35.05   35.150     +100 ms
+swdr21        35.35   35.544     +194 ms
+kuf           36.30   36.302       +2 ms
+kd            36.55   36.317     -233 ms
+w2_step0      37.40   37.814     +414 ms
+herodoor      37.60   37.814     +214 ms
+w2_step1      37.82   37.814       -6 ms
+w2_step2      38.24   38.233       -7 ms
+w2_step3      38.66   38.652       -8 ms
+lift          39.40   39.410      +10 ms
+swd0Lc        39.82   39.815       -5 ms
+swd0Rc        39.82   39.815       -5 ms
+swd4Lc        39.82   39.815       -5 ms
+swd4Rc        39.82   39.815       -5 ms
+lift_top      42.82   42.813       -7 ms
+
+== flagged frames re-rendered
+
+== files
+-rw-r--r-- 1 root root 51459634 Dec 30 09:50 out/gardens_on_car_park_long.mp4
+-rw-r--r-- 1 root root 51407509 Dec 30 09:51 out/gardens_on_car_park_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   265423 Dec 30 09:51 out/gardens_on_car_park_still.jpg
+
+done in 35566s
