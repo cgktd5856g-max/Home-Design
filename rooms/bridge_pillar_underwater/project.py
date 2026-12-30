@@ -252,8 +252,8 @@ def materials():
     mat('conc', tex=3, col=srgb(228, 229, 230), p=(0.04,))
     mat('conc_e', tex=3, col=srgb(228, 229, 230), p=(0.04,))
     mat('conc_old', tex=3, col=srgb(222, 223, 224), p=(0.04,))
-    mat('rebar', col=srgb(150, 118, 96), rough=0.6)
-    mat('rebar_e', col=srgb(150, 118, 96), rough=0.6)
+    mat('rebar', col=srgb(118, 96, 84), rough=0.45, f0=0.06, glossy=True)
+    mat('rebar_e', col=srgb(118, 96, 84), rough=0.45, f0=0.06, glossy=True)
     mat('asphalt', tex=3, col=srgb(150, 152, 156), p=(0.08,))
     mat('line', col=srgb(246, 246, 244), rough=0.5)
     mat('parapet', col=srgb(236, 236, 234), rough=0.5)
@@ -271,7 +271,7 @@ def materials():
     mat('crane_b', col=srgb(112, 140, 168), rough=0.45, f0=0.04, glossy=True)
     mat('glass_d', col=srgb(150, 176, 194), rough=0.08, f0=0.06, glossy=True)
     mat('cable', col=srgb(70, 74, 80), rough=0.5)
-    mat('exc', col=srgb(232, 206, 104), rough=0.45, f0=0.04, glossy=True)
+    mat('exc', col=srgb(216, 192, 112), rough=0.5, f0=0.04, glossy=True)
     mat('exc_d', col=srgb(78, 82, 88), rough=0.7)
     mat('helmet', col=srgb(246, 246, 244), rough=0.3, f0=0.05, glossy=True)
     mat('ghost', col=srgb(214, 232, 248), rough=0.3)
@@ -301,7 +301,7 @@ def kit_looks():
         ph.texture(m, 'clean_pebbles', tile=1.6, tint=srgb(210, 200, 182), tint_amount=0.6, detail=0.8, rough=0.9)
     for m in ('gravel', 'gravel_e'):
         ph.texture(m, 'sandy_gravel', tile=1.1, tint=srgb(206, 176, 136), tint_amount=0.8, detail=0.9)
-    ph.texture('rock', 'marble_cliff_02', tile=5.0, tint=srgb(208, 212, 218), tint_amount=0.85, detail=0.7, rough=0.9)
+    ph.texture('rock', 'marble_cliff_02', tile=9.0, tint=srgb(206, 212, 220), tint_amount=0.9, detail=0.35, rough=0.9, normal=0.5)
     for m in ('conc', 'conc_e', 'conc_old', 'parapet'):
         ph.texture(m, 'concrete_floor_02', tile=2.0, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.97, detail=0.25)
     ph.texture('asphalt', 'asphalt_02', tile=3.0, tint=srgb(150, 152, 156), tint_amount=0.8, detail=0.6)
@@ -451,6 +451,11 @@ def build_sheets():
         prof = [(R0 - 0.30, 0.95), (R0 - 0.30, 1.30), (R0 - 0.62, 1.30), (R0 - 0.62, 0.95), (R0 - 0.30, 0.95)]
         P, N = lathe(prof, n=60, a0=a0, a1=a1)
         add('waler' if side < 0 else 'walerE', (P, N), 'waler' if side < 0 else 'waler_e')
+        for a in (a0, a1):                                  # close the ends at the cut
+            y = math.sin(a)
+            r0, r1, z0_, z1_ = R0 - 0.62, R0 - 0.30, 0.95, 1.30
+            n = (math.cos(a + (math.pi / 2 if a == a0 else -math.pi / 2)), math.sin(a + (math.pi / 2 if a == a0 else -math.pi / 2)), 0)
+            add('waler' if side < 0 else 'walerE', quad((r0 * math.cos(a), r0 * y, z0_), (r1 * math.cos(a), r1 * y, z0_), (r1 * math.cos(a), r1 * y, z1_), (r0 * math.cos(a), r0 * y, z1_), n), 'waler' if side < 0 else 'waler_e')
 
 
 HOOK_AT = (1.7, -7.4)
@@ -477,13 +482,13 @@ def build_foundation():
     # the rebar cage (west half / east half)
     rc, z0, z1 = 1.18, -6.45, 4.9
     for side, nm, m in ((-1, 'cage', 'rebar'), (1, 'cageE', 'rebar_e')):
-        angs = [a for a in np.linspace(0, 2 * math.pi, 18, endpoint=False) if (math.cos(a) < 1e-6) == (side < 0)]
+        angs = [a for a in np.linspace(0, 2 * math.pi, 26, endpoint=False) if (math.cos(a) < 1e-6) == (side < 0)]
         for a in angs:
-            add(nm, tube([(rc * math.cos(a), rc * math.sin(a), z0), (rc * math.cos(a), rc * math.sin(a), z1)], 0.045, n=6, caps=False), m)
+            add(nm, tube([(rc * math.cos(a), rc * math.sin(a), z0), (rc * math.cos(a), rc * math.sin(a), z1)], 0.032, n=6, caps=False), m)
         a0, a1 = (math.pi / 2, 3 * math.pi / 2) if side < 0 else (-math.pi / 2, math.pi / 2)
-        for z in np.linspace(z0 + 0.3, z1 - 0.1, 12):
-            pts = [(rc * math.cos(a), rc * math.sin(a), z) for a in np.linspace(a0, a1, 13)]
-            add(nm, tube(pts, 0.035, n=6, caps=False), m)
+        for z in np.linspace(z0 + 0.3, z1 - 0.1, 20):
+            pts = [((rc + 0.04) * math.cos(a), (rc + 0.04) * math.sin(a), z) for a in np.linspace(a0, a1, 15)]
+            add(nm, tube(pts, 0.022, n=5, caps=False), m)
     # the lifting sling and crane line (shown while the cage lowers)
     add('sling', tube([(0, 0, z1 + 2.2), (-rc * 0.7, rc * 0.7, z1)], 0.03, n=5), 'cable')
     add('sling', tube([(0, 0, z1 + 2.2), (rc * 0.7, -rc * 0.7, z1)], 0.03, n=5), 'cable')
