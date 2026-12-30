@@ -249,9 +249,11 @@ def materials():
     mat('steel_e', col=srgb(112, 140, 168), rough=0.30, f0=0.08, glossy=True)
     mat('waler', col=srgb(96, 122, 150), rough=0.45, f0=0.05, glossy=True)
     mat('waler_e', col=srgb(96, 122, 150), rough=0.45, f0=0.05, glossy=True)
-    mat('conc', tex=3, col=srgb(228, 229, 230), p=(0.04,))
-    mat('conc_e', tex=3, col=srgb(228, 229, 230), p=(0.04,))
-    mat('conc_old', tex=3, col=srgb(222, 223, 224), p=(0.04,))
+    mat('conc', tex=3, col=srgb(212, 212, 208), p=(0.04,))
+    mat('conc_e', tex=3, col=srgb(212, 212, 208), p=(0.04,))
+    mat('conc_old', tex=3, col=srgb(206, 206, 202), p=(0.04,))
+    mat('conc_line', col=srgb(176, 176, 172), rough=0.8)
+    mat('conc_line_e', col=srgb(176, 176, 172), rough=0.8)
     mat('rebar', col=srgb(118, 96, 84), rough=0.45, f0=0.06, glossy=True)
     mat('rebar_e', col=srgb(118, 96, 84), rough=0.45, f0=0.06, glossy=True)
     mat('asphalt', tex=3, col=srgb(150, 152, 156), p=(0.08,))
@@ -303,7 +305,7 @@ def kit_looks():
         ph.texture(m, 'sandy_gravel', tile=1.1, tint=srgb(206, 176, 136), tint_amount=0.8, detail=0.9)
     ph.texture('rock', 'marble_cliff_02', tile=9.0, tint=srgb(206, 212, 220), tint_amount=0.9, detail=0.35, rough=0.9, normal=0.5)
     for m in ('conc', 'conc_e', 'conc_old', 'parapet'):
-        ph.texture(m, 'concrete_floor_02', tile=2.0, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.97, detail=0.25)
+        ph.texture(m, 'concrete_floor_02', tile=2.0, tint=rk.MATS[rk.MATIDX[m]][1:4], tint_amount=0.92, detail=0.6, normal=0.9)
     ph.texture('asphalt', 'asphalt_02', tile=3.0, tint=srgb(150, 152, 156), tint_amount=0.8, detail=0.6)
     ph.texture('deckw', 'brown_planks_09', tile=1.5, tint=srgb(214, 206, 192), tint_amount=0.9, detail=0.5)
 
@@ -478,6 +480,12 @@ def build_foundation():
     for i, (z0, z1) in enumerate(COL_L):
         add(f'col{i}', half_cyl(0.0, 0.0, COL_R, z0, z1, -1, n=32, face_dx=0.035), 'conc')
         add(f'colE{i}', half_cyl(0.0, 0.0, COL_R, z0, z1, 1, n=32, face_dx=-0.002), 'conc_e')
+        for zl in np.arange(math.ceil(z0 / 1.2) * 1.2, z1 - 0.05, 1.2):      # faint formwork joints
+            if zl - z0 < 0.05:
+                continue
+            for side, nm, m in ((-1, f'col{i}', 'conc_line'), (1, f'colE{i}', 'conc_line_e')):
+                a0, a1 = (math.pi / 2 + 0.02, 3 * math.pi / 2 - 0.02) if side < 0 else (-math.pi / 2 + 0.02, math.pi / 2 - 0.02)
+                add(nm, lathe([(COL_R + 0.006, zl - 0.012), (COL_R + 0.006, zl + 0.012)], n=32, a0=a0, a1=a1), m)
     head(0.0, 'head', 'conc')
     # the rebar cage (west half / east half)
     rc, z0, z1 = 1.18, -6.45, 4.9
@@ -956,7 +964,7 @@ BLENDER = dict(
     bake_px={},
     shutter=0.35,
     geo_bevel=0.004,
-    geo_bevel_skip=('terr', 'wat', 'disk', 'sec', 'wsec', 'plug', 'pit', 'sh', 'hook', 'waler', 'pile', 'cap', 'col', 'cage',
+    geo_bevel_skip=('terr', 'wat', 'disk', 'sec', 'wsec', 'plug', 'pit', 'sh', 'hook', 'waler', 'cage',
                     'sling', 'tremie', 'stream', 'p1', 'deck', 'abut', 'pont', 'pump', 'hose', 'jet', 'barge', 'line', 'exc',
                     'g_', 'cl', 'spl', 'spd', 'dst', 'fm', 'jsp', 'w1', 'w2', 'w3', 'tree', 'rock', 'shrub', 'base', 'skybox', '_t'),
     transparent_bounces=8,
@@ -1133,7 +1141,15 @@ def world_hook(bpy, sc, world):
         mp.inputs['Rotation'].default_value = (0.0, 0.0, rot)
         nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
         nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
-        nt.links.new(env.outputs['Color'], bg.inputs['Color'])
+        wt = float(os.environ.get('BP_WARM', '1.0'))           # warm only the light that falls on surfaces
+        lp = nt.nodes.new('ShaderNodeLightPath'); mulc = nt.nodes.new('ShaderNodeMix'); mulc.data_type = 'RGBA'
+        mulc.blend_type = 'MULTIPLY'; mulc.inputs['Factor'].default_value = 1.0
+        mulc.inputs[7].default_value = (1.0 + 0.14 * wt, 1.0 + 0.01 * wt, 1.0 - 0.16 * wt, 1.0)
+        mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'RGBA'
+        nt.links.new(env.outputs['Color'], mulc.inputs[6])
+        nt.links.new(lp.outputs['Is Diffuse Ray'], mix.inputs['Factor'])
+        nt.links.new(env.outputs['Color'], mix.inputs[6]); nt.links.new(mulc.outputs[2], mix.inputs[7])
+        nt.links.new(mix.outputs[2], bg.inputs['Color'])
         bg.inputs['Strength'].default_value = float(os.environ.get('BP_HDRI', '1.5'))
         print(f'world_hook: {HDRI}, rotation {math.degrees(rot):.1f} deg', flush=True)
     for nm in ('water', 'water_e'):
@@ -1189,9 +1205,9 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-FADE_MATS = ('water_e', 'bed_e', 'shore_e', 'grass_e', 'silt_e', 'gravel_e', 'steel_e', 'waler_e', 'conc_e', 'rebar_e',
+FADE_MATS = ('water_e', 'bed_e', 'shore_e', 'grass_e', 'silt_e', 'gravel_e', 'steel_e', 'waler_e', 'conc_e', 'conc_line_e', 'rebar_e',
              'pontoon_e', 'pump_e', 'pumpb_e', 'hose_e')
-EXPO = [(0.0, 0.0), (13.8, 0.0), (14.2, 0.40), (15.2, 0.45), (15.3, 0.60), (16.4, 0.62), (17.1, 0.40), (18.4, 0.20), (19.3, 0.0), (31.2, 0.0), (31.5, 0.22), (35.8, 0.12), (36.1, 0.0)]                               # (t, extra exposure) keys, linear in between (tuned on look tests)
+EXPO = [(0.0, 0.0), (13.8, 0.0), (14.2, 0.40), (15.2, 0.45), (15.3, 0.60), (16.4, 0.62), (17.1, 0.40), (18.4, 0.20), (19.3, 0.0), (29.2, 0.0), (29.6, 0.22), (31.0, 0.22), (31.5, 0.22), (35.8, 0.12), (36.1, 0.0)]                               # (t, extra exposure) keys, linear in between (tuned on look tests)
 
 
 def exposure_extra(t):
@@ -1628,6 +1644,7 @@ def timeline():
         ev(T0 + 0.12, f'pile{k}_rock', 0.85 if x == 0 else 0.6, 'deep')
         ev(T0 + 0.13, f'pile{k}_rock2', 0.6, 'clank')
         ev(T0 + 0.42, f'pile{k}_set', 0.4, 'clunk')
+        SHAKES.append((T0 + 0.12, 0.45))
 
     # ================= the cage, the pour
     for nm in ('cage', 'cageE'):
@@ -1676,7 +1693,8 @@ def timeline():
                 s = layer_s(t, T1)
                 return about((0, 0, z0), S(1, 1, max(s, 1e-3))), s > 0.01 and (ch(t) if 'E' in nm else True)
             tl.custom(nm, lay)
-        ev(T1, f'lay{i}', 0.45, 'thud')
+        ev(T1, f'lay{i}', 0.65, 'thud')
+        SHAKES.append((T1, 0.4))
         if i in (2, 4, 6):
             evd(T1 - LAYER_RISE, f'lay{i}_p', 0.35, 'bp_pour', dur=0.5)
 
