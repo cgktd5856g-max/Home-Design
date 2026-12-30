@@ -1,0 +1,158 @@
+== hh_metrics (long)
+out/bridge_pillar_underwater_long.mp4
+  ok  dmed     7.7  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.35  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.26  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      157  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.28  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    -6.6  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     41.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:154 1:162 2:169 3:165 4:156 5:156 6:163 7:164 8:158 9:145 10:143 11:144 12:146 13:151 14:146 15:144 16:145 17:157 18:154 19:162 20:160 21:166 22:174 23:171 24:152 25:146 26:158 27:157 28:160 29:163 30:154 31:144 32:148 33:152 34:152 35:144 36:165 37:162 38:158 39:156 40:161
+min second: 143 at 10 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 0 (worst 0.09%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 41.000000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/bridge_pillar_underwater/work
+landing        time   nearest sound   offset
+hook_spl       0.28    0.264      -16 ms
+hook_c         0.30    0.264      -36 ms
+hook_s0        0.42    0.534     +114 ms
+hook_s1        0.54    0.534       -6 ms
+hook_s2        0.66    0.654       -6 ms
+xa_in          3.75    3.472     -278 ms
+xa_in2         4.30    4.290      -10 ms
+g_hop          4.50    4.290     -210 ms
+g_pour         4.62    4.290     -330 ms
+g_hit          4.90    5.198     +298 ms
+g_bed          5.20    5.198       -2 ms
+g_wash         5.90    5.672     -228 ms
+g_rew          7.40    7.393       -7 ms
+xa_out         8.35    8.605     +255 ms
+sh8_spl        8.62    8.605      -15 ms
+sh8_c          8.74    8.735       -5 ms
+sh9_spl        8.91    8.735     -175 ms
+sh8_s          8.92    8.735     -185 ms
+sh9_c          9.03    9.154     +124 ms
+sh10_spl       9.20    9.204       +4 ms
+sh9_s          9.21    9.204       -6 ms
+sh10_c         9.32    9.314       -6 ms
+sh11_spl       9.49    9.603     +113 ms
+sh10_s         9.50    9.603     +103 ms
+sh11_c         9.61    9.603       -7 ms
+sh12_spl       9.78    9.603     -177 ms
+sh11_s         9.79    9.603     -187 ms
+sh12_c         9.90    9.603     -297 ms
+sh13_spl      10.07    9.603     -467 ms
+sh12_s        10.08    9.603     -477 ms
+sh13_c        10.19   10.606     +416 ms
+sh0_spl       10.36   10.606     +246 ms
+sh13_s        10.37   10.606     +236 ms
+sh0_c         10.48   10.606     +126 ms
+sh1_spl       10.65   10.606      -44 ms
+sh0_s         10.66   10.606      -54 ms
+sh1_c         10.77   10.766       -4 ms
+sh2_spl       10.94   10.895      -45 ms
+sh1_s         10.95   10.895      -55 ms
+sh2_c         11.06   11.055       -5 ms
+sh3_spl       11.23   11.234       +4 ms
+sh2_s         11.24   11.234       -6 ms
+sh3_c         11.35   11.344       -6 ms
+sh4_spl       11.52   11.524       +4 ms
+sh3_s         11.53   11.524       -6 ms
+sh4_c         11.64   11.634       -6 ms
+sh5_spl       11.81   11.923     +113 ms
+sh4_s         11.82   11.923     +103 ms
+sh5_c         11.93   11.923       -7 ms
+sh6_spl       12.10   11.923     -177 ms
+sh5_s         12.11   11.923     -187 ms
+sh6_c         12.22   11.923     -297 ms
+sh7_spl       12.39   12.636     +246 ms
+sh6_s         12.40   12.636     +236 ms
+sh7_c         12.51   12.636     +126 ms
+sh7_s         12.69   12.681       -9 ms
+ring_done     12.94   12.921      -19 ms
+waler         13.20   13.195       -5 ms
+pont          14.30   14.293       -7 ms
+hose          14.55   14.547       -3 ms
+pump_on       14.75   14.771      +21 ms
+drain         15.15   15.230      +80 ms
+dry           17.25   17.246       -4 ms
+xb_in         18.78   19.271     +491 ms
+xb_in2        19.28   19.271       -9 ms
+exc           19.62   19.615       -5 ms
+w2_step0      19.65   19.615      -35 ms
+dig0          19.95   19.615     -335 ms
+w2_step1      20.07   19.615     -455 ms
+dig1          20.40   19.615     -785 ms
+w2_step2      20.49   19.615     -875 ms
+dig2          20.85   21.611     +761 ms
+exc_out       21.25   21.611     +361 ms
+pile0_in      21.62   21.611       -9 ms
+pile0_rock    21.74   21.736       -4 ms
+pile0_rock2   21.75   21.736      -14 ms
+pile1_in      21.96   21.955       -5 ms
+pile0_set     22.04   22.075      +35 ms
+pile1_rock    22.08   22.075       -5 ms
+pile1_rock2   22.09   22.075      -15 ms
+pile2_in      22.30   22.294       -6 ms
+pile1_set     22.38   22.414      +34 ms
+pile2_rock    22.42   22.414       -6 ms
+pile2_rock2   22.43   22.414      -16 ms
+pile3_in      22.64   22.634       -6 ms
+pile2_set     22.72   22.753      +33 ms
+pile3_rock    22.76   22.753       -7 ms
+pile3_rock2   22.77   22.753      -17 ms
+pile4_in      22.98   22.973       -7 ms
+pile3_set     23.06   23.093      +33 ms
+pile4_rock    23.10   23.093       -7 ms
+pile4_rock2   23.11   23.093      -17 ms
+pile5_in      23.32   23.312       -8 ms
+pile4_set     23.40   23.432      +32 ms
+pile5_rock    23.44   23.432       -8 ms
+pile5_rock2   23.45   23.432      -18 ms
+pile5_set     23.74   23.736       -4 ms
+cage_down     24.00   23.736     -264 ms
+cage          24.95   24.943       -7 ms
+cage2         24.97   24.943      -27 ms
+pour          25.75   25.786      +36 ms
+lay0          26.05   26.046       -4 ms
+lay1          26.50   26.495       -5 ms
+lay2_p        26.60   26.495     -105 ms
+lay2          27.00   26.994       -6 ms
+lay3          27.60   27.592       -8 ms
+lay4_p        27.85   27.792      -58 ms
+lay4          28.25   28.246       -4 ms
+xb_out        29.13   29.343     +213 ms
+lay5          29.35   29.343       -7 ms
+lay6_p        29.55   29.543       -7 ms
+lay6          29.95   29.942       -8 ms
+head          30.60   30.595       -5 ms
+head2         30.62   30.595      -25 ms
+sh10_up       31.37   31.394      +24 ms
+sh3_up        31.51   31.394     -116 ms
+sh11_up       31.65   31.394     -256 ms
+sh4_up        31.79   31.394     -396 ms
+sh12_up       31.93   31.394     -536 ms
+sh5_up        32.07   31.394     -676 ms
+sh13_up       32.21   31.394     -816 ms
+sh6_up        32.35   31.394     -956 ms
+sh0_up        32.49   31.394    -1096 ms
+rush          32.50   31.394    -1106 ms
+sh7_up        32.63   31.394    -1236 ms
+sh1_up        32.77   31.394    -1376 ms
+sh8_up        32.91   31.394    -1516 ms
+sh2_up        33.05   31.394    -1656 ms
+sh9_up        33.19   31.394    -1796 ms
+deck_slide    37.95   37.974      +24 ms
+deck          38.40   38.393       -7 ms
+deck2         38.41   38.393      -17 ms
+final         38.65   38.602      -48 ms
+-rw-r--r-- 1 root root 39533804 Dec 30 09:43 out/bridge_pillar_underwater_long.mp4
+-rw-r--r-- 1 root root 39513392 Dec 30 09:49 out/bridge_pillar_underwater_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   137073 Dec 30 09:49 out/bridge_pillar_underwater_still.jpg
