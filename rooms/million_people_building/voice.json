@@ -1,0 +1,38 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "How do you fit one million people... into one single building?",
+   "gain": 1.5
+  },
+  {
+   "text": "A normal skyscraper holds about five thousand. You'd need two hundred of them."
+  },
+  {
+   "text": "So instead, you build a mountain. Two kilometres wide, with homes stepping up its sides."
+  },
+  {
+   "text": "Every home faces outward, so everyone gets sunlight, a balcony and a view."
+  },
+  {
+   "text": "And inside, the mountain is hollow. A park, a lake, and a glass roof."
+  },
+  {
+   "text": "Every tenth floor is a street, with schools, shops and doctors a short walk away."
+  },
+  {
+   "text": "Food grows in vertical farms, deep inside, where the sun never reaches."
+  },
+  {
+   "text": "And to get around? Trains that run straight up the walls."
+  },
+  {
+   "text": "One building. One million people. And nobody needs a car.",
+   "t": 37.63
+  }
+ ]
+}
