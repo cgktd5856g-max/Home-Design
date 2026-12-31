@@ -1458,10 +1458,10 @@ def woman_track():
         if t < SIT_T[1]:
             return fg.lerp_pose('stand', sit_q, smooth((t - SIT_T[0]) / (SIT_T[1] - SIT_T[0])))
         q = dict(sit_q)
-        q['neck_turn'] = 4 * math.sin(t * 0.9)
+        q['neck_turn'] = -28 + 4 * math.sin(t * 0.9); q['neck'] = 30
         if LED_T <= t < LED_T + 0.9:                    # glances up as the lights come on
             g = smooth(c01((t - LED_T) / 0.25)) * (1 - smooth(c01((t - LED_T - 0.55) / 0.3)))
-            q['neck'] = 24 - 40 * g; q['neck_turn'] = 18 * g
+            q['neck'] = 30 - 44 * g; q['neck_turn'] = -28 + 10 * g
         return q
 
     def M(t):
