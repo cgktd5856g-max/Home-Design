@@ -496,6 +496,8 @@ def main():
     cams_ = [P.camera(f / fps) for f in range(nfr)]
     cuts = [f for f in range(1, nfr) if np.linalg.norm(np.subtract(cams_[f]['pos'], cams_[f - 1]['pos'])) > 0.6
             or abs((cams_[f]['yaw'] - cams_[f - 1]['yaw'] + 180) % 360 - 180) > 40 or abs(cams_[f]['pitch'] - cams_[f - 1]['pitch']) > 40]
+    if BL.get('mp_cuts') is not None:            # opt-in: the project lists its hard cuts (seconds); fast camera moves keep their blur
+        cuts = sorted({int(math.ceil(tc * fps - 1e-6)) for tc in BL['mp_cuts'] if 0 < tc * fps < nfr})
     if cuts and cobj.animation_data and cobj.animation_data.action:
         act = cobj.animation_data.action
         fcs = list(getattr(act, 'fcurves', []) or [])

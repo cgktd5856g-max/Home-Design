@@ -1,0 +1,121 @@
+== hh_metrics (long)
+out/million_people_building_long.mp4
+  ok  dmed     9.2  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.46  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.86  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      169  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.21  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    16.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     42.6  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:151 1:143 2:148 3:156 4:175 5:181 6:177 7:177 8:178 9:174 10:176 11:179 12:177 13:166 14:150 15:145 16:143 17:158 18:158 19:160 20:166 21:165 22:162 23:162 24:184 25:180 26:181 27:184 28:176 29:132 30:177 31:175 32:172 33:173 34:169 35:169 36:164 37:172 38:181 39:170 40:168 41:164 42:162
+min second: 131 at 29 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 9 (worst 0.67%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 42.600000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/million_people_building/work
+landing        time   nearest sound   offset
+hit            0.05    0.045       -5 ms
+cut            3.95    3.667     -283 ms
+pop            4.43    4.425       -5 ms
+thud           4.45    4.425      -25 ms
+cut            6.25    5.996     -254 ms
+pop            6.70    6.695       -5 ms
+pop            6.76    6.760       -1 ms
+pop            6.82    6.820       -2 ms
+pop            6.88    6.879       -4 ms
+pop            6.94    6.944       +0 ms
+pop            7.01    7.004       -2 ms
+pop            7.07    7.054      -13 ms
+pop            7.13    7.189      +61 ms
+pop            7.19    7.189       -0 ms
+pop            7.25    7.249       -1 ms
+pop            7.31    7.298      -13 ms
+pop            7.37    7.368       -4 ms
+pop            7.43    7.428       -5 ms
+pop            7.49    7.493       -1 ms
+pop            7.56    7.553       -3 ms
+pop            7.62    7.618       +1 ms
+pop            7.68    7.648      -30 ms
+pop            7.74    7.737       -2 ms
+pop            7.80    7.797       -3 ms
+pop            7.86    7.857       -4 ms
+pop            7.92    7.927       +5 ms
+pop            7.98    7.982       -1 ms
+pop            8.04    8.042       -2 ms
+pop            8.11    8.107       +1 ms
+pop            8.17    8.166       -1 ms
+pop            8.23    8.196      -32 ms
+pop            8.29    8.286       -3 ms
+pop            8.35    8.346       -4 ms
+cut            9.03    8.790     -240 ms
+scrape         9.35    9.354       +4 ms
+riser         10.70   10.716      +16 ms
+hit           10.72   10.716       -4 ms
+thud          10.75   10.751       +1 ms
+thud          10.95   10.960       +6 ms
+thud          11.16   11.155       -4 ms
+thud          11.36   11.354       -9 ms
+thud          11.57   11.559       -8 ms
+thud          11.77   11.783      +11 ms
+cut           11.85   11.903      +53 ms
+thud          11.98   11.973       -3 ms
+thud          12.18   12.172       -8 ms
+thud          12.38   12.377       -8 ms
+thud          12.59   12.596       +7 ms
+thud          12.79   12.791       -2 ms
+thud          13.00   12.995       -3 ms
+deep          13.35   13.345       -5 ms
+ding          13.40   13.345      -55 ms
+cut           14.42   13.345    -1075 ms
+swish         14.55   13.345    -1205 ms
+cut           16.95   16.707     -243 ms
+cut           19.48   19.665     +185 ms
+hit           19.67   19.665       -5 ms
+ding          19.92   19.665     -255 ms
+cut           21.70   21.531     -169 ms
+ding          23.10   23.093       -7 ms
+cut           24.05   24.524     +474 ms
+pop           24.53   24.524       -6 ms
+pop           24.81   24.804       -6 ms
+pop           25.09   25.083       -7 ms
+pop           25.37   25.362       -8 ms
+pop           25.65   25.647       -3 ms
+pop           25.93   25.926       -4 ms
+pop           26.21   26.205       -5 ms
+cut           26.45   26.205     -245 ms
+boing         26.93   26.924       -6 ms
+cut           27.70   27.443     -257 ms
+cut           29.11   29.214     +104 ms
+pip           29.22   29.214       -6 ms
+pip           29.29   29.283       -7 ms
+tink          29.30   29.298       -2 ms
+pip           29.36   29.298      -62 ms
+pip           29.43   29.423       -7 ms
+pip           29.50   29.493       -7 ms
+tink          29.56   29.553       -7 ms
+pip           29.57   29.553      -17 ms
+pip           29.64   29.702      +62 ms
+pip           29.71   29.702       -8 ms
+pip           29.78   29.772       -8 ms
+tink          29.82   29.812       -8 ms
+pip           29.85   29.812      -38 ms
+tink          30.08   30.072       -8 ms
+tink          30.34   30.336       -4 ms
+tink          30.60   30.590      -10 ms
+cut           31.40   30.835     -565 ms
+cut           33.90   33.818      -82 ms
+cut           35.25   34.941     -309 ms
+cut           35.30   35.644     +344 ms
+hum           35.35   35.644     +294 ms
+hit           37.63   37.624       -6 ms
+== render
+frame 1065/1065 33.7s  avg 29.1s  eta 0 min
+-rw-r--r-- 1 root root 45587347 Dec 31 19:40 out/million_people_building_long.mp4
+-rw-r--r-- 1 root root 45522933 Dec 31 19:45 out/million_people_building_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   223345 Dec 31 19:45 out/million_people_building_still.jpg
