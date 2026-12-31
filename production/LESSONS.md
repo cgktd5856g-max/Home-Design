@@ -233,6 +233,11 @@ looks better.
 - In an x-ray cut, fade the cut in while the camera is above the water, then hard-cut to the low station. A camera below the waterline during the fade renders a dark frame. (V3)
 - Under transparent water, a surface coplanar with another renders as a dark disc, and an open-ended lathe segment shows a black square at the x-ray cut. Offset surfaces by 6 cm and cap the ends. (V3)
 
+- In a voiced build explainer, make sure every person ends in a safe, readable pose: a kid left standing on the pool floor under water reads as drowning. After a splash, float them at the surface in a coloured ring, which also adds a colour pop. (V7)
+- Excavated soil renders orange-terracotta and fills 0-12 s of a dig video: desaturate it about 25% towards sandy beige-brown, and check that the HDRI shows a blue sky behind the house in the wides. (V7)
+- fb can pass on a 5 fps preview and fail on the 25 fps final: give the hook one big move that fills the frame within 0.2 s, and measure fb on a 25 fps test of the first 2 s. (V7)
+- The final render measured warm about 10 points cooler than the 270x480 Blender preview: run hh_metrics on the first finished frames, or plan a re-grade. (V7)
+
 - world_hook must key its per-frame values from `sc.render.fps` and `sc.frame_end`, not a fixed 25 fps: otherwise a 5 fps preview shows the wrong ghosts and the wrong exposure. (V1)
 - Instanced Poly Haven trees: the linked children ignore the parent's `hide_render`, so hide an instance by scaling it to 0.001. (V1)
 - For glass and trees outdoors, a 270x480, 8 spp, 5 fps Blender preview (about 15 min) matched the final to within about 1 dmed, so it beats pt.cpp as a stand-in. (V1)
@@ -279,6 +284,7 @@ Fill in the views after posting (7 days).
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
 | E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
+| V7 How a Hole in Your Yard Becomes a Swimming Pool (voiced explainer, top-viewed replica, 40.0 s, Kokoro voice, pro chain, outdoors) | 9.8 / 1.0 s / 7.28 / 1.0 s / 170 / 0.25 / 26.9: misses fb only (hook first second at 25 fps); every second 151 or brighter; about 8.5 h render | 8 / 6 | | |
 | V4 How a Nail Becomes an Airplane Rivet (voiced explainer, top-viewed replica, 42.2 s, Kokoro voice) | 6.3 / 1.8 s / 3.75 / 0.2 s / 168 / 0.11 / -7.4: misses dmed, s10 (0.37), sat and warm; 8-14 s at 119-152 (colour tray, machine close-ups); 9.2 h render | 5 / 5 | | |
 | V3 How Do You Build a Bridge Pillar Underwater? (voiced explainer, top-viewed replica, 41.0 s, Kokoro voice, outdoors) | 7.7 / 0.8 s / 5.26 / 0.2 s / 157 / 0.28 / -6.6: misses s10 (0.35) and warm (blue river); every second 143 or brighter; about 9 h render | 6 / 6 | | |
 | V1 Why Build 60 Gardens on Top of a Car Park? (voiced explainer, top-viewed replica, 45.2 s, Kokoro voice, outdoors) | 7.7 / 2.0 s / 5.63 / 0.2 s / 173 / 0.18 / 19.1: misses s10 (0.38) and warm (19.1, just under); every second 148 or brighter; about 10 h render | 6 / 6 | | |
