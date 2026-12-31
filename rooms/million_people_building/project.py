@@ -1087,13 +1087,13 @@ def timeline():
     # the terraces: outer rings and inner bands drop on bottom to top, then the rim and dome
     for k in range(NS):
         for half in ('_b', '_f'):
-            tl.custom(f'or{k}{half}', lambda t, k=k: (land_M(t, ring_t(k), 150.0), t >= ring_t(k) - 0.22))
+            tl.custom(f'or{k}{half}', lambda t, k=k: (land_M(t, ring_t(k), 80.0), t >= ring_t(k) - 0.22))
         if k % 2 == 0:
             E(ring_t(k), 'thud', 0.55 + 0.02 * k)
     for j in range(NB):
         for half in ('_b', '_f'):
-            tl.custom(f'ib{j}{half}', lambda t, j=j: (land_M(t, band_t(j), 150.0), t >= band_t(j) - 0.22))
-        tl.custom(f'cap{j}', lambda t, j=j: (land_M(t, band_t(j), 150.0), t >= band_t(j) - 0.22))
+            tl.custom(f'ib{j}{half}', lambda t, j=j: (land_M(t, band_t(j), 80.0), t >= band_t(j) - 0.22))
+        tl.custom(f'cap{j}', lambda t, j=j: (land_M(t, band_t(j), 80.0), t >= band_t(j) - 0.22))
     for half in ('_b', '_f'):
         tl.custom(f'rim{half}', lambda t: (land_M(t, ring_t(NS - 1) + 0.12, 60.0), t >= ring_t(NS - 1) - 0.1))
         tl.custom(f'dome{half}', lambda t: (land_M(t, DOME_T, 220.0, 0.35), t >= DOME_T - 0.35))
