@@ -1,0 +1,38 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "How does a hole in your yard... become a swimming pool?",
+   "gain": 1.5
+  },
+  {
+   "text": "First, an excavator digs the shape. Deep at one end, shallow at the other."
+  },
+  {
+   "text": "Then a cage of steel bars is tied together, so the walls never crack."
+  },
+  {
+   "text": "Concrete is sprayed on at high pressure. It sticks to the walls like paint, and sets rock hard."
+  },
+  {
+   "text": "Pipes run underground to a pump and a filter, which clean every drop of water."
+  },
+  {
+   "text": "Tiles go around the edge, and a smooth coat makes it waterproof."
+  },
+  {
+   "text": "Then it fills. About fifty thousand litres, straight from a garden hose."
+  },
+  {
+   "text": "Ready for the first jump?"
+  },
+  {
+   "text": "And the pump keeps it sparkling, all summer long.",
+   "t": 34.3
+  }
+ ]
+}
