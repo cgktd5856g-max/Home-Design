@@ -327,7 +327,7 @@ def materials():
     mat('pipe_in', col=srgb(190, 196, 200), rough=0.6)
     mat('pipe_rim', col=srgb(232, 234, 234), rough=0.5)
     mat('mesh', tex=7, col=srgb(120, 124, 130), col2=srgb(200, 204, 208), p=(0.012, 0.5, 0.0), rough=0.5)
-    mat('fanm', col=srgb(*DUSTY), rough=0.35, f0=0.04, glossy=True)
+    mat('fanm', col=srgb(242, 244, 246), rough=0.3, f0=0.04, glossy=True)
     mat('slab', tex=3, col=srgb(214, 214, 210), p=(0.04,))
     mat('wall_w', col=srgb(246, 246, 244), rough=0.75)
     mat('ceil', col=srgb(248, 248, 246), rough=0.85)
@@ -347,7 +347,7 @@ def materials():
     mat('sheer', col=srgb(250, 250, 248), rough=0.9)
     mat('stone', tex=11, col=srgb(236, 234, 230), col2=srgb(180, 178, 176), rough=0.25, f0=0.04, glossy=True)
     mat('pave', tex=3, col=srgb(226, 222, 214), p=(0.04,))
-    mat('vent_d', col=srgb(150, 154, 158), rough=0.7)
+    mat('vent_d', col=srgb(200, 176, 140), rough=0.7)
     mat('ghost', col=srgb(214, 232, 246), rough=0.4)
     mat('ghost_d', col=srgb(150, 172, 192), rough=0.5)
     mat('ghost_line', col=srgb(236, 244, 250), rough=0.5, emis=(0.5, 0.55, 0.6))
@@ -367,9 +367,9 @@ def materials():
     mat('sky', col=(0, 0, 0), emis=(0.78, 0.86, 0.98))
     mat('dark', col=srgb(70, 72, 76), rough=0.6)
     # cubby storage
-    for nm, c in (('bx_sage', (150, 178, 150)), ('bx_blue', (120, 156, 196)), ('bx_terra', (206, 132, 104)),
-                  ('bx_mustard', (226, 186, 100)), ('bx_rose', (222, 164, 168)), ('bx_white', (240, 238, 232)),
-                  ('bx_teal', (96, 160, 160)), ('bx_lilac', (176, 160, 206))):
+    for nm, c in (('bx_sage', (118, 168, 120)), ('bx_blue', (86, 138, 196)), ('bx_terra', (212, 112, 80)),
+                  ('bx_mustard', (230, 180, 70)), ('bx_rose', (224, 138, 148)), ('bx_white', (240, 238, 232)),
+                  ('bx_teal', (54, 150, 150)), ('bx_lilac', (160, 136, 208))):
         mat(nm, col=srgb(*c), rough=0.7)
     mat('basket', col=srgb(206, 174, 126), rough=0.95)
 
@@ -393,6 +393,7 @@ def kit_looks():
     ph.texture('cushion_w', 'rough_linen', tile=0.3, tint=srgb(238, 236, 230), tint_amount=0.9, detail=0.5)
     ph.texture('throw', 'knitted_fleece', tile=0.2, tint=srgb(226, 214, 196), tint_amount=0.9, detail=0.6)
     ph.image('rug', textures.make_print('stripes', 4, [(238, 234, 226), (120, 148, 174), (222, 206, 184)]), tile=(0.9, 0.9), rough=0.95)
+    ph.texture('base', 'concrete_floor_02', tile=2.4, tint=srgb(228, 232, 236), tint_amount=0.9, detail=0.5, normal=0.8)
     ph.texture('pave', 'white_sandstone_blocks_02', tile=1.2, tint=srgb(228, 224, 216), tint_amount=0.9, detail=0.45)
     ph.texture('basket', 'hessian_230', tile=0.12, tint=srgb(206, 174, 126), tint_amount=0.9, detail=0.9, normal=1.3)
     ph.texture('stone', 'marble_01', tile=1.2, tint=srgb(238, 236, 232), tint_amount=0.9, detail=0.6)
@@ -468,7 +469,7 @@ def build_pipe():
     half_pipe('pipe')                             # the cut pipe (hook, and after the backfill)
     # the end under the slab: a flat cap and a rim disc over the slot's round end
     e = PATH[-1]
-    add('pipe', quad((e[0], 0.0, e[1] - R_RIM), (e[0], 0.0, e[1] + R_RIM), (e[0], R_RIM, e[1] + R_RIM), (e[0], R_RIM, e[1] - R_RIM), (1, 0, 0)), 'pipe_in')
+    add('pipe', quad((e[0], 0.0, e[1] - R_RIM), (e[0], 0.0, e[1] + R_RIM), (e[0], R_RIM, e[1] + R_RIM), (e[0], R_RIM, e[1] - R_RIM), (1, 0, 0)), 'pipe_rim')
     ang = np.linspace(math.pi / 2, 3 * math.pi / 2, 13)
     tris = [((e[0], -0.003, e[1]), (e[0] + R_RIM * math.cos(a), -0.003, e[1] + R_RIM * math.sin(a)),
              (e[0] + R_RIM * math.cos(b), -0.003, e[1] + R_RIM * math.sin(b))) for a, b in zip(ang, ang[1:])]
@@ -526,7 +527,7 @@ def build_house():
     add('glass', quad((HX0 + 0.07, wy0, wz0), (HX0 + 0.07, wy1, wz0), (HX0 + 0.07, wy1, wz1), (HX0 + 0.07, wy0, wz1), (1, 0, 0)), 'glass')
     for k, z in enumerate(np.arange(wz0 + 0.07, wz1 - 0.02, 0.075)):
         P, N = box(RX0 + 0.03, wy0 + 0.03, -0.004, RX0 + 0.034, wy1 - 0.03, 0.004)
-        add('blind', xform((P, N), T(0, 0, z) @ about((RX0 + 0.032, 0, 0), R('y', math.radians(-38)))), 'blind')
+        add('blind', xform((P, N), T(0, 0, z) @ about((RX0 + 0.032, 0, 0), R('y', math.radians(-62)))), 'blind')
     add('blind', box(RX0 + 0.01, wy0 + 0.01, wz1 - 0.05, RX0 + 0.06, wy1 - 0.01, wz1), 'trim')
     # the glass door: a fixed north pane and a sliding south pane (single-surface glass, slim frames)
     fx = RX1 + 0.07
@@ -763,7 +764,7 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 0.80, (look(9.8, -2.3, 1.05, 1.0, 1.0, -0.9, 60), look(8.7, -1.5, 0.55, 3.6, 1.0, -1.4, 60)), False),       # 0 hook: house, pipe, garden
+    (0.00, 0.80, (look(10.6, -2.6, 1.3, 1.65, 1.86, -0.8, 72), look(9.6, -2.0, 0.9, 1.4, 1.6, -1.1, 70)), False),       # 0 hook: house, pipe, garden
     (0.80, 1.45, (look(9.0, -1.7, 1.9, 7.6, 0.2, 0.5, 56), look(8.6, -1.5, 0.8, 7.6, 0.2, -0.5, 56)), True),           # 1 coral air into the intake
     (1.45, 2.06, (look(5.2, -1.15, -1.55, 2.0, 0.8, -2.05, 54), look(0.6, -1.15, -1.55, -2.6, 0.8, -1.6, 54)), True),   # 2 chase along the pipe
     (2.06, 3.02, (look(-5.6, 0.45, 0.75, -2.4, 0.9, 0.40, 60), look(-5.0, 0.55, 0.70, -2.4, 0.9, 0.42, 60)), True),    # 3 the vent puff
@@ -896,7 +897,7 @@ BLENDER = dict(
     geo_bevel_skip=('lawn', 'sec', 'trench', 'xglow', 'base', 'tb', 'pipe', 'pw', 'duct', 'fan', 'intake', 'house', 'glass',
                     'blind', 'dfix', 'dslide', 'vent', 'rug', 'table', 'cubby', 'lampst', 'cur', 'path', 'air', 'puff', 'haze',
                     'heat', 'bug', 'flk', 'ghost', 'shk', 'pfan', 'book', 'wm', 'tree', 'shrub', 'plant', 'cplant', 'skybox', '_t'),
-    transparent_bounces=8,
+    transparent_bounces=4,
 )
 
 
@@ -956,7 +957,7 @@ def hot(t):
     if t < 11.0:
         return ramp(t, HOOK_ROOM, HOOK_ROOM + 0.3)
     if 24.3 <= t < 26.4:
-        return 1 - ramp(t, PAYOFF, 26.2)
+        return 1 - ramp(t, PAYOFF, 25.35)
     return 0.0
 
 
@@ -1617,7 +1618,7 @@ def _air_shader(m, nfr, fps):
     rp.color_ramp.elements[0].color = (1.0, 0.30, 0.16, 1); rp.color_ramp.elements[1].color = (0.20, 0.62, 1.0, 1)
     e = rp.color_ramp.elements.new(0.5); e.color = (0.85, 0.62, 0.80, 1)
     L.new(at.outputs['Fac'], rp.inputs['Fac'])
-    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 2.6
+    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.6
     L.new(rp.outputs['Color'], em.inputs['Color'])
     L.new(em.outputs['Emission'], o.inputs['Surface'])
 
@@ -1816,7 +1817,7 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0), (26.2, 0.0), (26.3, 0.22), (27.7, 0.22), (27.8, 0.0), (29.1, 0.0), (29.14, -0.28), (31.15, -0.28), (31.2, 0.0)]                               # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (26.2, 0.0), (26.3, 0.22), (27.7, 0.22), (27.8, 0.0), (29.1, 0.0), (29.14, -0.16), (31.15, -0.16), (31.2, 0.0)]                               # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
