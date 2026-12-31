@@ -179,6 +179,24 @@ SAGE = (150, 172, 150)
 CORAL = (230, 128, 108)
 BUTTER = (238, 208, 120)
 DUSTY = (120, 150, 184)
+CALM = [
+    [(150, 172, 150), (246, 244, 238), (200, 214, 196)],          # sage
+    [(120, 150, 184), (246, 244, 238), (184, 204, 224)],          # dusty blue
+    [(238, 208, 120), (250, 246, 236), (222, 206, 160)],          # butter
+    [(246, 244, 238), (214, 204, 186), (150, 172, 150)],          # white and wood
+    [(230, 128, 108), (250, 246, 236), (240, 196, 178)],          # coral (rare)
+]
+BOOK_PAL = [(150, 172, 150), (120, 150, 184), (238, 208, 120), (244, 242, 236), (196, 178, 150), (176, 198, 220), (214, 220, 206),
+            (230, 128, 108), (90, 120, 160)]
+
+
+def calm(i):
+    """(palette, seed offset): coral for at most one in five."""
+    k = (i * 7 + 3) % 5
+    k = 4 if (i % 5 == 2) else (k if k != 4 else (i % 4))
+    return CALM[k], 1000 * (k + 1)
+
+
 PAL = [CORAL, BUTTER, DUSTY, SAGE, (176, 160, 210), (90, 138, 200), (214, 92, 80), (236, 234, 228), (100, 170, 160)]
 
 
@@ -207,7 +225,7 @@ def materials():
     mat('pgrav', tex=3, col=srgb(222, 218, 208), p=(0.2,))
     mat('pipe', col=srgb(*SAGE), rough=0.35, f0=0.05, glossy=True)
     mat('filter', col=srgb(196, 204, 210), rough=0.4, f0=0.06, glossy=True)
-    mat('air', col=srgb(110, 180, 250), rough=0.15, f0=0.05, glossy=True, emis=(0.12, 0.40, 1.1))
+    mat('air', col=srgb(100, 175, 255), rough=0.15, f0=0.05, glossy=True, emis=(0.22, 0.70, 2.1))
     mat('dome', col=srgb(214, 232, 240), rough=0.05, f0=0.08, glossy=True)
     mat('planter', tex=2, col=srgb(206, 176, 136), p=(0, 2.0), rough=0.7)
     mat('psoil', tex=3, col=srgb(150, 126, 104), p=(0.1,))
@@ -643,7 +661,7 @@ def fill_cubby(nm, r, c, x0, x1, z0, z1, yf, yb, rng):
         n = 3
         rj = min(0.045, w / 7.0)
         hj = min(0.16, h - 0.05)
-        fills = ('pasta', 'beans', 'rice', 'lentils', 'candy', 'coffee')
+        fills = ('pasta', 'rice', 'coffee', 'pasta', 'beans', 'rice')
         for q in range(n):
             kp.jar(nm, (x0 + w * (q + 0.5) / n, yf + 0.03 + rj + 0.01 * (q % 2), z0 + 0.002), rj, hj, fills[(r * 3 + c + q) % 6])
         if d > 0.24:
@@ -651,11 +669,11 @@ def fill_cubby(nm, r, c, x0, x1, z0, z1, yf, yb, rng):
                 kp.jar(nm, (x0 + w * (q + 0.5) / n, yf + 0.06 + 3 * rj, z0 + 0.002), rj, hj * 0.9, fills[(r + c + q + 2) % 6])
     elif kind == 'cans':
         rc = min(0.036, w / 9.0); hc = min(0.115, (h - 0.02) / 2)
-        cols = [(0.28, 'waves', 'berry'), (0.5, 'stripes', 'fresh'), (0.7, 'dots', 'pastel')]
         for q in range(4):
             for lv in range(2 if h > 0.26 else 1):
-                fr_, pr_, pal_ = cols[(q + r + lv) % 3]
-                kp.can(nm, (x0 + w * (q + 0.5) / 4, yf + 0.03 + rc, z0 + 0.002 + lv * (hc + 0.003)), rc, hc, print_=pr_, palette=pal_, seed=r * 7 + c + q)
+                pr_ = ('waves', 'stripes', 'dots')[(q + r + lv) % 3]
+                pal_, so = calm(r * 7 + c + q + lv)
+                kp.can(nm, (x0 + w * (q + 0.5) / 4, yf + 0.03 + rc, z0 + 0.002 + lv * (hc + 0.003)), rc, hc, print_=pr_, palette=pal_, seed=so + r * 7 + c + q)
     elif kind == 'water':
         for q in range(3):
             bxx = x0 + w * (q + 0.5) / 3
@@ -664,24 +682,27 @@ def fill_cubby(nm, r, c, x0, x1, z0, z1, yf, yb, rng):
                            (0.0, z0 + hb * 0.92)], n=16, c=(bxx, yf + 0.06)), 'bottle')
             add(nm, lathe([(0.0, z0 + hb * 0.92), (0.014, z0 + hb * 0.92), (0.014, z0 + hb), (0.0, z0 + hb)], n=12, c=(bxx, yf + 0.06)), 'cap_w')
     elif kind == 'books':
-        kp.books(nm, x0 + 0.01, yf + 0.11, z0, max(4, int(w / 0.035)), rng, along='x', depth=min(0.19, d - 0.03), h=(0.18, min(0.27, h - 0.03)))
+        kp.books(nm, x0 + 0.01, yf + 0.11, z0, max(4, int(w / 0.035)), rng, along='x', depth=min(0.19, d - 0.03), h=(0.18, min(0.27, h - 0.03)), pal=BOOK_PAL)
     elif kind == 'games':
-        for q, (pr_, pal_) in enumerate((('geo', 'fresh'), ('check', 'berry'), ('dots', 'pastel'), ('stripes', 'snack'))):
+        for q, pr_ in enumerate(('geo', 'check', 'dots', 'stripes')):
+            pal_, so = calm(r * 11 + c + q)
             hb = 0.06
             if q * (hb + 0.004) + hb > h - 0.03:
                 break
             kp.boxed(nm, (xc + 0.01 * (q % 2), yf + 0.03 + min(0.14, d / 2 - 0.02), z0 + 0.002 + q * (hb + 0.004)), (w - 0.04, min(0.28, d - 0.06), hb),
-                     print_=pr_, palette=pal_, seed=r * 11 + c + q)
+                     print_=pr_, palette=pal_, seed=so + r * 11 + c + q)
     elif kind == 'boxes':
         for q in range(2):
+            pal_, so = calm(r * 5 + c + q + 1)
             kp.boxed(nm, (x0 + w * (q + 0.5) / 2, yf + 0.03 + min(0.10, d / 2 - 0.02), z0 + 0.002), (w / 2 - 0.03, min(0.2, d - 0.06), min(0.18, h - 0.06)),
-                     print_=('stripes', 'waves')[q], palette=('fresh', 'pastel')[q], seed=r * 5 + c + q)
+                     print_=('stripes', 'waves')[q], palette=pal_, seed=so + r * 5 + c + q)
     elif kind == 'packets':
         for q in range(3):
+            pal_, so = calm(r * 3 + c + q + 2)
             kp.packet(nm, (x0 + w * (q + 0.5) / 3, yf + 0.06, z0 + 0.002), (0.085, 0.05, min(0.20, h - 0.05)), print_=('confetti', 'waves', 'dots')[q],
-                      palette='snack', seed=r * 3 + c + q)
+                      palette=pal_, seed=so + r * 3 + c + q)
     elif kind == 'basket':
-        kp.folded(nm, xc, yf + 0.03 + min(0.15, d / 2), z0 + 0.002, (w - 0.05, min(0.28, d - 0.06), 0.05), [CORAL, BUTTER, DUSTY, (236, 234, 228)], 4, rng, axis='x')
+        kp.folded(nm, xc, yf + 0.03 + min(0.15, d / 2), z0 + 0.002, (w - 0.05, min(0.28, d - 0.06), 0.05), [SAGE, BUTTER, DUSTY, (236, 234, 228)], 4, rng, axis='x')
 
 
 def build_cubbies(rng):
@@ -744,7 +765,7 @@ def build_kitchen(rng):
     # shelf contents: jars, plates, mugs
     za = FZ + 1.41
     ywall = min(shell_y(za, RI - RIB), shell_y(za + 0.30, RI - RIB)) - 0.02
-    fills = ('pasta', 'beans', 'rice', 'lentils', 'candy', 'coffee', 'pasta')
+    fills = ('pasta', 'rice', 'coffee', 'pasta', 'rice', 'coffee', 'pasta')
     for q in range(7):
         kp.jar(f'kj{q}', (x0 + 0.10 + q * 0.17, ywall - 0.15, za), 0.05, 0.17, fills[q])
     zb_ = FZ + 1.75
@@ -755,8 +776,8 @@ def build_kitchen(rng):
     for q in range(3):
         cx = x0 + 0.48 + q * 0.16
         add('kmugs', lathe([(0.0, zb_), (0.04, zb_), (0.042, zb_ + 0.09), (0.036, zb_ + 0.09), (0.034, zb_ + 0.01), (0.0, zb_ + 0.01)], n=18, c=(cx, ywall2 - 0.13)),
-            ('mug', 'mug_w', 'mug')[q])
-    kp.boxed('kmugs', (x1 - 0.22, ywall2 - 0.13, zb_), (0.20, 0.12, 0.22), print_='waves', palette='fresh', seed=7)
+            ('mug_w', 'pouf', 'mug_w')[q])
+    kp.boxed('kmugs', (x1 - 0.22, ywall2 - 0.13, zb_), (0.20, 0.12, 0.22), print_='waves', palette=CALM[0], seed=5007)
     # the pegboard tools: ladle, spatula, pan, a whisk shape (simple)
     for q, (dx, ln) in enumerate(((0.18, 0.30), (0.36, 0.26), (0.62, 0.0), (0.92, 0.28), (1.10, 0.24))):
         px = x0 + dx
@@ -814,9 +835,10 @@ def build_floor_hatch(rng):
     add('fh_bin', box(hx0, hy0, FZ - 0.36, hx1, hy1, FZ - 0.34), 'oak_x')
     for b in ((hx0, hy0, hx0 + 0.015, hy1), (hx1 - 0.015, hy0, hx1, hy1), (hx0 + 0.015, hy0, hx1 - 0.015, hy0 + 0.015), (hx0 + 0.015, hy1 - 0.015, hx1 - 0.015, hy1)):
         add('fh_bin', box(b[0], b[1], FZ - 0.34, b[2], b[3], FZ - 0.045), 'oak_y')
-    for q, (pr_, pal_) in enumerate((('geo', 'fresh'), ('stripes', 'pastel'), ('dots', 'berry'), ('check', 'snack'))):
+    for q, pr_ in enumerate(('geo', 'stripes', 'dots', 'check')):
+        pal_ = CALM[q]
         cx = hx0 + 0.17 + 0.34 * (q % 2); cy = hy0 + 0.17 + 0.34 * (q // 2)
-        kp.boxed('fh_box', (cx, cy, FZ - 0.34), (0.30, 0.30, 0.22 + 0.04 * (q % 2)), print_=pr_, palette=pal_, seed=40 + q)
+        kp.boxed('fh_box', (cx, cy, FZ - 0.34), (0.30, 0.30, 0.22 + 0.04 * (q % 2)), print_=pr_, palette=pal_, seed=4040 + q)
     # the table: top flush in the floor when stowed; rises on a pedestal
     tx0, tx1, ty0, ty1 = TABLE
     add('tab', box(tx0, ty0, TAB_H - 0.035, tx1, ty1, TAB_H), 'oak_x')
@@ -929,7 +951,7 @@ def add_helmet(fig):
     add(f'{fig.inst}_head', xform((P, N), fig.bind['head']), 'helmet')
 
 
-WOMAN = dict(skin=(232, 196, 170), top=(222, 132, 112), bottom=(236, 232, 222), shoes=(244, 244, 242), sole=(220, 220, 216),
+WOMAN = dict(skin=(232, 196, 170), top=(176, 198, 220), bottom=(236, 232, 222), shoes=(244, 244, 242), sole=(220, 220, 216),
              hair=(92, 62, 42), hair_style='pony', sleeves='long')
 BUILDER = dict(skin=(206, 160, 128), top=(206, 224, 72), bottom=(64, 78, 104), shoes=(70, 64, 58), sole=(60, 58, 56),
                hair=(70, 54, 42), hair_style='short', sleeves='long')
@@ -937,7 +959,7 @@ WM = BD = None
 
 
 N_DUST = 8
-N_AIR = 28
+N_AIR = 36
 
 
 def build_fx():
@@ -947,7 +969,7 @@ def build_fx():
         else:
             add(f'dst{k}', ellipsoid((0, 0, 0), (0.5, 0.5, 0.3), 8), 'dust')
     for k in range(N_AIR):
-        add(f'air{k}', ellipsoid((0, 0, 0), (0.065, 0.065, 0.065), 12), 'air')
+        add(f'air{k}', ellipsoid((0, 0, 0), (0.095, 0.095, 0.095), 12), 'air')
     # a small bird on the lawn (body, head, beak, tail)
     add('bird', ellipsoid((0, 0, 0.07), (0.05, 0.08, 0.045), 10), 'bird')
     add('bird', ellipsoid((0, 0.065, 0.115), (0.032, 0.032, 0.032), 10), 'bird')
@@ -1021,7 +1043,7 @@ BED_T = 15.42
 XR = (15.80, 16.12, 19.30)                        # the x-ray: fade in, full, snap back at the cut
 PIPE_T = [16.42, 16.58, 16.74, 16.90]
 FCAP_T = 17.06
-AIR = (17.50, 19.20)
+AIR = (16.95, 19.20)
 LED_T = 19.48
 CUB_T = (19.36, 19.72)
 CB_T0, CB_DT = 19.82, 0.034
@@ -1036,8 +1058,8 @@ BUNK_T = [(28.30, 28.86), (29.06, 29.56)]
 BLK_T = [28.98, 29.68]
 FH_T = (29.96, 30.32, 32.05)
 TAB_T = (30.86, 31.56)
-CLIMB = (32.05, 33.60)
-WALK = (33.60, 35.25)
+CLIMB = (31.95, 33.65)
+WALK = (33.65, 35.25)
 SIT_T = (35.25, 35.62)
 PAYOFF = 35.72
 SIP = (36.35, 37.15)
@@ -1080,9 +1102,9 @@ ST = [
     (5.06, 7.02, (look(-1.2, -9.6, 0.9, 0.0, 1.0, -2.2, 54), look(0.6, -8.8, 0.2, 0.2, 1.0, -2.6, 54)), True),                # 5 section: steps down (builder on the lawn)
     (7.02, 9.10, (look(-8.6, -11.0, 3.2, -0.6, 2.0, 1.4, 56), look(-7.6, -11.4, 2.6, -0.4, 2.0, 0.6, 56)), True),             # 6 the crane lowers it (jib, hook, straps, hole)
     (9.10, 11.30, (look(8.0, -10.2, 3.2, 0.0, 1.4, -0.9, 56), look(7.0, -10.8, 2.6, 0.0, 1.4, -1.2, 56)), True),             # 7 it lands (wide, with the crane)
-    (11.30, 13.55, (look(0.2, -8.8, -0.8, 0.0, 1.0, -2.2, 50), look(-0.5, -7.8, 0.4, 0.0, 1.0, -1.6, 50)), True),              # 7 backfill (section)
+    (11.30, 13.55, (orbit(2.6, 1.0, -1.70, -22.0, 24.0, 7.0, 56), orbit(2.4, 1.0, -1.55, -14.0, 27.0, 6.2, 56)), True),              # 8 backfill (east end in section, layers dropping in)
     (13.55, 15.62, (look(5.6, -2.8, 3.3, 2.7, 1.1, 0.10, 54), look(4.7, -2.1, 2.6, 2.8, 1.1, 0.15, 54)), True),                 # 8 tiles, lid, planter
-    (15.62, 17.45, (look(-4.9, -7.2, 2.9, 0.4, 1.2, -1.5, 52), look(-3.7, -7.6, 2.2, 0.2, 1.2, -1.6, 52)), True),               # 9 x-ray: pipe
+    (15.62, 17.45, (orbit(-0.8, 1.0, -1.85, 16.0, 20.0, 8.6, 58), orbit(-1.0, 1.0, -1.90, 7.0, 18.0, 7.8, 58)), True),              # 10 x-ray wide: garden to den
     (17.45, 19.30, (look(-3.3, -3.1, 0.9, -1.55, 1.6, -0.9, 56), look(-2.3, -1.8, -0.5, -1.45, 1.4, -2.1, 58)), True),            # 11 air down the pipe, pushing in
     (19.30, 21.30, (orbit(-0.30, 1.30, AZ - 0.10, 52.0, 10.0, 5.6, 58), orbit(-0.25, 1.30, AZ - 0.05, 46.0, 9.0, 3.9, 58)), True),  # 12 money shot: 3/4 of the shell, pushing in
     (21.30, 22.90, (look(-1.70, -1.55, F + 0.95, -0.25, 1.5, F + 1.20, 56), look(-1.25, -1.30, F + 1.25, -0.20, 1.5, F + 1.20, 56)), True),  # 12 cubbies close
@@ -1380,23 +1402,44 @@ SEAT = FZ + 0.42
 WM_SIT = None
 
 
-def climb_pose(ph_):
-    """Facing the ladder, hands on rungs, feet on rungs; ph_ cycles 0..1 per rung pair."""
-    s = math.sin(2 * math.pi * ph_)
-    q = dict(sh_l=150 + 14 * s, sh_r=150 - 14 * s, elbow_l=40 - 14 * s, elbow_r=40 + 14 * s, sh_l_out=10, sh_r_out=10,
-             hip_l=52 + 30 * s, hip_r=52 - 30 * s, knee_l=78 + 36 * s, knee_r=78 - 36 * s, ankle_l=10, ankle_r=10,
-             spine=4, neck=-6, neck_turn=-14)
+N_STEP = 6
+RUNG = 0.28
+
+
+def climb_phase(t):
+    """(step index k, progress within the step 0..1) on the way down."""
+    u = c01((t - CLIMB[0]) / (CLIMB[1] - CLIMB[0])) * N_STEP
+    k = min(N_STEP - 1, int(u))
+    return k, u - k
+
+
+def climb_pose(t):
+    """Facing the ladder: hands on the rails at chest height, one foot on a higher rung (bent), one lower (straighter).
+    Each step the lower foot leads down and the legs swap; the hands slide down the rails."""
+    k, f = climb_phase(t)
+    w = smooth(c01(f / 0.7))                           # the swap happens in the first 70% of the step
+    side = k % 2
+    bent = dict(hip=62, knee=92, ankle=8)
+    low = dict(hip=14, knee=18, ankle=4)
+    A, B = (bent, low) if side == 0 else (low, bent)  # A = left, B = right at the step start; they swap during the step
+    L = {kk: A[kk] + (B[kk] - A[kk]) * w for kk in A}
+    Rr = {kk: B[kk] + (A[kk] - B[kk]) * w for kk in A}
+    swing = math.sin(math.pi * w) * 10                 # the moving foot lifts off its rung a little
+    q = dict(hip_l=L['hip'] + (swing if side == 1 else 0), knee_l=L['knee'] + (swing * 1.6 if side == 1 else 0), ankle_l=L['ankle'],
+             hip_r=Rr['hip'] + (swing if side == 0 else 0), knee_r=Rr['knee'] + (swing * 1.6 if side == 0 else 0), ankle_r=Rr['ankle'],
+             sh_l=118 + 8 * math.sin(math.pi * (w + side)), sh_r=118 - 8 * math.sin(math.pi * (w + side)),
+             elbow_l=62, elbow_r=62, sh_l_out=14, sh_r_out=14, spine=8, neck=-4, neck_turn=-18)
     return q
 
 
 def woman_at(t):
     """Pelvis (x, y, z) during the climb and the walk."""
     if t < CLIMB[1]:
-        u = c01((t - CLIMB[0]) / (CLIMB[1] - CLIMB[0]))
-        z0, z1 = -0.65, FZ + 0.98
-        steps = 6
-        zz = z0 + (z1 - z0) * (u + 0.04 * math.sin(2 * math.pi * steps * u))
-        return 2.95, LAD_Y - 0.36, zz
+        k, f = climb_phase(t)
+        z1 = FZ + 0.98
+        z0 = z1 + N_STEP * RUNG
+        zz = z0 - RUNG * (k + smooth(c01(f / 0.7)))
+        return 2.95, LAD_Y - 0.34, zz
     u = c01((t - WALK[0]) / (WALK[1] - WALK[0]))
     pts = [(2.95, LAD_Y - 0.36), (2.55, 0.85), (1.45, 0.62), (POUF[0] + 0.30, POUF[1])]
     L = [math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:])]
@@ -1429,8 +1472,7 @@ def wm_state(t):
         return 'stand', I4, False
     if t < CLIMB[1]:
         x, y, z = woman_at(t)
-        u = (t - CLIMB[0]) / (CLIMB[1] - CLIMB[0])
-        q = climb_pose(6 * u * 0.5)
+        q = climb_pose(t)
         if t > CLIMB[1] - 0.25:                        # last rung: arms come down
             q = fg.lerp_pose(q, 'stand', smooth((t - (CLIMB[1] - 0.25)) / 0.25))
         M0 = WM.root(q, (x, y, 0.0))
@@ -1675,7 +1717,7 @@ def timeline():
     # ================= the backfill
     for k, nm in enumerate(FILLS):
         t1 = FILL_T[k]
-        tl.custom(nm, lambda t, t1=t1: (T(0, 0, land_z(remap(t), t1, 0.30, 1.8, 0.02)), REST or remap(t) >= t1 - 0.30))
+        tl.custom(nm, lambda t, t1=t1: (T(0, 0, land_z(remap(t), t1, 0.26, 1.1, 0.02)), REST or remap(t) >= t1 - 0.26))
         ev(t1, f'fill{k}', 0.55 + 0.05 * k, 'thud')
 
     # ================= collar, lid, planter back, beds, the light tube dome
@@ -1713,7 +1755,7 @@ def timeline():
     tl.custom('fcap', lambda t: (T(0, 0, land_z(remap(t), FCAP_T, 0.20, 0.5)), REST or remap(t) >= FCAP_T - 0.2))
     ev(FCAP_T, 'fcap', 0.6, 'tink')
     path = [np.array([px, py, 0.80]), np.array([px, py, 0.55]), np.array([px, py, ztop - 0.25]),
-            np.array([px, py - 0.05, AZ + 1.05]), np.array([px, py - 0.25, AZ + 0.55])]
+            np.array([px, py - 0.05, AZ + 1.05]), np.array([px, py - 0.45, AZ + 0.45]), np.array([px + 0.3, py - 1.1, AZ - 0.2])]
     segL = [float(np.linalg.norm(b - a)) for a, b in zip(path, path[1:])]
 
     def along(sv):
@@ -1724,15 +1766,15 @@ def timeline():
             d -= l
         return path[-1]
     for k in range(N_AIR):
-        t0 = AIR[0] + 0.058 * k
+        t0 = AIR[0] + 0.060 * k
 
         def af(t, t0=t0, k=k):
             if REST:
                 return I4, False
             a = t - t0
-            if a < 0 or a > 1.25 or t >= XR[2]:
+            if a < 0 or a > 1.5 or t >= XR[2]:
                 return I4, False
-            sv = a / 1.25
+            sv = a / 1.5
             p = along(sv) + np.array([0.03 * math.sin(7 * a + k), 0.03 * math.cos(5 * a + k), 0.0])
             g = 1.0 + 0.6 * sv
             g *= 1 - smooth(c01((sv - 0.8) / 0.2))
@@ -1853,8 +1895,8 @@ def timeline():
             return I4, False
         return T(-0.12, 0.62, TAB_H + 0.001), True
     tl.custom('mug', mug_f)
-    for k in range(6):
-        ev(CLIMB[0] + 0.15 + 0.24 * k, f'rung{k}', 0.25, 'pip')
+    for k in range(N_STEP):
+        ev(CLIMB[0] + (CLIMB[1] - CLIMB[0]) * (k + 0.7) / N_STEP, f'rung{k}', 0.28, 'pip')
     for k in range(4):
         ev(WALK[0] + 0.15 + 0.30 * k, f'step{k}', 0.2, 'pip')
     ev(SIT_T[1] - 0.05, 'sit', 0.4, 'bonk')

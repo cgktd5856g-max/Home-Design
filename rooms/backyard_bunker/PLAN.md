@@ -114,3 +114,20 @@ Length 42.0 s (voice + 1.45 s of final wide).
 | 35.72-37.55 | payoff: the split cutaway | 'hit'; the calm garden above (planter, flowers, a bird hopping), her below with the mug, sipping; slow pull back |
 | 37.55-39.30 | payoff, second angle | the same, from the west |
 | 39.30-42.00 | final wide, high 3/4 drift | the house, garden and planter above, the glowing bunker below |
+
+### Review gates and coordinator check (31 Dec)
+- Gate 1 (preview): 6, then 7, then 8 (passed).
+  - Fixes: the hook opens on the split from above; a real crane; a wider dig with the builder; the x-ray soil almost clear
+    with big pale-blue beads; the money shot as a 3/4 of the shell; a slide along the packed wall; a 50/50 split payoff
+    seen from above with a bird, then an orbit; more knee bend on the ladder.
+- Gate 2 (Blender look): 6. Fixes:
+  - sand-beige soil with flatter scans;
+  - one seamless lawn over the filled hole (no tile seams);
+  - pale cut edges and a sage rug;
+  - separate glossy pale-blue air beads;
+  - cubby back panels and an oak cornice; tighter splits.
+- Coordinator:
+  - storage recoloured (coral at most one in five; sage, dusty blue, butter, white and wood);
+  - a step-by-step ladder climb (facing the ladder, hands on the rails, feet on the rungs);
+  - the backfill shot moved to the capsule's east end in section, with the layers dropping in;
+  - one wide x-ray shot from the flower bed and filter cap to the den, with the beads in it.
