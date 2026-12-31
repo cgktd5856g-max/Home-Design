@@ -190,7 +190,7 @@ def materials():
     mat('filt', col=srgb(226, 228, 228), rough=0.35, f0=0.05, glossy=True)
     mat('pad', tex=3, col=srgb(214, 214, 210), p=(0.04,))
     mat('pipe', col=srgb(236, 238, 238), rough=0.35, f0=0.05, glossy=True)
-    mat('flow', col=srgb(90, 200, 255), rough=0.3, emis=(0.9, 2.6, 4.2))
+    mat('flow', col=srgb(60, 170, 255), rough=0.3, emis=(0.10, 0.85, 2.4))
     mat('hose', col=srgb(92, 150, 108), rough=0.45, f0=0.04, glossy=True)
     mat('exc_w', col=srgb(242, 242, 240), rough=0.35, f0=0.05, glossy=True)
     mat('exc_b', col=srgb(*DUSTY), rough=0.40, f0=0.05, glossy=True)
@@ -223,13 +223,14 @@ def kit_looks():
     ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(228, 186, 136), tint_amount=0.85, detail=0.55, rough=0.95)
     ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(210, 174, 130), tint_amount=0.85, detail=0.6, rough=0.95)
     ph.texture('gravel', 'sandy_gravel', tile=1.1, tint=srgb(194, 180, 160), tint_amount=0.85, detail=1.0)
-    for m, c in (('conc', (198, 200, 200)), ('conc_wet', (170, 172, 174)), ('pad', (214, 214, 210))):
-        ph.texture(m, 'concrete_floor_02', tile=1.6, tint=srgb(*c), tint_amount=0.92, detail=0.6, normal=0.9)
+    for m, c in (('conc', (190, 192, 194)), ('conc_wet', (170, 172, 174)), ('pad', (214, 214, 210))):
+        ph.texture(m, 'concrete_floor_02', tile=1.6, tint=srgb(*c), tint_amount=0.92, detail=0.6, normal=0.9,
+                   rough=0.55 if m == 'conc' else None)
     ph.texture('plaster', 'white_plaster_02', tile=2.0, tint=srgb(244, 246, 246), tint_amount=0.95, detail=0.18)
     ph.texture('wall_w', 'white_plaster_02', tile=2.0, tint=srgb(244, 244, 242), tint_amount=0.95, detail=0.18)
     ph.texture('coping', 'white_sandstone_blocks_02', tile=1.2, tint=srgb(228, 222, 210), tint_amount=0.9, detail=0.45)
     ph.texture('pave', 'white_sandstone_blocks_02', tile=1.2, tint=srgb(224, 220, 212), tint_amount=0.9, detail=0.45)
-    ph.texture('deck', 'wood_floor_deck', tile=1.6, rot=90, tint=srgb(214, 186, 150), tint_amount=0.7, detail=0.6)
+    ph.texture('deck', 'wood_floor_deck', tile=2.2, rot=90, tint=srgb(206, 186, 160), tint_amount=0.88, detail=0.45)
     ph.texture('int_floor', 'wood_floor_deck', tile=1.6, rot=90, tint=srgb(214, 190, 158), tint_amount=0.75, detail=0.5)
     ph.texture('cush', 'rough_linen', tile=0.3, tint=srgb(*DUSTY), tint_amount=0.9, detail=0.5)
     ph.texture('sofa', 'rough_linen', tile=0.3, tint=srgb(214, 210, 202), tint_amount=0.9, detail=0.5)
@@ -1538,7 +1539,7 @@ def bd_state(t):
         return q, BD.root(q, (x, y, 8.0), floor=float(ex_floor(x)) + SHELL - 0.08), True
     if 18.18 <= t < 23.06:                           # by the pad as the pump starts
         q = stand_idle(t, 30.0)
-        return q, BD.root(q, (7.0, 2.7, 200.0)), True
+        return q, BD.root(q, (7.95, 2.3, 215.0)), True
     return 'stand', I4, False
 
 
@@ -1698,14 +1699,14 @@ def _water_shader(m, nfr, fps):
     L.new(mp.outputs['Vector'], nz2.inputs['Vector'])
     ad = N.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = 0.4
     L.new(nz2.outputs['Fac'], ad.inputs[0]); L.new(nz.outputs['Fac'], ad.inputs[2])
-    bu = N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = 0.22; bu.inputs['Distance'].default_value = 0.05
+    bu = N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = 0.32; bu.inputs['Distance'].default_value = 0.05
     L.new(ad.outputs['Value'], bu.inputs['Height']); L.new(bu.outputs['Normal'], pr.inputs['Normal'])
     for f in (0, nfr - 1):                            # the ripples drift gently
         t = f / fps
         mp.inputs['Location'].default_value = (0.12 * t, 0.07 * t, 0.05 * t)
         mp.inputs['Location'].keyframe_insert('default_value', frame=f + 1)
-    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.30, 0.80, 0.84, 1.0)
-    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.55
+    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.24, 0.72, 0.80, 1.0)
+    mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.52
     L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(pr.outputs['BSDF'], mx.inputs[2])
     lp = N.new('ShaderNodeLightPath')
     mxm = N.new('ShaderNodeMath'); mxm.operation = 'MAXIMUM'
@@ -1731,8 +1732,8 @@ def _wsec_shader(m, nfr, fps):
     nt, N, L = _nodes(m)
     N.clear()
     o = N.new('ShaderNodeOutputMaterial')
-    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.32, 0.78, 0.86, 1.0)
-    em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.06, 0.58, 0.74, 1.0); em.inputs['Strength'].default_value = 0.45
+    tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (0.22, 0.66, 0.78, 1.0)
+    em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.02, 0.44, 0.62, 1.0); em.inputs['Strength'].default_value = 0.42
     ad = N.new('ShaderNodeAddShader')
     L.new(tr.outputs['BSDF'], ad.inputs[0]); L.new(em.outputs['Emission'], ad.inputs[1])
     gl = N.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = 0.04
