@@ -807,19 +807,19 @@ ST = [
     # 0 hook: skimming low over the crowd, then a swoop up and back
     (0.00, 3.93, (look(0.6, -1591.0, 2.7, 0.0, -1560.0, 0.6, 64), look(60.0, -2380.0, 170.0, 0.0, -1450.0, 0.0, 58))),
     # 1 the single tower pops up at the crowd's edge
-    (3.95, 6.25, (look(-150.0, -1270.0, 14.0, 0.0, -1060.0, 80.0, 58), look(70.0, -1310.0, 34.0, 0.0, -1060.0, 90.0, 58))),
+    (3.95, 6.25, (look(-150.0, -1270.0, 14.0, 0.0, -1060.0, 80.0, 58), look(140.0, -1240.0, 40.0, 0.0, -1060.0, 95.0, 58))),
     # 2 two hundred towers pop up: a high wide, slow push
-    (6.25, 9.03, (look(380.0, -2250.0, 520.0, 0.0, -380.0, 60.0, 54), look(160.0, -1750.0, 600.0, 0.0, -200.0, 40.0, 54))),
+    (6.25, 9.03, (look(380.0, -2250.0, 520.0, 0.0, -380.0, 60.0, 54), look(40.0, -1500.0, 480.0, 0.0, -150.0, 40.0, 54))),
     # 3 the towers slide together and step up: a high orbit
     (9.03, 11.75, (look(-500.0, -2500.0, 1250.0, 0.0, 0.0, 60.0, 52), look(-1700.0, -1650.0, 1050.0, 0.0, 0.0, 80.0, 52))),
     # 4 the terraces stack ring by ring and the dome lands: lower and closer
-    (11.75, 14.42, (look(1700.0, -2250.0, 260.0, 0.0, 0.0, 200.0, 50), look(900.0, -2050.0, 420.0, 0.0, 0.0, 190.0, 50))),
+    (11.75, 14.42, (look(1150.0, -1300.0, 60.0, 0.0, 0.0, 40.0, 58), look(780.0, -1250.0, 250.0, 0.0, 0.0, 400.0, 58))),
     # 5 the terrace: the family steps out (3/4 rear, looking out along the terrace to the view)
     (14.42, 16.95, (tlook(-11.0, 10.5, TP_Z + 2.2, 0.6, -0.6, TP_Z + 1.2, 56), tlook(-9.0, 9.4, TP_Z + 2.0, 1.2, 2.4, TP_Z + 1.1, 56))),
     # 6 pull back along the terrace rows
     (16.95, 19.48, (tlook(-24.0, 22.0, TP_Z + 9.0, 10.0, -6.0, TP_Z + 10.0, 58), tlook(-90.0, 160.0, TP_Z + 70.0, 40.0, -30.0, TP_Z + 40.0, 54))),
     # 7 the x-ray: the front half fades; push toward the cut
-    (19.48, 21.70, (look(-1350.0, -2400.0, 820.0, -120.0, 120.0, 110.0, 50), look(-850.0, -1450.0, 520.0, -60.0, 160.0, 110.0, 50))),
+    (19.48, 21.70, (look(-1350.0, -2400.0, 820.0, -120.0, 120.0, 110.0, 50), look(-700.0, -1150.0, 430.0, -40.0, 160.0, 110.0, 50))),
     # 8 money shot: inside over the lake, under the glass roof (slow)
     (21.70, 24.05, (look(-60.0, -150.0, 70.0, 80.0, 250.0, 150.0, 70), look(-40.0, -70.0, 85.0, 90.0, 300.0, 200.0, 70))),
     # 9 the sky street: tracking along the shops
@@ -827,7 +827,7 @@ ST = [
     # 10 the school yard and the clinic, higher, looking down
     (26.45, 28.95, (slook(-6.0, -22.0, SS_Z + 12.0, 5.0, -4.0, SS_Z + 0.5, 58), slook(10.0, -21.0, SS_Z + 10.0, 22.0, -3.0, SS_Z + 1.5, 58))),
     # 11 the cut face: the farm halls glow row by row
-    (29.11, 31.20, (look(-1150.0, -900.0, 330.0, -700.0, 0.0, 170.0, 50), look(-840.0, -560.0, 220.0, -680.0, 0.0, 150.0, 50))),
+    (29.11, 31.20, (look(-1150.0, -900.0, 330.0, -700.0, 0.0, 170.0, 50), look(-780.0, -420.0, 200.0, -680.0, 0.0, 150.0, 50))),
     # 12 inside a farm hall: racks light up row by row
     (31.20, 33.90, (look(FCX - 22.8, FCY - 3.12, FCZ + 2.7, FCX + 6.0, FCY - 2.6, FCZ + 1.7, 64), look(FCX - 18.0, FCY - 3.12, FCZ + 3.1, FCX + 12.0, FCY - 2.4, FCZ + 1.5, 64))),
     # 13 the train waits at the park station
@@ -835,10 +835,10 @@ ST = [
     # 14 riding up the wall with the capsule
     (35.25, 37.63, None),
     # 15 out through the glass roof to the final wide (then a drift that could loop)
-    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(420.0, -2750.0, 820.0, 0.0, 0.0, 150.0, 50))),
+    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(300.0, -2100.0, 640.0, 0.0, 0.0, 160.0, 52))),
 ]
 SHAKES = ((0.12, 0.8), (4.25, 1.0), (10.70, 1.4), (13.35, 1.0), (19.62, 0.8), (37.70, 0.8))
-PAN = 6.0
+PAN = 16.0
 RIDE = (35.30, 37.62)                            # the capsule's climb
 TR_WAIT = (33.90, 35.30)
 
@@ -900,10 +900,11 @@ def hook_cam(t):
     a = ST[0][2][0]
     if t < HOOK_SKIM:
         c = dict(a); c['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * t, a['pos'][2] + 0.15 * t)
+        c['yaw'] = a['yaw'] - 10.0 + 18.0 * t / HOOK_SKIM
         c['vfov'] = c.pop('vf'); return c
-    a2 = dict(a); a2['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * HOOK_SKIM, a['pos'][2] + 0.15 * HOOK_SKIM)
+    a2 = dict(a); a2['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * HOOK_SKIM, a['pos'][2] + 0.15 * HOOK_SKIM); a2['yaw'] = a['yaw'] + 8.0
     u = c01((t - HOOK_SKIM) / (ST[0][1] - HOOK_SKIM))
-    s = 0.75 * smooth(min(1.0, u / 0.85)) + 0.25 * u
+    s = 0.6 * smooth(min(1.0, u / 0.9)) + 0.4 * u
     s = s * s * 0.25 + s * 0.75 if u < 0.15 else s
     return _pose(a2, ST[0][2][1], s)
 
@@ -919,7 +920,7 @@ def final_cam(t):
     u = c01((t - t0 - 1.25) / (DUR - t0 - 1.25))
     s = 0.8 * (1 - (1 - min(1.0, u / 0.6)) ** 2.4) + 0.2 * u
     c = _pose(up, b, s)
-    ang = math.radians(16.0 * u)                 # a steady orbit around the mountain, all the way to the end
+    ang = math.radians(34.0 * u)                 # a steady orbit around the mountain, all the way to the end
     x, y, z = c['pos']
     c['pos'] = (x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang), z)
     c['yaw'] = c['yaw'] - math.degrees(ang)
@@ -1249,7 +1250,7 @@ def lights(mats4, vis):
 
 
 BLENDER = dict(
-    exposure=-0.4,
+    exposure=-0.55,
     persistent=False,
     look='AgX - Medium High Contrast',
     separate=[],
