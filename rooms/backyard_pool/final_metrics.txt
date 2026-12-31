@@ -1,0 +1,211 @@
+== hh_metrics (long)
+out/backyard_pool_long.mp4
+  ok  dmed     9.8  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.47  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   7.25  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  OFF fb       1.0  target -0.4       first clear movement in seconds
+  ok  lum      169  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.22  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    17.0  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:162 1:162 2:164 3:170 4:165 5:170 6:174 7:175 8:165 9:161 10:154 11:154 12:152 13:153 14:161 15:165 16:166 17:166 18:161 19:165 20:168 21:166 22:163 23:175 24:176 25:165 26:187 27:191 28:179 29:180 30:175 31:169 32:150 33:161 34:180 35:173 36:170 37:167 38:173 39:176
+min second: 150 at 32 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 0 (worst 0.18%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 40.000000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/backyard_pool/work
+landing        time   nearest sound   offset
+hook_hit       0.05    0.045       -5 ms
+sod2           0.09    0.090       +3 ms
+sod3           0.23    0.090     -145 ms
+sod4           0.37    0.644     +270 ms
+sod5           0.51    0.644     +135 ms
+sod6           0.64    0.644       +4 ms
+sod7           0.77    0.763       -4 ms
+sod8           0.89    0.893       +2 ms
+sod9           1.01    1.013       -1 ms
+sod10          1.13    1.132       -2 ms
+sod11          1.25    1.252       -1 ms
+sod12          1.37    1.367       -2 ms
+sod13          1.49    1.482       -3 ms
+swoop          1.55    1.596      +46 ms
+sod14          1.60    1.596       -3 ms
+sod15          1.71    1.706       -6 ms
+sod16          1.82    1.821       -3 ms
+sod17          1.93    1.931       -3 ms
+sod18          2.04    2.040       -4 ms
+sod19          2.15    2.140      -13 ms
+sod20          2.26    2.255       -6 ms
+sod21          2.37    2.340      -28 ms
+sod22          2.47    2.469       -5 ms
+sod23          2.58    2.624      +44 ms
+hole_open      2.62    2.624       +4 ms
+scr0           3.20    3.153      -47 ms
+engine         3.22    3.153      -67 ms
+cut2           3.24    3.312      +72 ms
+scoop0         3.32    3.312       -8 ms
+scoop1         3.72    3.717       -3 ms
+scr2           4.00    4.116     +116 ms
+scoop2         4.12    4.116       -4 ms
+scoop3         4.52    4.515       -5 ms
+scr4           4.80    4.919     +119 ms
+scoop4         4.92    4.919       -1 ms
+cut3           5.05    4.919     -131 ms
+scoop5         5.32    5.313       -7 ms
+scr6           5.60    5.717     +117 ms
+scoop6         5.72    5.717       -3 ms
+scoop7         6.12    6.116       -4 ms
+scr8           6.40    6.515     +115 ms
+scoop8         6.52    6.515       -5 ms
+scoop9         6.92    6.914       -6 ms
+cut4           7.73    7.792      +62 ms
+cage0          7.80    7.792       -8 ms
+cage0b         7.85    7.847       -3 ms
+cage1          8.03    8.022       -7 ms
+cage1b         8.08    8.022      -57 ms
+cage2          8.26    8.251       -8 ms
+cage2b         8.31    8.306       -3 ms
+cage3          8.49    8.481       -7 ms
+cage3b         8.54    8.481      -57 ms
+cage4          8.72    8.710       -8 ms
+cage4b         8.77    8.765       -3 ms
+cage5          8.95    8.940       -7 ms
+cage5b         9.00    8.940      -57 ms
+cage6          9.18    9.169       -7 ms
+cage6b         9.23    9.224       -2 ms
+cage7          9.41    9.399       -7 ms
+cage7b         9.46    9.399      -57 ms
+cage8          9.63    9.628       -7 ms
+cage8b         9.69    9.683       -2 ms
+cage9          9.87    9.858       -7 ms
+cage9b         9.91    9.858      -57 ms
+cage10        10.09   10.087       -7 ms
+cage10b       10.14   10.142       -2 ms
+cage11        10.32   10.317       -7 ms
+cage11b       10.37   10.317      -57 ms
+cage12        10.55   10.546       -7 ms
+cage12b       10.60   10.601       -2 ms
+cage13        10.78   10.776       -6 ms
+cage13b       10.83   10.776      -56 ms
+cage14        11.01   11.005       -7 ms
+cage14b       11.06   11.060       -2 ms
+cage15        11.24   11.234       -7 ms
+cage15b       11.29   11.234      -57 ms
+cage16        11.47   11.464       -7 ms
+cage16b       11.52   11.519       -2 ms
+cage17        11.70   11.693       -7 ms
+cage17b       11.75   11.693      -57 ms
+cage_done     11.82   11.693     -127 ms
+cut6          12.11   11.693     -417 ms
+riser_sp      12.18   11.693     -487 ms
+hiss          12.20   11.693     -507 ms
+shell0        12.45   12.971     +521 ms
+shell2        12.97   12.971       -3 ms
+shell4        13.50   13.494       -3 ms
+shell6        14.02   13.494     -527 ms
+cut7          14.30   13.494     -806 ms
+shell8        14.54   13.494    -1050 ms
+shell10       15.07   16.632    +1564 ms
+shell12       15.59   16.632    +1041 ms
+shell14       16.11   16.632     +517 ms
+cut8          16.25   16.632     +382 ms
+shell16       16.64   16.632       -6 ms
+step0         16.95   16.946       -4 ms
+step1         17.25   17.246       -4 ms
+shell_done    17.50   17.495       -5 ms
+step2         17.55   17.495      -55 ms
+cut9          18.18   18.393     +213 ms
+pad           18.40   18.393       -7 ms
+pump          18.72   18.712       -8 ms
+filter        19.02   19.012       -8 ms
+cut10         19.25   19.296      +46 ms
+pipe0         19.30   19.296       -4 ms
+pipe1         19.50   19.496       -4 ms
+pipe2         19.70   19.695       -5 ms
+pipe3         19.90   19.895       -5 ms
+pipe4         20.10   20.094       -6 ms
+pipe5         20.30   20.294       -6 ms
+cut11         20.58   20.294     -286 ms
+pulse_on      20.67   20.294     -376 ms
+pump_hum      20.69   20.294     -396 ms
+filter_ding   21.80   21.346     -454 ms
+return_ding   22.75   22.748       -2 ms
+cut12         23.22   23.377     +157 ms
+cope0         23.32   23.377      +57 ms
+cope1         23.38   23.377       -7 ms
+cope2         23.45   23.442       -6 ms
+cope3         23.51   23.507       -5 ms
+cope4         23.58   23.571       -5 ms
+cope5         23.64   23.636       -4 ms
+cope6         23.70   23.696       -8 ms
+cope7         23.77   23.761       -7 ms
+cope8         23.83   23.826       -6 ms
+cope9         23.90   23.891       -5 ms
+cope10        23.96   23.956       -4 ms
+cope11        24.02   24.015       -9 ms
+cope12        24.09   24.080       -8 ms
+cope13        24.15   24.145       -7 ms
+cut13         24.20   24.210      +10 ms
+cope14        24.22   24.210       -6 ms
+cope15        24.28   24.275       -5 ms
+cope16        24.34   24.340       -4 ms
+cope17        24.41   24.400       -8 ms
+cope18        24.47   24.464       -8 ms
+cope19        24.54   24.529       -7 ms
+cope20        24.60   24.594       -6 ms
+cope21        24.66   24.659       -5 ms
+cope22        24.73   24.724       -4 ms
+cope23        24.79   24.784       -8 ms
+cut14         25.04   25.093      +53 ms
+tile0         25.10   25.093       -7 ms
+tile1         25.18   25.178       -7 ms
+tile2         25.27   25.263       -7 ms
+tile3         25.36   25.347       -8 ms
+tile4         25.44   25.432       -8 ms
+tile5         25.52   25.517       -8 ms
+tile6         25.61   25.602       -8 ms
+tile7         25.70   25.687       -8 ms
+tile8         25.78   25.771       -9 ms
+plast0        25.85   25.856       +6 ms
+tile9         25.86   25.856       -9 ms
+cut15         26.00   25.856     -144 ms
+plast2        26.02   25.856     -164 ms
+plast4        26.19   25.856     -334 ms
+plast6        26.36   25.856     -504 ms
+plast8        26.53   26.999     +469 ms
+plast10       26.70   26.999     +299 ms
+plast12       26.87   26.999     +129 ms
+plast_done    27.00   26.999       -6 ms
+cut16         27.17   26.999     -171 ms
+hose          27.35   26.999     -351 ms
+gush          27.70   26.999     -701 ms
+fill          27.75   26.999     -751 ms
+cut17         28.50   28.645     +145 ms
+cut18         30.10   30.191      +91 ms
+riser_fill    31.48   31.553      +73 ms
+full          31.56   31.553       -7 ms
+kid_step0     31.65   31.553      -97 ms
+cut19         31.79   31.553     -237 ms
+kid_step1     31.95   31.553     -397 ms
+kid_step2     32.25   32.845     +595 ms
+kid_step3     32.55   32.845     +295 ms
+kid_step4     32.85   32.845       -5 ms
+kid_step5     33.15   33.145       -5 ms
+cut20         33.36   33.145     -215 ms
+splash_hit    34.30   34.292       -8 ms
+cut21         34.30   34.292       -8 ms
+splash        34.32   34.292      -28 ms
+cut22         34.95   34.971      +21 ms
+surf_spl      35.80   35.789      -11 ms
+ring_pop      35.88   35.873       -7 ms
+cut23         36.36   36.083     -277 ms
+cut24         37.96   38.004      +44 ms
+final_chime   38.01   38.004       -6 ms
+-rw-r--r-- 1 root root 43961663 Dec 31 11:45 out/backyard_pool_long.mp4
+-rw-r--r-- 1 root root 43939181 Dec 31 11:50 out/backyard_pool_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   192542 Dec 31 11:50 out/backyard_pool_still.jpg
