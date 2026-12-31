@@ -19,6 +19,9 @@ the tree video's 'tr_rewind' (a tape rewind; 'dur'), 'tr_drill' (a screw pile sp
 'hs_rewind' (tape rewind; 'dur'), 'hs_drip' (a water drop; 'note'), 'hs_gush' (water out of a pipe) and 'hs_rain' (light rain; 'dur'), and the bridge video's 'bp_splash' (a
 splash into a river), 'bp_clang' (a steel sheet pile ringing as it bites), 'bp_pour' (concrete pouring; 'dur'), 'bp_drain'
 (a cofferdam draining, a deep gurgle; 'dur') and 'bp_rush' (water rushing back in; 'dur').
+Explainer kinds (voiced videos): 'cut' (a whoosh ending on a hard camera cut; 'len'), 'hit' (a sub boom for the hook
+and reveals), 'riser' (ends at t; 'len'), 'pop' (something appearing; 'f0') and 'ding' (an aha moment; 'note').
+MUSIC "pluck_bars": "all" plays the bright plucked arp on every bar after the drop (a livelier explainer bed).
 MUSIC may also hold "hush": [[t0, t1], ...], stretches where the drums drop out, and "mute": [[t0, t1], ...],
 stretches where drums and music fall silent (0.12 s fade out, 0.08 s back in) while the sound effects play on.
 """
@@ -433,6 +436,42 @@ def hs_rain(length=1.3):
     return x * env
 
 
+def ex_cut(length=0.22):
+    """Explainer camera cut: an airy whoosh that ends on the cut, plus a soft low tap on it."""
+    w = whoosh(length, up=True); t = t_arr(int(0.09 * SR))
+    tap = np.sin(2 * np.pi * (95 - 40 * t / 0.09) * t) * np.exp(-t / 0.025)
+    out = np.zeros(len(w) + len(tap)); out[:len(w)] += w * 0.9; out[len(w):] += tap * 0.5
+    return out, length
+
+
+def ex_hit():
+    """A reveal or hook hit: a sub boom falling 62 to 38 Hz, a noise crack and a long airy tail."""
+    n = int(1.6 * SR); t = t_arr(n)
+    f = 38 + 24 * np.exp(-t / 0.12); boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.45)
+    crack = lp(rng.standard_normal(n), 5000) * np.exp(-t / 0.03) * 0.5
+    tail = bp(rng.standard_normal(n), 300, 3000) * np.exp(-t / 0.5) * 0.12
+    return np.tanh(1.4 * (boom + crack + tail))
+
+
+def ex_riser(length=1.4):
+    """A riser ending at its event time: a rising whoosh plus a rising detuned tone."""
+    n = int(length * SR); t = t_arr(n); f = 220 * 4 ** (t / length)
+    tone = (np.sin(2 * np.pi * np.cumsum(f) / SR) + np.sin(2 * np.pi * np.cumsum(f * 1.007) / SR)) * 0.5
+    return (whoosh(length, up=True) + 0.25 * tone * (t / length) ** 2) * 0.8
+
+
+def ex_pop(f0=320):
+    """Something appearing: a round bubbly pop, pitch rising about 1.5 octaves in 70 ms."""
+    n = int(0.12 * SR); t = t_arr(n); f = f0 * 2.8 ** np.clip(t / 0.07, 0, 1)
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.035) * (1 - np.exp(-t / 0.002))
+
+
+def ex_ding(note=84):
+    """An 'aha' ding: a bright bell partial pair."""
+    n = int(1.2 * SR); t = t_arr(n); f = hz(note)
+    return (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.76 * t)) * np.exp(-t / 0.35) * (1 - np.exp(-t / 0.003))
+
+
 def reverb(x, secs=1.6, mix=0.18):
     n = int(secs * SR); t = t_arr(n)
     ir = lp(rng.standard_normal(n) * np.exp(-t / (secs / 5.5)), 6000)
@@ -497,7 +536,10 @@ def build(cfg, sfx_only=False):
         if last:
             add(drums, kick(), t0, 0.9)
     arp = [72, 76, 79, 84, 79, 76]
-    for b in M.get('pluck_bars', []):
+    pb = M.get('pluck_bars', [])
+    if pb == 'all':                            # explainer bed: the plucked arp on every bar after the drop
+        pb = [b for b in range(drop_bar, nbars - 1)]
+    for b in pb:
         for k in range(8):
             add(music, pluck(arp[k % len(arp)]), b * bar + k * beat / 2 + beat / 4, 0.11)
     if M.get('riser', True) and drop_at > 0.5:
@@ -617,6 +659,16 @@ def build(cfg, sfx_only=False):
             if s.get('muffle'):
                 x = lp(x, 900) * 2.0
             add(sfx, x, t, g)
+        elif k == 'cut':                       # explainer: a whoosh ending on a hard camera cut at t
+            w, L = ex_cut(s.get('len', 0.22)); add(sfx, w, t - L, g)
+        elif k == 'hit':                       # explainer: the hook or reveal boom at t
+            add(sfx, ex_hit(), t, g)
+        elif k == 'riser':                     # explainer: a riser that ends at t ('len' seconds long)
+            L = s.get('len', 1.4); add(sfx, ex_riser(L), t - L, g)
+        elif k == 'pop':                       # explainer: something appearing ('f0' pitch, default 320 Hz)
+            add(sfx, ex_pop(s.get('f0', 320)), t, g)
+        elif k == 'ding':                      # explainer: an 'aha' ding ('note' = MIDI, default 84)
+            add(sfx, ex_ding(s.get('note', 84)), t, g)
         elif k == 'bp_splash':                 # bridge video: a splash into the river
             add(sfx, bp_splash(), t - 0.01, g)
         elif k == 'bp_clang':                  # bridge video: a sheet pile biting in
@@ -763,6 +815,14 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind=k, gain=0.25 + 0.3 * a, note=e.get('note', 0))
         elif k == 'hs_gush':
             sfx = dict(kind=k, gain=0.3 + 0.3 * a)
+        elif k in ('cut', 'riser'):
+            sfx = dict(kind=k, gain=0.22 + 0.3 * a if k == 'cut' else 0.3 + 0.3 * a, len=e.get('len', 0.22 if k == 'cut' else 1.4))
+        elif k == 'hit':
+            sfx = dict(kind=k, gain=0.45 + 0.45 * a)
+        elif k == 'pop':
+            sfx = dict(kind=k, gain=0.25 + 0.35 * a, f0=e.get('f0', 300 + 25 * (i % 6)))
+        elif k == 'ding':
+            sfx = dict(kind=k, gain=0.25 + 0.3 * a, note=e.get('note', 84))
         elif k == 'pluck_step':
             scale = [0, 2, 4, 7, 9]
             nt = int(e.get('note', 0))
