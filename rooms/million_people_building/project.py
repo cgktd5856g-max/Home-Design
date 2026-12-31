@@ -38,6 +38,7 @@ BLENDER_RUN = 'bpy' in sys.modules
 
 FPS = 25
 DUR = 43.4 if not REST else 30.0
+WOW_CUT = 11.85                                  # second angle inside the wow shot
 BPM = 120.0
 CAPTIONS = []                                    # no on-screen text
 I4 = np.eye(4)
@@ -843,7 +844,7 @@ ST = [
     # 14 riding up the wall beside the train
     (35.25, 37.63, None),
     # 15 out through the glass roof to the final wide, orbiting to the end
-    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(1250.0, -3900.0, 650.0, 0.0, 0.0, 230.0, 50))),
+    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(900.0, -2700.0, 480.0, 0.0, 0.0, 120.0, 64))),
 ]
 SHAKES = ((0.12, 0.8), (4.25, 1.0), (10.70, 1.4), (13.35, 1.0), (19.62, 0.8), (37.70, 0.8))
 PAN = 16.0
@@ -884,12 +885,17 @@ def shake(c, t):
 
 
 def wow_cam(t):
-    """A high three-quarter orbit around the site: the whole ring fills the frame, looking down about 35 degrees."""
-    u = c01((t - ST[3][0]) / (ST[3][1] - ST[3][0]))
-    az = math.radians(-150.0 + 110.0 * u)         # a brisker orbit so the frame keeps changing as the rings stack
-    d = 3900.0 - 750.0 * u
-    z = 1650.0 - 600.0 * u
-    return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 60.0 + 140.0 * u, 54)
+    """A high three-quarter orbit around the site, then (from WOW_CUT) a closer low angle as the top rings and dome land."""
+    if t < WOW_CUT:
+        u = c01((t - ST[3][0]) / (WOW_CUT - ST[3][0]))
+        az = math.radians(-128.0 + 58.0 * u)
+        d = 3900.0 - 500.0 * u
+        z = 1650.0 - 350.0 * u
+        return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 60.0 + 80.0 * u, 54)
+    u = c01((t - WOW_CUT) / (ST[3][1] - WOW_CUT))
+    az = math.radians(-60.0 + 45.0 * u)
+    d = 2300.0 - 350.0 * u
+    return look(d * math.cos(az), d * math.sin(az), 260.0 + 120.0 * u, 0.0, 0.0, 300.0 + 60.0 * u, 60)
 
 
 def train_cam(t):
@@ -986,7 +992,7 @@ def camera(t):
     return _pose(*ST[-1][2], 1.0)
 
 
-CUTS = [s[0] for s in ST[1:]]
+CUTS = sorted([s[0] for s in ST[1:]] + [WOW_CUT])
 
 
 # ------------------------------------------------------------------------------------------- beat sheet (seconds)
@@ -996,7 +1002,7 @@ SLIDE_T = (9.25, 10.70)                          # towers slide together and ste
 RING_T = (10.75, 13.10)                          # the outer terraces stack bottom to top
 DOME_T = 13.35                                   # the dome lands
 TW_HIDE = 13.0                                   # the towers are fully covered
-CROWD_HIDE = 14.42
+CROWD_HIDE = 3.95                                # the far crowd carpet reads as a pink smudge in the wide shots
 DOOR_T = (13.30, 13.70)                          # the sliding door opens
 XRAY_T = (19.62, 19.97)                          # the front half fades
 XRAY_BACK = (36.2, 36.9)                         # ... and comes back while the camera rides the back wall
