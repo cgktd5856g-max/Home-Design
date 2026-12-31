@@ -158,7 +158,7 @@ def materials():
     mat('stud', tex=3, col=srgb(232, 210, 172), p=(0.02,))
     mat('cutface', col=srgb(252, 251, 248), emis=(0.10, 0.10, 0.10), rough=0.8)
     mat('marble', tex=11, col=srgb(242, 242, 240), col2=srgb(192, 196, 202), rough=0.25, f0=0.04, glossy=True, p=(0.45,))
-    mat('steel', col=srgb(104, 112, 124), rough=0.40, f0=0.05, glossy=True)
+    mat('steel', col=srgb(150, 160, 176), rough=0.40, f0=0.05, glossy=True)
     mat('steel_m', col=srgb(210, 212, 216), rough=0.28, metal=1)
     mat('brass', col=srgb(214, 186, 132), rough=0.3, metal=1)
     mat('alu', col=srgb(206, 208, 212), rough=0.3, metal=1)
@@ -190,6 +190,7 @@ def materials():
     mat('cable_on', col=srgb(120, 180, 240), emis=(1.2, 2.8, 5.2))   # the lever cable glowing when pulled
     mat('cable', col=srgb(170, 176, 186), rough=0.35, metal=1)
     mat('spring', col=srgb(222, 224, 228), rough=0.25, metal=1)
+    mat('latch_m', col=srgb(176, 206, 178), rough=0.3, emis=(0.30, 0.42, 0.31))
     mat('pegboard', tex=3, col=srgb(226, 204, 170), p=(0.02,))
     mat('peg_hole', col=srgb(120, 100, 80), rough=0.8)
     mat('lamp_w', col=srgb(244, 244, 242), rough=0.35, f0=0.04, glossy=True)
@@ -360,7 +361,10 @@ def build_bookshelf(rng):
     wood('hdr', BX0, y0, 2.262, 3.58, y1, 2.287, 'oak')
     add('hdr', box(3.58, y0, 2.287, WX0, y1, H - 0.025), 'back_w')
     wood('hdr', BX0, y0, H - 0.025, 3.58, y1, H - 0.001, 'oak')
-    wood('xl_hdr', BX0, y0, 2.287, BX0 + 0.022, y1, H - 0.025, 'oak')
+    wood('xl_hdr', BX0, y0, 2.287, BX0 + 0.022, y1, 2.38, 'oak')                      # the lip hiding the bolt
+    wood('hdr', BX0, y0, 2.38, 3.58, y1, 2.405, 'oak')                                # a shelf line that matches the runs
+    shelf_books('hdr_bk', y0 + 0.006, y1 - 0.006, 2.405, rng, h=(0.19, 0.25), gaps=[(2.20, 2.42)])
+    kp.boxed('hdr_bk', (BX0 + 0.13, 2.31, 2.405), (0.22, 0.20, 0.16), print_='waves', palette='fresh', seed=44, yaw=90)
     add('hdr', box(BOLT[0] - 0.035, BOLT[1] - 0.022, 2.287, BOLT[0] + 0.035, BOLT[1] + 0.035, 2.345), 'steel')   # strike box
     add('hdr', box(PIV[0] - 0.03, PIV[1] - 0.03, 2.255, PIV[0] + 0.03, PIV[1] + 0.03, 2.262), 'steel')          # top pivot plate
 
@@ -383,9 +387,6 @@ def build_old(rng):
         add(f'junk{i}', xform(box(-w / 2 - 0.001, -0.025, z + h - 0.002, w / 2 + 0.001, 0.025, z + h + 0.001), T(x, y, 0) @ R('z', math.radians(yaw))), 'c_sand')
     add('junk4', tube([(5.30, 2.40, 0.02), (5.33, 2.46, 1.30)], 0.012, 8), 'oak_z')                # a broom
     add('junk4', xform(rbox((0, 0, 0.06), (0.06, 0.26, 0.12), 0.01, 2), T(5.30, 2.40, 0)), 'dust')
-    for k in range(9):                                                                             # dust
-        x, y = 3.9 + 1.4 * rng.random(), 0.6 + 2.9 * rng.random()
-        add('junk5', ellipsoid((x, y, 0.008), (0.05 + 0.03 * rng.random(), 0.04, 0.012), 8), 'dust')
     add('junk5', grid_tris(np.array([[[DX1 - 0.002, DY1 - 0.30 + 0.30 * v, H - 0.30 + 0.30 * u * (1 - v) ** 0.5] for v in np.linspace(0, 1, 6)]
                                      for u in np.linspace(0, 1, 6)])), 'web')
     # the "wasted space" floor glow
@@ -476,8 +477,8 @@ def build_door(rng):
                             for P, N, mi in rk.INST['dr_pulley']]
     coil = [(BOLT[0] + 0.016 * math.cos(a), BOLT[1] + 0.016 * math.sin(a), z1 - 0.045 + 0.05 * a / (2 * math.pi * 6))
             for a in np.linspace(0, 2 * math.pi * 6, 90)]
-    add('dr_spring', tube(coil, 0.002, 5, caps=False), 'spring')
-    add('dr_bolt', tube([(BOLT[0], BOLT[1], z1 - 0.05), (BOLT[0], BOLT[1], z1 + 0.075)], 0.011, 14), 'steel_m')
+    add('dr_spring', tube(coil, 0.0026, 5, caps=False), 'latch_m')
+    add('dr_bolt', tube([(BOLT[0], BOLT[1], z1 - 0.05), (BOLT[0], BOLT[1], z1 + 0.075)], 0.011, 14), 'latch_m')
     DOOR_PARTS.extend(['dr_frame', 'dr_stile', 'dr_back'] + [f'dr_sh{k}' for k in range(5)] + [f'dr_bk{k}' for k in range(6)]
                       + ['dr_lever', 'dr_cable', 'dr_cable_on', 'dr_pulley', 'dr_spring', 'dr_bolt'])
 
@@ -522,8 +523,8 @@ def build_den(rng):
             add(nm, b, 'white_in')
         # contents: folded blankets (drawer 0), board games and boxes (drawer 1)
         if di == 0:
-            kp.folded(f'd_drw{di}_c', x0 + 0.17, (ya + yb) / 2 - 0.17, 0.072, (0.26, 0.30, 0.06), [(150, 172, 200), (214, 160, 140), (236, 234, 228), (160, 186, 162)], 4, rng, axis='y')
-            kp.folded(f'd_drw{di}_c', x0 + 0.17, (ya + yb) / 2 + 0.17, 0.072, (0.26, 0.30, 0.06), [(232, 196, 96), (176, 160, 210), (246, 244, 240), (90, 138, 200)], 4, rng, axis='y')
+            kp.folded(f'd_drw{di}_c', x0 + 0.17, (ya + yb) / 2 - 0.17, 0.072, (0.26, 0.30, 0.055), [(150, 172, 200), (214, 160, 140), (236, 234, 228), (160, 186, 162), (232, 196, 96)], 5, rng, axis='y')
+            kp.folded(f'd_drw{di}_c', x0 + 0.17, (ya + yb) / 2 + 0.17, 0.072, (0.26, 0.30, 0.055), [(232, 196, 96), (176, 160, 210), (246, 244, 240), (90, 138, 200), (214, 92, 80)], 5, rng, axis='y')
         else:
             for k in range(3):
                 kp.boxed(f'd_drw{di}_c', (x0 + 0.20, ya + 0.08 + 0.23 * k, 0.072), (0.30, 0.20, 0.11 + 0.03 * (k % 2)), print_=('geo', 'dots', 'check')[k],
@@ -750,8 +751,10 @@ def build():
     Mf = WOMAN.bind['farm_r']
     fore = WOMAN.p['fore']
     mm = kp.print_mat('bk_hand', 'spine', [(214, 160, 140), (250, 246, 236)], 1, tile=(0.3, 0.27), rough=0.7)
-    add('w_book', xform(box(-0.085, 0.035, -fore - 0.075, 0.085, 0.047, -fore + 0.045), Mf), mm)
-    add('w_book', xform(box(-0.080, 0.030, -fore - 0.070, 0.080, 0.036, -fore + 0.040), Mf), 'page')
+    for sg in (-1, 1):                                    # an open book, built at the origin; it follows both hands
+        Mp = R('y', sg * math.radians(12))
+        add('w_book', xform(box(0.0 if sg > 0 else -0.15, -0.105, 0.0, 0.15 if sg > 0 else 0.0, 0.105, 0.004), Mp), mm)
+        add('w_book', xform(box(0.004 if sg > 0 else -0.146, -0.100, 0.004, 0.146 if sg > 0 else -0.004, 0.100, 0.016), Mp), 'page')
     if ph is not None and KIT:
         kit_looks()
         ph.model('plant', 'potted_plant_04', at=(2.25, 0.30, 0.0), height=0.95, yaw=30)
@@ -804,7 +807,7 @@ ST = [
     (21.85, 23.70, (look(2.70, 1.62, 1.98, 3.40, 1.92, 2.02, 54), look(2.80, 1.68, 2.02, 3.40, 1.92, 2.02, 50))),    # 11 the lever, x-ray
     (23.70, 25.53, (look(2.86, 1.60, 1.86, 3.42, 1.92, 2.08, 52), look(2.94, 1.66, 1.90, 3.42, 1.92, 2.10, 48))),    # 12 slow-mo: latch lets go
     (25.53, 26.30, (look(2.25, 0.12, 1.75, 4.75, 2.10, 1.00, 72), look(2.40, 0.18, 1.71, 4.80, 2.10, 0.97, 71))),    # 13 x-ray: the door opens, the den starts
-    (26.30, 27.34, (look(5.02, 1.85, 1.65, 4.25, 3.55, 1.20, 66), look(4.95, 2.05, 1.60, 4.25, 3.55, 1.15, 64))),    # 13b the cubbies fill
+    (26.30, 27.34, (look(5.08, 1.80, 1.65, 4.38, 3.55, 1.20, 64), look(5.02, 2.00, 1.60, 4.38, 3.55, 1.15, 62))),    # 13b the cubbies fill
     (27.34, 28.55, (look(3.95, 1.35, 0.95, 4.75, 2.05, 0.25, 62), look(4.05, 1.45, 0.90, 4.75, 2.05, 0.25, 60))),    # 14 the nook drawers, low
     (28.55, 30.56, (look(2.60, 0.15, 1.80, 4.90, 2.90, 1.25, 70), look(2.85, 0.30, 1.74, 4.90, 2.90, 1.20, 68))),    # 15 desk, shelves, she sits
     (30.56, 32.05, (look(4.05, 0.90, 1.55, 5.05, 2.60, 1.10, 76), look(4.35, 1.05, 1.65, 5.05, 2.65, 1.12, 72))),    # 16 lights on (inside, orbit)
@@ -1403,7 +1406,7 @@ def timeline():
 
 
 # ------------------------------------------------------------------------------------------- the person
-RELAX = dict(fg.POSES['stand'], elbow_l=18, elbow_r=16, sh_l=6, sh_r=4, sh_l_out=7, sh_r_out=6, hip_l=4, knee_l=8, spine_side=2)
+RELAX = dict(fg.POSES['stand'], elbow_l=28, elbow_r=24, sh_l=12, sh_r=9, sh_l_out=7, sh_r_out=6, hip_l=4, knee_l=8, spine_side=2)
 REACH = dict(fg.POSES['stand'], sh_r=122, sh_r_out=-4, elbow_r=10, sh_l=8, sh_l_out=8, elbow_l=20, neck=-10, spine=-2, hip_l=4, knee_l=8)
 PULL = dict(REACH, sh_r=116, elbow_r=34, spine=-4)
 PUSH = dict(fg.POSES['stand'], sh_r=78, sh_r_out=6, elbow_r=12, sh_l=10, sh_l_out=8, elbow_l=22, spine=8, hip_l=6, knee_l=10, neck=2)
@@ -1503,8 +1506,14 @@ def people(tl):
     def book(t):
         if not (t >= SIT_T[0] + 0.2 and wv(t)):
             return I4, False
-        rel = WOMAN.transforms(wp(t), wM(t))
-        return rel['w_farm_r'], True
+        Ms = WOMAN.fk(wp(t), wM(t))
+        fore = WOMAN.p['fore']
+        hr = (Ms['farm_r'] @ np.array([0, 0, -fore, 1.0]))[:3]
+        hl = (Ms['farm_l'] @ np.array([0, 0, -fore, 1.0]))[:3]
+        c = (hr + hl) / 2 + np.array([0, 0, 0.03])
+        fwd = Ms['pelvis'][:3, 1]
+        yaw = math.atan2(fwd[1], fwd[0]) - math.pi / 2
+        return T(*c) @ R('z', yaw) @ R('x', math.radians(-35)), True
     tl.custom('w_book', book)
     ev = tl.ev
     for k_ in range(6):
@@ -1517,7 +1526,7 @@ def people(tl):
 # ------------------------------------------------------------------------------------------- Blender: fades, glows, exposure
 def expo(t):
     """Per-shot exposure offsets (Blender), tuned from the look tests."""
-    for a, b, v in ((0.0, 1.76, 0.25), (11.62, 14.08, 0.12), (20.96, 25.53, 0.55), (26.30, 27.34, 0.35)):
+    for a, b, v in ((0.0, 1.76, 0.25), (11.62, 14.08, 0.12), (20.96, 23.70, 0.55), (23.70, 25.53, 0.75), (26.30, 27.34, 0.50)):
         if a <= t < b:
             return v
     return 0.0
@@ -1555,6 +1564,8 @@ def world_hook(bpy, sc, world):
     for n in XL_PIECES:
         fades[n] = xl
     fades['xl_srend'] = lambda t: max(xl(t), xr(t))
+    for n in ('dr_bk4', 'dr_bk5', 'hdr_bk'):                 # ghosted books in the latch x-ray
+        fades[n] = lambda t: 0.65 * xl(t)
     for o in bpy.data.objects:
         fn = fades.get(o.name)
         if fn is None:
