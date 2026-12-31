@@ -206,6 +206,7 @@ def materials():
     mat('dust', col=srgb(214, 182, 140), rough=0.95)
     mat('splash', col=srgb(246, 250, 252), rough=0.9)
     mat('foam', col=srgb(244, 250, 252), rough=0.15, f0=0.04, glossy=True)
+    mat('ring', col=srgb(238, 118, 96), rough=0.25, f0=0.05, glossy=True)
     mat('drop', col=srgb(230, 246, 250), rough=0.1, emis=(0.15, 0.17, 0.18))
     mat('bubble', col=srgb(236, 250, 255), rough=0.1, emis=(0.35, 0.40, 0.42))
     mat('leaf', col=srgb(92, 140, 72), rough=0.8)
@@ -219,10 +220,10 @@ def kit_looks():
     if ph is None or not KIT:
         return
     ph.texture('grass', 'grass_ground', tile=2.2, tint=srgb(128, 184, 92), tint_amount=0.62, detail=0.75, rough=0.95)
-    ph.texture('topsoil', 'brown_mud_dry', tile=1.4, tint=srgb(168, 128, 92), tint_amount=0.85, detail=0.55, rough=0.95)
-    ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(228, 186, 136), tint_amount=0.85, detail=0.55, rough=0.95)
-    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(210, 174, 130), tint_amount=0.85, detail=0.6, rough=0.95)
-    ph.texture('gravel', 'sandy_gravel', tile=1.1, tint=srgb(194, 180, 160), tint_amount=0.85, detail=1.0)
+    ph.texture('topsoil', 'brown_mud_dry', tile=1.4, tint=srgb(172, 144, 116), tint_amount=0.85, detail=0.55, rough=0.95)
+    ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(222, 196, 164), tint_amount=0.85, detail=0.55, rough=0.95)
+    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(210, 186, 156), tint_amount=0.85, detail=0.6, rough=0.95)
+    ph.texture('gravel', 'sandy_gravel', tile=1.1, tint=srgb(196, 188, 174), tint_amount=0.85, detail=1.0)
     for m, c in (('conc', (190, 192, 194)), ('conc_wet', (170, 172, 174)), ('pad', (214, 214, 210))):
         ph.texture(m, 'concrete_floor_02', tile=1.6, tint=srgb(*c), tint_amount=0.92, detail=0.6, normal=0.9,
                    rough=0.55 if m == 'conc' else None)
@@ -706,6 +707,9 @@ def build_fx():
             add(f'spr{k}', ellipsoid((0, 0, 0), (0.5, 0.5, 0.5), 6), 'spray')
     for k in range(N_BUB):
         add(f'bub{k}', ellipsoid((0, 0, 0), (0.035, 0.035, 0.035), 8), 'bubble')
+    # the kid's swim ring (a coral colour pop at the surface)
+    prof = [(0.30 + 0.085 * math.cos(a), 0.085 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 14)]
+    add('ring', lathe(prof, n=28), 'ring')
     # the cannonball's splash crown: a thin flared ring of water, plus a centre column
     rngc = np.random.default_rng(21)
     for k in range(18):
@@ -783,7 +787,7 @@ TILE_T0, TILE_DT = 25.10, 0.085
 PLAST_T0, PLAST_DT = 25.85, 0.085
 HOSE_T = 27.35
 FILL = (27.75, 31.50)
-KID_T = dict(out=31.60, edge=33.45, splash=34.30, deep=34.95, rise=35.55, surf=36.20)
+KID_T = dict(out=31.60, edge=33.45, splash=34.30, deep=34.85, rise=34.95, surf=35.75)
 FINAL_T = 36.20
 
 
@@ -961,7 +965,7 @@ BLENDER = dict(
     shutter=0.35,
     geo_bevel=0.004,
     geo_bevel_skip=('lawn', 'sec', 'hole', 'base', 'pb', 'rb', 'sw', 'se', 'sf', 'st', 'pl', 'tl', 'wtop', 'wsec', 'pp', 'drain',
-                    'jetf', 'fl', 'house', 'jet', 'chalk', 'crown', 'glass', 'deck', 'path', 'exc', 'nozzle', 'shose', 'ghose', 'gstream', 'tap', 'spl',
+                    'jetf', 'fl', 'house', 'jet', 'chalk', 'crown', 'ring', 'glass', 'deck', 'path', 'exc', 'nozzle', 'shose', 'ghose', 'gstream', 'tap', 'spl',
                     'spd', 'dst', 'spr', 'bub', 'bd', 'kid', 'tree', 'shrub', 'plant', 'table', 'skybox', '_t', 'padp'),
     transparent_bounces=8,
 )
@@ -1237,7 +1241,7 @@ def timeline():
         if not (SPRAY[0] - 0.6 <= t < SPRAY[1] + 0.4):
             return None
         x, y = BD_SPOT_CACHE(t)
-        hand = np.array([x + 0.20, y + 0.40, float(ex_floor(x)) + SHELL - 0.08 + 1.10])
+        hand = np.array([x + 0.18, y + 0.42, float(ex_floor(x)) + SHELL - 0.08 + 0.98])
         tg = spray_target(t)
         d = tg - hand; d /= np.linalg.norm(d)
         nozzle_tip[round(t, 4)] = hand + d * 0.66
@@ -1453,6 +1457,15 @@ def timeline():
         zb = level(t) - 0.05
         return T(0.4, 2.0, zb) @ S(r, r, max(0.02, 1.15 * up)), True
     tl.custom('crown', crown)
+
+    def ring(t):
+        if t < KID_T['surf'] - 0.12:
+            return I4, False
+        x, y, z = kid_pos(t)
+        s_ = eob(c01((t - (KID_T['surf'] - 0.12)) / 0.25), 1.6)
+        return T(x, y, level(t) + 0.02) @ S(s_, s_, s_), True
+    tl.custom('ring', ring)
+    evd(KID_T['surf'] - 0.12 + 0.25, 'ring_pop', 0.6, 'pop', f0=360)
     ev(KID_T['splash'], 'splash_hit', 1.0, 'hit')
     evd(KID_T['splash'] + 0.02, 'splash', 0.95, 'bp_splash')
     evd(KID_T['surf'] + 0.05, 'surf_spl', 0.4, 'bp_splash')
@@ -1484,7 +1497,7 @@ def timeline():
 
 
 def rest_poses(tl):
-    hide = ['nozzle', 'shose', 'shose2', 'jet', 'chalk', 'crown', 'gstream', 'exc', 'excarm'] + [b['name'] for b in BLOCKS]
+    hide = ['nozzle', 'shose', 'shose2', 'jet', 'chalk', 'crown', 'ring', 'gstream', 'exc', 'excarm'] + [b['name'] for b in BLOCKS]
     hide += [nm for nm in rk.ORDER if nm.startswith(('spl', 'spd', 'dst', 'spr', 'bub', 'fl'))]
     if REST_WORK:
         hide += [nm for nm in rk.ORDER if nm.startswith(('sw', 'se', 'sf', 'st', 'pl', 'tl', 'cp', 'wtop', 'wsec', 'ghose', 'pp', 'pad',
@@ -1510,8 +1523,8 @@ def stand_idle(t, look=0.0):
 
 def spray_pose(t):
     q = stand_idle(t, -8.0)
-    q['sh_r'] = 44; q['elbow_r'] = 78; q['sh_r_out'] = 12
-    q['sh_l'] = 52; q['elbow_l'] = 88; q['sh_l_out'] = 2; q['spine_twist'] = -14
+    q['sh_r'] = 34; q['elbow_r'] = 46; q['sh_r_out'] = 10
+    q['sh_l'] = 40; q['elbow_l'] = 58; q['sh_l_out'] = 0; q['spine_twist'] = -16
     q['hip_r'] = 18; q['knee_r'] = 22; q['spine'] = 12; q['neck'] = 4
     return q
 
@@ -1584,11 +1597,18 @@ def kid_pos(t):
         return x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z
     if t < KID_T['deep']:
         u = eoc((t - KID_T['splash']) / (KID_T['deep'] - KID_T['splash']))
-        return 0.4, 2.0, WATER_TOP + 0.1 + (-1.35 - WATER_TOP - 0.1) * u
+        return 0.4, 2.0, WATER_TOP + 0.1 + (KID_DEEP - WATER_TOP - 0.1) * u
+    if t < KID_T['rise']:
+        return 0.4, 2.0, KID_DEEP
     if t < KID_T['surf']:
         u = smooth((t - KID_T['rise']) / (KID_T['surf'] - KID_T['rise']))
-        return 0.4 + 0.4 * u, 2.0, -1.35 + (WATER_TOP - 0.55 + 1.35) * u
-    return 0.8 + 0.25 * math.sin(0.9 * (t - KID_T['surf'])), 2.0, WATER_TOP - 0.55 + 0.04 * math.sin(2 * math.pi * 0.8 * t)
+        return 0.4 + 0.4 * u, 2.0, KID_DEEP + (KID_FLOAT - KID_DEEP) * u
+    a = t - KID_T['surf']
+    return 0.8 + 0.22 * math.sin(0.8 * a), 2.0, KID_FLOAT + 0.035 * math.sin(2 * math.pi * 0.7 * t) + 0.05 * math.exp(-a / 0.25)
+
+
+KID_DEEP = -0.85
+KID_FLOAT = WATER_TOP - 0.34                   # head and shoulders above the water
 
 
 def run_pose(phase):
@@ -1628,6 +1648,12 @@ def kid_state(t):
         q = fg.lerp_pose(run_pose(0.25), TUCK, smooth(u))
     elif t < KID_T['rise']:
         q = TUCK
+    elif t >= KID_T['surf'] - 0.15:                 # floating at the surface in the ring: arms out, paddling
+        u = smooth(c01((t - (KID_T['surf'] - 0.15)) / 0.4))
+        pd = math.sin(2 * math.pi * 1.2 * t); kk_ = math.sin(2 * math.pi * 1.8 * t)
+        fl = dict(hip_l=24 + 14 * kk_, hip_r=24 - 14 * kk_, knee_l=34, knee_r=34, sh_l=28 + 10 * pd, sh_r=28 - 10 * pd,
+                  sh_l_out=62, sh_r_out=62, elbow_l=26, elbow_r=26, spine=6, neck=-6, neck_turn=18)
+        q = fg.lerp_pose(SWIM, fl, u)
     else:
         u = smooth(c01((t - KID_T['rise']) / 0.6))
         q = dict(fg.lerp_pose(TUCK, SWIM, u))
@@ -1865,7 +1891,13 @@ def world_hook(bpy, sc, world):
         nt.links.new(env.outputs['Color'], mulc.inputs[6])
         nt.links.new(lp.outputs['Is Diffuse Ray'], mix.inputs['Factor'])
         nt.links.new(env.outputs['Color'], mix.inputs[6]); nt.links.new(mulc.outputs[2], mix.inputs[7])
-        nt.links.new(mix.outputs[2], bg.inputs['Color'])
+        sky = nt.nodes.new('ShaderNodeMix'); sky.data_type = 'RGBA'; sky.blend_type = 'MULTIPLY'
+        sky.inputs['Factor'].default_value = 1.0; sky.inputs[7].default_value = (0.50, 0.58, 0.70, 1.0)
+        nt.links.new(mix.outputs[2], sky.inputs[6])
+        cam = nt.nodes.new('ShaderNodeMix'); cam.data_type = 'RGBA'
+        nt.links.new(lp.outputs['Is Camera Ray'], cam.inputs['Factor'])
+        nt.links.new(mix.outputs[2], cam.inputs[6]); nt.links.new(sky.outputs[2], cam.inputs[7])
+        nt.links.new(cam.outputs[2], bg.inputs['Color'])
         bg.inputs['Strength'].default_value = float(os.environ.get('BP_HDRI', '1.5'))
         print(f'world_hook: {HDRI}, rotation {math.degrees(rot):.1f} deg', flush=True)
     m = bpy.data.materials.get('water')
