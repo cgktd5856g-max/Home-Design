@@ -37,7 +37,7 @@ KIT = os.environ.get('NOKIT') != '1'
 BLENDER_RUN = 'bpy' in sys.modules
 
 FPS = 25
-DUR = 43.4 if not REST else 30.0
+DUR = 42.6 if not REST else 30.0
 WOW_CUT = 11.85                                  # second angle inside the wow shot
 BPM = 120.0
 CAPTIONS = []                                    # no on-screen text

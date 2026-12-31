@@ -7,7 +7,7 @@ W=.render/$S
 F=$W/final
 LOG=$W/autopipe.log
 BL=/root/bpyenv/bin/python
-NFR=1085
+NFR=1065
 echo "autopipe start $(date -u)" >> $LOG
 mkdir -p $W/work
 python3 $P $W/work > /dev/null 2>&1
@@ -65,7 +65,7 @@ for v in long:final_voice.wav long_voice_sfx:final_voice_sfx.wav; do
     fi
   done
 done
-ffmpeg -v error -y -ss 42.4 -i out/${S}_long.mp4 -frames:v 1 -q:v 2 out/${S}_still.jpg
+ffmpeg -v error -y -ss 41.8 -i out/${S}_long.mp4 -frames:v 1 -q:v 2 out/${S}_still.jpg
 
 # metrics
 { echo "== hh_metrics (long)"; python3 research/hh_metrics.py out/${S}_long.mp4
