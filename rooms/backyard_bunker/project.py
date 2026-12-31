@@ -384,13 +384,8 @@ def _poly_strip(pts, xa, xb, outward):
     return np.concatenate(P), np.concatenate(N)
 
 
-def fill_layer(nm, zb, zt):
-    m = layer_of(0.5 * (zb + zt))
-    yh = HY1 - 0.004
-    for (xa, xb) in ((HX0 + 0.004, CX0 - 0.03), (CX1 + 0.03, HX1 - 0.004)):
-        add(nm, box(xa, 0.0, zb, xb, yh, zt), m)
-    xa, xb = CX0 - 0.03, CX1 + 0.03
-    ys = np.linspace(0.0, yh, 101)
+def _mid_parts(xa, xb, ya, yb, zb, zt):
+    ys = np.linspace(ya, yb, max(8, int(100 * (yb - ya) / HY1) + 1))
     parts = []
     for which in ('lo', 'hi'):
         lo = np.zeros_like(ys); hi = np.zeros_like(ys)
@@ -432,9 +427,26 @@ def fill_layer(nm, zb, zt):
             parts.append(_poly_strip(bot, xa, xb, ob))
             parts.append(_poly_strip(topl, xa, xb, ot))
             if hh[0] - ll[0] > 1e-5:
-                parts.append(_poly_strip([(yy[0], ll[0]), (yy[0], hh[0])], xa, xb, [(-1.0 if yy[0] < 0.5 else 1.0, 0.0)]))
+                parts.append(_poly_strip([(yy[0], ll[0]), (yy[0], hh[0])], xa, xb, [(-1.0, 0.0)]))
             if hh[-1] - ll[-1] > 1e-5:
-                parts.append(_poly_strip([(yy[-1], ll[-1]), (yy[-1], hh[-1])], xa, xb, [(1.0 if yy[-1] > 0.5 else -1.0, 0.0)]))
+                parts.append(_poly_strip([(yy[-1], ll[-1]), (yy[-1], hh[-1])], xa, xb, [(1.0, 0.0)]))
+    return parts
+
+
+def fill_layer(nm, zb, zt):
+    m = layer_of(0.5 * (zb + zt))
+    yh = HY1 - 0.004
+    for (xa, xb) in ((HX0 + 0.004, CX0 - 0.03), (CX1 + 0.03, HX1 - 0.004)):
+        add(nm, box(xa, 0.0, zb, xb, yh, zt), m)
+    parts = []
+    sx0, sx1, sy0, sy1 = SX0 - SW - 0.003, SX1 + SW + 0.003, SY0 - SW - 0.003, SY1 + SW + 0.003
+    segs = [(CX0 - 0.03, sx0, 0.0, yh), (sx1, CX1 + 0.03, 0.0, yh)]
+    if zt > -1.6:                                  # the shaft passes through the top layers
+        segs += [(sx0, sx1, 0.0, sy0), (sx0, sx1, sy1, yh)]
+    else:
+        segs += [(sx0, sx1, 0.0, yh)]
+    for (xa, xb, ya, yb) in segs:
+        parts += _mid_parts(xa, xb, ya, yb, zb, zt)
     if parts:
         add(nm, cat(parts), m)
 
@@ -982,7 +994,7 @@ VO = [(0.08, 3.45), (3.67, 6.93), (7.16, 11.21), (11.43, 15.54), (15.77, 19.18),
       (28.18, 31.91), (32.13, 35.25), (35.72, 39.13), (39.35, 40.55)]
 HOOK_END = 3.52                                   # the teaser ends: rewind cut to the empty lawn
 T_FIN = 41.5                                      # the teaser shows the build state at this time
-PL_HOOK = (0.18, 0.62)                            # the planter slides aside (east)
+PL_HOOK = (0.02, 0.50)                            # the planter slides aside (east)
 LID_HOOK = (0.70, 0.98)                           # the hatch flips open
 TILE_OUT = (3.56, 4.70)                           # the lawn tiles pop out (near the lens first)
 DIG_T = [5.16, 5.48, 5.80, 6.12, 6.44]            # the hole drops a layer at each
@@ -1040,7 +1052,7 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 F = FZ
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 0.74, (look(1.05, -4.55, -0.55, 2.35, 0.9, -1.25, 64), look(1.40, -3.75, -0.60, 2.45, 0.9, -1.20, 64)), False),        # 0 hook: split, push in
+    (0.00, 0.74, (look(0.75, -6.60, -0.30, 2.35, 0.9, -1.25, 64), look(1.40, -3.75, -0.60, 2.45, 0.9, -1.20, 64)), False),        # 0 hook: split, fast push in
     (0.74, 1.04, (look(2.20, -0.50, 1.70, 2.95, 1.05, -0.4, 66), look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66)), True),           # 1 over the hatch: lid flips
     (1.04, 1.56, (look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66), P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68)), False),             # 2 the dive down the shaft
     (1.56, 3.52, (P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68), look(4.2, -6.4, 1.6, 0.6, 1.5, -1.4, 54)), False),                 # 3 pull back out and up
@@ -1103,7 +1115,9 @@ def camera(t):
     for i, (t0, t1, (a, b), _) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
-            if i in (1, 2, 3):                          # the hook: accelerating dive, easing pull-back
+            if i == 0:
+                s = 1 - (1 - u) ** 3
+            elif i in (1, 2, 3):                          # the hook: accelerating dive, easing pull-back
                 s = (u * u * (3 - 2 * u)) if i == 3 else (0.35 * u + 0.65 * u * u if i == 2 else 0.6 * u + 0.4 * (1 - (1 - u) ** 2))
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
