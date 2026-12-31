@@ -1,0 +1,38 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "How does a plain bookshelf... become the door to a secret room?",
+   "gain": 1.5
+  },
+  {
+   "text": "Behind this wall, there's a closet nobody uses. Wasted space."
+  },
+  {
+   "text": "The old door comes out, and a steel frame goes in."
+  },
+  {
+   "text": "At the bottom, a heavy pivot hinge. That's what lets the whole shelf swing."
+  },
+  {
+   "text": "The shelf is built as a door: strong, but light enough to open with one finger."
+  },
+  {
+   "text": "And the trick? One book is a lever. Pull it, and a hidden latch lets go."
+  },
+  {
+   "text": "Behind it, the room fills up: a reading nook, a desk, and shelves for everything."
+  },
+  {
+   "text": "Lights on. And when it closes, nobody can tell it's there.",
+   "t": 30.56
+  },
+  {
+   "text": "From outside, it's just a bookshelf. Would you build one?"
+  }
+ ]
+}
