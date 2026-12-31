@@ -322,12 +322,13 @@ def materials():
     mat('gravel', tex=3, col=srgb(214, 208, 196), p=(0.18,))
     mat('dirt_in', tex=3, col=srgb(176, 150, 118), p=(0.05,))
     mat('base', col=srgb(226, 230, 236), rough=0.9)
+    mat('xline', col=srgb(250, 250, 250), rough=0.6, emis=(0.4, 0.4, 0.4))
     mat('xglow', col=srgb(200, 228, 250), rough=0.9, emis=(0.0, 0.0, 0.0))     # the x-ray depth backing (Blender only)
     mat('pipe', col=srgb(214, 218, 220), rough=0.45, f0=0.04, glossy=True)
     mat('pipe_in', col=srgb(190, 196, 200), rough=0.6)
     mat('pipe_rim', col=srgb(232, 234, 234), rough=0.5)
     mat('mesh', tex=7, col=srgb(120, 124, 130), col2=srgb(200, 204, 208), p=(0.012, 0.5, 0.0), rough=0.5)
-    mat('fanm', col=srgb(242, 244, 246), rough=0.3, f0=0.04, glossy=True)
+    mat('fanm', col=srgb(242, 244, 246), rough=0.3, f0=0.04, glossy=True, emis=(0.12, 0.12, 0.13))
     mat('slab', tex=3, col=srgb(214, 214, 210), p=(0.04,))
     mat('wall_w', col=srgb(246, 246, 244), rough=0.75)
     mat('ceil', col=srgb(248, 248, 246), rough=0.85)
@@ -425,6 +426,9 @@ def build_block():
     # the x-ray depth backing: a soft gradient plane inside the block (visible only through the faded section)
     add('xglow', quad((BX0 + 0.05, 1.6, BZ + 0.05), (BX1 - 0.05, 1.6, BZ + 0.05), (BX1 - 0.05, 1.6, -0.05),
                       (BX0 + 0.05, 1.6, -0.05), (0, -1, 0)), 'xglow')
+    # crisp layer lines on the section face (shown with the x-ray)
+    for z in (TOPSOIL, CLAY):
+        add('xline', quad((BX0, -0.006, z - 0.012), (BX1, -0.006, z - 0.012), (BX1, -0.006, z + 0.012), (BX0, -0.006, z + 0.012), (0, -1, 0)), 'xline')
     # the pale ground round the block
     add('base', quad((-90, -90, BZ - 0.02), (90, -90, BZ - 0.02), (90, 90, BZ - 0.02), (-90, 90, BZ - 0.02), (0, 0, 1)), 'base')
 
@@ -664,7 +668,7 @@ def build_fx():
         add(f'bug{k}', ellipsoid((0.012, -0.002, 0.008), (0.012, 0.006, 0.002), 5), 'wing')
     for k in range(N_FLAKE):
         if BLENDER_RUN:
-            card(f'flk{k}', 'flake', 0.13)
+            card(f'flk{k}', 'flake', 1.0)
         else:
             add(f'flk{k}', ellipsoid((0, 0, 0), (0.02, 0.02, 0.02), 5), 'flake')
     # the ghost air conditioner (an outdoor box with a round fan grille, no logo, no display) on the east facade
@@ -781,8 +785,8 @@ ST = [
     (12.78, 14.20, (look(7.2, -2.6, 4.2, 4.8, 0.6, -1.6, 56), look(2.8, -2.6, 3.9, 0.6, 0.6, -1.7, 56)), True),        # 14 pipe sections land
     (14.20, 15.62, (look(10.6, -3.2, 1.6, 7.2, 0.8, 0.0, 54), look(9.2, -4.6, 2.4, 5.6, 0.8, -0.6, 54)), True),        # 15 intake rises, backfill
     (15.62, 16.90, (look(12.6, -8.4, 3.2, 2.6, 1.0, -1.2, 50), look(10.4, -9.4, 2.0, 2.0, 1.0, -1.3, 50)), True),      # 16 x-ray rises (oblique wide)
-    (16.90, 18.20, (look(5.8, -3.4, 1.5, 3.4, 0.9, 0.5, 52), look(5.2, -3.6, 0.7, 3.2, 0.9, -0.5, 52)), True),        # 17 her on the lawn above the 2 m
-    (18.20, 19.55, (look(4.5, -3.1, -0.5, 3.3, 0.6, -1.1, 52), look(4.3, -2.9, -0.9, 3.2, 0.6, -1.7, 52)), True),     # 18 push down to the pipe
+    (16.90, 18.20, (look(-4.6, -6.6, 1.0, 3.2, 0.8, -1.3, 50), look(-3.2, -7.4, 0.5, 3.6, 0.8, -1.4, 50)), True),        # 17 her on the lawn above the 2 m
+    (18.20, 19.55, (look(4.2, -5.6, -0.4, 3.2, 0.8, -1.5, 50), look(3.8, -4.6, -0.8, 3.0, 0.8, -1.7, 50)), True),     # 18 push down to the pipe
     (19.55, 22.60, (look(8.7, -1.35, 0.35, 6.9, 0.5, -1.0, 50), look(1.8, -1.45, -1.25, -0.4, 0.5, -2.0, 50)), True),      # 19 money: one wide slide, intake to house
     (22.60, 24.40, (look(-0.45, -0.72, -0.40, -0.9, 0.05, -1.05, 58), look(-0.55, -0.70, -0.10, -0.9, 0.05, -0.70, 58)), True),  # 20 the fan, up into the house
     (24.40, 26.25, (look(-3.4, 0.30, 1.35, -8.0, 3.3, 1.0, 56), look(-4.8, 0.70, 1.15, -8.0, 3.3, 1.0, 54)), True),    # 21 payoff: the cool puff sweeps
@@ -892,7 +896,7 @@ BLENDER = dict(
     translucent={'sheer': 0.5, 'blind': 0.25},
     fill_lights=[2, 3, 4, 5],
     bake_px={},
-    shutter=0.35,
+    shutter=0.25,
     geo_bevel=0.004,
     geo_bevel_skip=('lawn', 'sec', 'trench', 'xglow', 'base', 'tb', 'pipe', 'pw', 'duct', 'fan', 'intake', 'house', 'glass',
                     'blind', 'dfix', 'dslide', 'vent', 'rug', 'table', 'cubby', 'lampst', 'cur', 'path', 'air', 'puff', 'haze',
@@ -956,8 +960,8 @@ def hot(t):
         return 0.0
     if t < 11.0:
         return ramp(t, HOOK_ROOM, HOOK_ROOM + 0.3)
-    if 24.3 <= t < 26.4:
-        return 1 - ramp(t, PAYOFF, 25.35)
+    if 24.0 <= t < 26.4:
+        return 1 - ramp(t, 24.0, 24.55)
     return 0.0
 
 
@@ -1050,6 +1054,7 @@ def timeline():
     tl.custom('duct', lambda t: (I4, pipe_on(t)))
     tl.custom('fan', lambda t: (about((-0.9, 0.0, 0.0), R('z', fan_angle(t))), pipe_on(t)))
     tl.custom('xglow', lambda t: (I4, False))
+    tl.custom('xline', lambda t: (I4, xray(t) > 0.3))
 
     # ================= the trench: the lid lifts, the layers step out, the pipe lands, the soil comes back
     lid_sched = {}
@@ -1360,7 +1365,8 @@ def timeline():
                 return I4, False
             c = np.array([f_c[k, 0] + 0.2 * math.sin(4 * u + k), f_c[k, 1] + 0.15 * math.cos(3 * u + k), z])
             if BLENDER_RUN:
-                return billboard(t, c, 1.0), True
+                dcam = float(np.linalg.norm(np.array(camera(t)['pos']) - c))
+                return billboard(t, c, 0.20 * (1.0 + 1.6 * max(0.0, 1.0 - dcam / 8.0))), True
             return T(*c), True
         return f
     for k in range(N_FLAKE):
@@ -1450,7 +1456,7 @@ def wm_state(t):
     if HOOK_ROOM <= t < 4.85 or 7.04 <= t < 11.0:
         q = seated(t, 'hot')
         return q, WM.root(q, (SOFA_X + 0.16, 2.75, 90.0), seat=FLOOR + 0.40), True
-    if 16.90 <= t < 19.55:                            # on the lawn, above the pipe: a scale for "two metres down"
+    if False:                                         # (dropped: on the lawn, above the pipe: a scale for "two metres down"
         w = math.sin(2 * math.pi * 0.45 * t)
         q = dict(fg.POSES['stand']); q['neck_turn'] = 14 + 8 * w; q['neck'] = 16; q['sh_l'] = 10; q['sh_r'] = 26; q['elbow_l'] = 30
         q['elbow_r'] = 34; q['sh_l_out'] = 8; q['sh_r_out'] = 8; q['hip_l'] = 5 + 4 * w; q['knee_l'] = 8 + 6 * w
@@ -1566,8 +1572,9 @@ def _xray_soil(m, nfr, fps):
     rp = N.new('ShaderNodeValToRGB')
     rp.color_ramp.elements[0].position = 0.0; rp.color_ramp.elements[0].color = (0.10, 0.36, 1.0, 1)
     rp.color_ramp.elements[1].position = 1.0; rp.color_ramp.elements[1].color = (1.0, 0.34, 0.18, 1)
-    e = rp.color_ramp.elements.new(0.55); e.color = (0.50, 0.75, 1.0, 1)
-    e2 = rp.color_ramp.elements.new(0.86); e2.color = (0.95, 0.85, 0.85, 1)
+    e = rp.color_ramp.elements.new(0.60); e.color = (0.42, 0.70, 1.0, 1)
+    e2 = rp.color_ramp.elements.new(0.84); e2.color = (0.88, 0.93, 1.0, 1)
+    e3 = rp.color_ramp.elements.new(0.92); e3.color = (1.0, 0.62, 0.42, 1)
     L.new(mr.outputs['Result'], rp.inputs['Fac'])
     rw = N.new('ShaderNodeValToRGB')
     rw.color_ramp.elements[0].position = 0.0; rw.color_ramp.elements[0].color = (1.0, 0.70, 0.55, 1)
@@ -1578,7 +1585,7 @@ def _xray_soil(m, nfr, fps):
     L.new(wv.outputs[0], sw_.inputs['Factor']); L.new(rp.outputs['Color'], sw_.inputs[6]); L.new(rw.outputs['Color'], sw_.inputs[7])
     em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 0.80
     L.new(sw_.outputs[2], em.inputs['Color'])
-    tint = N.new('ShaderNodeMixShader'); tint.inputs['Fac'].default_value = 0.50
+    tint = N.new('ShaderNodeMixShader'); tint.inputs['Fac'].default_value = 0.66
     L.new(src, tint.inputs[1]); L.new(em.outputs['Emission'], tint.inputs[2])
     lev = N.new('ShaderNodeValue'); _key_series(lev.outputs[0], xlevel, nfr, fps)
     dz = N.new('ShaderNodeMath'); dz.operation = 'SUBTRACT'
@@ -1703,7 +1710,7 @@ def _snow_grass(m, nfr, fps):
     wh = N.new('ShaderNodeBsdfPrincipled'); wh.inputs['Base Color'].default_value = (0.86, 0.89, 0.93, 1); wh.inputs['Roughness'].default_value = 0.75
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 6.0
     mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.35; mr.inputs['From Max'].default_value = 0.6
-    mr.inputs['To Min'].default_value = 0.25; mr.inputs['To Max'].default_value = 0.62
+    mr.inputs['To Min'].default_value = 0.80; mr.inputs['To Max'].default_value = 0.97
     L.new(nz.outputs['Fac'], mr.inputs['Value'])
     mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
     L.new(mr.outputs['Result'], mul.inputs[0]); L.new(val.outputs[0], mul.inputs[1])
