@@ -44,3 +44,43 @@ Visual style target (never commit it): https://i.ytimg.com/vi/dDRyBs1TKh8/oar2.j
 
 ### Caption (in the post, never on screen)
 "How do you fit 1,000,000 people in ONE building? 🏙️🤯 #architecture #howitworks #megastructure #satisfying #3danimation"
+
+---
+
+## Session build notes (31 Dec)
+
+### Geometry (as built; project.py)
+- The mountain: 24 outer terrace steps (5 floors, 17.5 m each, stepping back 22 m) from r 1000 m at the base to a
+  roof ring at 420 m; the inner wall has 12 bands of 10 floors (35 m), each stepping back 10 m, so every band top is
+  a 10 m sky-street ledge; the hollow is 600 m across at the park and 820 m at the roof. A glass dome (single-surface
+  Fresnel glass, white ribs) spans the hollow. Each terrace: a wooden walk by the homes, a lawn, a planter edge with
+  bushes and small trees. Facades are a shader of floors, glazing, piers and per-home tints.
+- Change from the plan: the mountain is a ring (a "caldera") rather than a cone, so the inner wall is a near-vertical
+  terraced wall the trains can climb, and the hollow is lit from the glass roof.
+- Close-up sets bent onto the ring: the terrace (step 4, due south, the family's home), the sky street (band 4, due
+  north: seven shops with coloured awnings, a school yard, a clinic with a plain green sign), a farm hall inside the
+  north-west wall, six train rails on the inner wall with dusty-blue capsules.
+- The crowd: about 260,000 instanced low-poly people (trousers, coloured top, head, hair) in a soft-edged field
+  south of the site, a colour "carpet" texture for the far crowd, and 30 kit people within 10 m of the hook camera.
+- 200 towers (one mesh each, 40 x 40 x 165 m) on a 150 m grid; they slide onto seven rings over the wall's footprint
+  and change height to the mountain's profile, then sink as the terraces land over them.
+
+### Shot list (voice lines from voice_timing.json; hard cut with a whoosh at every station)
+| Time (s) | Line | Station and move | What happens |
+|---|---|---|---|
+| 0.00-3.93 | 1 | hook: skim forward at 2.7 m between walkers, then swoop up and back to 170 m | 'hit' at 0.05; the crowd spreads to its edge on the empty plain |
+| 3.95-6.25 | 2 | low orbit at the crowd's edge | one tower pops up out of the ground at 4.15 ('pop' + thud) |
+| 6.25-9.03 | 2 | high wide, slow push | 199 towers pop up in a wave from the first, 28 pops |
+| 9.03-11.75 | 3 | high orbit | the towers slide together and step up (scrape, 'riser' into a 'hit' at 10.70) |
+| 11.75-14.42 | 3 | low wide from the south-east | the terraces stack ring by ring (a thud every second ring), the dome lands at 13.35 ('deep' + 'ding') |
+| 14.42-16.95 | 4 | terrace, 3/4 side | the sliding door opens (swish, click), the family walks out onto the terrace |
+| 16.95-19.48 | 4 | pull back along the terrace rows | rows of balconies, planters and lawns |
+| 19.48-21.70 | 5 | wide from the south-west, push in | the x-ray: the front half fades (hit, ding), the cut face and the hollow |
+| 21.70-24.05 | 5 | money shot inside: slow crane over the lake under the dome | 'ding' on "glass roof" |
+| 24.05-26.45 | 6 | sky street, tracking along the ledge | walkers, awnings pop in one by one |
+| 26.45-28.95 | 6 | higher, looking down on the school yard and clinic | the play frame pops in ('boing') |
+| 29.11-31.20 | 7 | the cut face from the south-west | farm halls glow row by row (a pip each) |
+| 31.20-33.90 | 7 | down an aisle of the farm hall | the racks light up row by row (a tink each) |
+| 33.90-35.25 | 8 | the park station | the capsule waits at the foot of its rail |
+| 35.25-37.63 | 8 | riding up the wall below the capsule | 'cut' whoosh and hum as it climbs; the front half returns unseen |
+| 37.63-43.40 | 9 | up through the dome, then pull back to the final wide and drift | 'hit' after a 0.25 s music stop |

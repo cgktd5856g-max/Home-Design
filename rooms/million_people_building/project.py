@@ -48,9 +48,9 @@ SUN_DIR = (-math.sin(_sa) * math.cos(_se), -math.cos(_sa) * math.cos(_se), -math
 
 # ------------------------------------------------------------------------------------------- the mountain
 NS, HS = 24, 17.5                                # outer steps (5 floors each) and their height
-R0, DS = 1000.0, 400.0 / 24                      # outer base radius, step-back per step
+R0, DS = 1000.0, 530.0 / 24                      # outer base radius, step-back per step (22 m)
 NB, HB = 12, 35.0                                # inner bands (10 floors) -> a sky street on every band top
-RI0, DI = 400.0, 12.0                            # inner base radius, step-back per band (the sky-street ledge width)
+RI0, DI = 300.0, 10.0                            # inner base radius, step-back per band (the sky-street ledge width)
 HTOP = NS * HS                                   # 420 m
 
 
@@ -70,10 +70,10 @@ def inner_r(z):
     return Ri(min(NB - 1, max(0, int(z // HB))))
 
 
-RIM_I, RIM_O = Ri(NB - 1), Ro(NS - 1)            # the roof ring 532 .. 617
-DOME_R, DOME_H = RIM_I + 4.0, 150.0
+RIM_I, RIM_O = Ri(NB - 1), Ro(NS - 1)            # the roof ring 410 .. 492
+DOME_R, DOME_H = RIM_I + 4.0, 125.0
 PARK_Z = 0.5
-LAKE = (40.0, 60.0, 190.0, 130.0)                # lake centre x, y and half axes inside the park
+LAKE = (30.0, 50.0, 150.0, 100.0)                # lake centre x, y and half axes inside the park
 
 # the close-up sets: angles on the ring
 TP_TH = math.radians(-90.0)                      # terrace set: due south, on step TP_K's face and the deck below it
@@ -84,7 +84,7 @@ SS_J = 3
 SS_HALF = 46.0
 TR_THS = [math.radians(a) for a in (112.0, 32.0, 152.0, 62.0, 205.0, 335.0)]   # train rails on the inner wall; [0] is the ride
 TR_R0 = Ri(0) - 12.0                             # the rail's radius at the park floor; it rises 12 m out every 35 m
-FH_C = (-700.0, 260.0, 96.0)                     # the farm hall inside the north-west wall (centre x, y, floor z)
+FH_C = (-660.0, 230.0, 96.0)                     # the farm hall inside the north-west wall (centre x, y, floor z)
 
 
 def rail_r(z):
@@ -114,8 +114,9 @@ def materials():
     mat('cutface', col=srgb(250, 250, 249), rough=0.7)           # the x-ray cut face: a touch brighter than the walls
     mat('cutline', col=srgb(214, 218, 224), rough=0.7)           # floor lines on the cut face
     for j in range(10):
-        mat(f'farmglow{j}', col=srgb(250, 236, 244), emis=(0.0, 0.0, 0.0))  # keyed in world_hook: rows light up
-    mat('farmcrop', col=srgb(118, 176, 84), rough=0.8)
+        mat(f'farmglow{j}', tex=7, col=srgb(244, 206, 228), col2=srgb(110, 170, 84), p=(2, 2.2), emis=(0.0, 0.0, 0.0))  # rows light up
+    mat('farmcrop', col=srgb(96, 162, 70), rough=0.8)
+    mat('hallwall', col=srgb(214, 220, 226), rough=0.6)
     mat('ground', col=srgb(126, 170, 92), rough=0.95)
     mat('ground_far', col=srgb(132, 174, 98), rough=0.95)
     mat('hill', col=srgb(120, 160, 96), rough=0.95)
@@ -131,7 +132,7 @@ def materials():
     mat('frame', col=srgb(232, 234, 236), rough=0.35, f0=0.04, glossy=True)
     mat('glass', col=srgb(236, 242, 246), rough=0.05)
     mat('glow', col=(0, 0, 0), emis=(2.4, 2.32, 2.2))
-    mat('accent', col=srgb(112, 140, 172), rough=0.3, f0=0.06, glossy=True)        # dusty blue: the trains
+    mat('accent', col=srgb(92, 122, 160), rough=0.3, f0=0.06, glossy=True)         # dusty blue: the trains
     mat('accent_dk', col=srgb(84, 104, 132), rough=0.3, f0=0.06, glossy=True)
     mat('train_win', col=srgb(196, 214, 228), rough=0.05, f0=0.08, glossy=True)
     mat('steel_w', col=srgb(222, 224, 228), rough=0.35, f0=0.05, glossy=True)
@@ -155,7 +156,10 @@ def materials():
         mat(f'shirt{j}', col=srgb(*c), rough=0.7)
     mat('skin', col=srgb(214, 172, 140), rough=0.6)
     mat('crowd', col=srgb(180, 150, 150), rough=0.7)            # world_hook colours each capsule person
-    mat('crowd_head', col=srgb(190, 150, 120), rough=0.6)
+    mat('crowd_head', col=srgb(206, 166, 136), rough=0.6)
+    mat('crowd_legs', col=srgb(70, 78, 96), rough=0.8)
+    mat('carpet', col=srgb(150, 130, 130), rough=0.8)
+    mat('crowd_hair', col=srgb(52, 40, 32), rough=0.7)
     mat('bush', col=srgb(92, 142, 70), rough=0.85)
     mat('rack', col=srgb(238, 238, 240), rough=0.4, f0=0.04, glossy=True)
     mat('tray', col=srgb(232, 234, 236), rough=0.5)
@@ -219,11 +223,19 @@ def polar_M(th, r, z=0.0):
     return M
 
 
-def pbox(inst, th0, r0, u0, u1, v0, v1, z0, z1, m):
-    """A box in a ring set's local frame (u along the ring, v outward), bent onto the circle at its centre angle."""
-    uc = (u0 + u1) / 2
-    th = th0 + uc / r0
-    add(inst, xform(box(u0 - uc, v0, z0, u1 - uc, v1, z1), polar_M(th, r0)), m)
+def pbox(inst, th0, r0, u0, u1, v0, v1, z0, z1, m, seg=3.0):
+    """A box in a ring set's local frame (u along the ring, v outward), bent onto the circle: long boxes are split
+    into pieces of at most `seg` metres, each placed at its own centre angle (their ends meet on radial lines)."""
+    n = max(1, int(math.ceil((u1 - u0) / seg)))
+    for q in range(n):
+        a, b = u0 + (u1 - u0) * q / n, u0 + (u1 - u0) * (q + 1) / n
+        uc = (a + b) / 2
+        th = th0 + uc / r0
+        # widen the outer side so neighbouring pieces meet without a wedge gap
+        P_, N_ = box(a - uc, v0, z0, b - uc, v1, z1)
+        P_ = P_.copy()
+        P_[..., 0] *= (r0 + P_[..., 1]) / r0
+        add(inst, xform((P_, N_), polar_M(th, r0)), m)
 
 
 def pxf(PN, th0, r0, u, v=0.0, z=0.0, yaw=0.0):
@@ -242,6 +254,11 @@ RIVER = [(-14000, -5200), (-7000, -4400), (-3500, -3700), (-1200, -3900), (1500,
 
 def build_plain(rng):
     add('ground', box(-30000, -30000, -1.0, 30000, 30000, 0.0), 'ground')
+    a = np.linspace(0, 2 * math.pi, 120, endpoint=False)
+    V = np.zeros((120, 2, 3))
+    V[:, 0] = (0.6, -1800.0, 0.05)
+    V[:, 1] = np.c_[0.6 + 830.0 * np.cos(a), -1800.0 + 700.0 * np.sin(a), np.full(120, 0.05)]
+    add('carpet', grid_tris(V, np.tile((0, 0, 1.0), (120, 2, 1)), closed_u=True), 'carpet')
     # the river: a ribbon along a smooth curve
     pts = np.array(RIVER, float)
     tt = np.linspace(0, 1, 240)
@@ -335,10 +352,10 @@ def build_mountain():
         face = [(r_o, z0), (r_o, z1 - 0.01)]
         ring_halves(f'or{k}', face, 'facade', gaps=[tp_gap] if k == TP_K else [])
         if k < NS - 1:
-            deck = [(r_next + 0.02, z1), (r_o - 3.2, z1)]
-            deck = deck[::-1]                    # lathe normal = (dz, -dr): inward along the deck faces up
             g_ = [tp_gap] if k == TP_K - 1 else []
-            ring_halves(f'or{k}', deck, 'deck', gaps=g_)
+            # lathe normal = (dz, -dr): profiles running inward face up
+            ring_halves(f'or{k}', [(r_next + WALK, z1), (r_next + 0.02, z1)], 'deck', gaps=g_)
+            ring_halves(f'or{k}', [(r_o - 3.2, z1 + 0.06), (r_next + WALK, z1 + 0.06)], 'green', gaps=g_)
             ring_halves(f'or{k}', [(r_o - 3.2, z1 + 1.1), (r_o - 3.2, z1)], 'planter', gaps=g_)      # planter: inner side
             ring_halves(f'or{k}', [(r_o, z1 + 1.1), (r_o - 3.2, z1 + 1.1)], 'planter', gaps=g_)      # top rim
             ring_halves(f'or{k}', [(r_o, z1), (r_o, z1 + 1.1)], 'planter', gaps=g_)                  # outer side
@@ -379,7 +396,7 @@ def build_mountain():
                 V = np.array([[[a, 0.0, z0], [a, 0.0, z1]], [[b, 0.0, z0], [b, 0.0, z1]]])
                 add(f'cap{j}', grid_tris(V, np.full(V.shape, (0, -1.0, 0))), 'cutface')
                 for fz in np.arange(z0 + 3.5, z1 - 0.1, 3.5):           # floor lines, 4 cm proud of the face
-                    add(f'cap{j}', box(a + 1.0, -0.06, fz - 0.18, b - 1.0, -0.02, fz + 0.18), 'cutline')
+                    add(f'cap{j}', box(a + 1.0, -0.05, fz - 0.07, b - 1.0, -0.02, fz + 0.07), 'cutline')
     # vertical farms on the cut face: a glowing hall in each band, deep in the wall
     for j in range(10):
         z0 = j * HB + 6.0
@@ -417,6 +434,7 @@ def build_mountain():
 
 
 # ------------------------------------------------------------------------------------------- the terrace set (line 4)
+WALK = 5.0                                       # the wooden walk along the homes on every terrace
 TP_R = Ro(TP_K)                                  # its face radius
 TP_Z = TP_K * HS                                 # the deck (top of step TP_K - 1) and the set's floor
 TP_DECK_R = Ro(TP_K - 1)
@@ -433,7 +451,9 @@ def build_terrace_set(rng):
     n_home = int(2 * TP_HALF // HOME_W)
     u_lo = -n_home * HOME_W / 2
     # deck (the terrace of the step below), planter and glass rail
-    pbox(I, th, r0, -TP_HALF, TP_HALF, 0.0, TP_DECK_R - r0 - 3.2, TP_Z - 0.3, TP_Z, 'deck')
+    pbox(I, th, r0, -TP_HALF, TP_HALF, 0.0, WALK, TP_Z - 0.3, TP_Z, 'deck')
+    pbox(I, th, r0, -TP_HALF, TP_HALF, WALK, TP_DECK_R - r0 - 3.2, TP_Z - 0.3, TP_Z + 0.06, 'green')
+    pbox(I, th, r0, -TP_HALF, TP_HALF, WALK - 0.25, WALK, TP_Z, TP_Z + 0.12, 'stone')
     pbox(I, th, r0, -TP_HALF, TP_HALF, TP_DECK_R - r0 - 3.2, TP_DECK_R - r0, TP_Z - 0.3, TP_Z + 1.1, 'planter')
     pbox(I, th, r0, -TP_HALF, TP_HALF, TP_DECK_R - r0 - 2.95, TP_DECK_R - r0 - 0.25, TP_Z + 1.1, TP_Z + 1.14, 'green')
     for q in range(int(2 * TP_HALF / 2.2)):       # shrubs in the planter
@@ -513,8 +533,7 @@ def build_terrace_set(rng):
         for du in (-1.0, 1.0):
             pbox(I, th, r0, u + du - 0.25, u + du + 0.25, v - 0.25, v + 0.25, TP_Z + 0.42, TP_Z + 0.46, 'oak_x')
             pbox(I, th, r0, u + du * 1.22 - 0.03, u + du * 1.22 + 0.03, v - 0.25, v + 0.25, TP_Z + 0.46, TP_Z + 0.9, 'oak_x')
-    pbox(I, th, r0, 9.0, 10.6, 9.0, 11.0, TP_Z, TP_Z + 0.35, 'aw_blue')
-    pbox(I, th, r0, -14.0, -9.0, 2.5, 5.5, TP_Z, TP_Z + 0.02, 'rug')
+    pbox(I, th, r0, -14.0, -9.5, 1.0, 4.0, TP_Z, TP_Z + 0.02, 'rug')
 
 
 # ------------------------------------------------------------------------------------------- the sky street (line 6)
@@ -536,9 +555,9 @@ def build_street_set(rng):
     pbox(I, th, rb, -SS_HALF, SS_HALF, v_edge, 0.0, SS_Z - 0.4, SS_Z, 'path')
     pbox(I, th, rb, -SS_HALF, SS_HALF, v_edge, v_edge + 1.2, SS_Z, SS_Z + 1.1, 'planter')
     pbox(I, th, rb, -SS_HALF, SS_HALF, v_edge + 0.1, v_edge + 1.1, SS_Z + 1.1, SS_Z + 1.14, 'green')
-    for u in np.arange(-SS_HALF + 3, SS_HALF, 7.0):
+    for u in np.arange(-SS_HALF + 3, SS_HALF, 9.0):
         add(I, pxf(tube([(0, 0, 0), (0, 0, 3.0)], 0.09, n=6), th, rb, u, v_edge + 0.6, SS_Z + 1.1), 'bark')
-        add(I, pxf(ell((0, 0, 0), (1.5, 1.5, 1.8), 11), th, rb, u + rng.uniform(-0.3, 0.3), v_edge + 0.6, SS_Z + 4.6), 'leaf2' if int(u) % 2 else 'leaf')
+        add(I, pxf(ell((0, 0, 0), (1.0, 1.0, 1.25), 11), th, rb, u + rng.uniform(-0.3, 0.3), v_edge + 0.6, SS_Z + 4.0), 'leaf2' if int(u) % 2 else 'leaf')
     # the back wall: a lathe segment with shops at its foot, homes above (the facade material)
     a0, a1 = gap(th, SS_HALF, rb)
     ring_seg(I, [(rb, (SS_J + 2) * HB - 0.01), (rb, SS_Z + 5.0)], 'ifacade', a0, a1, 24)
@@ -587,13 +606,11 @@ def build_farm_hall(rng):
     x0, x1, y0, y1 = cx - FH_L / 2, cx + FH_L / 2, cy - FH_W / 2, cy + FH_W / 2
     add(I, box(x0 - 0.3, y0 - 0.3, z0 - 0.3, x1 + 0.3, y1 + 0.3, z0), 'hallfloor')
     add(I, box(x0 - 0.3, y0 - 0.3, z0 + FH_HT, x1 + 0.3, y1 + 0.3, z0 + FH_HT + 0.3), 'white_in')
-    add(I, box(x0 - 0.3, y0 - 0.3, z0, x0, y1 + 0.3, z0 + FH_HT), 'white_in')
-    add(I, box(x1, y0 - 0.3, z0, x1 + 0.3, y1 + 0.3, z0 + FH_HT), 'white_in')
-    add(I, box(x0, y1, z0, x1, y1 + 0.3, z0 + FH_HT), 'white_in')
-    add(I, box(x0, y0 - 0.3, z0, x1, y0, z0 + FH_HT), 'white_in')
-    for q in range(8):                            # ceiling glow panels
-        xq = x0 + 3 + q * (FH_L - 6) / 7
-        add(I, box(xq - 1.0, y0 + 2, z0 + FH_HT - 0.06, xq + 1.0, y1 - 2, z0 + FH_HT - 0.02), 'glow')
+    add(I, box(x0 - 0.3, y0 - 0.3, z0, x0, y1 + 0.3, z0 + FH_HT), 'hallwall')
+    add(I, box(x1, y0 - 0.3, z0, x1 + 0.3, y1 + 0.3, z0 + FH_HT), 'hallwall')
+    add(I, box(x0, y1, z0, x1, y1 + 0.3, z0 + FH_HT), 'hallwall')
+    add(I, box(x0, y0 - 0.3, z0, x1, y0, z0 + FH_HT), 'hallwall')
+
     # racks: rows along x, four trays high, crops in every tray; each row's LED strips glow (keyed per row)
     for rr in range(FH_ROWS):
         yr = y0 + 2.2 + rr * (FH_W - 4.4) / (FH_ROWS - 1)
@@ -611,7 +628,7 @@ def build_farm_hall(rng):
 
 
 # ------------------------------------------------------------------------------------------- trains (line 8)
-CAP_L, CAP_W, CAP_D = 9.0, 4.2, 3.4
+CAP_L, CAP_W, CAP_D = 14.5, 4.4, 3.6
 
 
 def rail_pt(th, z, dv=0.0):
@@ -633,15 +650,17 @@ def build_trains():
             z = j * HB + HB - 3.0
             r = rail_r(z)
             add(f'rail{q}', xform(box(-1.9, 0.0, -0.4, 1.9, inner_r(z) - r, 0.4), polar_M(th, r, z)), 'railm')
-        # the capsule: built at the rail foot, along the rail (local: x across, y outward toward the wall, z up the rail)
-        add(f'cap_{q}', capsule_mesh(), 'accent')
-        for (x0_, x1_, z0_, z1_) in ((-CAP_W / 2 + 0.3, CAP_W / 2 - 0.3, 1.2, CAP_L - 1.2),):
-            add(f'cap_{q}', box(x0_, -CAP_D / 2 - 0.25, z0_, x1_, -CAP_D / 2 - 0.05, z1_), 'train_win')
-        add(f'cap_{q}', box(-CAP_W / 2 + 0.15, -CAP_D / 2 - 0.3, 0.3, CAP_W / 2 - 0.15, -CAP_D / 2 - 0.1, 0.8), 'accent_dk')
+        # the train: two rounded cars along the rail (local: x across, y outward toward the wall, z up the rail)
+        for car in range(2):
+            z0c = car * 7.4
+            add(f'cap_{q}', rbox((0, 0, z0c + 3.5), (CAP_W, CAP_D, 7.0), 0.9, n=5), 'accent')
+            add(f'cap_{q}', rbox((0, -0.35, z0c + 3.9), (CAP_W - 0.5, CAP_D - 0.2, 4.2), 0.5, n=5), 'train_win')
+            add(f'cap_{q}', box(-CAP_W / 2 + 0.1, -CAP_D / 2 - 0.06, z0c + 1.15, CAP_W / 2 - 0.1, -CAP_D / 2 + 0.3, z0c + 1.45), 'white')
+            add(f'cap_{q}', box(-CAP_W / 2 + 0.1, -CAP_D / 2 - 0.06, z0c + 6.35, CAP_W / 2 - 0.1, -CAP_D / 2 + 0.3, z0c + 6.55), 'white')
+        add(f'cap_{q}', box(-0.8, -0.5, 14.35, 0.8, 0.5, 14.5), 'glow')
+        add(f'cap_{q}', box(-0.6, -0.4, 7.0, 0.6, 0.4, 7.4), 'accent_dk')
     add('station', xform(box(-12, -14.0, -0.5, 12, 0.0, 0.1), polar_M(TR_THS[0], rail_r(0.5), PARK_Z)), 'path')
-    add('station', xform(box(-9, -12.0, 3.8, 9, -2.0, 4.2), polar_M(TR_THS[0], rail_r(0.5), PARK_Z)), 'white')
-    for dx in (-8.5, 8.5):
-        add('station', xform(box(dx - 0.15, -11.0, 0.1, dx + 0.15, -10.7, 3.8), polar_M(TR_THS[0], rail_r(0.5), PARK_Z)), 'frame')
+    add('station', xform(box(-12, -14.0, 0.1, 12, -13.4, 1.1), polar_M(TR_THS[0], rail_r(0.5), PARK_Z)), 'glass')
 
 
 def capsule_mesh():
@@ -679,11 +698,13 @@ STREET_P = []
 def build_people():
     # the hook: people walking north on the plain around the camera path (camera x ~ 0, y from -1580)
     r2 = np.random.default_rng(3)
-    hp = [(-1.9, -1586.6, 6.0), (2.4, -1584.8, -10.0)]          # two close to the lens at frame 0 (rear 3/4)
-    while len(hp) < 26:
-        y = r2.uniform(-1584.0, -1548.0)
-        x = r2.uniform(-(0.55 * (y + 1590) + 3.0), 0.55 * (y + 1590) + 3.0)
-        if abs(x - 0.6) < 1.6 + 0.04 * (y + 1590):                # keep the camera's corridor clear
+    hp = [(-1.6, -1586.0, 6.0), (2.9, -1584.6, -10.0), (-0.9, -1580.5, -4.0)]   # close to the lens at frame 0 (rear 3/4)
+    while len(hp) < 30:
+        y = r2.uniform(-1586.0, -1572.0)
+        x = r2.uniform(-(0.6 * (y + 1592) + 2.5), 0.6 * (y + 1592) + 2.5)
+        if math.hypot(x - 0.6, y + 1588) > 10.5:
+            continue
+        if abs(x - 0.6) < 1.5 and y < -1578:                     # keep the camera's corridor clear
             continue
         if any(math.hypot(x - a, y - b) < 1.3 for a, b, _ in hp):
             continue
@@ -729,8 +750,13 @@ def build():
     build_farm_hall(rng)
     build_trains()
     # instancing prototypes (world_hook instances them by the thousand): a capsule person, a bush, a park tree
-    add('proto_person', tube([(0, 0, 0.12), (0, 0, 1.28)], [0.17, 0.2, 0.2, 0.16], n=8), 'crowd')
-    add('proto_person', ellipsoid((0, 0, 1.52), (0.12, 0.12, 0.14), 8), 'crowd_head')
+    for sx in (-0.09, 0.09):
+        add('proto_person', tube([(sx, 0, 0.02), (sx, 0, 0.86)], [0.075, 0.085], n=6), 'crowd_legs')
+    add('proto_person', tube([(0, 0, 0.84), (0, 0, 1.40)], [0.16, 0.19, 0.2, 0.17], n=8), 'crowd')
+    for sx in (-0.23, 0.23):
+        add('proto_person', tube([(sx, 0, 1.38), (sx * 1.1, 0.02, 0.86)], [0.055, 0.045], n=5), 'crowd')
+    add('proto_person', ellipsoid((0, 0, 1.56), (0.095, 0.11, 0.125), 8), 'crowd_head')
+    add('proto_person', ellipsoid((0, 0.015, 1.61), (0.1, 0.115, 0.1), 8), 'crowd_hair')
     add('proto_bush', ellipsoid((0, 0, 1.0), (2.0, 2.0, 1.6), 9), 'bush')
     add('proto_bush', ellipsoid((0.9, 0.4, 1.5), (1.4, 1.4, 1.3), 8), 'leaf2')
     add('proto_tree', tube([(0, 0, 0), (0, 0, 5)], 0.35, n=6), 'bark')
@@ -778,7 +804,7 @@ L = [0.08, 3.95, 9.03, 14.42, 19.48, 24.05, 29.11, 33.90, 37.63]
 FCX, FCY, FCZ = FH_C
 ST = [
     # 0 hook: skimming low over the crowd, then a swoop up and back
-    (0.00, 3.93, (look(0.6, -1590.0, 1.7, 0.0, -1500.0, 1.2, 62), look(80.0, -2450.0, 210.0, 0.0, -1350.0, 0.0, 58))),
+    (0.00, 3.93, (look(0.6, -1591.0, 2.7, 0.0, -1560.0, 0.6, 64), look(60.0, -2380.0, 170.0, 0.0, -1450.0, 0.0, 58))),
     # 1 the single tower pops up at the crowd's edge
     (3.95, 6.25, (look(-120.0, -1330.0, 24.0, 0.0, -1060.0, 70.0, 56), look(-40.0, -1360.0, 30.0, 0.0, -1060.0, 80.0, 56))),
     # 2 two hundred towers pop up: a high wide, slow push
@@ -786,29 +812,29 @@ ST = [
     # 3 the towers slide together and step up: a high orbit
     (9.03, 11.75, (look(-900.0, -2500.0, 1300.0, 0.0, 0.0, 60.0, 52), look(-1450.0, -2050.0, 1180.0, 0.0, 0.0, 80.0, 52))),
     # 4 the terraces stack ring by ring and the dome lands: lower and closer
-    (11.75, 14.42, (look(1500.0, -2500.0, 260.0, 0.0, 0.0, 200.0, 50), look(1250.0, -2150.0, 330.0, 0.0, 0.0, 210.0, 52))),
+    (11.75, 14.42, (look(2300.0, -3500.0, 330.0, 0.0, 0.0, 170.0, 44), look(1950.0, -3050.0, 420.0, 0.0, 0.0, 180.0, 44))),
     # 5 the terrace: the family steps out (3/4 rear, looking out along the terrace to the view)
-    (14.42, 16.95, (tlook(-15.0, 9.5, TP_Z + 2.5, 0.0, 0.8, TP_Z + 1.6, 56), tlook(-11.0, 7.6, TP_Z + 2.2, 1.0, 1.8, TP_Z + 1.4, 56))),
+    (14.42, 16.95, (tlook(-11.0, 10.5, TP_Z + 2.2, 0.6, -0.6, TP_Z + 1.2, 56), tlook(-9.0, 9.4, TP_Z + 2.0, 1.2, 2.4, TP_Z + 1.1, 56))),
     # 6 pull back along the terrace rows
     (16.95, 19.48, (tlook(-24.0, 22.0, TP_Z + 9.0, 10.0, -6.0, TP_Z + 10.0, 58), tlook(-90.0, 160.0, TP_Z + 70.0, 40.0, -30.0, TP_Z + 40.0, 54))),
     # 7 the x-ray: the front half fades; push toward the cut
-    (19.48, 21.70, (look(0.0, -2300.0, 620.0, 0.0, 200.0, 120.0, 52), look(0.0, -1650.0, 470.0, 0.0, 250.0, 110.0, 52))),
+    (19.48, 21.70, (look(-1250.0, -2250.0, 760.0, -120.0, 120.0, 110.0, 50), look(-1000.0, -1750.0, 600.0, -80.0, 160.0, 110.0, 50))),
     # 8 money shot: inside over the lake, under the glass roof (slow)
     (21.70, 24.05, (look(-60.0, -150.0, 70.0, 80.0, 250.0, 150.0, 70), look(-40.0, -70.0, 85.0, 90.0, 300.0, 200.0, 70))),
     # 9 the sky street: tracking along the shops
-    (24.05, 26.45, (slook(-34.0, -17.0, SS_Z + 3.6, -18.0, -1.0, SS_Z + 2.2, 60), slook(-16.0, -17.0, SS_Z + 3.4, 0.0, -1.0, SS_Z + 2.0, 60))),
+    (24.05, 26.45, (slook(-45.0, -6.5, SS_Z + 2.3, -20.0, -3.2, SS_Z + 1.5, 60), slook(-38.0, -6.8, SS_Z + 2.4, -12.0, -3.0, SS_Z + 1.4, 60))),
     # 10 the school yard and the clinic, higher, looking down
-    (26.45, 28.95, (slook(0.0, -24.0, SS_Z + 11.0, 6.0, -5.0, SS_Z + 0.5, 58), slook(14.0, -22.0, SS_Z + 9.5, 24.0, -3.0, SS_Z + 1.5, 58))),
+    (26.45, 28.95, (slook(-6.0, -22.0, SS_Z + 12.0, 5.0, -4.0, SS_Z + 0.5, 58), slook(10.0, -21.0, SS_Z + 10.0, 22.0, -3.0, SS_Z + 1.5, 58))),
     # 11 the cut face: the farm halls glow row by row
     (29.11, 31.20, (look(-1050.0, -820.0, 300.0, -700.0, 0.0, 170.0, 50), look(-960.0, -700.0, 250.0, -700.0, 0.0, 160.0, 50))),
     # 12 inside a farm hall: racks light up row by row
-    (31.20, 33.90, (look(FCX - 21.0, FCY - 8.6, FCZ + 4.2, FCX + 6.0, FCY + 2.0, FCZ + 2.2, 66), look(FCX - 15.0, FCY - 8.4, FCZ + 4.6, FCX + 12.0, FCY + 1.0, FCZ + 2.0, 66))),
+    (31.20, 33.90, (look(FCX - 22.8, FCY - 3.12, FCZ + 2.7, FCX + 6.0, FCY - 2.6, FCZ + 1.7, 64), look(FCX - 18.0, FCY - 3.12, FCZ + 3.1, FCX + 12.0, FCY - 2.4, FCZ + 1.5, 64))),
     # 13 the train waits at the park station
     (33.90, 35.25, None),
     # 14 riding up the wall with the capsule
     (35.25, 37.63, None),
     # 15 out through the glass roof to the final wide (then a drift that could loop)
-    (37.63, DUR, (look(-150.0, -1900.0, 700.0, 0.0, 0.0, 180.0, 54), look(300.0, -3300.0, 900.0, 0.0, 0.0, 120.0, 52))),
+    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(420.0, -2750.0, 820.0, 0.0, 0.0, 150.0, 50))),
 ]
 SHAKES = ((0.12, 0.8), (4.25, 1.0), (10.70, 1.4), (13.35, 1.0), (19.62, 0.8), (37.70, 0.8))
 PAN = 6.0
@@ -854,15 +880,15 @@ def train_cam(t):
         u = c01((t - TR_WAIT[0]) / (TR_WAIT[1] - TR_WAIT[0]))
         # from the park: 3/4 view of the capsule at the station, the wall rising behind it
         x, y, _ = street_xy(0, 0)
-        p = np.array(polar_M(th, rail_r(0.5) - 34.0 + 6.0 * u, 0.0) @ np.array([14.0 - 4.0 * u, 0.0, 0.0, 1.0]))[:3]
-        tgt = np.array(polar_M(th, rail_r(0.5), 0.0) @ np.array([0.0, 0.0, 0.0, 1.0]))[:3]
-        return look(p[0], p[1], 3.0 + 2.0 * u, tgt[0], tgt[1], 9.0 + 6.0 * u, 60)
+        p = np.array(polar_M(th, rail_r(0.5) - 30.0 + 5.0 * u, 0.0) @ np.array([-12.0 + 3.0 * u, 0.0, 0.0, 1.0]))[:3]
+        tgt = np.array(polar_M(th, rail_r(0.5) - 2.6, 0.0) @ np.array([0.0, 0.0, 0.0, 1.0]))[:3]
+        return look(p[0], p[1], 2.2 + 1.5 * u, tgt[0], tgt[1], 12.0 + 4.0 * u, 62)
     z = cap_z(t)
     u = c01((t - RIDE[0]) / (RIDE[1] - RIDE[0]))
     r = rail_r(z)
-    p = np.array(polar_M(th, r - 20.0, z) @ np.array([11.0, 0.0, -3.0, 1.0]))[:3]
-    tgt = np.array(polar_M(th, r - 2.0, z) @ np.array([0.0, 0.0, 6.0, 1.0]))[:3]
-    return look(p[0], p[1], p[2], tgt[0], tgt[1], tgt[2], 62)
+    p = np.array(polar_M(th, r - 16.0 - 6.0 * u, z) @ np.array([7.0, 0.0, -9.0 + 2.0 * u, 1.0]))[:3]
+    tgt = np.array(polar_M(th, rail_r(z + 14.0) - 2.0, z + 14.0) @ np.array([0.0, 0.0, 0.0, 1.0]))[:3]
+    return look(p[0], p[1], p[2], tgt[0], tgt[1], tgt[2], 66)
 
 
 HOOK_SKIM = 1.45
@@ -871,13 +897,26 @@ HOOK_SKIM = 1.45
 def hook_cam(t):
     a = ST[0][2][0]
     if t < HOOK_SKIM:
-        c = dict(a); c['pos'] = (a['pos'][0], a['pos'][1] + 5.2 * t, a['pos'][2] + 0.25 * t)
+        c = dict(a); c['pos'] = (a['pos'][0], a['pos'][1] + 4.6 * t, a['pos'][2] + 0.15 * t)
         c['vfov'] = c.pop('vf'); return c
-    a2 = dict(a); a2['pos'] = (a['pos'][0], a['pos'][1] + 5.2 * HOOK_SKIM, a['pos'][2] + 0.25 * HOOK_SKIM)
+    a2 = dict(a); a2['pos'] = (a['pos'][0], a['pos'][1] + 4.6 * HOOK_SKIM, a['pos'][2] + 0.15 * HOOK_SKIM)
     u = c01((t - HOOK_SKIM) / (ST[0][1] - HOOK_SKIM))
     s = 0.88 * smooth(min(1.0, u / 0.78)) + 0.12 * u
     s = s * s * 0.25 + s * 0.75 if u < 0.15 else s
     return _pose(a2, ST[0][2][1], s)
+
+
+def final_cam(t):
+    a, b = ST[-1][2]
+    t0 = ST[-1][0]
+    up = dict(a); up['pos'] = (a['pos'][0], a['pos'][1] - 40.0, HTOP + DOME_H + 70.0); up['pitch'] = -24.0; up['yaw'] = 8.0
+    if t < t0 + 1.25:                            # straight up through the glass, tilting down to the lake
+        u = smooth(c01((t - t0) / 1.25))
+        u = 0.25 * u + 0.75 * (1 - (1 - c01((t - t0) / 1.25)) ** 2)
+        return _pose(a, up, u)
+    u = c01((t - t0 - 1.25) / (DUR - t0 - 1.25))
+    s = 0.86 * (1 - (1 - min(1.0, u / 0.6)) ** 2.4) + 0.14 * u
+    return _pose(up, b, s)
 
 
 def camera(t):
@@ -898,8 +937,9 @@ def camera(t):
                 c['vfov'] = c.pop('vf')
                 return shake(c, t)
             a, b = poses
-            if i == len(ST) - 1:                         # rise out, then a slow drift (the last 2 s)
-                s = 0.85 * (1 - (1 - min(1.0, u / 0.62)) ** 2.4) + 0.15 * u
+            if i == len(ST) - 1:                         # rise out through the dome, pull back, then a slow drift
+                c = final_cam(t)
+                return shake(c, t)
             elif i == 0:                                 # the hook: skim forward between the walkers, then swoop up and back
                 c = hook_cam(t)
                 return shake(c, t)
@@ -1033,13 +1073,13 @@ def timeline():
     for nm in ('tp', 'tp_door', 'tp_plant', 'tp_fruit', 'tp_plant2'):
         if nm == 'tp_door':
             continue
-        tl.custom(nm, lambda t: (land_M(t, ring_t(TP_K), 60.0), ring_t(TP_K) - 0.22 <= t < XRAY_T[0]))
+        tl.custom(nm, lambda t: (land_M(t, ring_t(TP_K), 60.0), ring_t(TP_K) - 0.22 <= t and xray_alpha(t) > 0.5))
 
     def door(t):
         u = smooth(c01((t - DOOR_T[0]) / (DOOR_T[1] - DOOR_T[0])))
         th = TP_TH
         d = np.array([-math.sin(th), math.cos(th), 0.0]) * (-(HOME_W - 0.44) / 3 * 0.95 * u)
-        return land_M(t, ring_t(TP_K), 60.0) @ T(*d), ring_t(TP_K) - 0.22 <= t < XRAY_T[0]
+        return land_M(t, ring_t(TP_K), 60.0) @ T(*d), ring_t(TP_K) - 0.22 <= t and xray_alpha(t) > 0.5
     tl.custom('tp_door', door)
     E(DOOR_T[0] + 0.05, 'swish', 0.6); E(DOOR_T[1], 'click', 0.5)
     # x-ray
@@ -1060,6 +1100,7 @@ def timeline():
     # trains
     for q in range(len(TR_THS)):
         tl.custom(f'cap_{q}', lambda t, q=q: train_state(q, t))
+    tl.custom('carpet', lambda t: (I4, t < CROWD_HIDE))
     E(RIDE[0], 'cut', 0.7, len=0.45)
     E(RIDE[0] + 0.05, 'hum', 0.5, dur=2.0)
     # payoff
@@ -1110,6 +1151,7 @@ def rest_poses(tl):
         tl.custom(f'cap_{q}', lambda t, q=q: (cap_M(60.0 + 50 * q, TR_THS[q]), True))
     for nm in ('tp', 'tp_door', 'tp_plant', 'tp_fruit', 'tp_plant2'):
         tl.custom(nm, lambda t: (I4, not REST_XRAY))
+    tl.custom('carpet', lambda t: (I4, False))
     people(tl, rest=True)
 
 
@@ -1184,7 +1226,7 @@ def lights(mats4, vis):
     Ls = []
     cx, cy, z0 = FH_C
     on = 1.0 if REST else (1.0 if 30.9 < t < 34.0 else 0.0)
-    Ls.append(rect_light((cx - FH_L / 2 + 1, cy - FH_W / 2 + 1, z0 + FH_HT - 0.3), (0, FH_W - 2, 0), (FH_L - 2, 0, 0), (2.2 * on, 2.15 * on, 2.1 * on)))   # 0 hall fill
+    Ls.append(rect_light((cx - FH_L / 2 + 1, cy - FH_W / 2 + 1, z0 + FH_HT - 0.3), (0, FH_W - 2, 0), (FH_L - 2, 0, 0), (0.45 * on, 0.45 * on, 0.45 * on)))   # 0 hall fill
     on = 1.0 if REST else (1.0 if 23.8 < t < 29.2 else 0.0)
     x, y, th = street_xy(0.0, -9.0)
     Ls.append(rect_light((x - 50.0, y - 10.0, SS_Z + 14.0), (0, 14.0, 0), (100.0, 0, 0), (1.1 * on, 1.1 * on, 1.08 * on)))   # 1 street fill (down)
@@ -1208,7 +1250,7 @@ BLENDER = dict(
     bake_px={'floor': 0.0015},
     shutter=0.35,
     geo_bevel=0.004,
-    geo_bevel_skip=('or', 'ib', 'rim', 'dome', 'cap', 'farm', 'park', 'ground', 'tw', 'proto', 'hp', 'fam', 'sp', 'rail', 'cap_',
+    geo_bevel_skip=('carpet', 'or', 'ib', 'rim', 'dome', 'cap', 'farm', 'park', 'ground', 'tw', 'proto', 'hp', 'fam', 'sp', 'rail', 'cap_',
                     'station', 'fh', 'ss', 'aw', 'tp_plant', 'tp_fruit', 'ss_plant'),
     transparent_bounces=8,
     sun=dict(strength=4.4, color=(1.0, 0.95, 0.88), dir=tuple(SUN_DIR), angle=1.5),
@@ -1379,12 +1421,15 @@ def world_hook(bpy, sc, world):
             n = int((x1 - x0) * (y1 - y0) * dens)
             P_ = np.c_[rng.uniform(x0, x1, n), rng.uniform(y0, y1, n), np.zeros(n)]
             return P_
-        Pn = np.concatenate([zone(-60, 60, -1620, -1480, 0.75),          # dense around the hook camera
-                             zone(-260, 260, -1900, -1100, 0.30),
-                             zone(-1500, 1500, -3200, -1100, 0.045)])
-        d_cam = np.hypot(Pn[:, 0] - 0.6, Pn[:, 1] + 1590.0)
-        keep = d_cam > 44.0                                               # the kit people fill the first 40 m
-        Pn = Pn[keep]
+        C = zone(-900, 900, -2500, -1100, 0.75)
+        dx, dy = C[:, 0] / 820.0, (C[:, 1] + 1800.0) / 690.0
+        edge = np.clip((1.0 - np.hypot(dx, dy)) / 0.25, 0, 1)                          # soft edge of the crowd
+        dh = np.hypot(C[:, 0] - 0.6, C[:, 1] + 1580.0)
+        dens = (0.16 + 0.55 * np.exp(-(dh / 160.0) ** 2)) * edge * np.clip((C[:, 1] + 1100.0) / -60.0, 0, 1)
+        Pn = C[rng.random(len(C)) < dens / 0.75]
+        d_cam = np.hypot(Pn[:, 0] - 0.6, Pn[:, 1] + 1588.0)
+        corr = (np.abs(Pn[:, 0] - 0.6) < 2.2) & (Pn[:, 1] > -1598.0) & (Pn[:, 1] < -1572.0)
+        Pn = Pn[(d_cam > 10.0) & ~corr]                                   # the kit people fill the first 10 m
         # clear the first tower's footprint
         Pn = Pn[~((np.abs(Pn[:, 0] - TW0[0]) < 40) & (np.abs(Pn[:, 1] - TW0[1]) < 40))]
         n = len(Pn)
@@ -1394,6 +1439,7 @@ def world_hook(bpy, sc, world):
         cid = rng.integers(0, len(SHIRTS), n).astype(float)
         scl = rng.uniform(0.92, 1.12, n)
         yaw = -ang
+        scl = scl * 1.0
         ob = _instancer(bpy, 'crowd', Pn, protos['proto_person'], sc, vel=vel, cid=cid, scale=scl, yaw=yaw,
                         t_vis=(lambda t: t < CROWD_HIDE) if not REST else (lambda t: False), nfr=nfr)
         print(f'world_hook: crowd of {n} people', flush=True)
@@ -1412,13 +1458,41 @@ def world_hook(bpy, sc, world):
                 els[q].color = (*[(v / 255.0) ** 2.2 for v in c], 1.0)
             nt.links.new(at.outputs['Fac'], dv.inputs[0]); nt.links.new(dv.outputs[0], cr.inputs['Fac'])
             nt.links.new(cr.outputs['Color'], bs.inputs['Base Color'])
+    m = bpy.data.materials.get('carpet')
+    if m is not None:
+        carpet_shader(m)
+    for nm in ('ground',):                       # fields: a large-scale tint over the grass
+        m = bpy.data.materials.get(nm)
+        if m is None:
+            continue
+        nt = m.node_tree
+        bs = next(n_ for n_ in nt.nodes if n_.type == 'BSDF_PRINCIPLED')
+        lk_ = bs.inputs['Base Color'].links
+        src = lk_[0].from_socket if lk_ else None
+        geo = nt.nodes.new('ShaderNodeNewGeometry')
+        nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.0016; nz.inputs['Detail'].default_value = 3.0
+        nt.links.new(geo.outputs['Position'], nz.inputs['Vector'])
+        cr = nt.nodes.new('ShaderNodeValToRGB')
+        cr.color_ramp.elements[0].position = 0.35; cr.color_ramp.elements[0].color = (0.80, 0.86, 0.74, 1)
+        cr.color_ramp.elements[1].position = 0.65; cr.color_ramp.elements[1].color = (1.08, 1.06, 0.96, 1)
+        nt.links.new(nz.outputs['Fac'], cr.inputs['Fac'])
+        mu = nt.nodes.new('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs['Factor'].default_value = 1.0
+        if src is not None:
+            nt.links.new(src, mu.inputs['A'])
+        else:
+            mu.inputs['A'].default_value = bs.inputs['Base Color'].default_value
+        nt.links.new(cr.outputs['Color'], mu.inputs['B'])
+        nt.links.new(mu.outputs['Result'], bs.inputs['Base Color'])
     # bushes on every terrace planter ring and sky-street planter; trees in the park and on the roof ring
     if 'proto_bush' in protos:
         rz = [(Ro(k) - 1.6, (k + 1) * HS + 1.1) for k in range(NS - 1)] + [(Ri(j) + 0.6, (j + 1) * HB + 1.1) for j in range(NB - 1)]
         skip = [tuple(v % (2 * math.pi) for v in gap(TP_TH, TP_HALF + 4, Ro(TP_K))), tuple(v % (2 * math.pi) for v in gap(SS_TH, SS_HALF + 4, Ri(SS_J)))]
-        pb, pf = ring_points(rng, rz, 7.0, 2.0, th_skip=skip)
-        for nm, pts, half in (('bush_b', pb, '_b'), ('bush_f', pf, '_f')):
-            ob = _instancer(bpy, nm, pts, protos['proto_bush'], sc, scale=rng.uniform(0.6, 1.1, len(pts)), yaw=rng.uniform(0, 6.3, len(pts)))
+        pb, pf = ring_points(rng, rz, 4.2, 1.5, th_skip=skip)
+        rzt = [(Ro(k + 1) + WALK + 7.0 + 4.0 * (k % 2), (k + 1) * HS + 0.06) for k in range(NS - 1)]
+        tb, tf = ring_points(rng, rzt, 13.0, 4.0, th_skip=skip)
+        for nm, pts, half, pr, sc0 in (('bush_b', pb, '_b', 'proto_bush', (0.75, 1.25)), ('bush_f', pf, '_f', 'proto_bush', (0.75, 1.25)),
+                                       ('ltree_b', tb, '_b', 'proto_tree', (0.42, 0.62)), ('ltree_f', tf, '_f', 'proto_tree', (0.42, 0.62))):
+            ob = _instancer(bpy, nm, pts, protos[pr], sc, scale=rng.uniform(*sc0, len(pts)), yaw=rng.uniform(0, 6.3, len(pts)))
             for k in range(NS):                   # appear with the rings: simplest is to show after the last ring lands
                 pass
             vis = (lambda t: t >= RING_T[1] - 0.05) if half == '_b' else (lambda t: t >= RING_T[1] - 0.05 and xray_alpha(t) > 0.5)
@@ -1433,6 +1507,20 @@ def world_hook(bpy, sc, world):
             elif REST_XRAY and half == '_f':
                 ob.hide_render = True
     if 'proto_tree' in protos:
+        cl = []
+        for q in range(70):                       # tree clumps on the plain, away from the site and the crowd
+            while True:
+                d = rng.uniform(1700, 7000); a = rng.uniform(0, 2 * math.pi)
+                cx_, cy_ = d * math.cos(a), d * math.sin(a)
+                if math.hypot((cx_ - 0.6) / 1000.0, (cy_ + 1800.0) / 850.0) > 1.0:
+                    break
+            m_ = int(rng.uniform(40, 160))
+            rr_ = np.sqrt(rng.uniform(0, 1, m_)) * rng.uniform(60, 220)
+            aa_ = rng.uniform(0, 2 * math.pi, m_)
+            cl.append(np.c_[cx_ + rr_ * np.cos(aa_), cy_ + rr_ * np.sin(aa_), np.zeros(m_)])
+        cl = np.concatenate(cl)
+        _instancer(bpy, 'forest', cl, protos['proto_tree'], sc, scale=rng.uniform(1.0, 1.7, len(cl)), yaw=rng.uniform(0, 6.3, len(cl)))
+        print(f'world_hook: {len(cl)} trees on the plain', flush=True)
         n = 900
         rr = np.sqrt(rng.uniform(0.0, 1.0, n)) * (RI0 - 14)
         aa = rng.uniform(0, 2 * math.pi, n)
@@ -1442,6 +1530,9 @@ def world_hook(bpy, sc, world):
         onp = np.zeros(n, bool)
         for rq in (150.0, 300.0, 380.0):
             onp |= np.abs(np.hypot(P_[:, 0], P_[:, 1]) - rq) < 6.0
+        for th in TR_THS:
+            sx, sy = rail_r(0.5) * math.cos(th), rail_r(0.5) * math.sin(th)
+            onp |= np.hypot(P_[:, 0] - sx, P_[:, 1] - sy) < 55.0
         P_ = P_[~inl & ~onp]
         ob = _instancer(bpy, 'park_trees', P_, protos['proto_tree'], sc, scale=rng.uniform(0.8, 1.4, len(P_)), yaw=rng.uniform(0, 6.3, len(P_)))
         if not REST:
@@ -1495,11 +1586,11 @@ def world_hook(bpy, sc, world):
     for j in range(10):
         m = bpy.data.materials.get(f'farmglow{j}')
         if m is not None:
-            _key_emission(m, (lambda t, j=j: 1.0 if REST else smooth(c01((t - FARM_T[j]) / 0.18))), nfr, 2.6, col=(1.0, 0.62, 0.88))
+            _key_emission(m, (lambda t, j=j: 1.0 if REST else smooth(c01((t - FARM_T[j]) / 0.18))), nfr, 1.6, col=(1.0, 0.48, 0.84))
     for r in range(FH_ROWS):
         m = bpy.data.materials.get(f'led{r}')
         if m is not None:
-            _key_emission(m, (lambda t, r=r: 1.0 if REST else smooth(c01((t - ROW_T[r]) / 0.12))), nfr, 7.0, col=(1.0, 0.45, 0.82))
+            _key_emission(m, (lambda t, r=r: 1.0 if REST else smooth(c01((t - ROW_T[r]) / 0.12))), nfr, 2.2, col=(1.0, 0.42, 0.80))
     base_ev = BLENDER['exposure']
     if not REST:
         for f in range(nfr):
@@ -1509,6 +1600,55 @@ def world_hook(bpy, sc, world):
                 ev_ += v * c01((t - a0 + 0.12) / 0.12) * c01((a1 + 0.12 - t) / 0.12)
             sc.view_settings.exposure = base_ev + ev_
             sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
+
+
+def carpet_shader(m):
+    """Far crowd: cells of shirt colours with dark heads, soft at the crowd's edge, clear near the hook camera."""
+    nt = m.node_tree
+    N, Lk = nt.nodes, nt.links
+    out = next(n for n in N if n.type == 'OUTPUT_MATERIAL')
+    bs = next(n for n in N if n.type == 'BSDF_PRINCIPLED')
+    geo = N.new('ShaderNodeNewGeometry')
+    vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 1.6
+    Lk.new(geo.outputs['Position'], vo.inputs['Vector'])
+    sep_c = N.new('ShaderNodeSeparateColor'); Lk.new(vo.outputs['Color'], sep_c.inputs[0])
+    cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.interpolation = 'CONSTANT'
+    els = cr.color_ramp.elements
+    while len(els) < len(SHIRTS):
+        els.new(0.5)
+    for q, c in enumerate(SHIRTS):
+        els[q].position = q / len(SHIRTS); els[q].color = (*[(v / 255.0) ** 2.2 for v in c], 1.0)
+    Lk.new(sep_c.outputs[0], cr.inputs['Fac'])
+    hd = N.new('ShaderNodeMath'); hd.operation = 'LESS_THAN'; hd.inputs[1].default_value = 0.16
+    Lk.new(vo.outputs['Distance'], hd.inputs[0])
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'
+    Lk.new(hd.outputs[0], mx.inputs['Factor']); Lk.new(cr.outputs['Color'], mx.inputs['A'])
+    mx.inputs['B'].default_value = (0.05, 0.035, 0.03, 1.0)
+    dk = N.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.inputs['Factor'].default_value = 0.22
+    Lk.new(mx.outputs['Result'], dk.inputs['A']); dk.inputs['B'].default_value = (0.08, 0.07, 0.07, 1.0)
+    Lk.new(dk.outputs['Result'], bs.inputs['Base Color'])
+    # alpha: inside the ellipse with a soft edge, and only beyond about 70 m from the hook camera
+    sep = N.new('ShaderNodeSeparateXYZ'); Lk.new(geo.outputs['Position'], sep.inputs[0])
+    def mathn(op, a, b=None, v=None):
+        n_ = N.new('ShaderNodeMath'); n_.operation = op
+        if isinstance(a, float): n_.inputs[0].default_value = a
+        else: Lk.new(a, n_.inputs[0])
+        if b is not None:
+            if isinstance(b, float): n_.inputs[1].default_value = b
+            else: Lk.new(b, n_.inputs[1])
+        return n_.outputs[0]
+    ex = mathn('DIVIDE', mathn('SUBTRACT', sep.outputs['X'], 0.6), 820.0)
+    ey = mathn('DIVIDE', mathn('ADD', sep.outputs['Y'], 1800.0), 690.0)
+    rr = mathn('SQRT', mathn('ADD', mathn('MULTIPLY', ex, ex), mathn('MULTIPLY', ey, ey)))
+    edge = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('SUBTRACT', 1.0, rr), 0.22), 0.0), 1.0)
+    hx = mathn('SUBTRACT', sep.outputs['X'], 0.6); hy = mathn('ADD', sep.outputs['Y'], 1580.0)
+    dh = mathn('SQRT', mathn('ADD', mathn('MULTIPLY', hx, hx), mathn('MULTIPLY', hy, hy)))
+    near = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('SUBTRACT', dh, 9.0), 5.0), 0.0), 1.0)
+    north = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('ADD', sep.outputs['Y'], 1100.0), -60.0), 0.0), 1.0)
+    al = mathn('MULTIPLY', mathn('MULTIPLY', edge, near), north)
+    tr = N.new('ShaderNodeBsdfTransparent'); ms = N.new('ShaderNodeMixShader')
+    Lk.new(al, ms.inputs['Fac']); Lk.new(tr.outputs['BSDF'], ms.inputs[1]); Lk.new(bs.outputs['BSDF'], ms.inputs[2])
+    Lk.new(ms.outputs['Shader'], out.inputs['Surface'])
 
 
 def facade_shader(m):
