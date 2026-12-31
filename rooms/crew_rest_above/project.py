@@ -252,7 +252,8 @@ def pillow(inst, c, size, tilt, m, yaw=0.0):
 # ------------------------------------------------------------------------------------------- materials
 DUSTY = (112, 140, 168)
 SAGE, BLUE, CORAL, BUTTER = (134, 170, 128), (112, 148, 190), (230, 134, 110), (240, 204, 112)
-BLANKETS = [SAGE, (176, 196, 172), BLUE, (232, 212, 160), (206, 142, 124), (222, 172, 156)]    # W1 W2 W3 E1 E2 E3
+BLANKETS = [SAGE, (232, 212, 160), BLUE, (232, 212, 160), (214, 150, 132), (150, 176, 146)]
+PILLOWS = [(232, 212, 160), (128, 156, 188), (214, 150, 130), (128, 156, 188), (150, 176, 146), (232, 212, 160)]    # W1 W2 W3 E1 E2 E3
 FADE_W_LO = ['skin_wl', 'lin_wl', 'win_wl', 'winf_wl', 'hold_wl']
 FADE_W_HI = ['skin_wh', 'lin_wh']
 
@@ -296,9 +297,9 @@ def materials():
     mat('sheet', col=srgb(248, 248, 246), rough=0.9)
     for i, c in enumerate(BLANKETS):
         mat(f'blanket{i}', col=srgb(*c), rough=0.95)
-        mat(f'pil{i}', col=srgb(238, 241, 244), rough=0.9)
+        mat(f'pil{i}', col=srgb(*PILLOWS[i]), rough=0.9)
     mat('pillow', col=srgb(248, 248, 246), rough=0.9)
-    mat('curtain', col=srgb(196, 210, 222), rough=0.9)                    # pale grey-blue
+    mat('curtain', col=srgb(138, 162, 190), rough=0.9)                    # dusty blue
     for i in range(6):
         mat(f'bglow{i}', col=srgb(250, 250, 250), rough=0.5, emis=(0.0, 0.0, 0.0))
     mat('rlight', col=srgb(250, 250, 248), rough=0.4, emis=(0.0, 0.0, 0.0))
@@ -306,7 +307,7 @@ def materials():
     mat('net', col=srgb(150, 160, 172), rough=0.9)
     mat('strap', col=srgb(*DUSTY), rough=0.7)
     mat('buckle', col=srgb(200, 204, 208), rough=0.25, f0=0.3, glossy=True)
-    mat('breeze', col=srgb(236, 244, 250), rough=0.9, emis=(0.5, 0.6, 0.7))
+    mat('breeze', col=srgb(190, 216, 242), rough=0.9, emis=(0.55, 0.75, 1.05))
     mat('bottle', col=srgb(214, 232, 240), rough=0.1, f0=0.05, glossy=True)
     mat('mask', col=srgb(*DUSTY), rough=0.8)
     mat('slipper', col=srgb(244, 242, 238), rough=0.9)
@@ -346,13 +347,13 @@ def kit_looks():
     ph.texture('marble', 'marble_01', tile=1.2, tint=srgb(240, 240, 238), tint_amount=0.6, detail=0.7, rough=0.22)
     ph.texture('cush', 'rough_linen', tile=0.3, tint=srgb(*DUSTY), tint_amount=0.9, detail=0.5)
     ph.texture('cush_lt', 'rough_linen', tile=0.3, tint=srgb(214, 220, 226), tint_amount=0.9, detail=0.5)
-    ph.texture('curtain', 'rough_linen', tile=0.3, tint=srgb(196, 210, 222), tint_amount=0.9, detail=0.5)
+    ph.texture('curtain', 'rough_linen', tile=0.3, tint=srgb(138, 162, 190), tint_amount=0.9, detail=0.5)
     ph.texture('mattress', 'cotton_jersey', tile=0.2, tint=srgb(246, 246, 244), tint_amount=0.95, detail=0.5)
     ph.texture('sheet', 'cotton_jersey', tile=0.2, tint=srgb(248, 248, 246), tint_amount=0.95, detail=0.5)
     ph.texture('pillow', 'cotton_jersey', tile=0.2, tint=srgb(248, 248, 246), tint_amount=0.95, detail=0.5)
     for i, c in enumerate(BLANKETS):
         ph.texture(f'blanket{i}', 'knitted_fleece', tile=0.22, tint=srgb(*c), tint_amount=0.9, detail=0.6)
-        ph.texture(f'pil{i}', 'cotton_jersey', tile=0.2, tint=srgb(238, 241, 244), tint_amount=0.95, detail=0.5)
+        ph.texture(f'pil{i}', 'cotton_jersey', tile=0.2, tint=srgb(*PILLOWS[i]), tint_amount=0.95, detail=0.5)
     ph.texture('jacket', 'denim_fabric', tile=0.2, tint=srgb(112, 140, 168), tint_amount=0.9, detail=0.5)
     ph.texture('jacket2', 'rough_linen', tile=0.2, tint=srgb(196, 200, 204), tint_amount=0.9, detail=0.5)
     ph.texture('jacket3', 'knitted_fleece', tile=0.2, tint=srgb(150, 176, 146), tint_amount=0.9, detail=0.5)
@@ -769,6 +770,9 @@ def build_fill_props():
         add(f'nf{i}', xform(lathe([(0, 0), (0.032, 0), (0.032, 0.18), (0.014, 0.21), (0.014, 0.23), (0, 0.23)], 16), T(px - 0.08, py, pz + 0.02)), 'bottle')
         add(f'nf{i}', rbox((px + 0.06, py - 0.005, pz + 0.12), (0.16, 0.02, 0.07), 0.02), 'mask')
         cx, cy, cz = b['cubby']
+        pm = ('bagc', 'bags', 'bagy', 'bagb', 'bagc', 'bagy')[i]
+        add(f'np{i}', rbox((px - 0.07, py - 0.006, pz + 0.14), (0.13, 0.03, 0.12), 0.015), pm)          # a pouch in the net
+        add(f'cf{i}', rbox((cx, cy + 0.19, PLAT + 0.26), (0.16, 0.12, 0.08), 0.02), ('bagb', 'bagy', 'bags', 'bagc', 'bagb', 'bags')[i])  # a jumper on the cubby
     # the strap for E1 (bunk 3), buckled across the blanket at chest height
     b = BUNKS[3]
     zs = PLAT + MATT + 0.02
@@ -957,7 +961,7 @@ def build():
     build_sleeper_blankets()
     vx, vy, vz = BUNKS[3]['vent']
     for k in range(10):
-        add(f'bz{k}', xform(ellipsoid((0, 0, 0), (0.007, 0.007, 0.045), 8), T(vx, vy, vz) @ R('x', 0.5)), 'breeze')
+        add(f'bz{k}', xform(ellipsoid((0, 0, 0), (0.011, 0.011, 0.075), 8), T(vx, vy, vz) @ R('x', 0.5)), 'breeze')
     build_hold()
     build_plane()
     build_clouds()
@@ -1022,7 +1026,8 @@ PL = lambda t: PLANE_AT + np.array([0.0, PLANE_V * (t - 2.09), 0.0])
 
 # (t0, t1, (start, end))  every station is a hard cut
 ST = [
-    (0.00, 2.09, (look(0.20, -9.8, 2.10, 0.0, 2.0, 1.55, 50), look(-0.35, -2.10, 3.30, -1.30, 2.0, 2.95, 56))),      # 0 hook: crane up the section
+    (0.00, 1.20, (look(0.42, 2.55, 3.28, 1.50, 3.35, 2.98, 62), look(0.20, -9.0, 2.20, 0.0, 2.0, 1.75, 52))),          # 0 hook: at the bunk, then rocket back
+    (1.20, 2.09, (look(0.20, -9.0, 2.20, 0.0, 2.0, 1.75, 52), look(0.05, -7.9, 2.35, -0.2, 2.0, 1.95, 52))),          # 0b the cutaway wide drifts
     (2.09, 4.02, (look(-72.0, 792.0, 24.0, 0.0, 704.0, 40.0, 40), look(-60.0, 782.0, 27.0, 0.0, 706.0, 40.0, 38))),        # 1 exterior: front 3/4, below
     (4.02, 6.20, (look(-190.0, 620.0, 95.0, 0.0, 700.0, 38.0, 42), look(-170.0, 646.0, 86.0, 0.0, 704.0, 38.0, 40))),      # 2 exterior: high above, the shadow circles
     (6.20, 7.78, (look(1.10, -0.70, 1.55, 1.05, 4.0, 1.10, 60), look(1.10, 0.10, 1.52, 1.0, 4.6, 1.05, 60))),             # 3 aisle: pops
@@ -1041,7 +1046,7 @@ ST = [
     (28.27, 29.15, (look(-0.70, 0.55, 3.65, 1.45, 1.30, 2.95, 58), look(-0.55, 0.95, 3.50, 1.45, 1.45, 2.95, 58))),      # the tour: the mattress
     (29.15, 30.50, (look(-0.80, 2.45, 3.55, 1.30, 0.90, 3.00, 64), look(-0.65, 1.95, 3.45, 1.30, 0.90, 3.00, 64))),       # the curtain
     (30.50, 31.25, (look(0.62, 1.40, 3.38, 1.17, 2.07, 3.22, 50), look(0.76, 1.62, 3.30, 1.17, 2.07, 3.24, 50))),         # the reading light
-    (31.25, 32.00, (look(0.62, 1.00, 3.15, 1.42, 1.77, 3.84, 52), look(0.72, 1.18, 3.20, 1.42, 1.77, 3.84, 52))),         # the vent
+    (31.25, 32.00, (look(0.30, 0.95, 3.40, 1.45, 1.95, 3.40, 60), look(0.42, 1.12, 3.38, 1.45, 1.95, 3.40, 60))),         # the vent
     (32.00, 32.87, (look(0.85, 1.05, 3.38, 1.80, 2.15, 3.05, 52), look(1.00, 1.35, 3.32, 1.80, 2.15, 3.05, 52))),         # net pocket, cubby
     (32.87, 34.10, (look(-0.65, 0.35, 3.80, 1.50, 1.30, 3.00, 54), look(-0.50, 0.70, 3.70, 1.50, 1.40, 3.00, 54))),         # the strap, from the foot
     (34.10, 35.51, (look(-0.20, 2.60, 3.55, 1.50, 1.20, 3.05, 56), look(0.05, 2.35, 3.45, 1.50, 1.20, 3.05, 56))),       # asleep
@@ -1050,7 +1055,7 @@ ST = [
     (39.55, DUR, (look(-11.0, -6.0, 4.0, 0.0, 3.4, 1.4, 50), look(-2.0, -13.2, 6.0, 0.0, 3.8, 1.3, 50))),                  # 21 final orbit
 ]
 PAN = 11.0
-CUTS = [s[0] for s in ST[1:]]
+CUTS = [s[0] for s in ST[1:] if s[0] != 1.20]
 
 
 def _pose(a, b, s):
@@ -1060,7 +1065,7 @@ def _pose(a, b, s):
 
 
 def pan_of(i):
-    if i in (0, len(ST) - 1) or 2.0 < ST[i][0] < 6.0:
+    if i in (0, 1, len(ST) - 1) or 2.0 < ST[i][0] < 6.0:
         return 0.0
     return PAN * (1 if i % 2 else -1)
 
@@ -1075,7 +1080,7 @@ def camera(t):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
             if i == 0:
-                s = 1 - (1 - u) ** 2.4                     # the hook: a fast crane that eases out
+                s = 0.03 * u / 0.12 if u < 0.12 else 0.03 + 0.97 * (smooth((u - 0.12) / 0.88) ** 0.75)   # a beat on the landing, then rocket back
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
             elif ST[i][0] in (19.88, 21.80):
@@ -1143,7 +1148,7 @@ def lights(mats4, vis):
     Ls.append(facing((0.0, 3.6, zc_of(0.0) - 0.06), (0, 0, -1), 0.9, 8.6, kk(LCOOL, 1.4 * dim)))  # 4 crown aisle
     for b in BUNKS:                                                                                 # 5..10 bunk glows
         gx, gy, gz = b['glow']
-        Ls.append(facing((gx, gy, gz), (-b['side'] * 0.5, 0, -1), 0.35, 1.7, kk(LCOOL, 7.0 * glow_level(b['i'], t))))
+        Ls.append(facing((gx, gy, gz), (-b['side'] * 0.5, 0, -1), 0.35, 1.7, kk(LCOOL, 4.2 * glow_level(b['i'], t))))
     b = BUNKS[3]
     lx, ly, lz = b['rl']
     Ls.append(spot_rect((lx, ly - 0.02, lz - 0.01), (0.0, -0.55, -1.0), 0.06, kk(LWARMW, 16.0 * rl_level(t)), 2.0))   # 11 reading light
@@ -1229,13 +1234,14 @@ def timeline():
             if k < 6:
                 tl.custom(nm, lambda t: (I4, plane_on(t)))
     cap_piv = np.array([R_IN, 0.0, 3.2])
-    tl.custom('cap', lambda t: (about(cap_piv, S(max(0.002, 1 - ramp(t, *CAP_T)), 1, 1)), t < CAP_T[1] + 0.02))
+    tl.custom('cap', lambda t: (I4, False))
 
     # ---------------- hook (0-2.09): passengers and the sleeper present (a flash-forward), bunks glowing
     E(0.05, 'hook_hit', 1.0, 'hit')
-    E(0.10, 'cap_wipe', 0.7, 'swish')
-    E(0.30, 'reveal_pop', 0.5, 'pop', f0=520)
-    E(0.55, 'reveal_ding', 0.35, 'ding', note=79)
+    E(0.14, 'hook_blanket', 0.8, 'thud')
+    E(0.20, 'hook_pop', 0.45, 'pop', f0=520)
+    E(1.05, 'hook_pull', 0.7, 'cut', len=0.75)
+    E(1.22, 'reveal_ding', 0.35, 'ding', note=79)
     for c in CUTS:
         E(c - 0.02, f'cut{c:.2f}', 0.55, 'cut', len=0.35)
 
@@ -1308,6 +1314,9 @@ def timeline():
 
         def blk(t, i=i, piv=piv):
             if t < 2.09:
+                if i == 4:                                  # the hook: the blanket drops on at the lens
+                    M = land_M(t, 0.14, 0.34, (0.0, -0.10, 0.75), piv)
+                    return orI(M), M is not None
                 return I4, i not in (0, 3)
             M = land_M(t, BLK_T[i], 0.36, (0.0, 0.0, 0.55), piv)
             if M is None:
@@ -1447,7 +1456,7 @@ def timeline():
             if u < 0 or u > 1:
                 return I4, False
             ang = 2.4 * k
-            d = np.array([0.10 * math.cos(ang) * u, -0.10 * u - 0.03 * math.sin(ang) * u, -0.55 * u])
+            d = np.array([0.08 * math.cos(ang) * u, 0.32 * u * u + 0.04 * math.sin(ang) * u, -0.70 * u + 0.18 * u * u])
             sc_ = 1.0 - 0.6 * u
             return T(*d) @ about(vpos, S(sc_, sc_, sc_)), True
         tl.custom(f'bz{k}', bz)
@@ -1735,13 +1744,24 @@ def world_hook(bpy, sc, world):
         cam = nt.nodes.new('ShaderNodeMix'); cam.data_type = 'RGBA'
         nt.links.new(lp.outputs['Is Camera Ray'], cam.inputs['Factor'])
         nt.links.new(env.outputs['Color'], cam.inputs[6]); nt.links.new(sky.outputs[2], cam.inputs[7])
-        nt.links.new(cam.outputs[2], bg.inputs['Color'])
+        geo = nt.nodes.new('ShaderNodeTexCoord'); sepz = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(geo.outputs['Generated'], sepz.inputs[0])
+        grad = nt.nodes.new('ShaderNodeValToRGB')
+        grad.color_ramp.elements[0].position = 0.0; grad.color_ramp.elements[0].color = (0.78, 0.87, 0.98, 1)
+        grad.color_ramp.elements[1].position = 0.6; grad.color_ramp.elements[1].color = (0.36, 0.56, 0.88, 1)
+        nt.links.new(sepz.outputs['Z'], grad.inputs['Fac'])
+        clean = nt.nodes.new('ShaderNodeMix'); clean.data_type = 'RGBA'; clean.inputs['Factor'].default_value = 0.65
+        nt.links.new(cam.outputs[2], clean.inputs[6]); nt.links.new(grad.outputs['Color'], clean.inputs[7])
+        both = nt.nodes.new('ShaderNodeMix'); both.data_type = 'RGBA'
+        nt.links.new(lp.outputs['Is Camera Ray'], both.inputs['Factor'])
+        nt.links.new(cam.outputs[2], both.inputs[6]); nt.links.new(clean.outputs[2], both.inputs[7])
+        nt.links.new(both.outputs[2], bg.inputs['Color'])
         bg.inputs['Strength'].default_value = float(os.environ.get('CR_HDRI', '1.3'))
         rot_node = mp
         # the sun arcs across the sky during the flight (line 2): rotate the sky about z
         for f in range(nfr):
             t = f / fps
-            r = math.radians(40.0 + (60.0 * ramp(t, 2.09, 4.02) + 230.0 * ramp(t, 4.02, 6.2) if 2.09 <= t < 6.2 else 0.0))
+            r = math.radians(40.0 + (60.0 * ramp(t, 2.09, 4.02) + 110.0 * ramp(t, 4.02, 6.2) if 2.09 <= t < 6.2 else 0.0))
             mp.inputs['Rotation'].default_value = (0.0, 0.0, r)
             mp.inputs['Rotation'].keyframe_insert('default_value', frame=f + 1)
     # x-ray wipes

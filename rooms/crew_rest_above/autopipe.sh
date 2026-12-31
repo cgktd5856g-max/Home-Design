@@ -52,11 +52,11 @@ fi
 # grade: match the tuned preview's warmth (finals read cooler), then encode both versions
 WARM=$(python3 rooms/$S/grade_pick.py $F/frames $W/prev/frames $SAT 0.08 2>> $LOG)
 [ -z "$WARM" ] && WARM=0.08
-echo "grade $SAT,$WARM,1.0" >> $LOG
+echo "grade $SAT,$WARM,0.88" >> $LOG
 mkdir -p out
 for v in long:final_voice.wav long_voice_sfx:final_voice_sfx.wav; do
   name=${v%%:*}; wav=${v##*:}
-  python3 rooms/$S/encode.py $F/frames 25 $W/work/frames.json $W/work/$wav out/${S}_$name.mp4 --grade $SAT,$WARM,1.0 --crf 20 --target 150 >> $LOG 2>&1
+  python3 rooms/$S/encode.py $F/frames 25 $W/work/frames.json $W/work/$wav out/${S}_$name.mp4 --grade $SAT,$WARM,0.88 --crf 20 --target 150 >> $LOG 2>&1
   sz=$(stat -c %s out/${S}_$name.mp4)
   if [ "$sz" -gt 50000000 ]; then
     ffmpeg -v error -y -i out/${S}_$name.mp4 -c:v libx264 -crf 21 -preset medium -pix_fmt yuv420p -movflags +faststart -c:a copy out/${S}_$name.tmp.mp4 && mv out/${S}_$name.tmp.mp4 out/${S}_$name.mp4
@@ -68,7 +68,7 @@ ffmpeg -v error -y -ss 41.6 -i out/${S}_long.mp4 -frames:v 1 -q:v 2 out/${S}_sti
 { echo "== hh_metrics (long)"; python3 research/hh_metrics.py out/${S}_long.mp4
   echo "== brightness / stills / black patches"; python3 rooms/$S/bright.py out/${S}_long.mp4
   echo "== qa"; python3 pipeline/qa.py $W/work out/${S}_long.mp4
-  echo "== grade $SAT,$WARM,1.0"; ls -la out/${S}_*; } > rooms/$S/final_metrics.txt 2>&1
+  echo "== grade $SAT,$WARM,0.88"; ls -la out/${S}_*; } > rooms/$S/final_metrics.txt 2>&1
 
 git add out/${S}_long.mp4 out/${S}_long_voice_sfx.mp4 out/${S}_still.jpg rooms/$S/final_metrics.txt >> $LOG 2>&1
 git commit -q -m "crew_rest_above: final long cut (voice + music + sfx), voice + sfx cut, still, metrics
