@@ -771,6 +771,7 @@ def fx_specs():
     SPLASH_SPEC.clear(); DUST_SPEC.clear()
     SPLASH_SPEC.append((HOSE_T + 0.42, 1.45, PY1 - 0.47, 1.0))                  # 0: the hose stream hits the floor
     SPLASH_SPEC.append((KID_T['splash'], 0.4, 2.0, 2.4))                        # 1: the cannonball
+    SPLASH_SPEC.append((KID_T['surf'] + 0.05, 0.8, 2.0, 0.9))                   # 2: the kid surfaces
     for s in range(N_SCOOP):
         i = scoop_cols(s)[0]
         DUST_SPEC.append((DIG0 + s * DIG_DT + 0.02, 0.5 * (COLS_X[i] + COLS_X[i + 1]), 1.8, 1.3))
@@ -811,13 +812,14 @@ ST = [
     (25.04, 26.00, (look(-2.4, -0.4, 0.55, 0.0, 3.6, -0.5, 56), look(-0.6, -0.8, 0.40, 1.6, 3.6, -0.5, 56)), True),     # 14 tiles
     (26.00, 27.06, (look(3.4, -1.6, 1.4, 0.4, 2.4, -1.4, 56), look(1.6, -2.2, 1.9, -0.6, 2.4, -1.4, 56)), True),       # 15 plaster wipe
     (27.17, 28.50, (look(-0.6, 0.6, 1.5, 1.5, 3.4, -0.7, 58), look(0.0, 1.1, 1.2, 1.5, 3.4, -0.9, 58)), True),          # 16 the hose
-    (28.50, 30.10, (look(1.2, -3.4, -0.4, 1.4, 1.6, -1.4, 54), look(0.0, -3.0, -0.3, 0.2, 1.6, -1.2, 54)), True),      # 17 water rising (section)
+    (28.50, 30.10, (look(2.0, -3.6, -0.6, 1.8, 1.6, -1.4, 54), look(-0.8, -2.6, -0.1, -0.4, 1.6, -1.0, 54)), True),      # 17 water rising (section)
     (30.10, 31.66, (look(5.6, -7.6, 3.6, 0.0, 1.8, -0.9, 48), look(2.4, -9.4, 2.4, 0.0, 1.8, -0.9, 48)), True),         # 18 the fill, wide
     (31.79, 33.36, (look(2.6, 4.6, 1.3, -1.0, 8.0, 0.6, 58), look(2.2, 3.2, 1.2, -0.8, 5.0, 0.6, 58)), True),           # 19 the kid runs
     (33.36, 34.30, (look(4.6, 0.9, 0.55, -0.2, 3.0, 0.6, 58), look(4.2, 0.7, 0.45, 0.0, 2.6, 0.3, 58)), True),          # 20 the jump
     (34.30, 35.30, (look(1.4, -4.2, -0.5, 0.4, 1.6, -0.6, 52), look(0.9, -3.2, -0.8, 0.4, 1.6, -0.9, 50)), True),       # 21 aquarium: splash
     (35.30, 36.30, (look(-1.4, -3.6, -1.2, 0.6, 1.6, -1.0, 54), look(-0.6, -2.8, -0.9, 0.8, 1.6, -0.8, 52)), True),     # 22 aquarium: kid rises
-    (36.40, DUR, (look(5.4, -7.0, 3.6, -0.2, 3.2, -0.6, 52), look(9.6, -9.4, 6.8, -0.6, 3.8, -0.4, 46)), False),        # 23 final drift
+    (36.36, 37.86, (look(3.4, -2.4, 1.7, 0.8, 2.0, -0.2, 54), look(2.2, -1.2, 1.1, 0.8, 2.0, -0.3, 52)), True),          # 23 the kid surfaces
+    (37.96, DUR, (look(4.2, -5.6, 2.8, -0.2, 3.0, -0.6, 54), look(8.8, -9.4, 6.6, -0.6, 3.8, -0.4, 46)), True),          # 24 final drift
 ]
 PAN = 9.0
 SHAKES = []                                      # (t, amplitude)
@@ -856,7 +858,7 @@ def camera(t):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
             if i == len(ST) - 1:
-                s = 0.45 * u + 0.55 * math.sin(math.pi * u / 2)
+                s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
@@ -1380,6 +1382,8 @@ def timeline():
         tl.custom(f'dst{k}', dust)
     ev(KID_T['splash'], 'splash_hit', 1.0, 'hit')
     evd(KID_T['splash'] + 0.02, 'splash', 0.95, 'bp_splash')
+    evd(KID_T['surf'] + 0.05, 'surf_spl', 0.4, 'bp_splash')
+    ev(37.96 + 0.05, 'final_chime', 0.45, 'chime2')
     SHAKES.append((KID_T['splash'], 0.9))
     rngb = np.random.default_rng(13)
     for k in range(N_BUB):
