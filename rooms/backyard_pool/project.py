@@ -266,7 +266,7 @@ def build_block():
     V[:, 0] = np.stack([xs_in, np.zeros_like(xs_in), ex_floor(xs_in)], 1); V[:, 1] = np.stack([xs_in, np.full_like(xs_in, EY1), ex_floor(xs_in)], 1)
     add('hole', oriented(gtri(V), (0, 0, 1)), 'dirt_in')
     # the layout paint line round the dig (frame 1: the pool's outline)
-    w, o = 0.06, 0.03
+    w, o = 0.13, 0.03
     for (x0, y0, x1, y1) in ((EX0 - o - w, EY1 + o, EX1 + o + w, EY1 + o + w), (EX0 - o - w, 0.0, EX0 - o, EY1 + o),
                              (EX1 + o, 0.0, EX1 + o + w, EY1 + o)):
         add('chalk', quad((x0, y0, 0.004), (x1, y0, 0.004), (x1, y1, 0.004), (x0, y1, 0.004), (0, 0, 1)), 'chalk')
@@ -814,7 +814,7 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 1.25, (look(-6.6, -3.0, 2.9, -0.6, 2.2, -0.4, 60), look(-5.9, -2.3, 2.6, -0.4, 2.2, -0.5, 58)), False),       # 0 hook
+    (0.00, 1.25, (look(-6.4, -3.0, 2.3, -0.4, 2.0, -0.4, 60), look(-5.7, -2.3, 2.1, -0.2, 2.0, -0.5, 58)), False),       # 0 hook
     (1.55, 3.16, (look(5.5, -8.6, 6.2, -0.2, 3.0, -0.6, 50), look(6.6, -9.8, 7.4, 0.0, 3.4, -0.6, 48)), False),          # 1 wide
     (3.24, 5.05, (look(-9.0, -3.6, 4.0, -1.2, 3.2, -0.9, 50), look(-8.2, -4.8, 3.6, -0.4, 3.0, -1.0, 50)), True),        # 2 dig 3/4
     (5.05, 7.62, (look(-3.4, -8.8, 0.8, -1.2, 1.6, -1.2, 44), look(2.6, -8.8, 0.6, 1.6, 1.6, -1.4, 44)), True),          # 3 section slide
@@ -829,12 +829,12 @@ ST = [
     (23.22, 24.20, (look(-6.4, -3.4, 5.6, -0.4, 2.4, -0.4, 52), look(-4.4, -5.0, 6.4, 0.0, 2.2, -0.5, 52)), True),      # 12 coping, high
     (24.20, 25.04, (look(5.6, -2.6, 2.8, 1.0, 2.6, -0.6, 54), look(4.2, -3.4, 2.4, 0.0, 2.6, -0.7, 54)), True),         # 13 coping, east
     (25.04, 26.00, (look(-2.4, 0.7, 0.95, 0.0, 3.6, -0.35, 54), look(-0.8, 0.7, 0.85, 1.6, 3.6, -0.35, 54)), True),     # 14 tiles
-    (26.00, 27.06, (look(3.4, -1.6, 1.4, 0.4, 2.4, -1.4, 56), look(1.6, -2.2, 1.9, -0.6, 2.4, -1.4, 56)), True),       # 15 plaster wipe
+    (26.00, 27.06, (look(3.4, -1.6, 1.4, 0.4, 3.0, -0.8, 56), look(1.6, -2.2, 1.9, -0.6, 3.0, -0.8, 56)), True),       # 15 plaster wipe
     (27.17, 28.50, (look(-0.6, 0.6, 1.5, 1.5, 3.4, -0.7, 58), look(0.0, 1.1, 1.2, 1.5, 3.4, -0.9, 58)), True),          # 16 the hose
     (28.50, 30.10, (look(2.0, -3.6, -0.6, 1.8, 1.6, -1.4, 54), look(-0.8, -2.6, -0.1, -0.4, 1.6, -1.0, 54)), True),      # 17 water rising (section)
     (30.10, 31.66, (look(5.6, -7.6, 3.6, 0.0, 1.8, -0.9, 48), look(2.4, -9.4, 2.4, 0.0, 1.8, -0.9, 48)), True),         # 18 the fill, wide
     (31.79, 33.36, (look(2.6, 4.6, 1.3, -1.0, 8.0, 0.6, 58), look(2.2, 3.2, 1.2, -0.8, 5.0, 0.6, 58)), True),           # 19 the kid runs
-    (33.36, 34.30, (look(3.4, 2.3, 0.45, -0.2, 3.0, 0.6, 58), look(3.1, 2.0, 0.40, 0.0, 2.6, 0.3, 58)), True),          # 20 the jump
+    (33.36, 34.30, (look(3.8, 2.2, 0.55, -0.2, 3.0, 0.6, 68), look(3.5, 1.9, 0.50, 0.0, 2.6, 0.3, 68)), True),          # 20 the jump
     (34.30, 34.95, (look(3.0, -1.2, 0.55, 0.4, 2.0, 0.2, 56), look(2.7, -0.9, 0.50, 0.4, 2.0, 0.2, 56)), True),         # 21 the splash crown
     (34.95, 36.30, (look(1.4, -4.2, -0.5, 0.4, 1.6, -0.7, 52), look(-0.6, -3.0, -0.9, 0.8, 1.6, -0.9, 52)), True),     # 22 aquarium: kid swims up
     (36.36, 37.86, (look(3.4, -2.4, 1.7, 0.8, 2.0, -0.2, 54), look(2.2, -1.2, 1.1, 0.8, 2.0, -0.3, 52)), True),          # 23 the kid surfaces
@@ -886,9 +886,9 @@ def camera(t):
                 c = kid_track(c, t)
             if i == 6:                                    # ride along with the builder as he sprays
                 bx, by = BD_SPOT_CACHE(t)
-                p = np.array(c['pos']); p[0] = bx + 1.6 + 0.3 * (s - 0.5); p[1] -= 0.5
+                p = np.array(c['pos']); p[0] = bx + 2.0 + 0.3 * (s - 0.5); p[1] -= 1.3; p[2] += 0.35
                 c = dict(c); c['pos'] = tuple(p)
-                d = np.array([bx + 0.1, 3.0, -1.0]) - p
+                d = np.array([bx + 0.45, 3.0, -1.0]) - p
                 c['yaw'] = math.degrees(math.atan2(d[0], d[1])); c['pitch'] = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
             return shake(c, t)
         n0, _, (na, nb), cut = ST[i + 1]
