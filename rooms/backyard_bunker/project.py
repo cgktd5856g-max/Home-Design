@@ -207,7 +207,7 @@ def materials():
     mat('pgrav', tex=3, col=srgb(222, 218, 208), p=(0.2,))
     mat('pipe', col=srgb(*SAGE), rough=0.35, f0=0.05, glossy=True)
     mat('filter', col=srgb(196, 204, 210), rough=0.4, f0=0.06, glossy=True)
-    mat('air', col=srgb(120, 190, 255), rough=0.3, emis=(0.30, 0.80, 2.0))
+    mat('air', col=srgb(90, 170, 255), rough=0.3, emis=(0.20, 0.65, 1.9))
     mat('dome', col=srgb(214, 232, 240), rough=0.05, f0=0.08, glossy=True)
     mat('planter', tex=2, col=srgb(206, 176, 136), p=(0, 2.0), rough=0.7)
     mat('psoil', tex=3, col=srgb(150, 126, 104), p=(0.1,))
@@ -927,7 +927,7 @@ WM = BD = None
 
 
 N_DUST = 8
-N_AIR = 32
+N_AIR = 40
 
 
 def build_fx():
@@ -1050,9 +1050,18 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 
 F = FZ
+
+
+def orbit(tx, ty, tz, az, el, dist, vf=60.0):
+    """A camera looking at (tx, ty, tz) from azimuth az (degrees from north, toward the camera), elevation el."""
+    a, e = math.radians(az), math.radians(el)
+    x = tx - dist * math.cos(e) * math.sin(a); y = ty - dist * math.cos(e) * math.cos(a); z = tz + dist * math.sin(e)
+    return look(x, y, z, tx, ty, tz, vf)
+
+
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 0.74, (look(0.95, -5.9, 1.55, 1.75, 0.9, -1.60, 60), look(1.30, -3.75, 0.70, 1.75, 0.9, -1.65, 60)), False),        # 0 hook: split from above, fast push in
+    (0.00, 0.74, (orbit(1.45, 0.9, -1.55, 8.0, 34.0, 6.2, 60), orbit(1.45, 0.9, -1.55, 5.0, 34.0, 4.5, 60)), False),        # 0 hook: split from above, fast push in
     (0.74, 1.04, (look(2.20, -0.50, 1.70, 2.95, 1.05, -0.4, 66), look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66)), True),           # 1 over the hatch: lid flips
     (1.04, 1.56, (look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66), P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68)), False),             # 2 the dive down the shaft
     (1.56, 3.52, (P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68), look(4.2, -6.4, 1.6, 0.6, 1.5, -1.4, 54)), False),                 # 3 pull back out and up
@@ -1064,7 +1073,7 @@ ST = [
     (13.55, 15.62, (look(5.6, -2.8, 3.3, 2.7, 1.1, 0.10, 54), look(4.7, -2.1, 2.6, 2.8, 1.1, 0.15, 54)), True),                 # 8 tiles, lid, planter
     (15.62, 17.45, (look(-4.9, -7.2, 2.9, 0.4, 1.2, -1.5, 52), look(-3.7, -7.6, 2.2, 0.2, 1.2, -1.6, 52)), True),               # 9 x-ray: pipe
     (17.45, 19.30, (look(-3.3, -3.1, 0.9, -1.55, 1.6, -0.9, 56), look(-2.3, -1.8, -0.5, -1.45, 1.4, -2.1, 58)), True),            # 11 air down the pipe, pushing in
-    (19.30, 21.30, (look(-3.70, -4.70, AZ + 1.05, 0.10, 1.2, AZ - 0.30, 58), look(-3.20, -4.20, AZ + 0.95, 0.25, 1.2, AZ - 0.30, 58)), True),  # 12 money shot: 3/4 of the whole shell
+    (19.30, 21.30, (orbit(-0.30, 1.30, AZ - 0.10, 52.0, 10.0, 5.6, 58), orbit(-0.25, 1.30, AZ - 0.05, 46.0, 9.0, 3.9, 58)), True),  # 12 money shot: 3/4 of the shell, pushing in
     (21.30, 22.90, (look(-1.70, -1.55, F + 0.95, -0.25, 1.5, F + 1.20, 56), look(-1.25, -1.30, F + 1.25, -0.20, 1.5, F + 1.20, 56)), True),  # 12 cubbies close
     (22.90, 24.35, (look(1.05, -1.95, F + 1.45, 1.80, 1.7, F + 0.95, 58), look(1.40, -1.55, F + 1.55, 1.85, 1.7, F + 1.05, 58)), True),    # 13 kitchen
     (24.35, 26.20, (look(1.65, -1.70, F + 1.25, 2.70, 1.5, F + 0.85, 58), look(2.15, -1.40, F + 1.10, 2.85, 1.5, F + 0.80, 58)), True),    # 14 pegboard, water
@@ -1074,8 +1083,8 @@ ST = [
     (30.75, 32.05, (look(1.05, -1.65, F + 1.05, -0.35, 0.62, F + 0.40, 58), look(0.85, -1.45, F + 0.95, -0.35, 0.62, F + 0.45, 58)), True),   # 18 table rises
     (32.05, 34.05, (look(1.75, -0.85, F + 0.55, 2.95, 1.25, F + 1.75, 62), look(1.90, -0.95, F + 0.60, 2.95, 1.25, F + 1.05, 62)), True),     # 19 the climb
     (34.05, 35.72, (look(2.20, -1.90, F + 1.35, 1.8, 0.9, F + 0.85, 58), look(1.55, -1.85, F + 1.25, 0.9, 0.8, F + 0.80, 58)), True),       # 20 walk to the table
-    (35.72, 37.55, (look(1.75, -3.95, 0.85, 1.95, 0.9, -1.60, 62), look(1.85, -4.45, 1.00, 1.95, 0.9, -1.60, 62)), True),      # 22 payoff: split from above
-    (37.55, 39.30, (look(3.90, -3.20, 1.00, 1.55, 0.9, -1.65, 62), look(3.25, -3.85, 1.10, 1.55, 0.9, -1.65, 62)), True),      # 23 payoff: orbit from the east
+    (35.72, 37.55, (orbit(1.05, 0.9, -1.60, 4.0, 34.0, 4.5, 60), orbit(1.10, 0.9, -1.60, 1.0, 35.0, 5.0, 60)), True),      # 22 payoff: split from above
+    (37.55, 39.30, (orbit(1.20, 0.9, -1.65, -34.0, 32.0, 4.1, 60), orbit(1.20, 0.9, -1.65, -24.0, 33.0, 4.6, 60)), True),      # 23 payoff: orbit from the east
     (39.30, DUR, (look(4.6, -7.2, 3.2, 0.3, 2.0, -1.5, 50), look(6.6, -8.6, 4.6, 0.0, 2.4, -1.4, 48)), True),                           # 23 final wide
 ]
 PAN = 7.0
@@ -1704,7 +1713,7 @@ def timeline():
             d -= l
         return path[-1]
     for k in range(N_AIR):
-        t0 = AIR[0] + 0.045 * k
+        t0 = AIR[0] + 0.037 * k
 
         def af(t, t0=t0, k=k):
             if REST:
