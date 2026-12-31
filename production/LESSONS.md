@@ -233,6 +233,10 @@ looks better.
 - In an x-ray cut, fade the cut in while the camera is above the water, then hard-cut to the low station. A camera below the waterline during the fade renders a dark frame. (V3)
 - Under transparent water, a surface coplanar with another renders as a dark disc, and an open-ended lathe segment shows a black square at the x-ray cut. Offset surfaces by 6 cm and cap the ends. (V3)
 
+- X-ray fades through shelves full of books render black at transparent_bounces 4: set 32 for any room with x-ray fades (it costs about 2x on those frames only). Render one mid-fade frame in the Blender look test, not just the fully on and off states. (V6)
+- autopipe's black-frame re-render reuses the same settings, so it can't fix a deterministic failure. Read final_metrics.txt (min second, dark frames) before calling the render done. (V6)
+- A wasted closet floor in a bright accent (pink) reads as a second accent and a warm cast: keep the "before" spaces pale grey or bare light oak. (V6)
+
 - Gate every static piece (rails, stations, farm rows) on the moment its parent lands, or it floats in the sky from frame 0. Hide a dense far crowd once the camera leaves crowd level: it reads as a pink smudge. (V5)
 - A megastructure seen from far away reads as a featureless mound. Stripe it with bold, continuous colour bands (a green planter band, blue-grey glass, a white slab per tier), and give the plain a river, tree clusters and roads. (V5)
 - Emissive "grow light" pink reads as a magenta cast on a phone: use near-white emission with a faint cool tint. Make greenery a deep, rough green (about 64,114,50, roughness 0.6 or more); pale greens read as toy plastic. (V5)
@@ -289,6 +293,7 @@ Fill in the views after posting (7 days).
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
 | E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
+| V6 How Does a Bookshelf Become the Door to a Secret Room? (voiced explainer, top-viewed replica, 39.4 s, Kokoro voice, pro chain, whole room) | 9.7 / 1.6 s / 11.17 / 0.2 s / 163 / 0.23 / 33.2: all pass; every second 141 or brighter; 14 h 02 min render + 1 h 54 min black-frame fix | 8 / 8 | | |
 | V5 How Do You Fit One Million People in One Building? (voiced explainer, top-viewed replica, 42.6 s, Kokoro voice, pro chain, outdoors) | 9.2 / 0.8 s / 5.86 / 0.2 s / 169 / 0.21 / 16.4: misses warm (kept pale); every second 142 or brighter except 133 at 29 s (farm corridor cut); 8 h 52 min render | 6.5 / 6 | | |
 | V7 How a Hole in Your Yard Becomes a Swimming Pool (voiced explainer, top-viewed replica, 40.0 s, Kokoro voice, pro chain, outdoors) | 9.8 / 1.0 s / 7.28 / 1.0 s / 170 / 0.25 / 26.9: misses fb only (hook first second at 25 fps); every second 151 or brighter; about 8.5 h render | 8 / 6 | | |
 | V4 How a Nail Becomes an Airplane Rivet (voiced explainer, top-viewed replica, 42.2 s, Kokoro voice) | 6.3 / 1.8 s / 3.75 / 0.2 s / 168 / 0.11 / -7.4: misses dmed, s10 (0.37), sat and warm; 8-14 s at 119-152 (colour tray, machine close-ups); 9.2 h render | 5 / 5 | | |
