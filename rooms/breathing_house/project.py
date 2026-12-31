@@ -321,13 +321,13 @@ def materials():
     mat('clay', tex=3, col=srgb(222, 200, 168), p=(0.05,))
     mat('gravel', tex=3, col=srgb(214, 208, 196), p=(0.18,))
     mat('dirt_in', tex=3, col=srgb(176, 150, 118), p=(0.05,))
-    mat('base', col=srgb(236, 236, 234), rough=0.9)
+    mat('base', col=srgb(226, 230, 236), rough=0.9)
     mat('xglow', col=srgb(200, 228, 250), rough=0.9, emis=(0.0, 0.0, 0.0))     # the x-ray depth backing (Blender only)
     mat('pipe', col=srgb(214, 218, 220), rough=0.45, f0=0.04, glossy=True)
     mat('pipe_in', col=srgb(190, 196, 200), rough=0.6)
     mat('pipe_rim', col=srgb(232, 234, 234), rough=0.5)
     mat('mesh', tex=7, col=srgb(120, 124, 130), col2=srgb(200, 204, 208), p=(0.012, 0.5, 0.0), rough=0.5)
-    mat('fanm', col=srgb(244, 244, 242), rough=0.35, f0=0.04, glossy=True)
+    mat('fanm', col=srgb(*DUSTY), rough=0.35, f0=0.04, glossy=True)
     mat('slab', tex=3, col=srgb(214, 214, 210), p=(0.04,))
     mat('wall_w', col=srgb(246, 246, 244), rough=0.75)
     mat('ceil', col=srgb(248, 248, 246), rough=0.85)
@@ -347,7 +347,7 @@ def materials():
     mat('sheer', col=srgb(250, 250, 248), rough=0.9)
     mat('stone', tex=11, col=srgb(236, 234, 230), col2=srgb(180, 178, 176), rough=0.25, f0=0.04, glossy=True)
     mat('pave', tex=3, col=srgb(226, 222, 214), p=(0.04,))
-    mat('vent_d', col=srgb(70, 72, 76), rough=0.7)
+    mat('vent_d', col=srgb(150, 154, 158), rough=0.7)
     mat('ghost', col=srgb(214, 232, 246), rough=0.4)
     mat('ghost_d', col=srgb(150, 172, 192), rough=0.5)
     mat('ghost_line', col=srgb(236, 244, 250), rough=0.5, emis=(0.5, 0.55, 0.6))
@@ -488,7 +488,7 @@ def build_pipe():
     for b in range(5):
         a = 2 * math.pi * b / 5
         Mb = T(-0.9, 0.0, zc) @ R('z', a) @ R('x', math.radians(28))
-        add('fan', xform(rbox((0.05, 0, 0), (0.07, 0.042, 0.006), 0.003), Mb), 'fanm')
+        add('fan', xform(rbox((0.055, 0, 0), (0.075, 0.05, 0.007), 0.003), Mb), 'fanm')
     add('fan', box(-0.9 - 0.006, 0.0, zc - 0.006, -0.9 + 0.006, R_IN, zc + 0.006), 'pipe_in')       # the strut
     # the intake post at the east end of the lawn (cut open by the section too): a hollow stem, a mesh band, a cap
     c = (INTAKE_X, 0.0)
@@ -545,8 +545,8 @@ def build_house():
     x0, x1, vy0, vy1, z0, z1 = VENT
     add('vent', box(x0, vy0, z0, x1, vy0 + 0.03, z1), 'oak')
     add('vent', box(x0, vy1 - 0.03, z0, x1, vy1, z1), 'oak')
-    add('vent', box(x0, vy0, z1 - 0.03, x1, vy1, z1), 'oak')
-    add('vent', box(x0, vy0, z0, x1, vy1, z0 + 0.03), 'oak')
+    add('vent', box(x0, vy0 + 0.03, z1 - 0.03, x1, vy1 - 0.03, z1), 'oak')
+    add('vent', box(x0, vy0 + 0.03, z0, x1, vy1 - 0.03, z0 + 0.03), 'oak')
     add('vent', quad((x0 + 0.08, vy0, z0), (x0 + 0.08, vy1, z0), (x0 + 0.08, vy1, z1), (x0 + 0.08, vy0, z1), (-1, 0, 0)), 'vent_d')
     for z in np.linspace(z0 + 0.06, z1 - 0.06, 6):
         P, N = box(x0 - 0.002, vy0 + 0.03, -0.012, x0 + 0.05, vy1 - 0.03, 0.012)
@@ -636,18 +636,18 @@ def build_garden():
 
 
 # ------------------------------------------------------------------------------------------- fx pieces
-N_AIR = 46                                         # air bits travelling along the pipe
+N_AIR = 70                                         # air bits travelling along the pipe
 N_PUFF = 22                                        # cool puff / streaks out of the vent
 N_HAZE = 10                                        # warm haze cards in the room
 N_HEAT = 24                                        # small warm motes in the room (and over the lawn)
 N_BUG = 40
-N_FLAKE = 70
+N_FLAKE = 120
 N_SHAKE = 6
 
 
 def build_fx():
     for k in range(N_AIR):
-        add(f'air{k}', ellipsoid((0, 0, 0), (0.042, 0.042, 0.042), 8), 'air')
+        add(f'air{k}', ellipsoid((0, 0, 0), (0.055, 0.055, 0.055), 8), 'air')
     for k in range(N_PUFF):
         add(f'puff{k}', ellipsoid((0, 0, 0), (0.09, 0.022, 0.022), 8), 'cool')
     for k in range(N_HAZE):
@@ -663,7 +663,7 @@ def build_fx():
         add(f'bug{k}', ellipsoid((0.012, -0.002, 0.008), (0.012, 0.006, 0.002), 5), 'wing')
     for k in range(N_FLAKE):
         if BLENDER_RUN:
-            card(f'flk{k}', 'flake', 0.10)
+            card(f'flk{k}', 'flake', 0.13)
         else:
             add(f'flk{k}', ellipsoid((0, 0, 0), (0.02, 0.02, 0.02), 5), 'flake')
     # the ghost air conditioner (an outdoor box with a round fan grille, no logo, no display) on the east facade
@@ -676,14 +676,14 @@ def build_fx():
              (gx + 0.343, cy_ + 0.26 * math.cos(b), cz_ + 0.26 * math.sin(b))) for a, b in zip(ang, ang[1:])]
     add('ghost_ac', oriented((np.array(tris), None), (1, 0, 0)), 'ghost_d')
     for b in range(4):                                # the fan blades behind the grille
-        add('ghost_fan', xform(box(-0.004, -0.02, 0.0, 0.004, 0.02, 0.22), T(gx + 0.35, cy_, cz_) @ R('x', b * math.pi / 2)), 'ghost')
+        add('ghost_fan', xform(box(-0.004, -0.035, 0.0, 0.004, 0.035, 0.23), T(gx + 0.35, cy_, cz_) @ R('x', b * math.pi / 2)), 'ghost')
     add('ghost_ac', tube([(gx + 0.17, gy1 - 0.12, gz1), (gx + 0.17, gy1 - 0.12, gz1 + 0.5), (gx + 0.1, gy1 + 0.25, gz1 + 0.6),
-                          (gx + 0.06, 5.75, 1.55)], 0.022, n=8), 'ghost')
+                          (gx + 0.06, 5.60, 1.45)], 0.03, n=8), 'ghost')
     # the ghost meter (a box with a round window and a spinning disc), further along the facade, and its cable
     mz = 1.55
-    add('ghost_meter', box(gx, 5.75, mz - 0.20, gx + 0.14, 6.05, mz + 0.20), 'ghost')
-    add('ghost_disc', lathe([(0.0, -0.004), (0.085, -0.004), (0.085, 0.004), (0.0, 0.004)], n=28), 'ghost_d')
-    add('ghost_disc', box(0.06, -0.012, -0.006, 0.085, 0.012, 0.006), 'ghost_line')
+    add('ghost_meter', box(gx, 5.55, mz - 0.20, gx + 0.14, 5.95, mz + 0.20), 'ghost')
+    add('ghost_disc', lathe([(0.0, -0.004), (0.14, -0.004), (0.14, 0.004), (0.0, 0.004)], n=32), 'ghost_d')
+    add('ghost_disc', box(0.02, -0.02, 0.004, 0.14, 0.02, 0.010), 'ghost_line')
     for k in range(N_SHAKE):                          # the rattle lines (soft arcs beside the box)
         a0 = np.linspace(-0.5, 0.5, 8)
         pts = [(0.0, 0.16 * math.sin(a), 0.16 * math.cos(a)) for a in a0]
@@ -763,35 +763,35 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 1.06, (look(9.4, -2.9, 1.7, -2.5, 1.6, -0.9, 56), look(7.4, -1.6, -0.6, 4.0, 1.0, -1.9, 56)), False),         # 0 hook dive along the section
-    (1.06, 2.06, (look(5.2, -1.15, -1.55, 2.0, 0.8, -2.05, 54), look(0.6, -1.15, -1.55, -2.6, 0.8, -1.6, 54)), False),   # 1 chase along the pipe
-    (2.06, 3.02, (look(-4.6, 0.55, 0.42, -2.3, 0.75, 0.40, 62), look(-4.2, 0.62, 0.50, -2.4, 0.9, 0.45, 62)), True),    # 2 the vent puff
-    (3.02, 3.95, (look(-3.6, 0.30, 1.75, -8.9, 2.8, 0.85, 56), look(-4.6, 0.55, 1.50, -8.9, 2.8, 0.85, 54)), True),     # 3 the hot room
-    (3.95, 4.85, (look(-6.3, 1.0, 1.20, -8.7, 2.8, 1.0, 54), look(-6.7, 1.45, 1.10, -8.7, 2.7, 1.0, 52)), True),       # 4 she fans herself
-    (4.85, 5.95, (look(-3.95, 4.45, 1.55, -2.3, 2.2, 1.15, 60), look(-3.5, 3.9, 1.45, -2.3, 2.2, 1.15, 60)), True),     # 5 the door opens
-    (5.95, 7.04, (look(-6.0, 3.9, 1.75, -2.6, 2.3, 1.15, 60), look(-5.2, 3.3, 1.55, -2.6, 2.3, 1.15, 60)), True),      # 6 bugs, door shuts
-    (7.04, 7.90, (look(3.6, 2.0, 1.6, -2.0, 4.9, 1.0, 50), look(2.8, 2.7, 1.45, -2.0, 4.9, 0.95, 48)), True),          # 7 ghost AC fades on
-    (7.90, 8.75, (look(1.0, 2.9, 0.65, -1.8, 4.8, 0.95, 52), look(0.6, 3.5, 0.75, -1.8, 4.8, 0.95, 52)), True),            # 8 orbit to the other side
-    (8.75, 9.50, (look(2.6, 4.6, 1.8, -2.0, 5.5, 1.3, 46), look(2.0, 5.4, 1.8, -2.0, 5.7, 1.35, 44)), True),          # 9 the cable to the meter
-    (9.50, 10.00, (look(0.4, 4.9, 1.7, -2.0, 5.9, 1.5, 48), look(0.0, 5.2, 1.65, -2.0, 5.9, 1.5, 48)), True),        # 10 the meter spins
-    (10.00, 10.98, (look(4.4, 0.4, 2.4, -2.4, 4.2, 1.0, 54), look(5.6, -0.8, 3.0, -2.4, 4.2, 1.0, 56)), True),         # 11 the ghosts fade
-    (10.98, 12.78, (look(11.8, -6.6, 5.6, 3.2, 1.6, -0.8, 52), look(10.0, -8.0, 4.6, 3.0, 1.4, -1.0, 52)), True),      # 12 lid lifts, trench steps
-    (12.78, 14.20, (look(7.2, -2.6, 4.2, 4.8, 0.6, -1.6, 56), look(2.8, -2.6, 3.9, 0.6, 0.6, -1.7, 56)), True),        # 13 pipe sections land
-    (14.20, 15.62, (look(10.6, -3.2, 1.6, 7.2, 0.8, 0.0, 54), look(9.2, -4.6, 2.4, 5.6, 0.8, -0.6, 54)), True),        # 14 intake rises, backfill
-    (15.62, 16.90, (look(12.6, -8.4, 3.2, 2.6, 1.0, -1.4, 50), look(10.4, -9.4, 2.0, 2.0, 1.0, -1.5, 50)), True),      # 15 x-ray rises (oblique wide)
-    (16.90, 18.20, (look(-1.2, -4.4, 0.6, 3.6, 1.0, -1.6, 52), look(1.6, -5.0, 0.2, 5.4, 1.0, -1.8, 52)), True),       # 16 slide along the cool face
-    (18.20, 19.55, (look(2.6, -3.4, -0.6, 0.4, 1.0, -2.1, 52), look(1.6, -2.4, -1.4, -0.2, 1.0, -2.2, 52)), True),     # 17 push down to the pipe
-    (19.55, 21.25, (look(9.2, -2.2, 0.9, 7.6, 0.6, -0.3, 56), look(8.6, -2.0, -0.2, 7.4, 0.6, -1.3, 56)), True),       # 18 money: in at the intake
-    (21.25, 22.85, (look(6.6, -2.2, -1.2, 3.4, 0.8, -2.0, 54), look(2.4, -1.6, -1.5, -0.4, 0.8, -2.1, 54)), True),     # 19 money: along the pipe
-    (22.85, 24.40, (look(0.6, -1.8, -1.0, -0.9, 0.8, -1.1, 54), look(0.0, -2.0, -0.3, -1.6, 0.8, -0.5, 54)), True),    # 20 money: the fan, up into the house
-    (24.40, 26.25, (look(-3.4, 0.30, 1.35, -8.6, 2.9, 0.85, 56), look(-4.8, 0.70, 1.15, -8.6, 2.9, 0.85, 54)), True),  # 21 payoff: the cool puff sweeps
-    (26.25, 27.75, (look(-6.4, 0.8, 1.30, -8.9, 2.7, 0.95, 54), look(-7.0, 1.4, 1.15, -8.9, 2.7, 0.95, 52)), True),    # 22 she reads, relaxed
-    (27.75, 29.14, (look(-3.6, 3.5, 1.45, -1.9, 2.5, 1.3, 58), look(-3.1, 2.9, 1.30, -1.9, 2.5, 1.3, 56)), True),      # 23 bugs outside the glass
+    (0.00, 0.80, (look(1.0, -6.6, 2.5, -4.8, 2.4, 0.1, 56), look(-0.2, -5.4, 1.9, -4.6, 2.2, 0.0, 56)), False),       # 0 hook: house, pipe, garden
+    (0.80, 1.45, (look(9.0, -1.7, 1.9, 7.6, 0.2, 0.5, 56), look(8.6, -1.5, 0.8, 7.6, 0.2, -0.5, 56)), True),           # 1 coral air into the intake
+    (1.45, 2.06, (look(5.2, -1.15, -1.55, 2.0, 0.8, -2.05, 54), look(0.6, -1.15, -1.55, -2.6, 0.8, -1.6, 54)), True),   # 2 chase along the pipe
+    (2.06, 3.02, (look(-4.6, 0.55, 0.42, -2.3, 0.75, 0.40, 62), look(-4.2, 0.62, 0.50, -2.4, 0.9, 0.45, 62)), True),    # 3 the vent puff
+    (3.02, 3.95, (look(-3.6, 0.30, 1.75, -7.8, 3.9, 1.0, 56), look(-4.6, 0.55, 1.50, -7.8, 3.9, 1.0, 54)), True),      # 4 the hot room
+    (3.95, 4.85, (look(-6.3, 1.0, 1.20, -8.7, 2.8, 1.0, 54), look(-6.7, 1.45, 1.10, -8.7, 2.7, 1.0, 52)), True),       # 5 she fans herself
+    (4.85, 5.95, (look(-3.95, 4.45, 1.55, -2.3, 2.2, 1.15, 60), look(-3.5, 3.9, 1.45, -2.3, 2.2, 1.15, 60)), True),     # 6 the door opens
+    (5.95, 7.04, (look(-6.0, 3.9, 1.75, -2.6, 2.3, 1.15, 60), look(-5.2, 3.3, 1.55, -2.6, 2.3, 1.15, 60)), True),      # 7 bugs, door shuts
+    (7.04, 7.90, (look(3.6, 2.0, 1.6, -2.0, 4.9, 1.0, 50), look(2.8, 2.7, 1.45, -2.0, 4.9, 0.95, 48)), True),          # 8 ghost AC fades on
+    (7.90, 8.75, (look(1.0, 2.9, 0.65, -1.8, 4.8, 0.95, 52), look(0.6, 3.5, 0.75, -1.8, 4.8, 0.95, 52)), True),        # 9 low on the rattling AC
+    (8.75, 9.50, (look(2.6, 4.4, 1.8, -2.0, 5.3, 1.3, 46), look(2.0, 5.1, 1.8, -2.0, 5.5, 1.35, 44)), True),          # 10 the cable to the meter
+    (9.50, 10.00, (look(0.3, 4.9, 1.7, -2.0, 5.75, 1.5, 48), look(-0.1, 5.2, 1.65, -2.0, 5.75, 1.5, 48)), True),      # 11 the meter spins
+    (10.00, 10.98, (look(4.4, 0.4, 2.4, -2.4, 4.2, 1.0, 54), look(5.6, -0.8, 3.0, -2.4, 4.2, 1.0, 56)), True),         # 12 the ghosts fade
+    (10.98, 12.78, (look(11.8, -6.6, 5.6, 3.2, 1.6, -0.8, 52), look(10.0, -8.0, 4.6, 3.0, 1.4, -1.0, 52)), True),      # 13 lid lifts, trench steps
+    (12.78, 14.20, (look(7.2, -2.6, 4.2, 4.8, 0.6, -1.6, 56), look(2.8, -2.6, 3.9, 0.6, 0.6, -1.7, 56)), True),        # 14 pipe sections land
+    (14.20, 15.62, (look(10.6, -3.2, 1.6, 7.2, 0.8, 0.0, 54), look(9.2, -4.6, 2.4, 5.6, 0.8, -0.6, 54)), True),        # 15 intake rises, backfill
+    (15.62, 16.90, (look(12.6, -8.4, 3.2, 2.6, 1.0, -1.2, 50), look(10.4, -9.4, 2.0, 2.0, 1.0, -1.3, 50)), True),      # 16 x-ray rises (oblique wide)
+    (16.90, 18.20, (look(7.6, -4.6, 0.8, 2.4, 1.0, -0.9, 52), look(6.0, -5.6, 0.4, 1.4, 1.0, -1.0, 52)), True),        # 17 her on the lawn above the 2 m
+    (18.20, 19.55, (look(2.6, -3.4, -0.6, 0.4, 1.0, -2.1, 52), look(1.6, -2.4, -1.4, -0.2, 1.0, -2.2, 52)), True),     # 18 push down to the pipe
+    (19.55, 22.60, (look(11.4, -4.0, 2.0, 4.6, 0.6, -1.2, 50), look(5.4, -5.4, 0.6, -0.6, 0.6, -1.6, 50)), True),      # 19 money: one wide slide, intake to house
+    (22.60, 24.40, (look(-0.1, -0.95, -0.85, -0.9, 0.08, -1.05, 58), look(-0.4, -0.85, -0.55, -0.9, 0.08, -0.85, 58)), True),  # 20 the fan, up into the house
+    (24.40, 26.25, (look(-3.4, 0.30, 1.35, -8.0, 3.3, 1.0, 56), look(-4.8, 0.70, 1.15, -8.0, 3.3, 1.0, 54)), True),    # 21 payoff: the cool puff sweeps
+    (26.25, 27.75, (look(-6.6, 0.6, 1.40, -8.6, 3.4, 1.0, 54), look(-7.0, 1.0, 1.25, -8.6, 3.3, 1.0, 52)), True),     # 22 she reads, relaxed
+    (27.75, 29.14, (look(-3.3, 2.3, 1.40, -1.9, 2.15, 1.3, 58), look(-3.0, 2.25, 1.35, -1.9, 2.15, 1.3, 56)), True),  # 23 bugs outside the glass
     (29.14, 31.20, (look(12.8, -9.6, 7.4, 1.2, 3.6, -0.4, 48), look(9.8, -11.0, 5.4, 0.4, 3.4, -0.6, 48)), True),     # 24 snow
-    (31.20, 33.20, (look(9.0, -4.6, 0.4, 4.0, 0.8, -2.0, 52), look(3.4, -3.0, -1.0, -0.6, 0.8, -2.0, 52)), True),      # 25 winter: cold in, warm out
+    (31.20, 33.20, (look(11.0, -4.6, 1.8, 3.0, 0.6, -1.4, 50), look(7.0, -5.8, 0.9, 0.0, 0.6, -1.6, 50)), True),      # 25 winter: cold in, warm out
     (33.20, 35.30, (look(-1.2, -5.2, 1.0, -5.6, 2.8, 0.9, 54), look(2.4, -9.4, 5.0, -3.6, 2.8, 0.2, 52)), True),       # 26 crane up
     (35.30, 37.20, (look(9.0, -9.6, 6.0, 0.0, 2.0, -0.8, 50), look(6.0, -11.6, 6.8, -1.4, 2.2, -0.6, 50)), True),      # 27 wide over the garden
-    (37.20, DUR, (look(0.6, -11.8, 6.0, -4.2, 2.6, 0.0, 50), look(4.6, -10.6, 7.6, -3.0, 2.6, 0.0, 50)), True),        # 28 final drift
+    (37.20, DUR, (look(-1.4, -8.6, 4.4, -4.8, 2.6, 0.4, 50), look(0.8, -8.2, 5.4, -4.2, 2.6, 0.2, 50)), True),         # 28 final drift
 ]
 PAN = 13.0
 SHAKES = []                                      # (t, amplitude)
@@ -815,7 +815,7 @@ def shake(c, t):
 
 
 def pan_of(i):
-    if i in (0, 1, 2, 10):
+    if i in (0, 1, 2, 11, 20):
         return 0.0
     return PAN * (1 if i % 2 else -1)
 
@@ -830,10 +830,10 @@ def camera(t):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
             if i == 0:
-                s = 1 - (1 - u) ** 2.2                  # the hook: the dive starts fast
+                s = 1 - (1 - u) ** 2.0                  # the hook: the push starts fast
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
-            elif i == 1:
+            elif i in (2, 19):
                 s = u
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
@@ -940,7 +940,8 @@ def xray(t):
     if t < HOOK_END:
         return 0.0
     if XRAY[0] <= t < XRAY_OFF[1]:
-        return ramp(t, *XRAY) * (1 - ramp(t, *XRAY_OFF))
+        k = 1.0 - 0.6 * ramp(t, MONEY[0] - 0.2, MONEY[0])
+        return k * ramp(t, *XRAY) * (1 - ramp(t, *XRAY_OFF))
     if WINTER_END - 2.0 <= t < WINTER_END:
         return ramp(t, WINTER_END - 2.0, WINTER_END - 1.6)
     return 0.0
@@ -1138,10 +1139,15 @@ def timeline():
             if not flow_on(t) or not pipe_on(t):
                 return I4, False
             s = (flow_pos(t) + a_off[k] * span) % span - 1.2        # starts 1.2 m above the intake (sucked in)
-            if s < 0:                                               # above the post: drawn in from the air
-                p0 = path_at(0.0) + np.array([0, 0.0, 1.0])
-                p = p0 + np.array([0.6 * a_j[k, 0] * (-s), 0.25 + 0.2 * a_j[k, 1] * (-s), -s * 0.6 + 0.12])
-                g = 0.9
+            if s < -0.9:                                            # outside the post: drawn in through the mesh band
+                u = (s + 1.2) / 0.3
+                band = np.array([INTAKE_X, 0.10, 0.92])
+                start = band + np.array([0.9 * a_j[k, 0], 0.35 + 0.3 * abs(a_j[k, 1]), 0.35 * a_j[k, 1] + 0.1])
+                p = start + (band - start) * smooth(u)
+                g = 1.1
+            elif s < 0:                                             # down the post's hollow stem
+                p = np.array([INTAKE_X + 0.03 * a_j[k, 0], 0.045, 0.02 + 0.88 * (-s) / 0.9])
+                g = 1.0
             else:
                 p = path_at(s)
                 T2 = np.gradient(PATH, axis=0)
@@ -1165,8 +1171,8 @@ def timeline():
 
     def puff_fn(k):
         def f(t):
-            if HOOK_END <= t < HOOK_ROOM:
-                a = (t - HOOK_END) * 1.1 + p_off[k] * 0.9
+            if t < HOOK_ROOM:
+                a = t * 1.1 + p_off[k] * 0.9
                 L = 3.2
             elif PAYOFF - 0.2 <= t < 29.2:
                 a = (t - PAYOFF + 0.2) * 0.75 + p_off[k] * 1.8
@@ -1269,9 +1275,9 @@ def timeline():
                 return T(*c) @ R('z', yaw) @ S(s * 1.7, s * 1.7, s * 1.7), True
             if 27.7 <= t < 29.2 and k < 14:               # a few bump against the closed glass, outside
                 a = t - 27.7
-                c = np.array([HX1 + 0.12 + 0.10 * abs(math.sin(5 * a + b_ph[k, 0])), 2.0 + 2.0 * (k / 14.0) + 0.25 * math.sin(1.3 * a + b_ph[k, 1]),
+                c = np.array([HX1 + 0.12 + 0.10 * abs(math.sin(5 * a + b_ph[k, 0])), 1.75 + 0.95 * (k / 14.0) + 0.15 * math.sin(1.3 * a + b_ph[k, 1]),
                               0.9 + 1.1 * ((k * 7) % 14) / 14.0 + 0.2 * math.sin(2.1 * a + b_ph[k, 2])])
-                return T(*c) @ R('z', 3 * a + k) @ S(2.4, 2.4, 2.4), True
+                return T(*c) @ R('z', 3 * a + k) @ S(2.3, 2.3, 2.3), True
             return I4, False
         return f
     for k in range(N_BUG):
@@ -1298,7 +1304,7 @@ def timeline():
     cy_, cz_ = 0.5 * (4.45 + 5.35) - 0.08, 0.5 * (0.55 + 1.25)
     tl.custom('ghost_fan', lambda t: (ghost_ac(t)[0] @ about((0, cy_, cz_), R('x', 2 * math.pi * 6 * t)), ghost_vis(t)))
     tl.custom('ghost_meter', lambda t: (I4, ghost_vis(t)))
-    tl.custom('ghost_disc', lambda t: (T(HX1 + 0.15, 5.9, 1.55) @ R('y', math.pi / 2) @ R('z', 2 * math.pi * 3.2 * t), ghost_vis(t)))
+    tl.custom('ghost_disc', lambda t: (T(HX1 + 0.155, 5.75, 1.55) @ R('y', math.pi / 2) @ R('z', 2 * math.pi * 3.2 * t), ghost_vis(t)))
     for k in range(N_SHAKE):
         side = 1 if k % 2 else -1
 
@@ -1418,22 +1424,32 @@ def wm_state(t):
     if REST:
         q = seated(t, 'relax')
         return q, WM.root(q, (SOFA_X, 2.75, 90.0), seat=FLOOR + 0.44), True
-    if HOOK_END <= t < HOOK_ROOM or t >= PAYOFF - 0.25 and t < 29.14:
+    if t < HOOK_ROOM or t >= PAYOFF - 0.25 and t < 29.14:
         q = seated(t, 'relax')
         return q, WM.root(q, (SOFA_X, 2.75, 90.0), seat=FLOOR + 0.44), True
     if HOOK_ROOM <= t < 4.85 or 7.04 <= t < 11.0:
         q = seated(t, 'hot')
         return q, WM.root(q, (SOFA_X + 0.16, 2.75, 90.0), seat=FLOOR + 0.40), True
-    if 4.85 <= t < 7.04:                              # at the door: hand on the handle, slides it open, recoils, shuts it
-        q = dict(fg.POSES['stand'])
+    if 16.90 <= t < 18.20:                            # on the lawn, above the pipe: a scale for "two metres down"
+        q = dict(fg.POSES['stand']); q['neck_turn'] = 14; q['sh_l'] = 6; q['sh_r'] = 8; q['elbow_l'] = 18; q['elbow_r'] = 22
+        q['sh_l_out'] = 6; q['sh_r_out'] = 6; q['hip_l'] = 4; q['knee_l'] = 6
+        return q, WM.root(q, (3.4, 0.9, 200.0), floor=0.0), True
+    if 4.85 <= t < 7.04:                              # at the door: hand on the handle, starts the slide, recoils, shuts it
         u = ramp(t, *DOOR_OPEN) * (1 - ramp(t, *DOOR_SHUT))
-        rec = ramp(t, BUGS[0] + 0.2, BUGS[0] + 0.5) * (1 - ramp(t, DOOR_SHUT[0] - 0.2, DOOR_SHUT[0]))
-        q['sh_r'] = 62 - 10 * rec; q['sh_r_out'] = 10 + 8 * u; q['elbow_r'] = 18 + 30 * rec
-        q['sh_l'] = 14 + 40 * rec; q['elbow_l'] = 30 + 70 * rec; q['sh_l_out'] = 8
-        q['spine'] = 4 - 10 * rec; q['neck'] = 6 - 12 * rec; q['neck_turn'] = -18
+        rec = ramp(t, BUGS[0] + 0.25, BUGS[0] + 0.55) * (1 - ramp(t, DOOR_SHUT[0] - 0.25, DOOR_SHUT[0]))
+        hold = 1.0 - rec                               # her right hand is on the handle except while she recoils
+        q = dict(fg.POSES['stand'])
+        q['sh_r'] = 58 * hold + 18 * rec; q['sh_r_out'] = 8; q['elbow_r'] = 32 * hold + 70 * rec
+        q['sh_l'] = 10 + 30 * rec; q['elbow_l'] = 30 + 60 * rec; q['sh_l_out'] = 10
+        q['spine'] = 6 - 10 * rec; q['neck'] = 6 - 10 * rec; q['neck_turn'] = -20
         q['knee_l'] = 6; q['hip_l'] = 4
-        y = DOOR_Y0 + 0.30 + (PANE - 0.06) * u * 0.55
-        return q, WM.root(q, (RX1 - 0.62, y - 0.05 * rec, 72.0), floor=FLOOR), True
+        base = (RX1 - 0.62, DOOR_Y0 + 0.28, 80.0)
+        M = WM.root(q, base, floor=FLOOR)
+        hand_xy = (WM.fk(q, M)['farm_r'] @ np.array([0, 0, -WM.p['fore'] - WM.p['hand'][2] * 0.6, 1.0]))[:2]
+        uh = min(u, 0.35)                              # she pushes the first part; the door glides on by itself
+        handle = np.array([RX1 + 0.035, DOOR_Y0 + 0.075 + (PANE - 0.06) * uh])
+        sh = (handle - hand_xy) * hold
+        return q, T(sh[0], sh[1] - 0.05 * rec, 0) @ M, True
     return 'stand', I4, False
 
 
@@ -1469,7 +1485,7 @@ def people(tl):
         if HOOK_ROOM <= t < 4.85 or 7.04 <= t < 11.0:     # fanning herself with the book in the heat
             H = hand(t, 'r')
             return H @ T(0, 0.0, -0.07) @ R('z', math.radians(90)), True
-        if not (HOOK_END <= t < HOOK_ROOM or PAYOFF - 0.25 <= t < 29.14 or REST):
+        if not (t < HOOK_ROOM or PAYOFF - 0.25 <= t < 29.14 or REST):
             return I4, False
         Hl, Hr = hand(t, 'l'), hand(t, 'r')
         c = 0.5 * (Hl[:3, 3] + Hr[:3, 3])
@@ -1526,7 +1542,7 @@ def _xray_soil(m, nfr, fps):
     mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -2.8; mr.inputs['From Max'].default_value = -0.05
     L.new(sep.outputs['Z'], mr.inputs['Value'])
     rp = N.new('ShaderNodeValToRGB')
-    rp.color_ramp.elements[0].position = 0.0; rp.color_ramp.elements[0].color = (0.16, 0.45, 1.0, 1)
+    rp.color_ramp.elements[0].position = 0.0; rp.color_ramp.elements[0].color = (0.10, 0.36, 1.0, 1)
     rp.color_ramp.elements[1].position = 1.0; rp.color_ramp.elements[1].color = (1.0, 0.40, 0.22, 1)
     e = rp.color_ramp.elements.new(0.55); e.color = (0.50, 0.75, 1.0, 1)
     e2 = rp.color_ramp.elements.new(0.86); e2.color = (0.95, 0.85, 0.85, 1)
@@ -1538,9 +1554,9 @@ def _xray_soil(m, nfr, fps):
     wv = N.new('ShaderNodeValue'); _key_series(wv.outputs[0], winter, nfr, fps)
     sw_ = N.new('ShaderNodeMix'); sw_.data_type = 'RGBA'
     L.new(wv.outputs[0], sw_.inputs['Factor']); L.new(rp.outputs['Color'], sw_.inputs[6]); L.new(rw.outputs['Color'], sw_.inputs[7])
-    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 0.85
+    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 0.65
     L.new(sw_.outputs[2], em.inputs['Color'])
-    tint = N.new('ShaderNodeMixShader'); tint.inputs['Fac'].default_value = 0.42
+    tint = N.new('ShaderNodeMixShader'); tint.inputs['Fac'].default_value = 0.36
     L.new(src, tint.inputs[1]); L.new(em.outputs['Emission'], tint.inputs[2])
     lev = N.new('ShaderNodeValue'); _key_series(lev.outputs[0], xlevel, nfr, fps)
     dz = N.new('ShaderNodeMath'); dz.operation = 'SUBTRACT'
@@ -1580,7 +1596,7 @@ def _air_shader(m, nfr, fps):
     rp.color_ramp.elements[0].color = (1.0, 0.30, 0.16, 1); rp.color_ramp.elements[1].color = (0.20, 0.62, 1.0, 1)
     e = rp.color_ramp.elements.new(0.5); e.color = (0.85, 0.62, 0.80, 1)
     L.new(at.outputs['Fac'], rp.inputs['Fac'])
-    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.6
+    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 2.0
     L.new(rp.outputs['Color'], em.inputs['Color'])
     L.new(em.outputs['Emission'], o.inputs['Surface'])
 
@@ -1665,7 +1681,7 @@ def _snow_grass(m, nfr, fps):
     wh = N.new('ShaderNodeBsdfPrincipled'); wh.inputs['Base Color'].default_value = (0.86, 0.89, 0.93, 1); wh.inputs['Roughness'].default_value = 0.75
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 6.0
     mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.35; mr.inputs['From Max'].default_value = 0.6
-    mr.inputs['To Min'].default_value = 0.10; mr.inputs['To Max'].default_value = 0.62
+    mr.inputs['To Min'].default_value = 0.45; mr.inputs['To Max'].default_value = 0.92
     L.new(nz.outputs['Fac'], mr.inputs['Value'])
     mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
     L.new(mr.outputs['Result'], mul.inputs[0]); L.new(val.outputs[0], mul.inputs[1])
@@ -1756,14 +1772,14 @@ def world_hook(bpy, sc, world):
     def g_alpha(t):
         if not (GHOST[0] <= t < GHOST[1]):
             return 0.0
-        return 0.62 * ramp(t, GHOST[0], GHOST[0] + 0.45) * (1 - ramp(t, GHOST[1] - 0.45, GHOST[1]))
-    for nm, col, em in (('ghost', (0.80, 0.90, 1.0), 0.35), ('ghost_d', (0.45, 0.55, 0.66), 0.1), ('ghost_line', (0.92, 0.96, 1.0), 0.9)):
+        return 0.85 * ramp(t, GHOST[0], GHOST[0] + 0.45) * (1 - ramp(t, GHOST[1] - 0.45, GHOST[1]))
+    for nm, col, em in (('ghost', (0.72, 0.80, 0.88), 0.25), ('ghost_d', (0.10, 0.13, 0.17), 0.0), ('ghost_line', (0.92, 0.96, 1.0), 0.9)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _alpha_mat(m, col, em, g_alpha, nfr, fps)
     m = bpy.data.materials.get('haze')
     if m is not None:
-        _card_shader(m, (1.0, 0.56, 0.42), 0.45, 0.38, alpha_fn=lambda t: max(0.0, min(1.0, hot(t))), nfr=nfr, fps=fps)
+        _card_shader(m, (1.0, 0.56, 0.42), 0.45, 0.55, alpha_fn=lambda t: max(0.0, min(1.0, hot(t))), nfr=nfr, fps=fps)
     m = bpy.data.materials.get('flake')
     if m is not None:
         _card_shader(m, (0.97, 0.98, 1.0), 0.6, 1.1, noise=8.0)
@@ -1776,7 +1792,7 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0)]                               # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (26.2, 0.0), (26.3, 0.22), (27.7, 0.22), (27.8, 0.0)]                               # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
