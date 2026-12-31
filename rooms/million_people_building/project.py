@@ -704,12 +704,13 @@ def build_people():
         x = r2.uniform(-(0.6 * (y + 1592) + 2.5), 0.6 * (y + 1592) + 2.5)
         if math.hypot(x - 0.6, y + 1588) > 10.5:
             continue
-        if abs(x - 0.6) < 1.5 and y < -1578:                     # keep the camera's corridor clear
+        if abs(x - 0.6) < 1.6 and y < -1576:                     # keep the camera's corridor clear
             continue
         if any(math.hypot(x - a, y - b) < 1.3 for a, b, _ in hp):
             continue
         yaw = r2.uniform(-25, 25) + (180.0 if r2.random() < 0.25 else 0.0)
         hp.append((x, y, yaw))
+    hp.append((-1.6, -1588.4, 90.0))                             # a crosser right in front of the lens at frame 0
     for q, (x, y, yaw) in enumerate(hp):
         lk = dict(LOOKS[q % 8]); lk['top'] = SHIRTS[(q * 5) % len(SHIRTS)]
         f = fg.Person(f'hp{q}', KINDS[q % 8], look=dict(lk, fabric=True)).build('stand', at=(x, y, yaw), floor=0.0)
@@ -806,27 +807,27 @@ ST = [
     # 0 hook: skimming low over the crowd, then a swoop up and back
     (0.00, 3.93, (look(0.6, -1591.0, 2.7, 0.0, -1560.0, 0.6, 64), look(60.0, -2380.0, 170.0, 0.0, -1450.0, 0.0, 58))),
     # 1 the single tower pops up at the crowd's edge
-    (3.95, 6.25, (look(-120.0, -1330.0, 24.0, 0.0, -1060.0, 70.0, 56), look(-40.0, -1360.0, 30.0, 0.0, -1060.0, 80.0, 56))),
+    (3.95, 6.25, (look(-150.0, -1270.0, 14.0, 0.0, -1060.0, 80.0, 58), look(70.0, -1310.0, 34.0, 0.0, -1060.0, 90.0, 58))),
     # 2 two hundred towers pop up: a high wide, slow push
-    (6.25, 9.03, (look(250.0, -3000.0, 1250.0, 0.0, -150.0, 0.0, 52), look(180.0, -2650.0, 1080.0, 0.0, -100.0, 0.0, 50))),
+    (6.25, 9.03, (look(380.0, -2250.0, 520.0, 0.0, -380.0, 60.0, 54), look(160.0, -1750.0, 600.0, 0.0, -200.0, 40.0, 54))),
     # 3 the towers slide together and step up: a high orbit
-    (9.03, 11.75, (look(-900.0, -2500.0, 1300.0, 0.0, 0.0, 60.0, 52), look(-1450.0, -2050.0, 1180.0, 0.0, 0.0, 80.0, 52))),
+    (9.03, 11.75, (look(-500.0, -2500.0, 1250.0, 0.0, 0.0, 60.0, 52), look(-1700.0, -1650.0, 1050.0, 0.0, 0.0, 80.0, 52))),
     # 4 the terraces stack ring by ring and the dome lands: lower and closer
-    (11.75, 14.42, (look(2300.0, -3500.0, 330.0, 0.0, 0.0, 170.0, 44), look(1950.0, -3050.0, 420.0, 0.0, 0.0, 180.0, 44))),
+    (11.75, 14.42, (look(1700.0, -2250.0, 260.0, 0.0, 0.0, 200.0, 50), look(900.0, -2050.0, 420.0, 0.0, 0.0, 190.0, 50))),
     # 5 the terrace: the family steps out (3/4 rear, looking out along the terrace to the view)
     (14.42, 16.95, (tlook(-11.0, 10.5, TP_Z + 2.2, 0.6, -0.6, TP_Z + 1.2, 56), tlook(-9.0, 9.4, TP_Z + 2.0, 1.2, 2.4, TP_Z + 1.1, 56))),
     # 6 pull back along the terrace rows
     (16.95, 19.48, (tlook(-24.0, 22.0, TP_Z + 9.0, 10.0, -6.0, TP_Z + 10.0, 58), tlook(-90.0, 160.0, TP_Z + 70.0, 40.0, -30.0, TP_Z + 40.0, 54))),
     # 7 the x-ray: the front half fades; push toward the cut
-    (19.48, 21.70, (look(-1250.0, -2250.0, 760.0, -120.0, 120.0, 110.0, 50), look(-1000.0, -1750.0, 600.0, -80.0, 160.0, 110.0, 50))),
+    (19.48, 21.70, (look(-1350.0, -2400.0, 820.0, -120.0, 120.0, 110.0, 50), look(-850.0, -1450.0, 520.0, -60.0, 160.0, 110.0, 50))),
     # 8 money shot: inside over the lake, under the glass roof (slow)
     (21.70, 24.05, (look(-60.0, -150.0, 70.0, 80.0, 250.0, 150.0, 70), look(-40.0, -70.0, 85.0, 90.0, 300.0, 200.0, 70))),
     # 9 the sky street: tracking along the shops
-    (24.05, 26.45, (slook(-45.0, -6.5, SS_Z + 2.3, -20.0, -3.2, SS_Z + 1.5, 60), slook(-38.0, -6.8, SS_Z + 2.4, -12.0, -3.0, SS_Z + 1.4, 60))),
+    (24.05, 26.45, (slook(-46.0, -6.5, SS_Z + 2.3, -20.0, -3.2, SS_Z + 1.5, 60), slook(-31.0, -6.8, SS_Z + 2.6, -5.0, -3.0, SS_Z + 1.4, 60))),
     # 10 the school yard and the clinic, higher, looking down
     (26.45, 28.95, (slook(-6.0, -22.0, SS_Z + 12.0, 5.0, -4.0, SS_Z + 0.5, 58), slook(10.0, -21.0, SS_Z + 10.0, 22.0, -3.0, SS_Z + 1.5, 58))),
     # 11 the cut face: the farm halls glow row by row
-    (29.11, 31.20, (look(-1050.0, -820.0, 300.0, -700.0, 0.0, 170.0, 50), look(-960.0, -700.0, 250.0, -700.0, 0.0, 160.0, 50))),
+    (29.11, 31.20, (look(-1150.0, -900.0, 330.0, -700.0, 0.0, 170.0, 50), look(-840.0, -560.0, 220.0, -680.0, 0.0, 150.0, 50))),
     # 12 inside a farm hall: racks light up row by row
     (31.20, 33.90, (look(FCX - 22.8, FCY - 3.12, FCZ + 2.7, FCX + 6.0, FCY - 2.6, FCZ + 1.7, 64), look(FCX - 18.0, FCY - 3.12, FCZ + 3.1, FCX + 12.0, FCY - 2.4, FCZ + 1.5, 64))),
     # 13 the train waits at the park station
@@ -838,7 +839,7 @@ ST = [
 ]
 SHAKES = ((0.12, 0.8), (4.25, 1.0), (10.70, 1.4), (13.35, 1.0), (19.62, 0.8), (37.70, 0.8))
 PAN = 6.0
-RIDE = (35.30, 37.40)                            # the capsule's climb
+RIDE = (35.30, 37.62)                            # the capsule's climb
 TR_WAIT = (33.90, 35.30)
 
 
@@ -887,21 +888,22 @@ def train_cam(t):
     u = c01((t - RIDE[0]) / (RIDE[1] - RIDE[0]))
     r = rail_r(z)
     p = np.array(polar_M(th, r - 16.0 - 6.0 * u, z) @ np.array([7.0, 0.0, -9.0 + 2.0 * u, 1.0]))[:3]
+    p[2] = max(p[2], PARK_Z + 3.0)
     tgt = np.array(polar_M(th, rail_r(z + 14.0) - 2.0, z + 14.0) @ np.array([0.0, 0.0, 0.0, 1.0]))[:3]
     return look(p[0], p[1], p[2], tgt[0], tgt[1], tgt[2], 66)
 
 
-HOOK_SKIM = 1.45
+HOOK_SKIM = 1.2
 
 
 def hook_cam(t):
     a = ST[0][2][0]
     if t < HOOK_SKIM:
-        c = dict(a); c['pos'] = (a['pos'][0], a['pos'][1] + 4.6 * t, a['pos'][2] + 0.15 * t)
+        c = dict(a); c['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * t, a['pos'][2] + 0.15 * t)
         c['vfov'] = c.pop('vf'); return c
-    a2 = dict(a); a2['pos'] = (a['pos'][0], a['pos'][1] + 4.6 * HOOK_SKIM, a['pos'][2] + 0.15 * HOOK_SKIM)
+    a2 = dict(a); a2['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * HOOK_SKIM, a['pos'][2] + 0.15 * HOOK_SKIM)
     u = c01((t - HOOK_SKIM) / (ST[0][1] - HOOK_SKIM))
-    s = 0.88 * smooth(min(1.0, u / 0.78)) + 0.12 * u
+    s = 0.75 * smooth(min(1.0, u / 0.85)) + 0.25 * u
     s = s * s * 0.25 + s * 0.75 if u < 0.15 else s
     return _pose(a2, ST[0][2][1], s)
 
@@ -915,8 +917,13 @@ def final_cam(t):
         u = 0.25 * u + 0.75 * (1 - (1 - c01((t - t0) / 1.25)) ** 2)
         return _pose(a, up, u)
     u = c01((t - t0 - 1.25) / (DUR - t0 - 1.25))
-    s = 0.86 * (1 - (1 - min(1.0, u / 0.6)) ** 2.4) + 0.14 * u
-    return _pose(up, b, s)
+    s = 0.8 * (1 - (1 - min(1.0, u / 0.6)) ** 2.4) + 0.2 * u
+    c = _pose(up, b, s)
+    ang = math.radians(16.0 * u)                 # a steady orbit around the mountain, all the way to the end
+    x, y, z = c['pos']
+    c['pos'] = (x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang), z)
+    c['yaw'] = c['yaw'] - math.degrees(ang)
+    return c
 
 
 def camera(t):
@@ -969,7 +976,7 @@ XRAY_T = (19.65, 20.55)                          # the front half fades
 XRAY_BACK = (36.2, 36.9)                         # ... and comes back while the camera rides the back wall
 AW_T = [24.35 + 0.28 * q for q in range(len(SHOPS))]
 FARM_T = [29.35 + 0.16 * j for j in range(10)]
-ROW_T = [31.55 + 0.32 * r for r in range(FH_ROWS)]
+ROW_T = [31.22 + 0.30 * r for r in range(FH_ROWS)]
 DING_T = 23.10                                   # "...and a glass roof"
 
 
@@ -1054,13 +1061,13 @@ def timeline():
     # the terraces: outer rings and inner bands drop on bottom to top, then the rim and dome
     for k in range(NS):
         for half in ('_b', '_f'):
-            tl.custom(f'or{k}{half}', lambda t, k=k: (land_M(t, ring_t(k), 60.0), t >= ring_t(k) - 0.22))
+            tl.custom(f'or{k}{half}', lambda t, k=k: (land_M(t, ring_t(k), 150.0), t >= ring_t(k) - 0.22))
         if k % 2 == 0:
             E(ring_t(k), 'thud', 0.55 + 0.02 * k)
     for j in range(NB):
         for half in ('_b', '_f'):
-            tl.custom(f'ib{j}{half}', lambda t, j=j: (land_M(t, band_t(j), 60.0), t >= band_t(j) - 0.22))
-        tl.custom(f'cap{j}', lambda t, j=j: (land_M(t, band_t(j), 60.0), t >= band_t(j) - 0.22))
+            tl.custom(f'ib{j}{half}', lambda t, j=j: (land_M(t, band_t(j), 150.0), t >= band_t(j) - 0.22))
+        tl.custom(f'cap{j}', lambda t, j=j: (land_M(t, band_t(j), 150.0), t >= band_t(j) - 0.22))
     for half in ('_b', '_f'):
         tl.custom(f'rim{half}', lambda t: (land_M(t, ring_t(NS - 1) + 0.12, 60.0), t >= ring_t(NS - 1) - 0.1))
         tl.custom(f'dome{half}', lambda t: (land_M(t, DOME_T, 220.0, 0.35), t >= DOME_T - 0.35))
@@ -1073,13 +1080,13 @@ def timeline():
     for nm in ('tp', 'tp_door', 'tp_plant', 'tp_fruit', 'tp_plant2'):
         if nm == 'tp_door':
             continue
-        tl.custom(nm, lambda t: (land_M(t, ring_t(TP_K), 60.0), ring_t(TP_K) - 0.22 <= t and xray_alpha(t) > 0.5))
+        tl.custom(nm, lambda t: (land_M(t, ring_t(TP_K), 150.0), ring_t(TP_K) - 0.22 <= t and xray_alpha(t) > 0.5))
 
     def door(t):
         u = smooth(c01((t - DOOR_T[0]) / (DOOR_T[1] - DOOR_T[0])))
         th = TP_TH
         d = np.array([-math.sin(th), math.cos(th), 0.0]) * (-(HOME_W - 0.44) / 3 * 0.95 * u)
-        return land_M(t, ring_t(TP_K), 60.0) @ T(*d), ring_t(TP_K) - 0.22 <= t and xray_alpha(t) > 0.5
+        return land_M(t, ring_t(TP_K), 150.0) @ T(*d), ring_t(TP_K) - 0.22 <= t and xray_alpha(t) > 0.5
     tl.custom('tp_door', door)
     E(DOOR_T[0] + 0.05, 'swish', 0.6); E(DOOR_T[1], 'click', 0.5)
     # x-ray
@@ -1191,7 +1198,10 @@ def people(tl, rest=False):
             continue
         dx = 5.6 * math.sin(math.radians(yaw))
         dy = 5.6 * math.cos(math.radians(yaw))
-        pf, af = walker(f, [(-0.6 - 0.11 * q, (x - dx * 0.1, y - dy * 0.1, yaw)), (4.2, (x + dx, y + dy, yaw))], ph_=q)
+        if yaw == 90.0:                          # the crosser walks briskly across the camera's path, ahead of it
+            pf, af = walker(f, [(-0.5, (x - 0.6, y, yaw)), (1.6, (x + 3.6, y + 0.3, yaw))], ph_=q)
+        else:
+            pf, af = walker(f, [(-0.6 - 0.11 * q, (x - dx * 0.1, y - dy * 0.1, yaw)), (4.2, (x + dx, y + dy, yaw))], ph_=q)
         f.animate(tl, pose=pf, at=af, floor=0.0, visible=lambda t: t < 3.95)
     # the family: out through the sliding door onto the terrace
     for q, f in enumerate(FAM):
@@ -1306,7 +1316,7 @@ def _key_emission(m, fn, nfr, strength=1.0, col=(1.0, 0.86, 0.95)):
         last = v
 
 
-EXP_KEYS = []                                    # (t0, t1, extra EV) per shot, set from the Blender look test
+EXP_KEYS = [(35.25, 38.4, 0.45), (31.2, 33.9, 0.15)]                                    # (t0, t1, extra EV) per shot, set from the Blender look test
 
 
 def ring_points(rng, radii_z, spacing, jitter, th_skip=()):
@@ -1570,7 +1580,12 @@ def world_hook(bpy, sc, world):
         fr = gn.new('ShaderNodeFresnel'); fr.inputs['IOR'].default_value = 1.5
         mx = gn.new('ShaderNodeMixShader')
         gl.new(fr.outputs['Fac'], mx.inputs['Fac']); gl.new(tr.outputs['BSDF'], mx.inputs[1]); gl.new(gs.outputs['BSDF'], mx.inputs[2])
-        gl.new(mx.outputs['Shader'], o.inputs['Surface'])
+        if gname != 'glass':
+            lp = gn.new('ShaderNodeLightPath'); m2 = gn.new('ShaderNodeMixShader')
+            gl.new(lp.outputs['Is Camera Ray'], m2.inputs['Fac']); gl.new(tr.outputs['BSDF'], m2.inputs[1]); gl.new(mx.outputs['Shader'], m2.inputs[2])
+            gl.new(m2.outputs['Shader'], o.inputs['Surface'])
+        else:
+            gl.new(mx.outputs['Shader'], o.inputs['Surface'])
     # facades: floors, glazing and piers from the world position (the terraces read as rows of homes at any distance)
     for fname in ('facade', 'facade_f', 'ifacade', 'ifacade_f'):
         m = bpy.data.materials.get(fname)

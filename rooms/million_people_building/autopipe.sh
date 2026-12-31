@@ -53,7 +53,7 @@ fi
 
 # encode both versions (ramped lift on dim seconds, grade, punch), size fallback
 mkdir -p out
-GRADE=${GRADE:-1.25,0.02,1.05}
+GRADE=${GRADE:-1.25,0.05,1.05}
 for v in long:final_voice.wav long_voice_sfx:final_voice_sfx.wav; do
   name=${v%%:*}; wav=${v##*:}
   python3 rooms/$S/encode.py $F/frames 25 $W/work/frames.json $W/work/$wav out/${S}_$name.mp4 --grade $GRADE --crf 20 --target 150 >> $LOG 2>&1
