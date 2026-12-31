@@ -79,3 +79,5 @@ Video 43.0 s.
 **Exterior (line 2):** a generic white wide-body over a cloud floor, the sky rotating fast (the sun arcs: a long flight).
 
 **Final wide:** the floating block from the south-west with the west side cut open (both levels glowing), drifting.
+
+**After the review gates (preview gate 6.5 then 6/10; look gate 6/10).** Frame 1 starts wide on the round section against the sky, so "airplane" reads, and the cap wipe starts after frame 1. The exterior's second shot is a far side view with the sky rotating fast (the sun crosses: a long flight). The money shot tracks sideways at bunk height along each row while the tunnel light dims and each bunk pops on. The payoff opens on one tight slice: the sleeper in the bunk directly above a passenger at a glowing screen, then the wider section. Luggage is real (flat sides, zips, handles, wheels) in muted colours; bedding coral and butter muted; no cream pillows.

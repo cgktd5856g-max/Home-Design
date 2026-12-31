@@ -252,13 +252,13 @@ def pillow(inst, c, size, tilt, m, yaw=0.0):
 # ------------------------------------------------------------------------------------------- materials
 DUSTY = (112, 140, 168)
 SAGE, BLUE, CORAL, BUTTER = (134, 170, 128), (112, 148, 190), (230, 134, 110), (240, 204, 112)
-BLANKETS = [SAGE, CORAL, BLUE, BUTTER, (176, 196, 172), (232, 168, 150)]    # W1 W2 W3 E1 E2 E3
+BLANKETS = [SAGE, (176, 196, 172), BLUE, (232, 212, 160), (206, 142, 124), (222, 172, 156)]    # W1 W2 W3 E1 E2 E3
 FADE_W_LO = ['skin_wl', 'lin_wl', 'win_wl', 'winf_wl', 'hold_wl']
 FADE_W_HI = ['skin_wh', 'lin_wh']
 
 
 def materials():
-    mat('skin', col=srgb(246, 247, 248), rough=0.32, f0=0.05, glossy=True)
+    mat('skin', col=srgb(246, 247, 248), rough=0.22, f0=0.06, glossy=True)
     for m in ('skin_wl', 'skin_wh'):
         mat(m, col=srgb(246, 247, 248), rough=0.32, f0=0.05, glossy=True)
     mat('belly', col=srgb(232, 234, 236), rough=0.35, f0=0.05, glossy=True)
@@ -296,13 +296,13 @@ def materials():
     mat('sheet', col=srgb(248, 248, 246), rough=0.9)
     for i, c in enumerate(BLANKETS):
         mat(f'blanket{i}', col=srgb(*c), rough=0.95)
-        mat(f'pil{i}', col=srgb(*[min(255, int(v * 0.35 + 250 * 0.65)) for v in c]), rough=0.9)
+        mat(f'pil{i}', col=srgb(238, 241, 244), rough=0.9)
     mat('pillow', col=srgb(248, 248, 246), rough=0.9)
     mat('curtain', col=srgb(196, 210, 222), rough=0.9)                    # pale grey-blue
     for i in range(6):
         mat(f'bglow{i}', col=srgb(250, 250, 250), rough=0.5, emis=(0.0, 0.0, 0.0))
     mat('rlight', col=srgb(250, 250, 248), rough=0.4, emis=(0.0, 0.0, 0.0))
-    mat('vent', col=srgb(228, 230, 232), rough=0.35, f0=0.05, glossy=True)
+    mat('vent', col=srgb(*DUSTY), rough=0.35, f0=0.05, glossy=True)
     mat('net', col=srgb(150, 160, 172), rough=0.9)
     mat('strap', col=srgb(*DUSTY), rough=0.7)
     mat('buckle', col=srgb(200, 204, 208), rough=0.25, f0=0.3, glossy=True)
@@ -314,11 +314,12 @@ def materials():
     mat('jacket', col=srgb(112, 140, 168), rough=0.85)
     mat('jacket2', col=srgb(196, 200, 204), rough=0.85)
     mat('jacket3', col=srgb(150, 176, 146), rough=0.85)
-    mat('bagc', col=srgb(*CORAL), rough=0.6)
-    mat('bags', col=srgb(*SAGE), rough=0.6)
-    mat('bagb', col=srgb(*BLUE), rough=0.6)
-    mat('bagy', col=srgb(*BUTTER), rough=0.6)
-    mat('bagg', col=srgb(176, 180, 186), rough=0.6)
+    mat('bagc', col=srgb(196, 132, 112), rough=0.6)
+    mat('bags', col=srgb(146, 166, 138), rough=0.6)
+    mat('bagb', col=srgb(118, 144, 174), rough=0.6)
+    mat('bagy', col=srgb(214, 196, 158), rough=0.6)
+    mat('bagg', col=srgb(140, 150, 162), rough=0.6)
+    mat('zip', col=srgb(70, 74, 80), rough=0.5)
     mat('suitcase', col=srgb(168, 176, 186), rough=0.4, f0=0.04, glossy=True)
     mat('stairlit', col=srgb(250, 250, 250), rough=0.5, emis=(1.4, 1.45, 1.5))
     # the exterior
@@ -351,13 +352,12 @@ def kit_looks():
     ph.texture('pillow', 'cotton_jersey', tile=0.2, tint=srgb(248, 248, 246), tint_amount=0.95, detail=0.5)
     for i, c in enumerate(BLANKETS):
         ph.texture(f'blanket{i}', 'knitted_fleece', tile=0.22, tint=srgb(*c), tint_amount=0.9, detail=0.6)
-        ph.texture(f'pil{i}', 'cotton_jersey', tile=0.2, tint=srgb(*[min(255, int(v * 0.35 + 250 * 0.65)) for v in c]),
-                   tint_amount=0.95, detail=0.5)
+        ph.texture(f'pil{i}', 'cotton_jersey', tile=0.2, tint=srgb(238, 241, 244), tint_amount=0.95, detail=0.5)
     ph.texture('jacket', 'denim_fabric', tile=0.2, tint=srgb(112, 140, 168), tint_amount=0.9, detail=0.5)
     ph.texture('jacket2', 'rough_linen', tile=0.2, tint=srgb(196, 200, 204), tint_amount=0.9, detail=0.5)
     ph.texture('jacket3', 'knitted_fleece', tile=0.2, tint=srgb(150, 176, 146), tint_amount=0.9, detail=0.5)
     ph.texture('slipper', 'knitted_fleece', tile=0.15, tint=srgb(244, 242, 238), tint_amount=0.9, detail=0.5)
-    for m, c in (('bagc', CORAL), ('bags', SAGE), ('bagb', BLUE), ('bagy', BUTTER), ('bagg', (176, 180, 186))):
+    for m, c in (('bagc', (196, 132, 112)), ('bags', (146, 166, 138)), ('bagb', (118, 144, 174)), ('bagy', (214, 196, 158)), ('bagg', (140, 150, 162))):
         ph.texture(m, 'rough_linen', tile=0.2, tint=srgb(*c), tint_amount=0.9, detail=0.5)
     ph.shade('cush', sheen=0.3); ph.shade('curtain', sheen=0.3)
 
@@ -622,7 +622,7 @@ def build_crown():
             # the reading light on the divider (south face), the vent on the lining above the head, the net pocket
             lx = xi + side * 0.22
             add(f'rl{i}', tube([(lx, yh - 0.005, PLAT + 0.42), (lx, yh - 0.07, PLAT + 0.42)], 0.018, 12), 'metal')
-            add(f'rl{i}', xform(lathe([(0.0, 0.0), (0.03, 0.0), (0.036, 0.05), (0.0, 0.05)], 16), T(lx, yh - 0.07, PLAT + 0.40) @ R('x', -2.2)), 'metal')
+            add(f'rl{i}', xform(lathe([(0.0, 0.0), (0.03, 0.0), (0.036, 0.05), (0.0, 0.05)], 16), T(lx, yh - 0.07, PLAT + 0.40) @ R('x', -2.2)), 'strap')
             add(f'rlg{i}', xform(ellipsoid((0, 0, 0), (0.028, 0.028, 0.006), 12), T(lx, yh - 0.098, PLAT + 0.37) @ R('x', -0.65)), 'rlight')
             b['rl'] = (lx, yh - 0.10, PLAT + 0.37)
             vx = side * 1.42
@@ -686,18 +686,19 @@ def build_crown():
             add(nm, box(min(fx, fx - side * 0.04) - 0.0, y0 + 0.06, 3.24, max(fx, fx - side * 0.04), y0 + 0.08, 3.40), 'metal')
             LOCKERS.append(dict(nm=nm, side=side, x0=x0, x1=x1, y0=y0, y1=y1, xi=xi))
     # hooks with jackets on the bulkhead (west of the hatch), slippers under them
-    for k, x in enumerate((-0.78, -0.40, -0.02)):
+    for k, x in enumerate(JK_X):
         add('hooks', tube([(x, LEN - 0.012, 3.55), (x, LEN - 0.07, 3.55), (x, LEN - 0.08, 3.58)], 0.008, 8), 'metal')
 
 
 LOCKERS = []
+JK_X = (-0.86, -0.62, -0.38, -0.14, 0.08)
 DUSTYM = 'strap'
 
 
 def build_jackets():
-    for k, x in enumerate((-0.78, -0.40, -0.02)):
+    for k, x in enumerate(JK_X):
         nm = f'jk{k}'
-        m = ('jacket', 'jacket2', 'jacket3')[k]
+        m = ('jacket', 'jacket2', 'jacket3', 'bagc', 'jacket')[k]
         # a jacket on a hook: a soft slab with shoulders and sleeves, hanging flat against the bulkhead
         zt = 3.52
         nzz, nu = 12, 10
@@ -705,19 +706,35 @@ def build_jackets():
             V = np.zeros((nu, nzz, 3))
             for i, u in enumerate(np.linspace(-1, 1, nu)):
                 for j, v in enumerate(np.linspace(0, 1, nzz)):
-                    hw = 0.20 + 0.02 * v
+                    hw = 0.10 + 0.02 * v
                     th = 0.03 * (1 - abs(u) ** 4) ** 0.5 + 0.003
                     V[i, j] = (x + u * hw, LEN - 0.10 + sg * th + 0.01 * math.sin(u * 4 + v * 3 + k), zt - v * 0.62)
             add(nm, gtri(V), m)
-        add(nm, ellipsoid((x, LEN - 0.10, zt), (0.17, 0.035, 0.04), 12), m)
+        add(nm, ellipsoid((x, LEN - 0.10, zt), (0.09, 0.035, 0.04), 12), m)
         for sg in (-1, 1):
-            add(nm, xform(rbox((0, 0, 0), (0.09, 0.05, 0.50), 0.02), T(x + sg * 0.21, LEN - 0.10, zt - 0.28) @ R('y', sg * 0.10)), m)
+            add(nm, xform(rbox((0, 0, 0), (0.05, 0.05, 0.46), 0.02), T(x + sg * 0.115, LEN - 0.11, zt - 0.27) @ R('y', sg * 0.06)), m)
     for k, x in enumerate((-0.70, -0.30)):
         nm = f'sl{k}'
         for sg in (-1, 1):
             c = (x + sg * 0.07, LEN - 0.32, CROWN + 0.03)
             add(nm, rbox(c, (0.10, 0.26, 0.035), 0.016), 'slipper_s')
             add(nm, xform(ellipsoid((0, 0, 0), (0.05, 0.08, 0.035), 12), T(c[0], c[1] + 0.05, c[2] + 0.025)), 'slipper')
+
+
+def bag(nm, c, size, m, wheels=False, along='y'):
+    cx, cy, cz = c
+    w, d, h = size
+    add(nm, rbox(c, size, 0.022), m)
+    add(nm, box(cx - w / 2 - 0.002, cy - d / 2 + 0.01, cz + h * 0.18, cx + w / 2 + 0.002, cy + d / 2 - 0.01, cz + h * 0.18 + 0.008), 'zip')
+    if along == 'y':
+        add(nm, tube([(cx, cy - d * 0.22, cz + h / 2), (cx, cy - d * 0.18, cz + h / 2 + 0.035), (cx, cy + d * 0.18, cz + h / 2 + 0.035),
+                      (cx, cy + d * 0.22, cz + h / 2)], 0.008, 6, caps=False), 'zip')
+    else:
+        add(nm, tube([(cx - w * 0.22, cy, cz + h / 2), (cx - w * 0.18, cy, cz + h / 2 + 0.035), (cx + w * 0.18, cy, cz + h / 2 + 0.035),
+                      (cx + w * 0.22, cy, cz + h / 2)], 0.008, 6, caps=False), 'zip')
+    if wheels:
+        for sx in (-1, 1):
+            add(nm, ellipsoid((cx + sx * (w / 2 - 0.04), cy - d / 2 + 0.05, cz - h / 2 - 0.012), (0.02, 0.02, 0.02), 8), 'eng_d')
 
 
 def build_locker_fill():
@@ -728,12 +745,13 @@ def build_locker_fill():
         x0, x1, y0, y1 = L['x0'], L['x1'], L['y0'], L['y1']
         # lower shelf: a soft bag and a pouch row; upper shelf: pouches
         cxl = (x0 + x1) / 2
-        add(nm, rbox((cxl, (y0 + y1) / 2 - 0.15, CROWN + 0.02 + 0.17), (x1 - x0 - 0.18, 0.46, 0.34), 0.08), bagm[q % 5])
-        add(nm, rbox((cxl, y1 - 0.18, CROWN + 0.02 + 0.13), (x1 - x0 - 0.30, 0.24, 0.26), 0.06), bagm[(q + 2) % 5])
+        bag(nm, (cxl, y0 + 0.24, CROWN + 0.04 + 0.19), (x1 - x0 - 0.16, 0.36, 0.38), bagm[q % 5], wheels=True)
+        bag(nm, (cxl, y0 + 0.58, CROWN + 0.04 + 0.15), (x1 - x0 - 0.26, 0.26, 0.30), bagm[(q + 2) % 5])
+        bag(nm, (cxl - L['side'] * 0.05, y1 - 0.15, CROWN + 0.04 + 0.19), (x1 - x0 - 0.30, 0.20, 0.38), bagm[(q + 3) % 5])
         for k in range(4):
             yy = y0 + 0.14 + k * 0.205
             hh = float(rng.uniform(0.17, 0.26))
-            add(nm, rbox((cxl - L['side'] * 0.08, yy, 2.99 + hh / 2), (0.34, 0.17, hh), 0.05), bagm[(q + k + 1) % 5])
+            bag(nm, (cxl - L['side'] * 0.08, yy, 2.99 + hh / 2), (0.34, 0.16, hh), bagm[(q + k + 1) % 5], along='x')
 
 
 def build_fill_props():
@@ -742,9 +760,11 @@ def build_fill_props():
     for b in BUNKS:
         i = b['i']
         dx0, dx1, dy0, dy1 = b['drawer']
-        kp.folded(f'dr{i}', (dx0 + dx1) / 2, (dy0 + dy1) / 2 - 0.15, CROWN + 0.05, (0.40, 0.34, 0.06),
-                  [BLANKETS[i], (244, 242, 238), BLANKETS[(i + 2) % 6]], 3, rng, axis='y')
-        add(f'dr{i}', rbox(((dx0 + dx1) / 2, (dy0 + dy1) / 2 + 0.24, CROWN + 0.07), (0.10, 0.25, 0.035), 0.016), 'slipper_s')
+        for q_, yo in enumerate((-0.30, 0.08)):
+            kp.folded(f'dr{i}', (dx0 + dx1) / 2, (dy0 + dy1) / 2 + yo, CROWN + 0.06, (0.42, 0.34, 0.055),
+                      [BLANKETS[(i + q_) % 6], (244, 242, 238), BLANKETS[(i + 2 + q_) % 6]], 4, rng, axis='y')
+        add(f'dr{i}', rbox(((dx0 + dx1) / 2 - 0.08, (dy0 + dy1) / 2 + 0.40, CROWN + 0.08), (0.10, 0.22, 0.035), 0.016), 'slipper_s')
+        add(f'dr{i}', rbox(((dx0 + dx1) / 2 + 0.08, (dy0 + dy1) / 2 + 0.40, CROWN + 0.08), (0.10, 0.22, 0.035), 0.016), 'slipper_s')
         px, py, pz = b['np']
         add(f'nf{i}', xform(lathe([(0, 0), (0.032, 0), (0.032, 0.18), (0.014, 0.21), (0.014, 0.23), (0, 0.23)], 16), T(px - 0.08, py, pz + 0.02)), 'bottle')
         add(f'nf{i}', rbox((px + 0.06, py - 0.005, pz + 0.12), (0.16, 0.02, 0.07), 0.02), 'mask')
@@ -754,9 +774,9 @@ def build_fill_props():
     zs = PLAT + MATT + 0.02
     ys = 0.5 * (b['y0'] + b['y1']) + 0.28
     pts = [(b['x0'] - 0.01, ys, PLAT - 0.01), (b['x0'] - 0.01, ys, zs + 0.06)]
-    for x in np.linspace(b['x0'] + 0.05, b['x1'] - 0.05, 9):
-        u = (x - b['x0']) / (b['x1'] - b['x0'])
-        pts.append((x, ys, zs + 0.14 + 0.12 * math.sin(math.pi * min(1, max(0, (u - 0.1) / 0.8)))))
+    mnd = body_mound(b, b['y1'] - 0.30)
+    for x in np.linspace(b['x0'] + 0.05, b['x1'] - 0.05, 13):
+        pts.append((x, ys, zs + 0.012 + mnd(x, ys) + 0.006))
     pts += [(b['x1'] + 0.01, ys, zs + 0.06), (b['x1'] + 0.01, ys, PLAT - 0.01)]
     for a, c in zip(pts[:-1], pts[1:]):
         pass
@@ -778,8 +798,8 @@ def build_hold():
                 w = float(rng.uniform(0.38, 0.43))
                 if z + h > FL_B - 0.05 or abs(x) + w / 2 > half_w(z + h) - 0.05:
                     break
-                add('hold_bags', rbox((x, yb + 0.45, z + h / 2), (w, float(rng.uniform(0.6, 0.85)), h), 0.04),
-                    mats_[int(rng.integers(len(mats_)))])
+                bag('hold_bags', (x, yb + 0.45, z + h / 2), (w, float(rng.uniform(0.6, 0.85)), h), mats_[int(rng.integers(len(mats_)))],
+                    wheels=(lv == 0))
                 z += h + 0.01
 
 
@@ -889,8 +909,8 @@ def lying_M(fig, b, z_extra=0.0):
     """Pelvis matrix for a figure lying on its back in bunk b, head to the north (the pillow)."""
     x = 0.5 * (b['x0'] + b['x1'])
     y = b['y1'] - 1.10
-    z = PLAT + MATT + 0.11 + z_extra
-    return T(x, y, z) @ R('z', math.pi) @ R('x', math.pi / 2 - 0.13)
+    z = PLAT + MATT + 0.07 + z_extra
+    return T(x, y, z) @ R('z', math.pi) @ R('x', math.pi / 2 - 0.20)
 
 
 LIE = dict(hip_l=4, hip_r=2, knee_l=8, knee_r=4, sh_l=8, sh_r=8, sh_l_out=8, sh_r_out=8, elbow_l=20, elbow_r=20, neck=-6, neck_turn=18)
@@ -901,11 +921,11 @@ def body_mound(b, y_head):
     xc = 0.5 * (b['x0'] + b['x1'])
 
     def f(x, y):
-        u = (y_head - 0.28 - y)
-        if u < -0.05 or u > 1.42:
+        u = (y_head - 0.20 - y)
+        if u < -0.10 or u > 1.42:
             return 0.0
-        w = 0.24 if u < 0.55 else (0.21 - 0.06 * (u - 0.55))
-        h = (0.17 if u < 0.5 else 0.13 - 0.05 * (u - 0.5)) * min(1.0, (u + 0.05) / 0.12)
+        w = 0.32 if u < 0.55 else (0.26 - 0.08 * (u - 0.55))
+        h = (0.13 if u < 0.5 else 0.10 - 0.04 * (u - 0.5)) * min(1.0, (u + 0.05) / 0.10)
         feet = 0.05 * math.exp(-((u - 1.32) / 0.07) ** 2)
         d = abs(x - xc) / max(0.08, w)
         return max(0.0, (h + feet) * (1 - d * d)) if d < 1 else 0.0
@@ -915,7 +935,7 @@ def body_mound(b, y_head):
 def build_sleeper_blankets():
     for i, who in ((0, 'slp'), (3, 'att')):
         b = BUNKS[i]
-        cloth(f'bl{i}', b['x0'] + 0.03, b['x1'] - 0.03, b['y0'] + 0.08, b['y1'] - 0.55, PLAT + MATT + 0.02, PLAT + 0.04, 0.03,
+        cloth(f'bl{i}', b['x0'] + 0.03, b['x1'] - 0.03, b['y0'] + 0.08, b['y1'] - 0.47, PLAT + MATT + 0.02, PLAT + 0.04, 0.03,
               f'blanket{i}', i, sides=('w', 'e', 's'), puff=0.006, mound=body_mound(b, b['y1'] - 0.30))
         cloth(f'bf{i}', b['x0'] + 0.03, b['x1'] - 0.03, b['y0'] + 0.08, b['y1'] - 0.62, PLAT + MATT + 0.02, PLAT + 0.04, 0.03,
               f'blanket{i}', i + 10, sides=('w', 'e', 's'))
@@ -935,6 +955,9 @@ def build():
     build_locker_fill()
     build_fill_props()
     build_sleeper_blankets()
+    vx, vy, vz = BUNKS[3]['vent']
+    for k in range(10):
+        add(f'bz{k}', xform(ellipsoid((0, 0, 0), (0.007, 0.007, 0.045), 8), T(vx, vy, vz) @ R('x', 0.5)), 'breeze')
     build_hold()
     build_plane()
     build_clouds()
@@ -955,18 +978,18 @@ def build():
 # ------------------------------------------------------------------------------------------- the beat sheet (seconds)
 VO = [(0.08, 1.87), (2.09, 5.97), (6.20, 9.31), (9.53, 11.88), (12.10, 15.72), (15.94, 19.66), (19.88, 23.61),
       (23.83, 28.05), (28.27, 32.65), (32.87, 35.04), (35.51, 39.33), (39.55, 41.04)]
-CAP_T = (0.08, 0.50)                              # the crown cap wipes away (x, west to east)
+CAP_T = (0.06, 0.46)                              # the crown cap wipes away (x, west to east)
 PAX_POP = [6.32 + 0.11 * k for k in range(8)]     # passengers pop in, row by row
 DOOR_T = dict(keys=(12.42, 12.58, 12.74, 12.90), click=13.25, open0=13.66, open1=14.32)
 CLOSET_T = (10.80, 11.10, 11.55, 11.80)           # closet door: open start, open end, close start, closed
-XRAY_LO = (16.20, 16.95)                          # the west lower skin wipes (south to north)
-XRAY_HI = (18.05, 18.75)
+XRAY_LO = (15.94, 16.16)                          # the west lower skin wipes (south to north)
+XRAY_HI = (17.98, 18.55)
 CLIMB = (15.94, 19.70)
-GLOW_T = [20.05 + 0.27 * k for k in range(6)]     # the bunks light up one by one (the money shot)
-BLK_T = [20.30 + 0.30 * k for k in range(6)]      # blankets drop on
+GLOW_T = [20.15, 20.75, 21.35, 22.95, 22.35, 21.95]     # the bunks light up one by one (the money shot)
+BLK_T = [g + 0.22 for g in GLOW_T]      # blankets drop on
 LOCK_T = (23.95, 24.25, 24.95, 25.20)             # lockers: open, fill, close
 DRW_T = (25.40, 25.75, 26.35, 26.62)              # drawers: out, hold, back
-HOOK_T = [26.85 + 0.22 * k for k in range(3)]     # jackets pop on hooks
+HOOK_T = [26.85 + 0.15 * k for k in range(5)]     # jackets pop on hooks
 SLIP_T = (27.55, 27.75)
 MATT_T = 28.62                                    # the tour: the mattress lands
 CURT_T = (29.18, 29.62, 29.95, 30.32)             # curtain: closes, opens
@@ -999,31 +1022,30 @@ PL = lambda t: PLANE_AT + np.array([0.0, PLANE_V * (t - 2.09), 0.0])
 
 # (t0, t1, (start, end))  every station is a hard cut
 ST = [
-    (0.00, 2.09, (look(-0.35, -2.35, 1.15, -0.55, 3.0, 2.45, 64), look(-0.30, -1.95, 3.30, -1.30, 2.0, 2.95, 56))),      # 0 hook: crane up the section
+    (0.00, 2.09, (look(0.20, -9.8, 2.10, 0.0, 2.0, 1.55, 50), look(-0.35, -2.10, 3.30, -1.30, 2.0, 2.95, 56))),      # 0 hook: crane up the section
     (2.09, 4.02, (look(-72.0, 792.0, 24.0, 0.0, 704.0, 40.0, 40), look(-60.0, 782.0, 27.0, 0.0, 706.0, 40.0, 38))),        # 1 exterior: front 3/4, below
-    (4.02, 5.10, (look(104.0, 618.0, 84.0, 0.0, 702.0, 36.0, 42), look(80.0, 652.0, 66.0, 0.0, 708.0, 37.0, 40))),         # 2 exterior: high behind
-    (5.10, 6.20, (look(-40.0, 664.0, 30.0, -4.0, 700.0, 38.0, 44), look(-30.0, 684.0, 33.0, 0.0, 712.0, 39.0, 46))),        # 3 exterior: under the wing, low
+    (4.02, 6.20, (look(-190.0, 620.0, 95.0, 0.0, 700.0, 38.0, 42), look(-170.0, 646.0, 86.0, 0.0, 704.0, 38.0, 40))),      # 2 exterior: high above, the shadow circles
     (6.20, 7.78, (look(1.10, -0.70, 1.55, 1.05, 4.0, 1.10, 60), look(1.10, 0.10, 1.52, 1.0, 4.6, 1.05, 60))),             # 3 aisle: pops
-    (7.78, 9.53, (look(2.05, 6.15, 1.85, 0.2, 2.8, 0.95, 58), look(1.95, 5.95, 1.70, 0.0, 2.6, 0.95, 58))),               # 4 the glance
+    (7.78, 9.53, (look(2.15, 6.40, 1.95, 0.3, 2.6, 0.95, 56), look(2.05, 6.20, 1.80, 0.1, 2.4, 0.95, 56))),               # 4 the glance
     (9.53, 10.78, (look(-1.95, 5.45, 1.75, 0.30, 6.6, 1.10, 60), look(-1.60, 5.70, 1.65, 0.30, 6.6, 1.10, 60))),          # 5 the door wall
     (10.78, 12.10, (look(-0.30, 4.95, 1.45, -0.55, 6.9, 0.95, 58), look(-0.25, 5.20, 1.40, -0.55, 6.9, 0.95, 58))),       # 6 the closet
-    (12.10, 13.62, (look(0.62, 5.95, 1.42, -0.05, 6.6, 1.10, 50), look(0.52, 6.08, 1.36, -0.05, 6.6, 1.12, 50))),        # 7 keypad
+    (12.10, 13.62, (look(0.95, 5.55, 1.60, -0.10, 6.5, 1.15, 52), look(0.80, 5.75, 1.52, -0.10, 6.5, 1.17, 52))),        # 7 keypad
     (13.62, 15.94, (look(0.30, 4.85, 1.35, 0.55, 8.5, 1.80, 56), look(0.42, 5.40, 1.30, 0.55, 8.6, 1.95, 56))),         # 8 the door opens
-    (15.94, 17.95, (look(-12.5, 5.4, 1.8, 0.3, 6.6, 1.50, 50), look(-11.0, 8.2, 2.40, 0.3, 7.6, 1.70, 50))),                # 9 side x-ray, low
-    (17.95, 19.88, (look(-11.0, 8.2, 2.6, 0.3, 7.4, 2.2, 50), look(-9.4, 5.0, 7.0, 0.2, 5.0, 2.9, 50))),                 # 10 crane up: the crown
-    (19.88, 21.80, (look(-0.30, 6.45, 3.42, -0.15, 0.0, 3.05, 64), look(-0.25, 5.35, 3.40, -0.10, -0.5, 3.05, 64))),      # 11 money shot: the tunnel
-    (21.80, 23.83, (look(0.55, 4.90, 3.55, -1.6, 1.4, 2.95, 60), look(0.45, 3.40, 3.50, -1.6, 0.2, 2.95, 60))),           # 12 the west row
+    (15.94, 17.95, (look(-8.2, 6.2, 1.30, 0.4, 7.2, 1.30, 50), look(-7.4, 8.4, 1.75, 0.4, 7.7, 1.45, 50))),                # 9 side x-ray, low
+    (17.95, 19.88, (look(-7.4, 8.4, 2.1, 0.4, 7.6, 2.0, 50), look(-6.6, 2.6, 4.5, 0.0, 4.8, 3.05, 52))),                 # 10 crane up: the crown
+    (19.88, 21.80, (look(0.40, 0.55, 3.12, -1.50, 1.75, 2.98, 60), look(0.40, 3.75, 3.12, -1.50, 4.95, 2.98, 60))),      # 11 money shot: the tunnel
+    (21.80, 23.83, (look(-0.40, 4.20, 3.12, 1.50, 5.40, 2.98, 60), look(-0.40, 1.00, 3.12, 1.50, 2.20, 2.98, 60))),           # 12 the west row
     (23.83, 25.32, (look(0.62, 6.55, 3.15, -1.4, 8.2, 2.95, 60), look(0.60, 7.05, 3.10, -1.4, 8.5, 2.95, 60))),           # 13 lockers
     (25.32, 26.75, (look(0.60, 0.85, 3.60, -0.9, 2.9, 2.55, 58), look(0.60, 1.35, 3.55, -0.9, 3.4, 2.55, 58))),           # 14 drawers
-    (26.75, 28.27, (look(-0.45, 7.55, 3.40, -0.42, LEN, 3.05, 58), look(-0.45, 8.05, 3.30, -0.42, LEN, 3.00, 58))),         # 15 hooks and slippers
-    (28.27, 29.15, (look(-0.70, -0.10, 3.60, 1.45, 1.30, 2.95, 58), look(-0.55, 0.45, 3.45, 1.45, 1.55, 2.95, 58))),      # the tour: the mattress
+    (26.75, 28.27, (look(-0.30, 7.45, 3.02, -0.40, LEN, 3.15, 60), look(-0.30, 7.95, 3.00, -0.40, LEN, 3.12, 60))),         # 15 hooks and slippers
+    (28.27, 29.15, (look(-0.70, 0.55, 3.65, 1.45, 1.30, 2.95, 58), look(-0.55, 0.95, 3.50, 1.45, 1.45, 2.95, 58))),      # the tour: the mattress
     (29.15, 30.50, (look(-0.80, 2.45, 3.55, 1.30, 0.90, 3.00, 64), look(-0.65, 1.95, 3.45, 1.30, 0.90, 3.00, 64))),       # the curtain
     (30.50, 31.25, (look(0.62, 1.40, 3.38, 1.17, 2.07, 3.22, 50), look(0.76, 1.62, 3.30, 1.17, 2.07, 3.24, 50))),         # the reading light
     (31.25, 32.00, (look(0.62, 1.00, 3.15, 1.42, 1.77, 3.84, 52), look(0.72, 1.18, 3.20, 1.42, 1.77, 3.84, 52))),         # the vent
     (32.00, 32.87, (look(0.85, 1.05, 3.38, 1.80, 2.15, 3.05, 52), look(1.00, 1.35, 3.32, 1.80, 2.15, 3.05, 52))),         # net pocket, cubby
-    (32.87, 34.10, (look(1.50, 0.10, 3.75, 1.50, 1.45, 2.98, 56), look(1.50, 0.40, 3.70, 1.50, 1.55, 2.98, 56))),         # the strap, from the foot
-    (34.10, 35.51, (look(-0.55, 0.45, 3.65, 1.50, 1.45, 3.00, 56), look(-0.30, 1.05, 3.50, 1.50, 1.55, 3.00, 56))),       # asleep
-    (35.51, 37.45, (look(1.30, -2.6, 2.55, 1.05, 2.0, 2.15, 52), look(1.20, -4.0, 2.45, 0.95, 2.0, 2.10, 52))),           # 19 payoff: the split section
+    (32.87, 34.10, (look(-0.65, 0.35, 3.80, 1.50, 1.30, 3.00, 54), look(-0.50, 0.70, 3.70, 1.50, 1.40, 3.00, 54))),         # the strap, from the foot
+    (34.10, 35.51, (look(-0.20, 2.60, 3.55, 1.50, 1.20, 3.05, 56), look(0.05, 2.35, 3.45, 1.50, 1.20, 3.05, 56))),       # asleep
+    (35.51, 37.45, (look(1.25, -2.0, 3.60, 1.55, 1.40, 2.10, 54), look(1.20, -2.9, 3.70, 1.50, 1.40, 2.10, 54))),           # 19 payoff: the split section
     (37.45, 39.55, (look(0.40, -6.4, 3.4, 0.2, 2.0, 1.6, 50), look(0.10, -7.6, 3.6, 0.1, 2.0, 1.55, 50))),               # 20 payoff wider
     (39.55, DUR, (look(-11.0, -6.0, 4.0, 0.0, 3.4, 1.4, 50), look(-2.0, -13.2, 6.0, 0.0, 3.8, 1.3, 50))),                  # 21 final orbit
 ]
@@ -1072,7 +1094,7 @@ def camera(t):
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
 LFILL = (1.95, 1.92, 1.86)
 LCOOL = (1.98, 1.95, 1.90)
-LWARMW = (2.05, 1.95, 1.80)                       # warm white (the reading light): not orange
+LWARMW = (2.0, 1.97, 1.90)                       # warm white (the reading light): not orange
 
 
 def kk(L, f):
@@ -1095,7 +1117,11 @@ def glow_level(i, t):
         return 1.0
     if t < 2.09:
         return 1.0
-    return smooth(c01((t - GLOW_T[i]) / 0.12))
+    if t < 18.0:
+        return 0.0
+    if t < 19.88:                                   # the hidden room glows as the crown is revealed
+        return 0.7 * smooth(c01((t - 18.0) / 0.5))
+    return 0.15 + 0.85 * smooth(c01((t - GLOW_T[i]) / 0.10))
 
 
 def rl_level(t):
@@ -1113,13 +1139,14 @@ def lights(mats4, vis):
     Ls.append(facing((0.0, 3.3, CEIL - 0.03), (0, 0, -1), 3.4, 6.2, kk(LCOOL, 1.15)))             # 1 cabin ceiling
     for sx in (-1, 1):                                                                              # 2, 3 cabin coves
         Ls.append(facing((sx * 2.05, 3.3, CEIL - 0.05), (-sx * 0.6, 0, -1), 0.4, 6.2, kk(LCOOL, 1.6)))
-    Ls.append(facing((0.0, 3.6, zc_of(0.0) - 0.06), (0, 0, -1), 0.9, 8.6, kk(LCOOL, 1.4)))        # 4 crown aisle
+    dim = 0.45 if 19.88 <= t < 23.83 else 1.0       # the tunnel dims while the bunks light up
+    Ls.append(facing((0.0, 3.6, zc_of(0.0) - 0.06), (0, 0, -1), 0.9, 8.6, kk(LCOOL, 1.4 * dim)))  # 4 crown aisle
     for b in BUNKS:                                                                                 # 5..10 bunk glows
         gx, gy, gz = b['glow']
         Ls.append(facing((gx, gy, gz), (-b['side'] * 0.5, 0, -1), 0.35, 1.7, kk(LCOOL, 7.0 * glow_level(b['i'], t))))
     b = BUNKS[3]
     lx, ly, lz = b['rl']
-    Ls.append(spot_rect((lx, ly - 0.02, lz - 0.01), (0.0, -0.55, -1.0), 0.06, kk(LWARMW, 9.0 * rl_level(t)), 2.0))   # 11 reading light
+    Ls.append(spot_rect((lx, ly - 0.02, lz - 0.01), (0.0, -0.55, -1.0), 0.06, kk(LWARMW, 16.0 * rl_level(t)), 2.0))   # 11 reading light
     Ls.append(facing((0.55, 7.7, CEIL - 0.03), (0, 0, -1), 0.6, 1.6, kk(LCOOL, 4.0)))             # 12 stair room
     Ls.append(facing((0.0, 8.4, zc_of(0.0) - 0.08), (0, -0.2, -1), 1.6, 1.6, kk(LCOOL, 1.2)))     # 13 crown landing
     Ls.append(facing((-8.0, 5.0, 3.0), (1, 0, -0.1), 6.0, 5.0, kk(LFILL, 0.6)))                   # 14 west fill (x-ray side)
@@ -1141,7 +1168,7 @@ BLENDER = dict(
     shutter=0.25,
     geo_bevel=0.004,
     geo_bevel_skip=('skin', 'lining', 'sec', 'floor', 'cslab', 'cap', 'cove', 'bulk', 'px', 'att', 'slp', 'pr', 'plane', 'cl',
-                    'cloudfl', '_t', 'bl', 'bf', 'pw', 'cu', 'jk', 'sl', 'strap', 'hold_bags', 'nf', 'lf', 'closet', 'dr', 'mt'),
+                    'cloudfl', '_t', 'bl', 'bf', 'pw', 'cu', 'jk', 'sl', 'strap', 'hold_bags', 'nf', 'lf', 'closet', 'dr', 'mt', 'bz'),
     transparent_bounces=16,
     mp_cuts=CUTS,
 )
@@ -1316,16 +1343,12 @@ def timeline():
 
         def lk(t, piv=piv, side=side, d0=d0):
             a0, a1, a2, a3 = (v + d0 for v in LOCK_T)
-            if t < a0 or t > a3 + 0.3:
+            if t < a0 or t > 35.4:
                 return I4, True
             if t < a1:
                 u = eoc((t - a0) / (a1 - a0))
-            elif t < a2:
-                u = 1.0
-            elif t < a3:
-                u = 1 - smooth((t - a2) / (a3 - a2))
             else:
-                return I4, True
+                u = 1.0
             return about(piv, R('y', side * math.radians(80 * u))), True
         if side < 0:
             tl.custom(L['nm'], lk)
@@ -1335,7 +1358,7 @@ def timeline():
         if q < 3:
             E(LOCK_T[1] + 0.06 * q + 0.04, f'lf{q}', 0.4, 'pop', f0=480 + 70 * q)
     E(LOCK_T[0] + 0.05, 'lock_open', 0.55, 'swish')
-    E(LOCK_T[3] + 0.12, 'lock_close', 0.7, 'clack')
+    E(LOCK_T[1] + 0.02, 'lock_stop', 0.5, 'clack')
 
     # ---------------- drawers slide out and back (all six, staggered)
     for b in BUNKS:
@@ -1360,8 +1383,8 @@ def timeline():
     E(DRW_T[3] + 0.12, 'drawer_in', 0.6, 'clunk')
 
     # ---------------- jackets on hooks, slippers
-    for k in range(3):
-        piv = np.array([(-0.78, -0.40, -0.02)[k], LEN - 0.1, 3.55])
+    for k in range(5):
+        piv = np.array([JK_X[k], LEN - 0.1, 3.55])
         tl.custom(f'jk{k}', lambda t, k=k, piv=piv: ((I4 if t < 2.09 else orI(pop_M(t, HOOK_T[k], piv, 0.2))), t < 2.09 or t >= HOOK_T[k]))
         E(HOOK_T[k] + 0.05, f'jk{k}', 0.45, 'pop', f0=440 + 80 * k)
     for k in range(2):
@@ -1383,7 +1406,7 @@ def timeline():
     rail_piv = np.array([b['xi'], b['y1'] - 0.03, 0.0])
 
     def curtain(i, b):
-        piv = np.array([b['xi'], b['y1'] - 0.03, 0.0])
+        piv = np.array([b['xi'], b['y0'] + 0.03, 0.0])
 
         def f(t):
             s_open = 0.14                                   # bunched at the head end
@@ -1416,6 +1439,18 @@ def timeline():
     tl.custom('vn3', lambda t: (about(vp + np.array([0, 0, 0.02]), R('z', 2.4 * ramp(t, *VENT_T))) @ about(vp, R('x', 0.35 * ramp(t, *VENT_T))), True))
     E(VENT_T[0] + 0.05, 'vent_twist', 0.5, 'ratchet')
     E(VENT_T[0] + 0.15, 'breeze', 0.45, 'swish')
+    vpos = np.array(b['vent'])
+    for k in range(10):
+        def bz(t, k=k):
+            t0 = VENT_T[0] + 0.08 * k
+            u = (t - t0) / 0.9
+            if u < 0 or u > 1:
+                return I4, False
+            ang = 2.4 * k
+            d = np.array([0.10 * math.cos(ang) * u, -0.10 * u - 0.03 * math.sin(ang) * u, -0.55 * u])
+            sc_ = 1.0 - 0.6 * u
+            return T(*d) @ about(vpos, S(sc_, sc_, sc_)), True
+        tl.custom(f'bz{k}', bz)
     npp = np.array(b['np'])
     tl.custom('nf3', lambda t: ((I4 if (t < 2.09) else orI(pop_M(t, NET_T[0], npp, 0.2))), t < 2.09 or t >= NET_T[0]))
     E(NET_T[0] + 0.05, 'net_fill', 0.4, 'pop', f0=700)
@@ -1461,13 +1496,14 @@ def rest_poses(tl):
     for k in range(6):
         tl.custom(f'cl{k}', lambda t: (I4, False))
     for bb in BUNKS:
-        piv = np.array([bb['xi'], bb['y1'] - 0.03, 0.0])
+        piv = np.array([bb['xi'], bb['y0'] + 0.03, 0.0])
         tl.custom(f'cu{bb["i"]}', lambda t, piv=piv: (about(piv, S(1, 0.14, 1)), True))
 
 
 # ------------------------------------------------------------------------------------------- people motion
 def stand_idle(t, look_=0.0):
     p = dict(fg.POSES['stand'])
+    p['elbow_l'] = 22; p['elbow_r'] = 22; p['sh_l_out'] = 7; p['sh_r_out'] = 7
     p['neck_turn'] = look_
     p['sh_l'] = 4 + 2 * math.sin(t * 1.3); p['sh_r'] = 4 + 2 * math.sin(t * 1.1 + 1)
     return p
@@ -1507,11 +1543,8 @@ def att_state(t):
         return p, ATT.root(p, (x, 6.12 - 0.08 * ramp(t, 13.3, 13.7), 0.0)), True
     if t < 19.88:                                      # climbs the stair (a real stair climb, hands on the rails)
         return climb_state(t)
-    if t < 23.83:                                      # money shot: she walks ahead down the low tunnel, slightly stooped
-        pf, af = WALK3
-        x, y, yaw = af(t)
-        p = dict(pf(t)); p['spine'] = p.get('spine', 0) + 14; p['neck'] = -10
-        return p, ATT.root(p, (x, y, yaw), floor=CROWN), True
+    if t < 23.83:                                      # money shot: the bunks alone (she is already through)
+        return 'stand', None, False
     if t < 32.87:
         return 'stand', None, False
     # lying in E1 under the blanket
@@ -1580,7 +1613,7 @@ def people(tl):
     hide_limbs(tl, 'slp', lambda t: True)
 
 
-LIMBS = ('uarm_l', 'farm_l', 'uarm_r', 'farm_r', 'thigh_l', 'shin_l', 'foot_l', 'thigh_r', 'shin_r', 'foot_r', 'pelvis')
+LIMBS = ('uarm_l', 'farm_l', 'uarm_r', 'farm_r', 'thigh_l', 'shin_l', 'foot_l', 'thigh_r', 'shin_r', 'foot_r', 'pelvis', 'torso')
 
 
 def hide_limbs(tl, inst, when):
@@ -1708,7 +1741,7 @@ def world_hook(bpy, sc, world):
         # the sun arcs across the sky during the flight (line 2): rotate the sky about z
         for f in range(nfr):
             t = f / fps
-            r = math.radians(40.0 + (150.0 * ramp(t, 2.09, 6.2) if 2.09 <= t < 6.2 else 0.0))
+            r = math.radians(40.0 + (60.0 * ramp(t, 2.09, 4.02) + 230.0 * ramp(t, 4.02, 6.2) if 2.09 <= t < 6.2 else 0.0))
             mp.inputs['Rotation'].default_value = (0.0, 0.0, r)
             mp.inputs['Rotation'].keyframe_insert('default_value', frame=f + 1)
     # x-ray wipes
@@ -1747,10 +1780,10 @@ def world_hook(bpy, sc, world):
     for i in range(6):
         m = bpy.data.materials.get(f'bglow{i}')
         if m is not None:
-            _emis(m, lambda t, i=i: glow_level(i, t), nfr, fps, 7.0, (0.92, 0.96, 1.0))
+            _emis(m, lambda t, i=i: glow_level(i, t), nfr, fps, 7.0, (1.0, 0.98, 0.95))
     m = bpy.data.materials.get('rlight')
     if m is not None:
-        _emis(m, rl_level, nfr, fps, 8.0, (1.0, 0.96, 0.90))
+        _emis(m, rl_level, nfr, fps, 22.0, (1.0, 0.97, 0.92))
     m = bpy.data.materials.get('keyb')
     if m is not None:
         _emis(m, lambda t: 0.0 if REST else (0.4 + 0.8 * max([math.exp(-max(0, t - tk) / 0.12) * (t >= tk) for tk in DOOR_T['keys']] + [0.0])
@@ -1769,7 +1802,7 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(10.78, 12.10, 0.30), (13.62, 15.94, 0.35), (23.83, 25.32, 0.30), (6.20, 9.53, 0.12)]                                         # (t0, t1, extra EV) per shot, tuned on look tests
+EXPO = [(15.94, 19.88, 0.22), (26.75, 28.27, 0.40), (10.78, 12.10, 0.30), (13.62, 15.94, 0.35), (23.83, 25.32, 0.30), (6.20, 9.53, 0.12)]                                         # (t0, t1, extra EV) per shot, tuned on look tests
 
 
 def exposure_extra(t):
