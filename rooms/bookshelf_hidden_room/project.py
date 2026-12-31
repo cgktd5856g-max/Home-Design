@@ -1081,7 +1081,7 @@ BLENDER = dict(
     geo_bevel=0.004,
     geo_bevel_skip=('w_', 'room', 'ground', 'backdrop', 'blinds', 'ceil', 'd_led', 'd_scr', 'xr_cap', 'flow', 'waste',
                     'dr_cable', 'dr_spring', 'junk5', 'studs', 'downl', 'd_ceil_l'),
-    transparent_bounces=4,
+    transparent_bounces=32,
 )
 
 
