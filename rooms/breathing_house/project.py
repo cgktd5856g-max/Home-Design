@@ -320,7 +320,7 @@ def materials():
     mat('topsoil', tex=3, col=srgb(184, 158, 128), p=(0.06,))
     mat('clay', tex=3, col=srgb(222, 200, 168), p=(0.05,))
     mat('gravel', tex=3, col=srgb(214, 208, 196), p=(0.18,))
-    mat('dirt_in', tex=3, col=srgb(208, 186, 156), p=(0.05,))
+    mat('dirt_in', tex=3, col=srgb(176, 150, 118), p=(0.05,))
     mat('base', col=srgb(236, 236, 234), rough=0.9)
     mat('xglow', col=srgb(200, 228, 250), rough=0.9, emis=(0.0, 0.0, 0.0))     # the x-ray depth backing (Blender only)
     mat('pipe', col=srgb(214, 218, 220), rough=0.45, f0=0.04, glossy=True)
@@ -380,7 +380,7 @@ def kit_looks():
     ph.texture('grass', 'grass_ground', tile=2.2, tint=srgb(126, 186, 92), tint_amount=0.62, detail=0.75, rough=0.95)
     ph.texture('topsoil', 'brown_mud_dry', tile=1.4, tint=srgb(184, 160, 132), tint_amount=0.85, detail=0.55, rough=0.95)
     ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(226, 206, 178), tint_amount=0.85, detail=0.55, rough=0.95)
-    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(212, 192, 164), tint_amount=0.85, detail=0.6, rough=0.95)
+    ph.texture('dirt_in', 'brown_mud_dry', tile=1.2, tint=srgb(170, 146, 116), tint_amount=0.85, detail=0.6, rough=0.95)
     ph.texture('gravel', 'gravel_stones', tile=0.9, tint=srgb(198, 186, 166), tint_amount=0.8, detail=1.0)
     ph.texture('slab', 'concrete_floor_02', tile=1.6, tint=srgb(214, 214, 210), tint_amount=0.92, detail=0.6, normal=0.9)
     for m, c in (('wall_w', (246, 246, 244)), ('ceil', (248, 248, 246)), ('cut_w', (240, 240, 238))):
@@ -742,7 +742,7 @@ DIG_T = (11.95, 12.25, 12.55)                     # the trench steps down (layer
 PIPE_T0, PIPE_DT = 12.85, 0.17                    # pipe sections land
 POST_T = 14.25                                    # the intake post rises
 FILL_T = (14.70, 14.92, 15.12, 15.34)             # backfill: layer 3, 2, 1, then the lid
-XRAY = (15.75, 16.55)                             # the section fades see-through (and stays until the money shot ends)
+XRAY = (15.70, 16.00)                             # the section fades see-through (and stays until the money shot ends)
 XRAY_OFF = (24.30, 24.50)
 MONEY = (19.55, 24.40)                            # half-speed flow
 PAYOFF = 24.61
@@ -763,32 +763,37 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 1.06, (look(9.4, -2.9, 1.7, -2.5, 1.6, -0.9, 56), look(7.4, -1.6, -0.6, 4.0, 1.0, -1.9, 56)), False),         # 0 hook dive at the intake
+    (0.00, 1.06, (look(9.4, -2.9, 1.7, -2.5, 1.6, -0.9, 56), look(7.4, -1.6, -0.6, 4.0, 1.0, -1.9, 56)), False),         # 0 hook dive along the section
     (1.06, 2.06, (look(5.2, -1.15, -1.55, 2.0, 0.8, -2.05, 54), look(0.6, -1.15, -1.55, -2.6, 0.8, -1.6, 54)), False),   # 1 chase along the pipe
     (2.06, 3.02, (look(-4.6, 0.55, 0.42, -2.3, 0.75, 0.40, 62), look(-4.2, 0.62, 0.50, -2.4, 0.9, 0.45, 62)), True),    # 2 the vent puff
-    (3.02, 4.85, (look(-4.4, 0.35, 1.55, -8.9, 2.8, 0.85, 56), look(-5.2, 0.6, 1.40, -8.9, 2.8, 0.85, 54)), True),      # 3 the hot room
-    (4.85, 5.95, (look(-3.95, 4.45, 1.55, -2.3, 2.2, 1.15, 60), look(-3.7, 4.1, 1.50, -2.3, 2.2, 1.15, 60)), True),         # 4 the door opens
-    (5.95, 7.04, (look(-6.0, 3.9, 1.75, -2.6, 2.3, 1.15, 60), look(-5.6, 3.6, 1.65, -2.6, 2.3, 1.15, 60)), True),          # 5 bugs, door shuts
-    (7.04, 8.75, (look(3.4, 1.6, 1.6, -2.0, 4.6, 1.0, 52), look(2.6, 2.2, 1.5, -2.0, 4.7, 1.0, 50)), True),           # 6 ghost AC
-    (8.75, 10.00, (look(2.6, 3.2, 1.9, -2.0, 5.4, 1.25, 46), look(2.2, 4.2, 1.9, -2.0, 5.7, 1.35, 44)), True),          # 7 the cable to the meter
-    (10.00, 10.98, (look(4.4, 0.4, 2.4, -2.4, 4.2, 1.0, 54), look(5.2, -0.4, 2.8, -2.4, 4.2, 1.0, 56)), True),          # 8 the ghosts fade
-    (10.98, 12.78, (look(11.8, -6.6, 5.6, 3.2, 1.6, -0.8, 52), look(10.6, -7.8, 5.0, 3.0, 1.4, -1.0, 52)), True),       # 9 lid lifts, trench steps
-    (12.78, 14.20, (look(6.2, -2.7, 3.0, 4.2, 0.5, -1.6, 54), look(2.2, -2.7, 2.8, 0.2, 0.5, -1.7, 54)), True),         # 10 pipe sections land
-    (14.20, 15.62, (look(10.6, -3.2, 1.6, 7.2, 0.8, 0.0, 54), look(9.6, -4.4, 2.2, 5.6, 0.8, -0.6, 54)), True),         # 11 intake rises, backfill
-    (15.62, 17.55, (look(3.4, -9.0, 1.2, 3.0, 1.0, -1.2, 50), look(3.0, -7.2, 0.5, 2.6, 1.0, -1.5, 50)), True),         # 12 x-ray fades in
-    (17.55, 19.55, (look(1.0, -4.6, -0.4, 1.4, 1.0, -2.1, 52), look(0.4, -3.8, -1.0, 0.8, 1.0, -2.3, 52)), True),       # 13 push down the depth
-    (19.55, 21.25, (look(9.2, -2.2, 0.9, 7.6, 0.6, -0.3, 56), look(8.8, -2.0, 0.1, 7.4, 0.6, -1.2, 56)), True),         # 14 money: in at the intake
-    (21.25, 22.85, (look(5.6, -1.7, -1.4, 3.6, 0.8, -2.0, 54), look(3.0, -1.7, -1.5, 1.0, 0.8, -2.1, 54)), True),       # 15 money: along the pipe
-    (22.85, 24.40, (look(0.4, -1.8, -0.9, -0.9, 0.8, -1.1, 54), look(0.2, -1.9, -0.4, -1.4, 0.8, -0.6, 54)), True),     # 16 money: the fan, up into the house
-    (24.40, 26.25, (look(-3.6, 0.35, 1.25, -8.6, 2.9, 0.85, 56), look(-4.4, 0.55, 1.20, -8.6, 2.9, 0.85, 54)), True),   # 17 payoff: the cool puff sweeps
-    (26.25, 27.75, (look(-6.6, 0.9, 1.25, -8.9, 2.7, 0.95, 54), look(-6.9, 1.2, 1.20, -8.9, 2.7, 0.95, 52)), True),     # 18 she reads, relaxed
-    (27.75, 29.14, (look(-3.5, 3.3, 1.40, -1.9, 2.5, 1.3, 58), look(-3.2, 3.1, 1.35, -1.9, 2.5, 1.3, 56)), True),       # 19 bugs outside the glass
-    (29.14, 31.20, (look(12.4, -9.2, 7.0, 1.2, 3.6, -0.4, 48), look(11.0, -10.4, 6.0, 1.0, 3.4, -0.6, 48)), True),     # 20 snow
-    (31.20, 33.20, (look(6.6, -2.4, -1.0, 4.0, 0.8, -2.0, 54), look(3.4, -2.4, -1.2, 1.0, 0.8, -2.0, 54)), True),       # 21 winter: cold in, warm out
-    (33.20, 35.80, (look(-1.2, -5.2, 1.0, -5.6, 2.8, 0.9, 54), look(2.0, -9.0, 4.8, -3.6, 2.8, 0.2, 52)), True),         # 22 crane up
-    (35.80, DUR, (look(1.5, -11.5, 6.4, -4.2, 2.6, 0.0, 50), look(3.5, -11.0, 7.2, -3.4, 2.6, 0.0, 50)), True),       # 23 final drift
+    (3.02, 3.95, (look(-3.6, 0.30, 1.75, -8.9, 2.8, 0.85, 56), look(-4.6, 0.55, 1.50, -8.9, 2.8, 0.85, 54)), True),     # 3 the hot room
+    (3.95, 4.85, (look(-6.3, 1.0, 1.20, -8.7, 2.8, 1.0, 54), look(-6.7, 1.45, 1.10, -8.7, 2.7, 1.0, 52)), True),       # 4 she fans herself
+    (4.85, 5.95, (look(-3.95, 4.45, 1.55, -2.3, 2.2, 1.15, 60), look(-3.5, 3.9, 1.45, -2.3, 2.2, 1.15, 60)), True),     # 5 the door opens
+    (5.95, 7.04, (look(-6.0, 3.9, 1.75, -2.6, 2.3, 1.15, 60), look(-5.2, 3.3, 1.55, -2.6, 2.3, 1.15, 60)), True),      # 6 bugs, door shuts
+    (7.04, 7.90, (look(3.6, 2.0, 1.6, -2.0, 4.9, 1.0, 50), look(2.8, 2.7, 1.45, -2.0, 4.9, 0.95, 48)), True),          # 7 ghost AC fades on
+    (7.90, 8.75, (look(1.0, 2.9, 0.65, -1.8, 4.8, 0.95, 52), look(0.6, 3.5, 0.75, -1.8, 4.8, 0.95, 52)), True),            # 8 orbit to the other side
+    (8.75, 9.50, (look(2.6, 4.6, 1.8, -2.0, 5.5, 1.3, 46), look(2.0, 5.4, 1.8, -2.0, 5.7, 1.35, 44)), True),          # 9 the cable to the meter
+    (9.50, 10.00, (look(0.4, 4.9, 1.7, -2.0, 5.9, 1.5, 48), look(0.0, 5.2, 1.65, -2.0, 5.9, 1.5, 48)), True),        # 10 the meter spins
+    (10.00, 10.98, (look(4.4, 0.4, 2.4, -2.4, 4.2, 1.0, 54), look(5.6, -0.8, 3.0, -2.4, 4.2, 1.0, 56)), True),         # 11 the ghosts fade
+    (10.98, 12.78, (look(11.8, -6.6, 5.6, 3.2, 1.6, -0.8, 52), look(10.0, -8.0, 4.6, 3.0, 1.4, -1.0, 52)), True),      # 12 lid lifts, trench steps
+    (12.78, 14.20, (look(7.2, -2.6, 4.2, 4.8, 0.6, -1.6, 56), look(2.8, -2.6, 3.9, 0.6, 0.6, -1.7, 56)), True),        # 13 pipe sections land
+    (14.20, 15.62, (look(10.6, -3.2, 1.6, 7.2, 0.8, 0.0, 54), look(9.2, -4.6, 2.4, 5.6, 0.8, -0.6, 54)), True),        # 14 intake rises, backfill
+    (15.62, 16.90, (look(12.6, -8.4, 3.2, 2.6, 1.0, -1.4, 50), look(10.4, -9.4, 2.0, 2.0, 1.0, -1.5, 50)), True),      # 15 x-ray rises (oblique wide)
+    (16.90, 18.20, (look(-1.2, -4.4, 0.6, 3.6, 1.0, -1.6, 52), look(1.6, -5.0, 0.2, 5.4, 1.0, -1.8, 52)), True),       # 16 slide along the cool face
+    (18.20, 19.55, (look(2.6, -3.4, -0.6, 0.4, 1.0, -2.1, 52), look(1.6, -2.4, -1.4, -0.2, 1.0, -2.2, 52)), True),     # 17 push down to the pipe
+    (19.55, 21.25, (look(9.2, -2.2, 0.9, 7.6, 0.6, -0.3, 56), look(8.6, -2.0, -0.2, 7.4, 0.6, -1.3, 56)), True),       # 18 money: in at the intake
+    (21.25, 22.85, (look(6.6, -2.2, -1.2, 3.4, 0.8, -2.0, 54), look(2.4, -1.6, -1.5, -0.4, 0.8, -2.1, 54)), True),     # 19 money: along the pipe
+    (22.85, 24.40, (look(0.6, -1.8, -1.0, -0.9, 0.8, -1.1, 54), look(0.0, -2.0, -0.3, -1.6, 0.8, -0.5, 54)), True),    # 20 money: the fan, up into the house
+    (24.40, 26.25, (look(-3.4, 0.30, 1.35, -8.6, 2.9, 0.85, 56), look(-4.8, 0.70, 1.15, -8.6, 2.9, 0.85, 54)), True),  # 21 payoff: the cool puff sweeps
+    (26.25, 27.75, (look(-6.4, 0.8, 1.30, -8.9, 2.7, 0.95, 54), look(-7.0, 1.4, 1.15, -8.9, 2.7, 0.95, 52)), True),    # 22 she reads, relaxed
+    (27.75, 29.14, (look(-3.6, 3.5, 1.45, -1.9, 2.5, 1.3, 58), look(-3.1, 2.9, 1.30, -1.9, 2.5, 1.3, 56)), True),      # 23 bugs outside the glass
+    (29.14, 31.20, (look(12.8, -9.6, 7.4, 1.2, 3.6, -0.4, 48), look(9.8, -11.0, 5.4, 0.4, 3.4, -0.6, 48)), True),     # 24 snow
+    (31.20, 33.20, (look(9.0, -4.6, 0.4, 4.0, 0.8, -2.0, 52), look(3.4, -3.0, -1.0, -0.6, 0.8, -2.0, 52)), True),      # 25 winter: cold in, warm out
+    (33.20, 35.30, (look(-1.2, -5.2, 1.0, -5.6, 2.8, 0.9, 54), look(2.4, -9.4, 5.0, -3.6, 2.8, 0.2, 52)), True),       # 26 crane up
+    (35.30, 37.20, (look(9.0, -9.6, 6.0, 0.0, 2.0, -0.8, 50), look(6.0, -11.6, 6.8, -1.4, 2.2, -0.6, 50)), True),      # 27 wide over the garden
+    (37.20, DUR, (look(0.6, -11.8, 6.0, -4.2, 2.6, 0.0, 50), look(4.6, -10.6, 7.6, -3.0, 2.6, 0.0, 50)), True),        # 28 final drift
 ]
-PAN = 6.0
+PAN = 13.0
 SHAKES = []                                      # (t, amplitude)
 
 
@@ -810,7 +815,7 @@ def shake(c, t):
 
 
 def pan_of(i):
-    if i in (0, 1, 2, len(ST) - 1):
+    if i in (0, 1, 2, 10):
         return 0.0
     return PAN * (1 if i % 2 else -1)
 
@@ -954,6 +959,15 @@ def hot(t):
     return 0.0
 
 
+def xlevel(t):
+    """The top of the x-ray tint: it rises from deep down when the x-ray comes on."""
+    if XRAY[0] - 0.1 <= t < XRAY_OFF[1]:
+        return -3.2 + 3.8 * smooth(c01((t - XRAY[0]) / 1.3))
+    if WINTER_END - 2.1 <= t < WINTER_END:
+        return -3.2 + 3.8 * smooth(c01((t - (WINTER_END - 2.0)) / 0.9))
+    return 0.6
+
+
 def snow(t):
     if REST:
         return 0.0
@@ -1052,23 +1066,19 @@ def timeline():
             if t < t_out + dur_o:                     # flying away
                 u = (t - t_out) / dur_o
                 if kind == 'lid':
-                    p = np.array([0.0, 1.6 * eoc(u), 0.9 * math.sin(math.pi * min(1.0, u * 1.1)) + 0.05])
-                    return T(*p) @ about((0.5 * (b['x0'] + b['x1']), 0.45, 0.0), R('x', math.radians(-160 * eoc(u)))), 'a', True
+                    p = np.array([0.0, 4.0 * u * u, 3.6 * eoc(u)])
+                    if u > 0.8:
+                        return I4, None, False
+                    return T(*p) @ about((0.5 * (b['x0'] + b['x1']), 0.45, 0.0), R('x', math.radians(-70 * u))), 'a', True
                 p = np.array([0.3 * u, 2.6 * u, 3.2 * u + 1.2 * math.sin(math.pi * u)])
                 s = 1 - smooth(c01((u - 0.5) / 0.5))
                 if s < 0.03:
                     return I4, None, False
                 c = np.array([0.5 * (b['x0'] + b['x1']), 0.45, 0.5 * (b['z0'] + b['z1'])])
                 return T(*(c + p)) @ S(s, s, s) @ T(*(-c)), 'a', True
-            if t < t_back - dur_b:                     # away (lids rest flipped on the lawn behind)
-                if kind == 'lid':
-                    return T(0, 1.6, 0.05) @ about((0.5 * (b['x0'] + b['x1']), 0.45, 0.0), R('x', math.radians(-160))), 'a', True
+            if t < t_back - dur_b:                     # away
                 return I4, None, False
             u = (t - (t_back - dur_b)) / dur_b           # coming back (the slotted version)
-            if kind == 'lid':
-                v = 1 - eoc(u)
-                p = np.array([0.0, 1.6 * v, 0.9 * math.sin(math.pi * v) + 0.05 * v])
-                return T(*p) @ about((0.5 * (b['x0'] + b['x1']), 0.45, 0.0), R('x', math.radians(-160 * v))), 's', True
             dz = land_z(t, t_back, dur_b, 2.2, 0.03)
             return T(0, 0, dz), 's', True
 
@@ -1392,8 +1402,8 @@ def seated(t, kind):
             q[f'knee_{s}'] = q[f'knee_{s}'] - 28; q[f'hip_{s}'] = q[f'hip_{s}'] - 14
         q['hip_l_out'] = 6; q['hip_r_out'] = 4
         w = math.sin(2 * math.pi * 2.4 * t)
-        q['sh_r'] = 30 + 4 * w; q['sh_r_out'] = 26 + 10 * w; q['elbow_r'] = 104 + 12 * w
-        q['sh_l'] = 10; q['sh_l_out'] = 30; q['elbow_l'] = 20
+        q['sh_r'] = 14 + 4 * w; q['sh_r_out'] = 18 + 12 * w; q['elbow_r'] = 88 + 8 * w
+        q['sh_l'] = 6; q['sh_l_out'] = 14; q['elbow_l'] = 38
     else:                                             # sitting up, reading a book on her knees
         b = math.sin(2 * math.pi * 0.25 * t)
         q['spine'] = 10 + 1.5 * b; q['neck'] = 24; q['neck_turn'] = 12 + 4 * b
@@ -1522,7 +1532,7 @@ def _xray_soil(m, nfr, fps):
     e2 = rp.color_ramp.elements.new(0.86); e2.color = (0.95, 0.85, 0.85, 1)
     L.new(mr.outputs['Result'], rp.inputs['Fac'])
     rw = N.new('ShaderNodeValToRGB')
-    rw.color_ramp.elements[0].position = 0.0; rw.color_ramp.elements[0].color = (1.0, 0.55, 0.30, 1)
+    rw.color_ramp.elements[0].position = 0.0; rw.color_ramp.elements[0].color = (1.0, 0.70, 0.55, 1)
     rw.color_ramp.elements[1].position = 1.0; rw.color_ramp.elements[1].color = (0.55, 0.80, 1.0, 1)
     L.new(mr.outputs['Result'], rw.inputs['Fac'])
     wv = N.new('ShaderNodeValue'); _key_series(wv.outputs[0], winter, nfr, fps)
@@ -1532,8 +1542,15 @@ def _xray_soil(m, nfr, fps):
     L.new(sw_.outputs[2], em.inputs['Color'])
     tint = N.new('ShaderNodeMixShader'); tint.inputs['Fac'].default_value = 0.42
     L.new(src, tint.inputs[1]); L.new(em.outputs['Emission'], tint.inputs[2])
+    lev = N.new('ShaderNodeValue'); _key_series(lev.outputs[0], xlevel, nfr, fps)
+    dz = N.new('ShaderNodeMath'); dz.operation = 'SUBTRACT'
+    L.new(lev.outputs[0], dz.inputs[0]); L.new(sep.outputs['Z'], dz.inputs[1])
+    wp = N.new('ShaderNodeMapRange'); wp.inputs['From Min'].default_value = 0.0; wp.inputs['From Max'].default_value = 0.35
+    L.new(dz.outputs['Value'], wp.inputs['Value'])
+    fm = N.new('ShaderNodeMath'); fm.operation = 'MULTIPLY'
+    L.new(val.outputs[0], fm.inputs[0]); L.new(wp.outputs['Result'], fm.inputs[1])
     mx = N.new('ShaderNodeMixShader')
-    L.new(val.outputs[0], mx.inputs['Fac']); L.new(src, mx.inputs[1]); L.new(tint.outputs['Shader'], mx.inputs[2])
+    L.new(fm.outputs['Value'], mx.inputs['Fac']); L.new(src, mx.inputs[1]); L.new(tint.outputs['Shader'], mx.inputs[2])
     L.new(mx.outputs['Shader'], out.inputs['Surface'])
 
 
