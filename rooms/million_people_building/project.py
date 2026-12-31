@@ -886,9 +886,9 @@ def shake(c, t):
 def wow_cam(t):
     """A high three-quarter orbit around the site: the whole ring fills the frame, looking down about 35 degrees."""
     u = c01((t - ST[3][0]) / (ST[3][1] - ST[3][0]))
-    az = math.radians(-128.0 + 50.0 * u)
-    d = 3900.0 - 500.0 * u
-    z = 1650.0 - 450.0 * u
+    az = math.radians(-150.0 + 110.0 * u)         # a brisker orbit so the frame keeps changing as the rings stack
+    d = 3900.0 - 750.0 * u
+    z = 1650.0 - 600.0 * u
     return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 60.0 + 140.0 * u, 54)
 
 
@@ -939,7 +939,7 @@ def final_cam(t):
     u = c01((t - t0 - 1.25) / (DUR - t0 - 1.25))
     s = 0.45 * (1 - (1 - min(1.0, u / 0.35)) ** 2) + 0.55 * u   # keeps pulling back to the last frame
     c = _pose(up, b, s)
-    ang = math.radians(36.0 * u)                 # a steady orbit around the mountain, all the way to the end
+    ang = math.radians(80.0 * u)                 # a steady orbit around the mountain, all the way to the end
     x, y, z = c['pos']
     c['pos'] = (x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang), z)
     c['yaw'] = c['yaw'] - math.degrees(ang)
