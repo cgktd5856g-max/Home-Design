@@ -1,0 +1,56 @@
+[
+ {
+  "i": 0,
+  "text": "How does this house... breathe through its garden?",
+  "t0": 0.08,
+  "t1": 2.875
+ },
+ {
+  "i": 1,
+  "text": "In summer, the room bakes. Open the door, and the bugs fly in.",
+  "t0": 3.095,
+  "t1": 6.892
+ },
+ {
+  "i": 2,
+  "text": "Air conditioning works, but it's loud, and it eats electricity.",
+  "t0": 7.112,
+  "t1": 10.845
+ },
+ {
+  "i": 3,
+  "text": "So instead, you bury a long pipe under the lawn, about two metres down.",
+  "t0": 11.065,
+  "t1": 15.481
+ },
+ {
+  "i": 4,
+  "text": "Down there, the ground stays cool all year round, like a cellar.",
+  "t0": 15.701,
+  "t1": 19.413
+ },
+ {
+  "i": 5,
+  "text": "A small fan pulls outside air through the pipe, and the earth soaks up the heat.",
+  "t0": 19.633,
+  "t1": 24.135
+ },
+ {
+  "i": 6,
+  "text": "Cool, fresh air comes out inside. No bugs, and almost no noise.",
+  "t0": 24.61,
+  "t1": 28.898
+ },
+ {
+  "i": 7,
+  "text": "In winter, it works backwards. The ground warms the freezing air.",
+  "t0": 29.118,
+  "t1": 33.065
+ },
+ {
+  "i": 8,
+  "text": "That's a house that breathes through its garden. Would you build one?",
+  "t0": 33.285,
+  "t1": 36.89
+ }
+]
