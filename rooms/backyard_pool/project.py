@@ -201,7 +201,7 @@ def materials():
     mat('water', col=srgb(70, 190, 200), rough=0.04, f0=0.03, glossy=True)
     mat('wsec', col=srgb(150, 220, 230), rough=0.1)
     mat('spray', col=srgb(196, 198, 198), rough=0.95)
-    mat('jet', col=srgb(184, 186, 188), rough=0.9)
+    mat('jet', col=srgb(214, 216, 216), rough=0.9)
     mat('chalk', col=srgb(250, 250, 250), rough=0.8)
     mat('dust', col=srgb(214, 182, 140), rough=0.95)
     mat('splash', col=srgb(246, 250, 252), rough=0.9)
@@ -669,7 +669,7 @@ def build_tools():
     add('nozzle', tube([(0, 0.55, 0.0), (0, 0.66, 0.0)], 0.05, n=10), 'dark')
     add('shose', tube([(0, 0, 0), (0, 1, 0)], 0.035, n=8, caps=False), 'dark')
     add('shose2', tube([(0, 0, 0), (0, 1, 0)], 0.035, n=8, caps=False), 'dark')
-    add('jet', lathe([(0.0, 0.0), (0.035, 0.0), (0.09, 0.5), (0.16, 1.0), (0.0, 1.0)], n=12), 'jet')
+    add('jet', lathe([(0.0, 0.0), (0.04, 0.0), (0.12, 0.5), (0.26, 1.0), (0.0, 1.0)], n=12), 'jet')
     # the garden hose: from the tap on the house, across the lawn, over the coping and down to the water
     pts = [(3.15, 9.6, 0.55), (3.6, 9.2, 0.05), (3.4, 7.0, 0.20), (2.6, 5.0, 0.03), (1.9, 4.1, 0.05), (1.6, PY1 + 0.05, 0.09),
            (1.5, PY1 - 0.25, -0.05), (1.45, PY1 - 0.45, -0.45)]
@@ -818,16 +818,16 @@ ST = [
     (1.55, 3.16, (look(5.5, -8.6, 6.2, -0.2, 3.0, -0.6, 50), look(6.6, -9.8, 7.4, 0.0, 3.4, -0.6, 48)), False),          # 1 wide
     (3.24, 5.05, (look(-9.0, -3.6, 4.0, -1.2, 3.2, -0.9, 50), look(-8.2, -4.8, 3.6, -0.4, 3.0, -1.0, 50)), True),        # 2 dig 3/4
     (5.05, 7.62, (look(-3.4, -8.8, 0.8, -1.2, 1.6, -1.2, 44), look(2.6, -8.8, 0.6, 1.6, 1.6, -1.4, 44)), True),          # 3 section slide
-    (7.73, 9.80, (look(-4.2, -4.0, 7.4, -0.6, 2.0, -1.6, 54), look(3.0, -5.0, 7.0, 0.4, 2.0, -1.6, 54)), True),          # 4 cage floor, high
-    (9.80, 11.98, (look(7.0, -3.2, 1.8, 2.0, 3.0, -1.4, 56), look(5.2, -1.2, 0.8, 1.4, 3.2, -1.3, 56)), True),          # 5 cage walls, low
-    (12.11, 14.30, (look(0.9, -2.9, 0.95, -2.3, 3.4, -1.1, 54), look(1.1, -2.3, 0.75, -1.6, 3.4, -1.1, 52)), True),     # 6 spray close
+    (7.73, 9.85, (look(-5.0, -3.6, 7.2, -0.6, 2.0, -1.6, 54), look(1.6, -5.6, 5.4, 0.6, 2.2, -1.5, 54)), True),          # 4 cage orbit, high
+    (9.85, 11.98, (look(1.6, -5.6, 5.4, 0.6, 2.2, -1.5, 54), look(6.0, -2.2, 1.4, 1.6, 3.0, -1.3, 56)), False),         # 5 cage orbit, down low
+    (12.11, 14.30, (look(0.9, -0.9, 1.45, -2.6, 3.2, -1.1, 52), look(1.2, -0.4, 1.25, -1.8, 3.2, -1.1, 52)), True),     # 6 spray, side-rear
     (14.30, 16.25, (look(7.8, -6.0, 5.0, 0.0, 2.6, -1.1, 50), look(5.8, -7.0, 3.8, -0.4, 2.6, -1.2, 50)), True),        # 7 spray wide
-    (16.25, 18.06, (look(-5.4, -2.8, 1.0, -3.1, 1.4, -0.9, 52), look(-2.8, -3.0, 0.75, -2.0, 1.4, -1.2, 52)), True),    # 8 section close: steps
+    (16.25, 18.06, (look(-7.0, -4.6, 2.6, -2.8, 1.6, -0.9, 52), look(-4.4, -5.4, 2.2, -1.6, 1.6, -1.1, 52)), True),    # 8 section: steps
     (18.18, 19.25, (look(8.6, -1.6, 0.4, 6.4, 1.1, 0.4, 54), look(8.0, -2.4, 1.1, 6.4, 1.1, 0.3, 54)), True),           # 9 the pad lands
     (19.25, 20.58, (look(3.2, -5.6, 1.0, 5.2, 0.8, -0.9, 56), look(4.0, -5.2, 0.8, 5.4, 0.8, -1.0, 56)), True),        # 10 pipes pop in
     (20.58, 23.06, (look(4.0, -5.2, 0.8, 5.2, 0.8, -1.0, 56), look(5.4, -4.0, 0.4, 5.6, 0.8, -0.8, 54)), True),        # 11 the pulse
     (23.22, 24.20, (look(-6.4, -3.4, 5.6, -0.4, 2.4, -0.4, 52), look(-4.4, -5.0, 6.4, 0.0, 2.2, -0.5, 52)), True),      # 12 coping, high
-    (24.20, 25.04, (look(-4.8, 2.0, 1.6, -2.4, 4.2, -0.1, 56), look(-3.0, 1.4, 1.3, -0.6, 4.4, -0.1, 56)), True),       # 13 coping, close
+    (24.20, 25.04, (look(5.6, -2.6, 2.8, 1.0, 2.6, -0.6, 54), look(4.2, -3.4, 2.4, 0.0, 2.6, -0.7, 54)), True),         # 13 coping, east
     (25.04, 26.00, (look(-2.4, 0.7, 0.95, 0.0, 3.6, -0.35, 54), look(-0.8, 0.7, 0.85, 1.6, 3.6, -0.35, 54)), True),     # 14 tiles
     (26.00, 27.06, (look(3.4, -1.6, 1.4, 0.4, 2.4, -1.4, 56), look(1.6, -2.2, 1.9, -0.6, 2.4, -1.4, 56)), True),       # 15 plaster wipe
     (27.17, 28.50, (look(-0.6, 0.6, 1.5, 1.5, 3.4, -0.7, 58), look(0.0, 1.1, 1.2, 1.5, 3.4, -0.9, 58)), True),          # 16 the hose
@@ -884,6 +884,12 @@ def camera(t):
             c['yaw'] += pan_of(i) * (s - 0.5)
             if i in (19, 20):                             # track the running and jumping kid
                 c = kid_track(c, t)
+            if i == 6:                                    # ride along with the builder as he sprays
+                bx, by = BD_SPOT_CACHE(t)
+                p = np.array(c['pos']); p[0] = bx + 1.6 + 0.3 * (s - 0.5); p[1] -= 0.5
+                c = dict(c); c['pos'] = tuple(p)
+                d = np.array([bx + 0.1, 3.0, -1.0]) - p
+                c['yaw'] = math.degrees(math.atan2(d[0], d[1])); c['pitch'] = math.degrees(math.atan2(d[2], math.hypot(d[0], d[1])))
             return shake(c, t)
         n0, _, (na, nb), cut = ST[i + 1]
         if t < n0:
@@ -1020,7 +1026,7 @@ def block_schedule():
     rng = np.random.default_rng(3)
     sods = [b for b in BLOCKS if b['k'] == 0]
     # the hook wave starts at the near corner (west, front) close to the lens and runs east and north
-    sods.sort(key=lambda b: (0.5 * (b['x0'] + b['x1']) - EX0) * 1.0 + (0.5 * (b['y0'] + b['y1'])) * 0.9)
+    sods.sort(key=lambda b: -(0.5 * (b['y0'] + b['y1'])) * 1.2 + (0.5 * (b['x0'] + b['x1']) - EX0) * 0.22)
     n = len(sods)
     for q, b in enumerate(sods):
         u = q / max(n - 1, 1)
@@ -1091,10 +1097,10 @@ def timeline():
                 cam = np.array(camera(min(1.2, max(0.0, sp['t0'] + 0.3)))['pos'])
                 out = np.array([c[0] - 0.0, c[1] - 1.8, 0.0]); out /= np.linalg.norm(out) + 1e-9
                 tc = cam - c; tc[2] = 0.0; tc /= np.linalg.norm(tc) + 1e-9
-                w = 0.45 if sp['t0'] < 0.9 else 0.15          # the first ones burst toward the lens
+                w = 0.0          # the first ones burst toward the lens
                 hd = (out * (1 - w) + tc * w); hd /= np.linalg.norm(hd) + 1e-9
                 u = a / dur
-                reach = (2.2 if sp['t0'] < 0.9 else 1.6) * sp['v']
+                reach = 1.5 * sp['v']
                 p = c + hd * reach * u + np.array([0, 0, (1.9 * sp['v']) * 4 * u * (1 - u) * 0.85 + 0.5 * u])
                 rot = R('x', sp['spin'][0] * 2.6 * u) @ R('y', sp['spin'][1] * 2.6 * u)
                 s = 1.0 - smooth(c01((u - 0.75) / 0.25))
@@ -1295,8 +1301,12 @@ def timeline():
             tip = M[:3, 3] + M[:3, 1] / np.linalg.norm(M[:3, 1]) * 0.66
             tg = spray_target(t)
             u = (t * 2.2 + sp_ph[k]) % 1.0
-            c = tip + (tg - tip) * u + sp_j[k] * 0.08 * u
-            g = 0.16 + 0.62 * u
+            if k % 4 == 0:                        # spatter round the hit point
+                c = tg + sp_j[k] * 0.35 * u + np.array([0, -0.15 * u, 0])
+                g = 0.25 + 0.5 * u
+            else:
+                c = tip + (tg - tip) * u + sp_j[k] * 0.10 * u
+                g = 0.18 + 0.70 * u
             if BLENDER_RUN:
                 return billboard(t, c, g, 1.0), True
             return T(*c) @ S(g * 0.4, g * 0.4, g * 0.4), True
@@ -1532,9 +1542,21 @@ def bd_state(t):
     return 'stand', I4, False
 
 
+def _strip_x(t):
+    nst = len(SHELL_STRIPS)
+    q = (t - SPRAY[0] - 0.25 + 0.14) / max((SPRAY[1] - SPRAY[0] - 0.7) / (nst - 1), 1e-6)
+    q = float(np.clip(q, 0, nst - 1))
+    i = int(q); f = q - i
+    nm, kind, x0, x1 = SHELL_STRIPS[i]
+    if kind == 'end':
+        return (PX0 + 1.3) if x0 < 0 else (PX1 - 1.3)
+    return x0 + (x1 - x0) * f
+
+
 def BD_SPOT_CACHE(t):
-    q = (t - SPRAY[0] - 0.25 + 0.14) / max((SPRAY[1] - SPRAY[0] - 0.7) / (len(SHELL_STRIPS) - 1), 1e-6)
-    x = -2.6 + 4.6 * smooth(c01((t - SPRAY[0]) / (SPRAY[1] - SPRAY[0])))
+    """The builder walks along with the strip he sprays (smoothed), staying about 1.2 m west of it."""
+    xs = [_strip_x(t - d) for d in np.linspace(0.0, 0.4, 5)]
+    x = float(np.clip(np.mean(xs) - 0.6, PX0 + 0.9, PX1 - 1.0))
     return x, 1.15
 
 
@@ -1586,7 +1608,7 @@ SWIM = dict(hip_l=30, hip_r=12, knee_l=40, knee_r=30, sh_l=40, sh_r=40, sh_l_out
 
 
 def kid_state(t):
-    if t < KID_T['out'] or REST:
+    if t < KID_T['out'] or REST or KID_T['splash'] <= t < KID_T['splash'] + 0.32:
         return 'stand', I4, False
     x, y, z = kid_pos(t)
     if t < KID_T['edge']:
@@ -1872,7 +1894,7 @@ def world_hook(bpy, sc, world):
     if m is not None:                                 # the shotcrete jet: a soft, partly see-through grey stream
         nt, N, L = _nodes(m); N.clear()
         o = N.new('ShaderNodeOutputMaterial'); tr = N.new('ShaderNodeBsdfTransparent')
-        df = N.new('ShaderNodeBsdfPrincipled'); df.inputs['Base Color'].default_value = (0.52, 0.53, 0.54, 1.0)
+        df = N.new('ShaderNodeBsdfPrincipled'); df.inputs['Base Color'].default_value = (0.66, 0.67, 0.68, 1.0)
         df.inputs['Roughness'].default_value = 1.0
         lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.45
         inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 0.92
