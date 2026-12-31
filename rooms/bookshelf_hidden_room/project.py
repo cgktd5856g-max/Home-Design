@@ -1054,7 +1054,7 @@ def lights(mats4, vis):
     Ls.append(facing((DX1 - 0.06, 2.05, H - 0.10), (-1, 0, -0.9), 0.10, 3.1, k(LWARM, 5.0 * led * hk)))            # 6 den LED cove (east)
     Ls.append(facing((4.6, DY0 + 0.03, 1.3), (0, 1, 0.05), 1.5, 1.6, k(LFILL, 0.55 + 0.50 * den)))            # 7 den fill from the south
     Ls.append(facing((DX0 + 0.04, 3.2, 1.4), (1, -0.1, 0), 0.9, 1.8, k(LFILL, 0.45 + 0.30 * den)))            # 8 den fill toward the desk/nook
-    Ls.append(facing((2.85, 1.55, 2.30), (1, 0.6, -0.1), 0.5, 0.5, k(LFILL, 1.4 * ramp(t, 21.0, 25.53, 0.05))))  # 9 latch close-up: rim on the bolt
+    Ls.append(facing((2.85, 1.55, 2.30), (1, 0.6, -0.1), 0.7, 0.7, k(LFILL, 3.0 * ramp(t, 21.0, 25.53, 0.05))))  # 9 latch close-up: rim on the bolt
     Ls.append(sphere_light((0.45, 3.80, 1.56), 0.05, k(LBULB, 0.35)))                                         # 10 floor lamp
     mon = (not REST_BEFORE) if REST else (t < HOOK_END or t >= MON_T + 0.30)
     Ls.append(facing((4.86, 3.40, zt_desk() + 0.27), (0, -1, 0.1), 0.5, 0.30, k((2.4, 3.2, 4.2), 1.0 if mon else 0.0)))   # 11 monitor
@@ -1526,7 +1526,7 @@ def people(tl):
 # ------------------------------------------------------------------------------------------- Blender: fades, glows, exposure
 def expo(t):
     """Per-shot exposure offsets (Blender), tuned from the look tests."""
-    for a, b, v in ((0.0, 1.76, 0.25), (11.62, 14.08, 0.12), (20.96, 23.70, 0.55), (23.70, 25.53, 0.75), (26.30, 27.34, 0.50)):
+    for a, b, v in ((0.0, 1.76, 0.25), (11.62, 14.08, 0.12), (20.96, 23.70, 0.75), (23.70, 25.53, 1.05), (26.30, 27.34, 0.50)):
         if a <= t < b:
             return v
     return 0.0
