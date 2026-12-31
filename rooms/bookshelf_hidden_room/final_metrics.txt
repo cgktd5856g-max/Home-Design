@@ -1,0 +1,207 @@
+== hh_metrics (long)
+out/bookshelf_hidden_room_long.mp4
+  ok  dmed     9.7  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.48  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera  11.11  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      162  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.23  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    33.1  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     39.4  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:150 1:155 2:157 3:158 4:164 5:160 6:174 7:171 8:186 9:167 10:162 11:161 12:153 13:149 14:158 15:157 16:178 17:158 18:159 19:157 20:158 21:177 22:175 23:165 24:160 25:127 26:166 27:166 28:169 29:163 30:159 31:154 32:161 33:149 34:165 35:161 36:156 37:152 38:150 39:147
+min second: 126 at 25 s
+near-still stretches (>= 0.8 s): 8.9-9.7
+frames with luma<12 over 0.5%: 6 (worst 8.94%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 39.400000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/bookshelf_hidden_room/work
+landing        time   nearest sound   offset
+book_click     0.02    0.015       -5 ms
+swing          0.03    0.035       +5 ms
+hook_hit       0.04    0.035       -5 ms
+swing_sw       0.10    0.035      -65 ms
+spill          0.85    0.035     -815 ms
+step_h0        1.05    1.846     +796 ms
+step_h1        1.45    1.846     +396 ms
+cut_1.76       1.75    1.846      +91 ms
+step_h2        1.85    1.846       -4 ms
+swing_stop     1.95    1.946       -4 ms
+step_h3        2.25    2.245       -5 ms
+step_h4        2.65    2.644       -6 ms
+step_h5        3.05    3.043       -7 ms
+cut_3.90       3.90    3.901       +6 ms
+rewind         3.90    3.901       +1 ms
+xr_in          4.71    5.193     +483 ms
+xr_full        5.20    5.193       -7 ms
+cut_6.94       6.93    6.989      +54 ms
+waste          6.99    6.989       -1 ms
+cut_8.30       8.29    8.431     +136 ms
+knob           8.44    8.431       -9 ms
+door_pop       8.60    8.595       -5 ms
+door_out       8.68    8.595      -85 ms
+lining_pop     8.97    8.965       -5 ms
+cut_9.78       9.78    9.613     -162 ms
+sf_post_s     10.00    9.992       -8 ms
+sf_post_n     10.12   10.117       -3 ms
+sf_head       10.32   10.312       -8 ms
+sf_plate      10.50   10.496       -4 ms
+sf_bolt0      10.70   10.661      -39 ms
+bolt_pop0     10.71   10.661      -49 ms
+sf_bolt1      10.79   10.865      +80 ms
+bolt_pop1     10.79   10.865      +70 ms
+sf_bolt2      10.87   10.865       -5 ms
+bolt_pop2     10.88   10.865      -15 ms
+sf_bolt3      10.96   10.950       -5 ms
+bolt_pop3     10.96   10.950      -15 ms
+sf_bolt4      11.04   11.035       -5 ms
+bolt_pop4     11.05   11.035      -15 ms
+sf_bolt5      11.12   11.120       -5 ms
+bolt_pop5     11.13   11.120      -15 ms
+sf_bolt6      11.21   11.205       -5 ms
+bolt_pop6     11.22   11.205      -15 ms
+sf_bolt7      11.29   11.289       -6 ms
+bolt_pop7     11.30   11.289      -16 ms
+cut_11.62     11.62   11.289     -326 ms
+piv_riser     12.20   12.941     +741 ms
+piv_seat      12.95   12.941       -9 ms
+piv_hit       12.96   12.941      -19 ms
+scr0          13.15   13.150       +0 ms
+scr1          13.27   13.150     -120 ms
+scr2          13.39   13.504     +114 ms
+scr3          13.51   13.504       -6 ms
+cut_14.08     14.07   14.138      +63 ms
+skel          14.14   14.138       -2 ms
+skel_pop      14.15   14.138      -12 ms
+flow_in       14.40   14.332      -68 ms
+test_open     14.48   14.517      +37 ms
+test_close    15.35   15.220     -130 ms
+test_shut     15.95   15.944       -6 ms
+cut_16.20     16.20   16.213      +18 ms
+dr_back       16.22   16.213       -7 ms
+dr_sh0        16.30   16.298       -2 ms
+dr_sh1        16.42   16.413       -7 ms
+dr_sh2        16.54   16.532       -8 ms
+dr_sh3        16.66   16.652       -8 ms
+dr_sh4        16.78   16.772       -8 ms
+bk_rf0        16.98   16.996      +16 ms
+bk_pop0       17.00   16.996       -4 ms
+bk_rf1        17.16   17.166       +6 ms
+bk_pop1       17.18   17.176       -4 ms
+bk_rf2        17.34   17.346       +6 ms
+bk_pop2       17.36   17.356       -4 ms
+bk_rf3        17.52   17.535      +15 ms
+bk_pop3       17.54   17.535       -5 ms
+bk_rf4        17.70   17.715      +15 ms
+bk_pop4       17.72   17.715       -5 ms
+bk_rf5        17.88   17.884       +4 ms
+bk_pop5       17.90   17.899       -1 ms
+cut_18.08     18.07   18.114      +39 ms
+lever_pop     18.12   18.114       -6 ms
+step5_0       18.64   18.633       -7 ms
+step5_1       18.96   18.952       -8 ms
+step5_2       19.28   19.271       -9 ms
+push_tick     19.56   19.556       -4 ms
+push_glide    19.68   19.556     -124 ms
+push_shut     20.92   20.912       -8 ms
+cut_20.96     20.95   20.912      -43 ms
+trick_riser   21.10   20.912     -188 ms
+cut_21.85     21.84   21.731     -114 ms
+lever_note    22.12   22.115       -5 ms
+xl_in         22.32   22.115     -205 ms
+cut_23.70     23.70   23.507     -188 ms
+tilt_creak    23.84   23.507     -333 ms
+cable_zip     24.12   24.634     +514 ms
+money_riser   24.58   24.634      +54 ms
+bolt_click    24.76   24.754       -6 ms
+aha           24.82   24.814       -6 ms
+crack         25.10   25.098       -2 ms
+cut_25.53     25.52   25.617      +92 ms
+xr2_in        25.61   25.617       +7 ms
+junk_pop0     25.62   25.617       -3 ms
+junk_pop1     25.68   25.677       -3 ms
+open2         25.69   25.677      -13 ms
+junk_pop2     25.74   25.737       -3 ms
+junk_pop3     25.80   25.796       -4 ms
+d_rug         25.96   25.796     -164 ms
+cut_26.30     26.30   26.395     +100 ms
+d_tall        26.40   26.395       -5 ms
+d_pouf        26.40   26.395       -5 ms
+cb_pop0       26.52   26.560      +40 ms
+cb_pop2       26.59   26.560      -32 ms
+d_bask        26.60   26.560      -40 ms
+cb_pop4       26.66   26.739      +75 ms
+cb_pop6       26.74   26.739       +3 ms
+cb_pop8       26.81   26.804       -4 ms
+cb_pluck      26.82   26.819       -1 ms
+d_lamp        26.84   26.819      -21 ms
+cb_pop10      26.88   26.819      -61 ms
+cb_pop12      26.95   26.949       -3 ms
+cb_pop14      27.02   27.024       -0 ms
+cb_pop16      27.10   27.093       -3 ms
+cb_pop18      27.17   27.163       -5 ms
+cb_pop20      27.24   27.238       -2 ms
+cut_27.34     27.34   27.393      +58 ms
+d_nook        27.40   27.393       -7 ms
+d_seat        27.62   27.622       +2 ms
+d_bc0         27.70   27.622      -78 ms
+drw_open0     27.77   27.622     -148 ms
+d_bc1         27.79   27.622     -168 ms
+drw_open1     27.83   27.622     -208 ms
+d_bc2         27.88   28.101     +221 ms
+d_throw       27.97   28.101     +131 ms
+drw_pop       28.02   28.101      +81 ms
+drw_pop2      28.10   28.101       +1 ms
+cut_28.55     28.55   28.615      +70 ms
+drw_shut0     28.62   28.615       -5 ms
+drw_shut1     28.68   28.685       +5 ms
+d_desk        28.70   28.685      -15 ms
+d_mon         28.95   28.944       -6 ms
+d_stool       28.96   28.944      -16 ms
+d_peg         28.98   28.944      -36 ms
+pg_pop0       29.06   29.054       -6 ms
+d_kb          29.11   29.054      -56 ms
+pg_pop1       29.13   29.194      +64 ms
+d_mug         29.17   29.194      +24 ms
+pg_pop2       29.20   29.194       -6 ms
+d_nsh0_clk    29.20   29.194       -6 ms
+mon_on        29.25   29.194      -56 ms
+pg_pop3       29.27   29.194      -76 ms
+d_lampd       29.27   29.194      -76 ms
+d_nbk0_rf     29.28   29.194      -86 ms
+d_nbk0_n      29.29   29.194      -96 ms
+pg_pop4       29.34   29.194     -146 ms
+d_nsh1_clk    29.35   29.194     -156 ms
+d_nbk1_rf     29.43   29.588     +158 ms
+d_nbk1_n      29.44   29.588     +148 ms
+d_nsh2_clk    29.50   29.588      +88 ms
+d_nbk2_rf     29.58   29.588       +8 ms
+d_nbk2_n      29.59   29.588       -2 ms
+d_dsh0_clk    29.65   29.588      -62 ms
+d_dbk0_rf     29.73   29.732       +2 ms
+d_dbk0_n      29.74   29.732       -8 ms
+d_dsh1_clk    29.80   29.732      -68 ms
+d_dbk1_rf     29.88   29.732     -148 ms
+d_dbk1_n      29.89   29.732     -158 ms
+sit           29.95   29.732     -218 ms
+d_plant       30.30   30.291       -9 ms
+led_click     30.52   30.511       -9 ms
+cut_30.56     30.55   30.556       +1 ms
+lights_hit    30.56   30.556       -4 ms
+led_chime     30.64   30.556      -84 ms
+cut_32.05     32.05   32.117      +72 ms
+close_creak   32.15   32.157       +7 ms
+close_thud    32.90   32.895       -5 ms
+close_click   32.94   32.895      -45 ms
+xr_out        33.00   33.005       +5 ms
+book_out      33.00   33.005       +5 ms
+xr_gone       33.50   33.494       -6 ms
+cut_34.06     34.05   33.494     -561 ms
+final         36.25   36.243       -7 ms
+cut_38.55     38.55   38.408     -137 ms
+-rw-r--r-- 1 root root 36646169 Dec 31 17:25 out/bookshelf_hidden_room_long.mp4
+-rw-r--r-- 1 root root 36627415 Dec 31 17:31 out/bookshelf_hidden_room_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   281383 Dec 31 17:31 out/bookshelf_hidden_room_still.jpg
