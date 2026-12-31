@@ -118,7 +118,7 @@ def materials():
         mat(f'farmglow{j}', tex=7, col=srgb(248, 246, 246), col2=srgb(226, 232, 222), p=(2, 2.2), emis=(0.0, 0.0, 0.0))  # rows light up
     mat('farmcrop', col=srgb(96, 162, 70), rough=0.8)
     mat('hallwall', col=srgb(214, 220, 226), rough=0.6)
-    mat('ground', col=srgb(126, 170, 92), rough=0.95)
+    mat('ground', col=srgb(112, 162, 96), rough=0.95)
     mat('ground_far', col=srgb(132, 174, 98), rough=0.95)
     mat('hill', col=srgb(120, 160, 96), rough=0.95)
     mat('river', col=srgb(96, 150, 196), rough=0.04, f0=0.04, glossy=True)
@@ -144,8 +144,8 @@ def materials():
     mat('stone', col=srgb(236, 234, 230), rough=0.5)
     mat('sofa', tex=6, col=srgb(214, 220, 226))
     mat('rug', tex=7, col=srgb(240, 238, 232), col2=srgb(150, 172, 196), p=(1, 0.11))
-    for nm, c in (('aw_blue', (126, 156, 190)), ('aw_sage', (150, 182, 150)), ('aw_terra', (214, 150, 120)), ('aw_yel', (238, 206, 120)),
-                  ('aw_pink', (226, 164, 176)), ('aw_teal', (110, 170, 170))):
+    for nm, c in (('aw_blue', (126, 156, 190)), ('aw_sage', (206, 220, 232)), ('aw_terra', (214, 186, 150)), ('aw_yel', (232, 214, 186)),
+                  ('aw_pink', (150, 174, 200)), ('aw_teal', (226, 230, 234))):
         mat(nm, col=srgb(*c), rough=0.6)
     mat('court', col=srgb(150, 190, 214), rough=0.8)
     mat('court_line', col=srgb(246, 246, 244), rough=0.7)
@@ -818,11 +818,11 @@ ST = [
     # 1 the single tower rises among the crowd
     (3.95, 6.25, (look(-150.0, -1270.0, 14.0, 0.0, -1060.0, 80.0, 58), look(140.0, -1240.0, 40.0, 0.0, -1060.0, 95.0, 58))),
     # 2 two hundred towers pop up: higher, looking down so the grid reads
-    (6.25, 9.03, (look(420.0, -2600.0, 1150.0, 0.0, -250.0, 0.0, 54), look(120.0, -2150.0, 980.0, 0.0, -100.0, 0.0, 54))),
+    (6.25, 9.03, (look(380.0, -2500.0, 640.0, 0.0, -300.0, 40.0, 56), look(120.0, -2050.0, 540.0, 0.0, -150.0, 40.0, 56))),
     # 3 THE WOW, one continuous high three-quarter orbit: towers slide, step up, terraces swallow them, the dome lands
     (9.03, 14.42, None),
     # 4 the terrace: behind the family as they step out, looking out over the planters to the plain
-    (14.42, 16.95, (tlook(7.0, 0.9, TP_Z + 2.3, -3.5, 7.0, TP_Z + 0.9, 58), tlook(5.6, 3.0, TP_Z + 2.2, -4.5, 9.5, TP_Z + 0.8, 58))),
+    (14.42, 16.95, (tlook(4.0, 9.0, TP_Z + 1.8, -1.0, 0.0, TP_Z + 1.9, 58), tlook(6.5, 11.0, TP_Z + 3.2, -1.5, 0.5, TP_Z + 2.2, 58))),
     # 5 outside in the sun: arc out and pull back, the balconies face the camera, the ring curves away
     (16.95, 19.48, (tlook(-30.0, 60.0, TP_Z + 14.0, 0.0, 0.0, TP_Z + 8.0, 54), tlook(-90.0, 300.0, TP_Z + 110.0, 0.0, 0.0, TP_Z + 45.0, 54))),
     # 6 the x-ray: the front half fades; push in to the cut face and the hollow
@@ -888,10 +888,10 @@ def wow_cam(t):
     """A high three-quarter orbit around the site, then (from WOW_CUT) a closer low angle as the top rings and dome land."""
     if t < WOW_CUT:
         u = c01((t - ST[3][0]) / (WOW_CUT - ST[3][0]))
-        az = math.radians(-128.0 + 58.0 * u)
-        d = 3900.0 - 500.0 * u
-        z = 1650.0 - 350.0 * u
-        return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 60.0 + 80.0 * u, 54)
+        az = math.radians(-118.0 + 48.0 * u)
+        d = 3400.0 - 700.0 * u
+        z = 720.0 - 120.0 * u
+        return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 60.0 + 80.0 * u, 58)
     u = c01((t - WOW_CUT) / (ST[3][1] - WOW_CUT))
     az = math.radians(-60.0 + 45.0 * u)
     d = 2300.0 - 350.0 * u
@@ -1668,11 +1668,11 @@ def world_hook(bpy, sc, world):
     for j in range(10):
         m = bpy.data.materials.get(f'farmglow{j}')
         if m is not None:
-            _key_emission(m, (lambda t, j=j: 1.0 if REST else smooth(c01((t - FARM_T[j]) / 0.18))), nfr, 1.6, col=(1.0, 0.48, 0.84))
+            _key_emission(m, (lambda t, j=j: 1.0 if REST else smooth(c01((t - FARM_T[j]) / 0.18))), nfr, 1.6, col=(0.96, 0.92, 1.0))
     for r in range(FH_ROWS):
         m = bpy.data.materials.get(f'led{r}')
         if m is not None:
-            _key_emission(m, (lambda t, r=r: 1.0 if REST else smooth(c01((t - ROW_T[r]) / 0.12))), nfr, 1.8, col=(1.0, 0.66, 0.88))
+            _key_emission(m, (lambda t, r=r: 1.0 if REST else smooth(c01((t - ROW_T[r]) / 0.12))), nfr, 1.8, col=(0.97, 0.95, 1.0))
     base_ev = BLENDER['exposure']
     if not REST:
         for f in range(nfr):
