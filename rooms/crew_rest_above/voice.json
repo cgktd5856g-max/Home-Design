@@ -1,0 +1,47 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "What's hidden... above first class?",
+   "gain": 1.5
+  },
+  {
+   "text": "On the longest flights, the crew can be in the air for eighteen hours."
+  },
+  {
+   "text": "They can't take a passenger seat. So where do they sleep?"
+  },
+  {
+   "text": "There's a locked door that looks like a closet."
+  },
+  {
+   "text": "Only the crew has the code. And behind it, a narrow stair."
+  },
+  {
+   "text": "It climbs into the space above the ceiling, right under the roof."
+  },
+  {
+   "text": "Up there, a row of tiny bunks is tucked into the curve of the plane."
+  },
+  {
+   "text": "There are lockers for their bags, drawers under the beds, and hooks for jackets."
+  },
+  {
+   "text": "Each one has a mattress, a curtain, a reading light and its own air vent."
+  },
+  {
+   "text": "Even a strap, in case of turbulence."
+  },
+  {
+   "text": "So while you watch a movie... someone is fast asleep above your head.",
+   "t": 35.51
+  },
+  {
+   "text": "Would you sleep up there?"
+  }
+ ]
+}
