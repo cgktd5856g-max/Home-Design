@@ -57,26 +57,5 @@ Visual style target (never commit it): https://i.ytimg.com/vi/lS_y1YZgiTY/oar2.j
 ### X-ray: change from the plan
 The x-ray is a hole in the stud wall (y 0.45..1.79, z 0.10..2.55) seen from inside the living room's south-east corner: the drywall and the whole south shelf run fade away (Blender: an object attribute "xa" mixed into every material), leaving the studs and cut plates, with pale cut faces top and bottom. The closet is seen through it. A side section was tried on paper first; from inside the room no single section angle shows both the shelf face and the den, so the "hole" reads better and keeps the camera inside for the fade out.
 
-### Shot list (voice timing from voice_timing.json; hard cut on every line)
-| Time (s) | Line | Shot | What happens |
-|---|---|---|---|
-| 0.00-1.76 | 1 "How does a plain bookshelf..." | hook, close behind her right shoulder, fast pull back | she tips the sage book (click 0.22), the latch lets go, the whole shelf swings into the den (0.30-1.62), light spills; 'hit' at 0.04 |
-| 1.76-3.90 | 1 "...become the door to a secret room?" | follow her through the doorway | she walks into the lit, packed den |
-| 3.90-4.92 | 2 "Behind this wall," | hard cut to BEFORE: the wall with the old white closet door | slow push |
-| 5.20-8.30 | 2 "there's a closet nobody uses. Wasted space." | x-ray from the south-east corner | the wall fades to its studs (4.66-5.22); the empty, dusty closet; the coral "wasted" floor glow on "Wasted space" (6.94) |
-| 8.30-9.78 | 3 "The old door comes out," | the doorway | the knob jiggles, the door pops out and flies off, then its lining |
-| 9.78-11.62 | 3 "and a steel frame goes in." | square on to the opening | posts, head and floor plate land; 8 bolts click on |
-| 11.62-14.08 | 4 "At the bottom, a heavy pivot hinge." | low close-up, slow | the pivot sinks slowly and seats (clunk), 4 screws |
-| 14.08-16.20 | 4 "That's what lets the whole shelf swing." | high, near overhead | the bare frame lands on the pivot and test-swings 70 degrees and back, a blue path on the floor |
-| 16.20-18.08 | 5 "The shelf is built as a door:" | 3/4 front | back panel, five shelves slide in, books start |
-| 18.08-20.96 | 5 "strong, but light enough to open with one finger." | from the north-west | the books cascade in, the lever book last; she walks up and pushes with one hand; it glides open 30 degrees and back |
-| 20.96-22.10 | 6 "And the trick?" | fast push-in to the lever | riser |
-| 22.10-23.70 | 6 "One book is a lever." | close | the header and the free stile fade (x-ray): cable, pulley, spring, bolt |
-| 23.70-25.53 | 6 "Pull it, and a hidden latch lets go." | macro, slow motion | the book tips slowly, the cable glows blue, the bolt drops (click), ding, the door cracks open |
-| 25.53-27.34 | 7 "Behind it, the room fills up:" | x-ray from the south-east | the door swings open, the junk pops away, rug, tall cubby unit, cubbies fill in a cascade, pouf, basket, lamp |
-| 27.34-28.14 | 7 "a reading nook," | x-ray, the nook | the bench lands, cushions, drawers open full of blankets and games and shut |
-| 28.14-30.56 | 7 "a desk, and shelves for everything." | x-ray, north-east | desk, monitor, pegboard things, shelves and books cascade; she walks in and sits in the nook with a book |
-| 30.56-31.56 | 8 "Lights on." | inside the den | 0.25 s music stop, then 'hit': the LED coves and lamp come on |
-| 31.56-34.06 | 8 "And when it closes, nobody can tell it's there." | living room, pulling back | the shelf swings shut flush, the x-ray fades out, the wall is whole again |
-| 34.06-36.23 | 9 "From outside, it's just a bookshelf." | high wide from the north-west | the living room, one book slightly out |
-| 36.23-39.40 | 9 "Would you build one?" | final drifting wide from the south-west | ends 2 s after the voice |
+### Shot list
+The final shot list, with the times as rendered, is in REPORT.md.
