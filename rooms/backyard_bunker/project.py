@@ -205,9 +205,9 @@ def materials():
     mat('diffuser', col=srgb(250, 252, 255), emis=(2.6, 2.75, 3.0))
     mat('concrete', tex=3, col=srgb(214, 214, 210), p=(0.04,))
     mat('pgrav', tex=3, col=srgb(222, 218, 208), p=(0.2,))
-    mat('pipe', col=srgb(214, 218, 222), rough=0.35, f0=0.05, glossy=True)
+    mat('pipe', col=srgb(*SAGE), rough=0.35, f0=0.05, glossy=True)
     mat('filter', col=srgb(196, 204, 210), rough=0.4, f0=0.06, glossy=True)
-    mat('air', col=srgb(170, 220, 255), rough=0.3, emis=(0.55, 0.95, 1.6))
+    mat('air', col=srgb(170, 220, 255), rough=0.3, emis=(1.0, 1.9, 3.2))
     mat('dome', col=srgb(214, 232, 240), rough=0.05, f0=0.08, glossy=True)
     mat('planter', tex=2, col=srgb(206, 176, 136), p=(0, 2.0), rough=0.7)
     mat('psoil', tex=3, col=srgb(150, 126, 104), p=(0.1,))
@@ -354,7 +354,7 @@ def build_tiles():
     # the dig layers, four chunks each
     xs = np.linspace(HX0, HX1, 5)
     for k in range(len(DIG_Z) - 1):
-        zt, zb = DIG_Z[k] - GAP, DIG_Z[k + 1]
+        zt, zb = DIG_Z[k] - GAP, DIG_Z[k + 1] + (0.004 if k == len(DIG_Z) - 2 else 0.0)
         for j in range(4):
             nm = f'dig{k}_{j}'
             xa = xs[j] + (GAP if j > 0 else 0.0); xb = xs[j + 1] - (GAP if j < 3 else 0.0)
@@ -583,8 +583,8 @@ def build_beds(rng):
     ztop = AZ + math.sqrt((RO + RIB) ** 2 - (py - AY) ** 2)
     zs = np.linspace(ztop - 0.05, 0.55, 5)
     for k in range(4):
-        add(f'pipe{k}', tube([(px, py, zs[k]), (px, py, zs[k + 1] + 0.002)], 0.075, n=16), 'pipe')
-        add(f'pipe{k}', lathe([(0.075, zs[k + 1] - 0.03), (0.088, zs[k + 1] - 0.03), (0.088, zs[k + 1] + 0.01), (0.075, zs[k + 1] + 0.01)], n=16, c=(px, py)), 'pipe')
+        add(f'pipe{k}', tube([(px, py, zs[k]), (px, py, zs[k + 1] + 0.002)], 0.12, n=20), 'pipe')
+        add(f'pipe{k}', lathe([(0.12, zs[k + 1] - 0.04), (0.14, zs[k + 1] - 0.04), (0.14, zs[k + 1] + 0.01), (0.12, zs[k + 1] + 0.01)], n=20, c=(px, py)), 'pipe')
     add('fcap', lathe([(0.0, 0.92), (0.18, 0.89), (0.30, 0.80), (0.33, 0.74), (0.27, 0.72), (0.09, 0.72), (0.09, 0.55), (0.0, 0.55)], n=28, c=(px, py)), 'filter')
     add('fcap', lathe([(0.10, 0.60), (0.24, 0.62), (0.24, 0.72), (0.10, 0.72)], n=24, c=(px, py)), 'dark')
 
@@ -676,6 +676,10 @@ def build_cubbies(rng):
             xb = xa + BOARD
             add(nm, box(xa, CUB_YF, z0 + BOARD, xb, yb, CUB_Z[r + 1]), 'oak_y')
     add(nm, box(x0, CUB_YF, CUB_Z[-1], x1, cubby_back(nr - 1), CUB_Z[-1] + BOARD), 'oak_x')
+    for r in range(nr):
+        add(nm, box(x0, cubby_back(r), CUB_Z[r] + BOARD, x1, cubby_back(r) + 0.012, CUB_Z[r + 1]), 'shell_in')
+    ztop = AZ + math.sqrt((RI - RIB) ** 2 - (CUB_YF - AY) ** 2) - 0.01
+    add(nm, box(x0, CUB_YF, CUB_Z[-1] + BOARD, x1, CUB_YF + 0.02, ztop), 'shell_in')
     for r in range(nr):
         yb = cubby_back(r)
         for c in range(len(CUB_X) - 1):
@@ -861,7 +865,18 @@ def build_crane():
     """The crane's hook block, its cables up out of frame, a spreader bar and two coral lifting straps (ride the capsule)."""
     top = AZ + RO + RIB
     add('crane', box(-0.22, AY - 0.12, top + 1.55, 0.22, AY + 0.12, top + 1.95), 'crane_y')
-    add('crane', tube([(0.0, AY, top + 1.95), (0.0, AY, top + 28.0)], 0.03, n=8), 'cable')
+    add('cable', tube([(0.0, 0.0, 0.0), (0.0, 0.0, 1.0)], 0.028, n=8), 'cable')
+    tip = np.array(JIB_TIP); base = np.array(JIB_BASE)
+    add('jib', tube([tuple(base), tuple(tip)], [0.26, 0.16], n=14), 'crane_y')
+    add('jib', lathe([(0.0, tip[2] - 0.25), (0.22, tip[2] - 0.25), (0.22, tip[2] + 0.2), (0.0, tip[2] + 0.2)], n=16, c=(tip[0], tip[1])), 'crane_y')
+    cx, cy = base[0] - 0.4, base[1] + 0.8
+    add('jib', rbox((cx, cy, 0.55), (1.9, 3.6, 0.9), 0.12), 'crane_y')
+    add('jib', rbox((cx + 0.4, cy - 1.3, 1.45), (0.9, 0.9, 0.9), 0.08), 'crane_y')
+    add('jib', box(cx + 0.03, cy - 1.76, 1.15, cx + 0.77, cy - 1.74, 1.75), 'glass')
+    for sx in (-0.8, 0.8):
+        for sy in (-1.2, 1.2):
+            add('jib', lathe([(0.0, -0.32), (0.32, -0.32), (0.32, 0.0), (0.0, 0.0)], n=16, c=(0, 0)) if False else
+                xform(tube([(0, -0.18, 0), (0, 0.18, 0)], 0.33, n=16), T(cx + sx * 1.05, cy + sy, 0.33) @ R('z', math.pi / 2)), 'cable')
     add('crane', lathe([(0.0, top + 1.55), (0.05, top + 1.55), (0.05, top + 1.38), (0.0, top + 1.38)], n=12, c=(0.0, AY)), 'steel')
     add('crane', box(-2.6, AY - 0.06, top + 1.14, 2.6, AY + 0.06, top + 1.24), 'crane_y')
     for sx in (-2.5, 2.5):
@@ -900,7 +915,7 @@ WM = BD = None
 
 
 N_DUST = 8
-N_AIR = 16
+N_AIR = 26
 
 
 def build_fx():
@@ -910,7 +925,7 @@ def build_fx():
         else:
             add(f'dst{k}', ellipsoid((0, 0, 0), (0.5, 0.5, 0.3), 8), 'dust')
     for k in range(N_AIR):
-        add(f'air{k}', ellipsoid((0, 0, 0), (0.035, 0.035, 0.035), 8), 'air')
+        add(f'air{k}', ellipsoid((0, 0, 0), (0.06, 0.06, 0.06), 10), 'air')
     # a small bird on the lawn (body, head, beak, tail)
     add('bird', ellipsoid((0, 0, 0.07), (0.05, 0.08, 0.045), 10), 'bird')
     add('bird', ellipsoid((0, 0.065, 0.115), (0.032, 0.032, 0.032), 10), 'bird')
@@ -967,8 +982,8 @@ VO = [(0.08, 3.45), (3.67, 6.93), (7.16, 11.21), (11.43, 15.54), (15.77, 19.18),
       (28.18, 31.91), (32.13, 35.25), (35.72, 39.13), (39.35, 40.55)]
 HOOK_END = 3.52                                   # the teaser ends: rewind cut to the empty lawn
 T_FIN = 41.5                                      # the teaser shows the build state at this time
-PL_HOOK = (-0.16, 0.40)                           # the planter slides aside (east) at the lens
-LID_HOOK = (0.36, 0.66)                           # the hatch flips open
+PL_HOOK = (0.18, 0.62)                            # the planter slides aside (east)
+LID_HOOK = (0.70, 0.98)                           # the hatch flips open
 TILE_OUT = (3.56, 4.70)                           # the lawn tiles pop out (near the lens first)
 DIG_T = [5.16, 5.48, 5.80, 6.12, 6.44]            # the hole drops a layer at each
 CAP_IN, CAP_LAND = 7.10, 9.85                     # the capsule is lowered in by crane
@@ -1003,7 +1018,7 @@ WALK = (33.95, 35.25)
 SIT_T = (35.25, 35.62)
 PAYOFF = 35.72
 SIP = (36.35, 37.15)
-BIRD = [(35.72, (1.30, 0.55)), (36.55, (1.05, 0.95)), (37.65, (0.70, 1.20)), (38.70, (0.85, 1.55))]
+BIRD = [(35.72, (1.70, 0.45)), (36.45, (1.45, 0.80)), (37.40, (1.15, 0.65)), (38.35, (0.90, 1.00))]
 FINAL_T = 39.30
 
 
@@ -1025,29 +1040,30 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 F = FZ
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 0.78, (look(2.05, -0.95, 1.85, 3.45, 1.05, 0.25, 66), look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66)), False),        # 0 hook: planter slides
-    (0.78, 1.42, (look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66), P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68)), False),                      # 1 the dive down the shaft
-    (1.42, 3.52, (P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68), look(0.9, -5.6, AZ + 1.2, 0.3, 1.0, AZ + 0.2, 56)), False),  # 2 pull back out
+    (0.00, 0.74, (look(1.05, -4.55, -0.55, 2.35, 0.9, -1.25, 64), look(1.40, -3.75, -0.60, 2.45, 0.9, -1.20, 64)), False),        # 0 hook: split, push in
+    (0.74, 1.04, (look(2.20, -0.50, 1.70, 2.95, 1.05, -0.4, 66), look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66)), True),           # 1 over the hatch: lid flips
+    (1.04, 1.56, (look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66), P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68)), False),             # 2 the dive down the shaft
+    (1.56, 3.52, (P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68), look(4.2, -6.4, 1.6, 0.6, 1.5, -1.4, 54)), False),                 # 3 pull back out and up
     (3.52, 5.06, (look(-5.4, -1.8, 1.25, -1.8, 1.6, -0.35, 60), look(-4.9, -1.2, 1.05, -1.6, 1.6, -0.40, 60)), True),           # 3 lawn tiles pop
-    (5.06, 7.02, (look(-0.6, -8.4, -0.9, 0.0, 1.0, -2.2, 50), look(0.8, -7.6, -1.6, 0.2, 1.0, -2.6, 50)), True),                # 4 section: steps down
-    (7.02, 9.10, (look(-7.4, -6.8, 4.6, 0.0, 1.0, -0.2, 52), look(-6.4, -7.4, 3.6, 0.0, 1.0, -0.8, 52)), True),                 # 5 the crane lowers it
-    (9.10, 11.30, (look(5.0, -5.2, 1.4, 0.4, 1.0, -1.7, 52), look(4.0, -5.8, 1.0, 0.4, 1.0, -1.8, 52)), True),                  # 6 it lands
+    (5.06, 7.02, (look(-1.2, -9.6, 0.9, 0.0, 1.0, -2.2, 54), look(0.6, -8.8, 0.2, 0.2, 1.0, -2.6, 54)), True),                # 5 section: steps down (builder on the lawn)
+    (7.02, 9.10, (look(-8.6, -11.0, 3.2, -0.6, 2.0, 1.4, 56), look(-7.6, -11.4, 2.6, -0.4, 2.0, 0.6, 56)), True),             # 6 the crane lowers it (jib, hook, straps, hole)
+    (9.10, 11.30, (look(6.2, -7.0, 1.6, 0.2, 1.0, -1.0, 54), look(5.0, -7.6, 1.1, 0.2, 1.0, -1.4, 54)), True),               # 7 it lands
     (11.30, 13.55, (look(0.2, -8.8, -0.8, 0.0, 1.0, -2.2, 50), look(-0.5, -7.8, 0.4, 0.0, 1.0, -1.6, 50)), True),              # 7 backfill (section)
     (13.55, 15.62, (look(5.6, -2.8, 3.3, 2.7, 1.1, 0.10, 54), look(4.7, -2.1, 2.6, 2.8, 1.1, 0.15, 54)), True),                 # 8 tiles, lid, planter
     (15.62, 17.45, (look(-4.9, -7.2, 2.9, 0.4, 1.2, -1.5, 52), look(-3.7, -7.6, 2.2, 0.2, 1.2, -1.6, 52)), True),               # 9 x-ray: pipe
-    (17.45, 19.30, (look(-3.3, -3.1, 0.9, -1.55, 1.6, -0.9, 56), look(-2.7, -2.7, 0.2, -1.4, 1.4, -1.9, 56)), True),            # 10 air down the pipe
-    (19.30, 21.30, (look(-0.25, -5.8, AZ + 0.15, -0.2, 1.2, AZ - 0.05, 50), look(-0.20, -4.7, AZ + 0.05, -0.2, 1.2, AZ - 0.05, 50)), True),  # 11 money shot
+    (17.45, 19.30, (look(-3.3, -3.1, 0.9, -1.55, 1.6, -0.9, 56), look(-2.3, -1.8, -0.5, -1.45, 1.4, -2.1, 58)), True),            # 11 air down the pipe, pushing in
+    (19.30, 21.30, (look(-3.40, -3.30, AZ + 0.55, 0.0, 1.3, AZ - 0.20, 56), look(-2.85, -2.80, AZ + 0.45, 0.2, 1.3, AZ - 0.20, 56)), True),  # 12 money shot: 3/4 of the whole shell
     (21.30, 22.90, (look(-1.70, -1.55, F + 0.95, -0.25, 1.5, F + 1.20, 56), look(-1.25, -1.30, F + 1.25, -0.20, 1.5, F + 1.20, 56)), True),  # 12 cubbies close
     (22.90, 24.35, (look(1.05, -1.95, F + 1.45, 1.80, 1.7, F + 0.95, 58), look(1.40, -1.55, F + 1.55, 1.85, 1.7, F + 1.05, 58)), True),    # 13 kitchen
     (24.35, 26.20, (look(1.65, -1.70, F + 1.25, 2.70, 1.5, F + 0.85, 58), look(2.15, -1.40, F + 1.10, 2.85, 1.5, F + 0.80, 58)), True),    # 14 pegboard, water
-    (26.20, 28.05, (look(-2.4, -5.3, AZ + 0.55, -0.7, 1.2, AZ - 0.05, 52), look(1.1, -5.5, AZ + 0.40, 0.1, 1.2, AZ - 0.05, 52)), True),   # 15 packed, wide orbit
+    (26.20, 28.05, (look(-1.9, -2.2, F + 1.25, -1.2, 1.5, F + 0.9, 58), look(1.4, -2.2, F + 1.20, 1.2, 1.5, F + 0.9, 58)), True),       # 16 slide along the packed wall
     (28.05, 29.85, (look(-0.30, -0.95, F + 1.30, -2.45, 1.45, F + 0.80, 62), look(-0.55, -1.20, F + 1.15, -2.45, 1.45, F + 0.85, 62)), True),  # 16 bunks
     (29.85, 30.75, (look(-0.55, -1.25, F + 1.65, -1.06, 0.55, F - 0.05, 56), look(-0.70, -1.05, F + 1.50, -1.06, 0.55, F - 0.05, 56)), True),  # 17 floor hatch
     (30.75, 32.05, (look(1.05, -1.65, F + 1.05, -0.35, 0.62, F + 0.40, 58), look(0.85, -1.45, F + 0.95, -0.35, 0.62, F + 0.45, 58)), True),   # 18 table rises
     (32.05, 34.05, (look(1.75, -0.85, F + 0.55, 2.95, 1.25, F + 1.75, 62), look(1.90, -0.95, F + 0.60, 2.95, 1.25, F + 1.05, 62)), True),     # 19 the climb
     (34.05, 35.72, (look(2.20, -1.90, F + 1.35, 1.8, 0.9, F + 0.85, 58), look(1.55, -1.85, F + 1.25, 0.9, 0.8, F + 0.80, 58)), True),       # 20 walk to the table
-    (35.72, 37.55, (look(1.30, -5.4, -1.05, 1.00, 1.0, -1.35, 56), look(1.45, -6.1, -0.95, 1.00, 1.0, -1.35, 56)), True),                  # 21 payoff: split
-    (37.55, 39.30, (look(-0.6, -4.6, -0.55, 0.60, 1.0, -1.55, 54), look(-1.0, -5.3, -0.35, 0.50, 1.0, -1.55, 54)), True),                  # 22 payoff: 2nd angle
+    (35.72, 37.55, (look(1.05, -3.95, -1.35, 1.35, 0.9, -1.55, 64), look(1.15, -4.45, -1.30, 1.35, 0.9, -1.55, 64)), True),      # 22 payoff: split 50/50
+    (37.55, 39.30, (look(3.70, -3.30, -1.05, 1.00, 0.9, -1.55, 62), look(3.00, -3.90, -0.95, 1.00, 0.9, -1.55, 62)), True),      # 23 payoff: orbit from the east
     (39.30, DUR, (look(4.6, -7.2, 3.2, 0.3, 2.0, -1.5, 50), look(6.6, -8.6, 4.6, 0.0, 2.4, -1.4, 48)), True),                           # 23 final wide
 ]
 PAN = 7.0
@@ -1073,7 +1089,7 @@ def shake(c, t):
 
 
 def pan_of(i):
-    if i in (0, 1, 2, 19, 20, len(ST) - 1):
+    if i in (0, 1, 2, 3, 20, 21, len(ST) - 1):
         return 0.0
     return PAN * (1 if i % 2 else -1)
 
@@ -1087,15 +1103,15 @@ def camera(t):
     for i, (t0, t1, (a, b), _) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
-            if i in (0, 1, 2):                          # the hook: one continuous move (accelerating dive, easing pull-back)
-                s = (u * u * (3 - 2 * u)) if i == 2 else (0.35 * u + 0.65 * u * u if i == 1 else 0.6 * u + 0.4 * (1 - (1 - u) ** 2))
+            if i in (1, 2, 3):                          # the hook: accelerating dive, easing pull-back
+                s = (u * u * (3 - 2 * u)) if i == 3 else (0.35 * u + 0.65 * u * u if i == 2 else 0.6 * u + 0.4 * (1 - (1 - u) ** 2))
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
             c['yaw'] += pan_of(i) * (s - 0.5)
-            if i == 20:
+            if i == 21:
                 c = track_woman(c, t)
             return shake(c, t)
     return _pose(*ST[-1][2], 1.0)
@@ -1147,7 +1163,7 @@ def cap_dz(t):
         return 60.0
     if t < CAP_LAND:
         u = c01((t - CAP_IN) / (CAP_LAND - CAP_IN))
-        return 10.0 * (1 - u) ** 1.6
+        return 6.0 * (1 - u) ** 1.4
     tau = t - CAP_LAND
     return 0.05 * math.exp(-tau / 0.07) * abs(math.sin(math.pi * tau / 0.12))
 
@@ -1161,6 +1177,8 @@ def cap_swing(t):
 
 
 HOOK_PT = (0.0, AY, AZ + RO + RIB + 1.95)
+JIB_TIP = (0.0, AY, 7.6)
+JIB_BASE = (-5.2, 6.6, 1.6)
 
 
 def cap_M(t):
@@ -1207,10 +1225,11 @@ def lights(mats4, vis):
     zz = AZ + math.sqrt((RI - RIB) ** 2 - (ty - AY) ** 2) - 0.06 + dz
     day = ins * (1.0 if (REST or tt >= BED_T) else 0.0)
     Ls.append(facing((tx, ty, zz), (0, 0, -1), 0.36, 0.36, kk(LDAY, 3.2 * day)))                             # 6 daylight tube
-    sh = 1.0 if (t < 1.6 or (CLIMB[0] - 0.1 <= t < WALK[1])) else 0.0
-    Ls.append(facing((2.95, 1.05, -0.35), (0, 0, -1), 0.6, 0.6, kk(LFILL, 1.6 * sh)))                       # 7 shaft light
+    sh = 1.0 if (t < 1.7 or (CLIMB[0] - 0.1 <= t < WALK[1])) else 0.0
+    Ls.append(facing((2.95, 1.05, -0.15), (0, 0, -1), 0.7, 0.7, kk(LFILL, 3.2 * sh)))                       # 7 shaft light
     Ls.append(facing((-3.20, 0.80, AZ + 0.3 + dz), (1, 0.1, -0.2), 1.6, 1.4, kk(LFILL, 0.55 * ins)))         # 8 west-end fill (bunks)
     Ls.append(facing((3.20, 0.60, AZ + 0.4 + dz), (-1, 0.1, -0.2), 1.6, 1.4, kk(LFILL, 0.45 * ins)))         # 9 east-end fill
+    Ls.append(facing((-0.2, 0.35, FZ + 2.05 + dz), (0, 1, -0.45), 2.6, 0.5, kk(LFILL, 0.9 * ins)))           # 10 cubby-wall fill (top rows)
     return Ls
 
 
@@ -1221,7 +1240,7 @@ BLENDER = dict(
     separate=[],
     glass=[],
     translucent={},
-    fill_lights=[2, 5, 7, 8, 9],
+    fill_lights=[2, 5, 7, 8, 9, 10],
     bake_px={},
     shutter=0.25,
     geo_bevel=0.004,
@@ -1270,10 +1289,10 @@ def billboard(t, c, g, squash=0.75):
 def xr(t):
     """X-ray transparency of the soil (0 opaque .. 0.75 = 25% opacity)."""
     if REST:
-        return 0.82 if REST_XRAY else 0.0
+        return 0.90 if REST_XRAY else 0.0
     a0, a1, b = XR
     if a0 <= t < b:
-        return 0.82 * smooth(c01((t - a0) / (a1 - a0)))
+        return 0.90 * smooth(c01((t - a0) / (a1 - a0)))
     return 0.0
 
 
@@ -1331,7 +1350,7 @@ def climb_pose(ph_):
     """Facing the ladder, hands on rungs, feet on rungs; ph_ cycles 0..1 per rung pair."""
     s = math.sin(2 * math.pi * ph_)
     q = dict(sh_l=150 + 14 * s, sh_r=150 - 14 * s, elbow_l=40 - 14 * s, elbow_r=40 + 14 * s, sh_l_out=10, sh_r_out=10,
-             hip_l=38 + 26 * s, hip_r=38 - 26 * s, knee_l=58 + 34 * s, knee_r=58 - 34 * s, ankle_l=10, ankle_r=10,
+             hip_l=52 + 30 * s, hip_r=52 - 30 * s, knee_l=78 + 36 * s, knee_r=78 - 36 * s, ankle_l=10, ankle_r=10,
              spine=4, neck=-6, neck_turn=-14)
     return q
 
@@ -1466,14 +1485,14 @@ def timeline():
         return T(0, 0, land_z(t, LID_T, 0.25, 0.9)), True
     tl.custom('lid', lid_M)
     evd(0.05, 'hook_hit', 1.0, 'hit')
-    evd(0.30, 'pl_scrape', 0.5, 'scrape', len=0.4)
-    ev(0.64, 'lid_open', 0.7, 'clunk')
-    evd(1.52, 'dive_riser', 0.6, 'riser', len=1.0)
-    ev(1.56, 'reveal_hit', 0.8, 'hit')
+    evd(0.45, 'pl_scrape', 0.5, 'scrape', len=0.4)
+    ev(0.95, 'lid_open', 0.7, 'clunk')
+    evd(1.60, 'dive_riser', 0.6, 'riser', len=0.9)
+    ev(1.62, 'reveal_hit', 0.8, 'hit')
     evd(HOOK_END, 'rewind', 0.6, 'tr_rewind', dur=0.45)
 
     # ================= lawn tiles: out in the dig (toward the lens), back in the burial
-    cam_hook = np.array(ST[3][2][0]['pos'])
+    cam_hook = np.array(ST[4][2][0]['pos'])
     rng = np.random.default_rng(4)
     order = sorted(TILES + [('tile_c', 0.5 * (COL[0] + COL[1]), 0.5 * (COL[2] + COL[3]))],
                    key=lambda e: math.hypot(e[1] - cam_hook[0], e[2] - cam_hook[1]))
@@ -1495,8 +1514,8 @@ def timeline():
             a = t - t_out
             if a < 0.75 and t < CAP_IN:
                 u = a / 0.75
-                hd = cam_hook - c; hd[2] = 0; hd /= np.linalg.norm(hd) + 1e-9
-                p = c + hd * 2.6 * u + np.array([0, 0, 2.2 * 4 * u * (1 - u) + 0.8 * u])
+                hd = np.array([c[0] - cam_hook[0], 4.0, 0.0]); hd /= np.linalg.norm(hd) + 1e-9
+                p = c + hd * 2.2 * u + np.array([0, 0, 1.6 * 4 * u * (1 - u) + 1.4 * u])
                 rot = R('x', spin[0] * 2.4 * u) @ R('y', spin[1] * 2.4 * u)
                 s = 1.0 - smooth(c01((u - 0.7) / 0.3))
                 if s < 0.02:
@@ -1524,14 +1543,15 @@ def timeline():
             if a > 0.55:
                 return I4, False
             u = a / 0.55
-            p = c + np.array([(j - 1.5) * 0.5 * u, 2.5 * u, 5.5 * u * (1.4 - 0.6 * u)])
+            p = c + np.array([(j - 1.5) * 0.6 * u, 4.5 * u, 4.2 * u * (1.4 - 0.6 * u)])
             rot = R('x', 0.9 * u * (1 if j % 2 else -1)) @ R('y', 0.6 * u)
-            s = 1.0 - 0.6 * smooth(c01((u - 0.5) / 0.5))
+            s = 1.0 - 0.95 * smooth(c01((u - 0.35) / 0.65))
             return T(*p) @ rot @ S(s, s, s) @ T(*(-c)), True
         tl.custom(nm, df)
     for k, t0 in enumerate(DIG_T):
         ev(t0 + 0.02, f'dig{k}', 0.6 + 0.06 * k, 'thud')
     ev(DIG_T[-1] + 0.3, 'hole_done', 0.6, 'deep')
+    tl.custom('bed', lambda t: (I4, REST or remap(t) >= DIG_T[-1] + 0.35))
 
     # ================= the builder
     cache = {}
@@ -1570,9 +1590,20 @@ def timeline():
         M = cap_M(t)
         if tt > CRANE_UP[0]:
             u = (tt - CRANE_UP[0]) / (CRANE_UP[1] - CRANE_UP[0])
-            M = T(0, 0, 12.0 * u * u) @ M
+            M = T(0, 0, min(JIB_TIP[2] - 0.6 - (AZ + RO + RIB + 1.95), 8.0) * smooth(u)) @ M
         return M, True
     tl.custom('crane', crane_f)
+
+    def cable_f(t):
+        tt = remap(t)
+        if REST or t < HOOK_END or tt < CAP_IN - 0.6 or tt >= CRANE_UP[1] + 0.6:
+            return I4, False
+        hp = np.array(HOOK_PT) + np.array([0, 0, 1.95 * 0])
+        hp = (crane_f(t)[0] @ np.array([*HOOK_PT, 1.0]))[:3] if crane_f(t)[1] else np.array([0.0, AY, JIB_TIP[2] - 1.0])
+        L = max(0.05, JIB_TIP[2] - 0.25 - hp[2])
+        return T(*hp) @ S(1, 1, L), True
+    tl.custom('cable', cable_f)
+    tl.custom('jib', lambda t: (I4, (not REST) and t >= HOOK_END and CAP_IN - 1.2 <= remap(t) < CRANE_UP[1] + 1.0))
     evd(CAP_IN + 0.15, 'crane_in', 0.5, 'swish')
     evd(CAP_LAND, 'cap_riser', 0.5, 'riser', len=1.2)
     ev(CAP_LAND, 'cap_land', 1.0, 'hit')
@@ -1659,7 +1690,7 @@ def timeline():
             d -= l
         return path[-1]
     for k in range(N_AIR):
-        t0 = AIR[0] + 0.085 * k
+        t0 = AIR[0] + 0.055 * k
 
         def af(t, t0=t0, k=k):
             if REST:
@@ -1815,7 +1846,7 @@ def timeline():
     # ================= the payoff and the cuts
     ev(PAYOFF, 'payoff', 1.0, 'hit')
     for tc in CUTS:
-        if tc not in (HOOK_END,):
+        if tc not in (HOOK_END,) or True:
             evd(tc, f'cut{tc}', 0.45, 'cut', len=0.22)
     return tl
 
