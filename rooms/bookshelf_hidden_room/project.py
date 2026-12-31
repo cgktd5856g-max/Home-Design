@@ -185,7 +185,7 @@ def materials():
     mat('cardboard', tex=3, col=srgb(200, 170, 130), p=(0.05,))
     mat('dust', col=srgb(196, 194, 190), rough=0.95)
     mat('web', col=srgb(236, 236, 236), rough=0.9)
-    mat('waste', col=srgb(236, 150, 130), emis=(0.70, 0.34, 0.26))   # the "wasted space" floor glow (coral)
+    mat('waste', col=srgb(232, 234, 238), emis=(0.20, 0.21, 0.23))   # the "wasted space" floor glow (coral)
     mat('flow', col=srgb(170, 206, 240), emis=(0.45, 0.80, 1.30))    # the swing path (cool blue)
     mat('cable_on', col=srgb(120, 180, 240), emis=(1.2, 2.8, 5.2))   # the lever cable glowing when pulled
     mat('cable', col=srgb(170, 176, 186), rough=0.35, metal=1)
@@ -812,8 +812,8 @@ ST = [
     (28.55, 30.56, (look(2.60, 0.15, 1.80, 4.90, 2.90, 1.25, 70), look(2.85, 0.30, 1.74, 4.90, 2.90, 1.20, 68))),    # 15 desk, shelves, she sits
     (30.56, 32.05, (look(4.05, 0.90, 1.55, 5.05, 2.60, 1.10, 76), look(4.35, 1.05, 1.65, 5.05, 2.65, 1.12, 72))),    # 16 lights on (inside, orbit)
     (32.05, 34.06, (look(1.62, 0.66, 1.56, 3.50, 2.25, 1.20, 72), look(1.42, 0.50, 1.60, 3.50, 2.30, 1.20, 74))),    # 17 it closes, x-ray out
-    (34.06, 38.55, (look(0.45, 0.85, 1.75, 3.30, 2.20, 1.25, 78), look(0.95, 1.05, 1.70, 3.30, 2.20, 1.30, 74))),    # 18 the finished room, wide
-    (38.75, DUR, (look(2.20, 1.00, 1.52, 3.35, 2.10, 1.25, 64), look(2.30, 1.03, 1.50, 3.35, 2.10, 1.25, 62))),      # 19 push to the hook framing
+    (34.06, 38.55, (look(0.45, 0.85, 1.75, 3.30, 2.20, 1.25, 78), look(1.75, 1.00, 1.60, 3.32, 2.10, 1.28, 66))),    # 18 the finished room, wide
+    (38.55, DUR, (look(1.75, 1.00, 1.60, 3.32, 2.10, 1.28, 66), look(2.33, 1.05, 1.50, 3.35, 2.10, 1.25, 62))),      # 19 push to the hook framing
 ]
 CUTS = [s[0] for i, s in enumerate(ST) if i > 0 and abs(s[0] - ST[i - 1][1]) < 1e-6]
 
@@ -1564,8 +1564,8 @@ def world_hook(bpy, sc, world):
     for n in XL_PIECES:
         fades[n] = xl
     fades['xl_srend'] = lambda t: max(xl(t), xr(t))
-    for n in ('dr_bk4', 'dr_bk5', 'hdr_bk'):                 # ghosted books in the latch x-ray
-        fades[n] = lambda t: 0.65 * xl(t)
+    for n in ('dr_bk4', 'dr_bk5', 'hdr_bk', 'nr_bk0_4', 'nr_bk0_5'):   # ghosted books (about 30%) in the latch x-ray
+        fades[n] = lambda t: 0.70 * xl(t)
     for o in bpy.data.objects:
         fn = fades.get(o.name)
         if fn is None:
