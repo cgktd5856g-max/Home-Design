@@ -114,7 +114,7 @@ def materials():
     mat('cutface', col=srgb(250, 250, 249), rough=0.7)           # the x-ray cut face: a touch brighter than the walls
     mat('cutline', col=srgb(214, 218, 224), rough=0.7)           # floor lines on the cut face
     for j in range(10):
-        mat(f'farmglow{j}', tex=7, col=srgb(244, 206, 228), col2=srgb(110, 170, 84), p=(2, 2.2), emis=(0.0, 0.0, 0.0))  # rows light up
+        mat(f'farmglow{j}', tex=7, col=srgb(248, 246, 246), col2=srgb(226, 232, 222), p=(2, 2.2), emis=(0.0, 0.0, 0.0))  # rows light up
     mat('farmcrop', col=srgb(96, 162, 70), rough=0.8)
     mat('hallwall', col=srgb(214, 220, 226), rough=0.6)
     mat('ground', col=srgb(126, 170, 92), rough=0.95)
@@ -813,7 +813,7 @@ L = [0.08, 3.95, 9.03, 14.42, 19.48, 24.05, 29.11, 33.90, 37.63]
 FCX, FCY, FCZ = FH_C
 ST = [
     # 0 hook: low over the crowd, rising and moving, then a swoop up and back (still low enough to read heads)
-    (0.00, 3.93, (look(0.6, -1591.0, 3.0, 0.0, -1560.0, 0.4, 64), look(40.0, -1760.0, 55.0, 0.0, -1380.0, 0.0, 60))),
+    (0.00, 3.93, (look(0.6, -1591.0, 3.0, 0.0, -1560.0, 0.4, 64), look(40.0, -1760.0, 55.0, 0.0, -1080.0, 20.0, 60))),
     # 1 the single tower rises among the crowd
     (3.95, 6.25, (look(-150.0, -1270.0, 14.0, 0.0, -1060.0, 80.0, 58), look(140.0, -1240.0, 40.0, 0.0, -1060.0, 95.0, 58))),
     # 2 two hundred towers pop up: higher, looking down so the grid reads
@@ -821,11 +821,11 @@ ST = [
     # 3 THE WOW, one continuous high three-quarter orbit: towers slide, step up, terraces swallow them, the dome lands
     (9.03, 14.42, None),
     # 4 the terrace: behind the family as they step out, looking out over the planters to the plain
-    (14.42, 16.95, (tlook(4.6, 0.6, TP_Z + 2.1, -3.5, 6.0, TP_Z + 0.9, 58), tlook(3.2, 2.6, TP_Z + 2.0, -4.5, 8.5, TP_Z + 0.8, 58))),
+    (14.42, 16.95, (tlook(7.0, 0.9, TP_Z + 2.3, -3.5, 7.0, TP_Z + 0.9, 58), tlook(5.6, 3.0, TP_Z + 2.2, -4.5, 9.5, TP_Z + 0.8, 58))),
     # 5 outside in the sun: arc out and pull back, the balconies face the camera, the ring curves away
     (16.95, 19.48, (tlook(-30.0, 60.0, TP_Z + 14.0, 0.0, 0.0, TP_Z + 8.0, 54), tlook(-90.0, 300.0, TP_Z + 110.0, 0.0, 0.0, TP_Z + 45.0, 54))),
     # 6 the x-ray: the front half fades; push in to the cut face and the hollow
-    (19.48, 21.70, (look(-1350.0, -2400.0, 820.0, -150.0, 100.0, 110.0, 50), look(-950.0, -850.0, 360.0, -380.0, 60.0, 120.0, 50))),
+    (19.48, 21.70, (look(-1600.0, -2350.0, 1450.0, -150.0, 80.0, 90.0, 50), look(-1200.0, -1650.0, 1050.0, -150.0, 120.0, 90.0, 50))),
     # 7 money shot: inside over the lake, under the glass roof (slow crane with a lateral slide)
     (21.70, 24.05, (look(-120.0, -160.0, 60.0, 60.0, 240.0, 140.0, 70), look(40.0, -120.0, 95.0, 120.0, 300.0, 220.0, 70))),
     # 8 the sky street: tracking along the shops at eye height
@@ -833,17 +833,17 @@ ST = [
     # 9 the school yard: kids on the court
     (26.45, 27.70, (slook(-3.0, -6.0, SS_Z + 7.5, 5.0, -4.5, SS_Z + 0.2, 60), slook(1.5, -6.2, SS_Z + 7.0, 9.0, -4.2, SS_Z + 0.2, 60))),
     # 10 the clinic: its plain green sign, people passing
-    (27.70, 29.11, (slook(21.0, -12.0, SS_Z + 3.0, 35.0, -1.0, SS_Z + 3.0, 58), slook(25.0, -11.0, SS_Z + 2.8, 36.0, -1.0, SS_Z + 3.2, 58))),
+    (27.70, 29.11, (slook(25.5, -6.8, SS_Z + 2.4, 36.0, -0.5, SS_Z + 3.4, 58), slook(28.5, -6.4, SS_Z + 2.3, 37.0, -0.5, SS_Z + 3.6, 58))),
     # 11 inside a farm hall: the racks light up in a wave down the aisle
     (29.11, 31.40, (look(FCX - 22.8, FCY - 3.12, FCZ + 2.7, FCX + 6.0, FCY - 2.6, FCZ + 1.7, 64), look(FCX - 17.0, FCY - 3.12, FCZ + 3.1, FCX + 12.0, FCY - 2.4, FCZ + 1.5, 64))),
     # 12 a lateral dolly across the ends of the rows
-    (31.40, 33.90, (look(FCX - 22.6, FCY - 8.0, FCZ + 3.2, FCX + 10.0, FCY - 6.0, FCZ + 1.4, 62), look(FCX - 22.6, FCY + 6.5, FCZ + 3.0, FCX + 10.0, FCY + 7.5, FCZ + 1.4, 62))),
+    (31.40, 33.90, (look(FCX - 23.2, FCY - 5.0, FCZ + 3.4, FCX + 10.0, FCY - 3.0, FCZ + 1.4, 60), look(FCX - 23.2, FCY + 3.5, FCZ + 3.2, FCX + 10.0, FCY + 5.0, FCZ + 1.4, 60))),
     # 13 the train waits at the park station
     (33.90, 35.25, None),
     # 14 riding up the wall beside the train
     (35.25, 37.63, None),
     # 15 out through the glass roof to the final wide, orbiting to the end
-    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(800.0, -2650.0, 1250.0, 0.0, 0.0, 150.0, 50))),
+    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(1250.0, -3900.0, 650.0, 0.0, 0.0, 230.0, 50))),
 ]
 SHAKES = ((0.12, 0.8), (4.25, 1.0), (10.70, 1.4), (13.35, 1.0), (19.62, 0.8), (37.70, 0.8))
 PAN = 16.0
@@ -886,10 +886,10 @@ def shake(c, t):
 def wow_cam(t):
     """A high three-quarter orbit around the site: the whole ring fills the frame, looking down about 35 degrees."""
     u = c01((t - ST[3][0]) / (ST[3][1] - ST[3][0]))
-    az = math.radians(-118.0 + 70.0 * u)
-    d = 3350.0 - 650.0 * u
-    z = 2350.0 - 800.0 * u
-    return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 120.0 + 60.0 * u, 50)
+    az = math.radians(-128.0 + 50.0 * u)
+    d = 3900.0 - 500.0 * u
+    z = 1650.0 - 450.0 * u
+    return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 60.0 + 140.0 * u, 54)
 
 
 def train_cam(t):
@@ -904,11 +904,11 @@ def train_cam(t):
     z = cap_z(t)
     u = c01((t - RIDE[0]) / (RIDE[1] - RIDE[0]))
     r = rail_r(z)
-    p = np.array(polar_M(th, r - 15.0, z) @ np.array([9.0, 0.0, 9.0 - 3.0 * u, 1.0]))[:3]
-    tgt = np.array(cap_M(z) @ np.array([0.0, 0.0, 7.0, 1.0]))[:3]
-    c = look(p[0], p[1], p[2], tgt[0], tgt[1], tgt[2], 60)
-    c['pitch'] += 12.0 * u
-    return c
+    p = np.array(polar_M(th, r - 11.0, z) @ np.array([6.0, 0.0, -10.0, 1.0]))[:3]
+    p[2] = max(p[2], PARK_Z + 2.0)
+    zt = z + 34.0
+    tgt = np.array(polar_M(th, rail_r(zt) - 3.0, zt) @ np.array([0.0, 0.0, 0.0, 1.0]))[:3]
+    return look(p[0], p[1], p[2], tgt[0], tgt[1], tgt[2], 64)
 
 
 HOOK_SKIM = 1.2
@@ -937,9 +937,9 @@ def final_cam(t):
         u = 0.25 * u + 0.75 * (1 - (1 - c01((t - t0) / 1.25)) ** 2)
         return _pose(a, up, u)
     u = c01((t - t0 - 1.25) / (DUR - t0 - 1.25))
-    s = 0.8 * (1 - (1 - min(1.0, u / 0.6)) ** 2.4) + 0.2 * u
+    s = 0.45 * (1 - (1 - min(1.0, u / 0.35)) ** 2) + 0.55 * u   # keeps pulling back to the last frame
     c = _pose(up, b, s)
-    ang = math.radians(48.0 * u)                 # a steady orbit around the mountain, all the way to the end
+    ang = math.radians(36.0 * u)                 # a steady orbit around the mountain, all the way to the end
     x, y, z = c['pos']
     c['pos'] = (x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang), z)
     c['yaw'] = c['yaw'] - math.degrees(ang)
@@ -997,11 +997,11 @@ RING_T = (10.75, 13.10)                          # the outer terraces stack bott
 DOME_T = 13.35                                   # the dome lands
 TW_HIDE = 13.0                                   # the towers are fully covered
 CROWD_HIDE = 14.42
-DOOR_T = (14.45, 14.90)                          # the sliding door opens
-XRAY_T = (19.65, 20.55)                          # the front half fades
+DOOR_T = (13.30, 13.70)                          # the sliding door opens
+XRAY_T = (19.62, 19.97)                          # the front half fades
 XRAY_BACK = (36.2, 36.9)                         # ... and comes back while the camera rides the back wall
 AW_T = [24.35 + 0.28 * q for q in range(len(SHOPS))]
-FARM_T = [19.95 + 0.07 * j for j in range(10)]
+FARM_T = [29.2 + 0.07 * j for j in range(10)]
 ROW_T = [29.30 + 0.26 * r for r in range(FH_ROWS)]
 DING_T = 23.10                                   # "...and a glass roof"
 
@@ -1114,7 +1114,7 @@ def timeline():
         d = np.array([-math.sin(th), math.cos(th), 0.0]) * (-(HOME_W - 0.44) / 3 * 0.95 * u)
         return land_M(t, ring_t(TP_K), 150.0) @ T(*d), ring_t(TP_K) - 0.22 <= t and xray_alpha(t) > 0.5
     tl.custom('tp_door', door)
-    E(DOOR_T[0] + 0.05, 'swish', 0.6); E(DOOR_T[1], 'click', 0.5)
+    E(14.55, 'swish', 0.45)
     # x-ray
     E(XRAY_T[0] + 0.05, 'hit', 0.8)
     E(XRAY_T[0] + 0.3, 'ding', 0.4, note=79)
@@ -1133,7 +1133,7 @@ def timeline():
     # trains
     for q in range(len(TR_THS)):
         tl.custom(f'cap_{q}', lambda t, q=q: train_state(q, t))
-    tl.custom('carpet', lambda t: (I4, t < CROWD_HIDE))
+    tl.custom('carpet', lambda t: (I4, t < CROWD_HIDE or t >= L[8] + 1.0))
     E(RIDE[0], 'cut', 0.7, len=0.45)
     E(RIDE[0] + 0.05, 'hum', 0.5, dur=2.0)
     # payoff
@@ -1235,7 +1235,7 @@ def people(tl, rest=False):
             f.animate(tl, visible=False)
             continue
         u0 = HERO_U - 0.3 + 0.5 * q
-        keys = [(14.5 + 0.22 * q, (u0, -3.4 + 0.2 * q)), (16.3 + 0.2 * q, (u0 - 0.9 * q + 0.4, 3.6 + 1.0 * q)), (19.0, (u0 - 0.9 * q + 0.4, 4.0 + 1.0 * q))]
+        keys = [(13.7 + 0.22 * q, (u0, -3.4 + 0.2 * q)), (16.3 + 0.2 * q, (u0 - 0.9 * q + 0.4, 3.6 + 1.0 * q)), (19.0, (u0 - 0.9 * q + 0.4, 4.0 + 1.0 * q))]
         wk = []
         for (tk, (u, v)) in keys:
             x, y, yo = terrace_xy(u, v)
@@ -1490,7 +1490,7 @@ def world_hook(bpy, sc, world):
         yaw = -ang
         scl = scl * 1.0
         ob = _instancer(bpy, 'crowd', Pn, protos['proto_person'], sc, vel=vel, cid=cid, scale=scl, yaw=yaw,
-                        t_vis=(lambda t: t < CROWD_HIDE) if not REST else (lambda t: False), nfr=nfr)
+                        t_vis=(lambda t: t < CROWD_HIDE or t >= L[8] + 1.0) if not REST else (lambda t: False), nfr=nfr)
         print(f'world_hook: crowd of {n} people', flush=True)
         m = bpy.data.materials.get('crowd')
         if m is not None:                         # shirt colour per person from the instancer's 'cid'
@@ -1666,7 +1666,7 @@ def world_hook(bpy, sc, world):
     for r in range(FH_ROWS):
         m = bpy.data.materials.get(f'led{r}')
         if m is not None:
-            _key_emission(m, (lambda t, r=r: 1.0 if REST else smooth(c01((t - ROW_T[r]) / 0.12))), nfr, 2.2, col=(1.0, 0.42, 0.80))
+            _key_emission(m, (lambda t, r=r: 1.0 if REST else smooth(c01((t - ROW_T[r]) / 0.12))), nfr, 1.8, col=(1.0, 0.66, 0.88))
     base_ev = BLENDER['exposure']
     if not REST:
         for f in range(nfr):
@@ -1700,7 +1700,7 @@ def carpet_shader(m):
     mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'
     Lk.new(hd.outputs[0], mx.inputs['Factor']); Lk.new(cr.outputs['Color'], mx.inputs['A'])
     mx.inputs['B'].default_value = (0.05, 0.035, 0.03, 1.0)
-    dk = N.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.inputs['Factor'].default_value = 0.22
+    dk = N.new('ShaderNodeMix'); dk.data_type = 'RGBA'; dk.inputs['Factor'].default_value = 0.12
     Lk.new(mx.outputs['Result'], dk.inputs['A']); dk.inputs['B'].default_value = (0.08, 0.07, 0.07, 1.0)
     Lk.new(dk.outputs['Result'], bs.inputs['Base Color'])
     # alpha: inside the ellipse with a soft edge, and only beyond about 70 m from the hook camera
