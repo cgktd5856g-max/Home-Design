@@ -158,7 +158,7 @@ def materials():
     mat('stud', tex=3, col=srgb(232, 210, 172), p=(0.02,))
     mat('cutface', col=srgb(252, 251, 248), emis=(0.10, 0.10, 0.10), rough=0.8)
     mat('marble', tex=11, col=srgb(242, 242, 240), col2=srgb(192, 196, 202), rough=0.25, f0=0.04, glossy=True, p=(0.45,))
-    mat('steel', col=srgb(140, 154, 174), rough=0.42, f0=0.05, glossy=True)
+    mat('steel', col=srgb(104, 112, 124), rough=0.40, f0=0.05, glossy=True)
     mat('steel_m', col=srgb(210, 212, 216), rough=0.28, metal=1)
     mat('brass', col=srgb(214, 186, 132), rough=0.3, metal=1)
     mat('alu', col=srgb(206, 208, 212), rough=0.3, metal=1)
@@ -789,27 +789,28 @@ def look(x, y, z, tx, ty, tz, vf=72.0):
 
 # (t0, t1, (start, end)); a station starting where the previous one ends is a hard cut, otherwise a fast swing
 ST = [
-    (0.00, 1.76, (look(2.45, 0.95, 1.50, 3.35, 2.10, 1.25, 62), look(2.05, 0.72, 1.62, 3.40, 2.20, 1.12, 68))),      # 0 hook: mid-swing, light in the seam
+    (0.00, 1.76, (look(2.33, 1.05, 1.50, 3.35, 2.10, 1.25, 62), look(2.00, 0.75, 1.62, 3.40, 2.20, 1.12, 68))),      # 0 hook: mid-swing, light in the seam
     (1.76, 3.90, (look(1.15, 1.55, 1.45, 4.60, 2.45, 1.05, 72), look(1.55, 1.70, 1.42, 4.60, 2.40, 1.02, 68))),      # 1 wide: the swing settles, she walks in
     (3.90, 4.92, (look(1.10, 0.55, 1.55, 3.50, 2.05, 1.30, 74), look(1.42, 0.78, 1.52, 3.50, 2.05, 1.25, 72))),      # 2 before: the wall
     (5.20, 6.94, (look(2.15, 0.12, 1.70, 4.70, 1.70, 1.00, 70), look(2.45, 0.20, 1.64, 4.75, 1.75, 0.92, 68))),      # 3 x-ray: the empty closet
     (6.94, 8.30, (look(4.05, 0.62, 2.40, 4.70, 2.30, 0.00, 72), look(4.15, 0.82, 2.35, 4.75, 2.35, 0.00, 70))),      # 3b wasted space, from above
-    (8.30, 9.78, (look(2.60, 1.90, 1.35, 3.65, 2.45, 1.15, 64), look(2.74, 2.00, 1.32, 3.65, 2.45, 1.12, 60))),      # 4 the old door pops out
-    (9.78, 11.62, (look(1.95, 2.40, 1.44, 3.62, 2.40, 1.20, 76), look(2.20, 2.40, 1.40, 3.62, 2.40, 1.18, 74))),     # 5 the steel frame
+    (8.30, 9.78, (look(2.85, 2.00, 1.35, 3.65, 2.45, 1.15, 62), look(2.95, 2.08, 1.32, 3.65, 2.45, 1.12, 58))),      # 4 the old door pops out
+    (9.78, 11.62, (look(1.95, 2.40, 1.44, 3.62, 2.40, 1.20, 78), look(2.30, 2.40, 1.40, 3.62, 2.40, 1.18, 78))),     # 5 the steel frame
     (11.62, 14.08, (look(2.92, 2.22, 0.34, 3.56, 2.78, 0.03, 46), look(3.06, 2.38, 0.28, 3.56, 2.80, 0.03, 42))),    # 6 the floor pivot (slow)
     (14.08, 16.20, (look(2.62, 1.30, 2.56, 3.85, 2.40, 0.15, 72), look(2.74, 1.52, 2.58, 3.85, 2.45, 0.15, 70))),    # 7 test swing, overhead
-    (16.20, 18.08, (look(1.88, 1.18, 1.48, 3.40, 2.40, 1.20, 70), look(2.08, 1.38, 1.42, 3.40, 2.40, 1.18, 66))),    # 8 the door is built
+    (16.20, 18.08, (look(2.25, 1.55, 1.15, 3.40, 2.40, 1.15, 66), look(2.40, 1.70, 1.12, 3.40, 2.40, 1.15, 62))),    # 8 the door is built
     (18.08, 20.96, (look(1.72, 3.62, 1.58, 3.40, 2.15, 1.15, 72), look(1.95, 3.38, 1.52, 3.40, 2.15, 1.12, 70))),    # 9 books; one-finger push
     (20.96, 21.85, (look(2.12, 1.28, 1.76, 3.30, 1.96, 1.85, 60), look(2.55, 1.52, 1.86, 3.30, 1.96, 1.92, 52))),    # 10 "the trick?"
     (21.85, 23.70, (look(2.70, 1.62, 1.98, 3.40, 1.92, 2.02, 54), look(2.80, 1.68, 2.02, 3.40, 1.92, 2.02, 50))),    # 11 the lever, x-ray
     (23.70, 25.53, (look(2.86, 1.60, 1.86, 3.42, 1.92, 2.08, 52), look(2.94, 1.66, 1.90, 3.42, 1.92, 2.10, 48))),    # 12 slow-mo: latch lets go
     (25.53, 26.30, (look(2.25, 0.12, 1.75, 4.75, 2.10, 1.00, 72), look(2.40, 0.18, 1.71, 4.80, 2.10, 0.97, 71))),    # 13 x-ray: the door opens, the den starts
     (26.30, 27.34, (look(5.02, 1.85, 1.65, 4.25, 3.55, 1.20, 66), look(4.95, 2.05, 1.60, 4.25, 3.55, 1.15, 64))),    # 13b the cubbies fill
-    (27.34, 28.55, (look(2.75, 0.25, 1.50, 5.00, 2.00, 0.55, 64), look(2.95, 0.35, 1.46, 5.05, 2.00, 0.55, 62))),    # 14 the nook and its drawers
+    (27.34, 28.55, (look(3.95, 1.35, 0.95, 4.75, 2.05, 0.25, 62), look(4.05, 1.45, 0.90, 4.75, 2.05, 0.25, 60))),    # 14 the nook drawers, low
     (28.55, 30.56, (look(2.60, 0.15, 1.80, 4.90, 2.90, 1.25, 70), look(2.85, 0.30, 1.74, 4.90, 2.90, 1.20, 68))),    # 15 desk, shelves, she sits
     (30.56, 32.05, (look(4.05, 0.90, 1.55, 5.05, 2.60, 1.10, 76), look(4.35, 1.05, 1.65, 5.05, 2.65, 1.12, 72))),    # 16 lights on (inside, orbit)
     (32.05, 34.06, (look(1.62, 0.66, 1.56, 3.50, 2.25, 1.20, 72), look(1.42, 0.50, 1.60, 3.50, 2.30, 1.20, 74))),    # 17 it closes, x-ray out
-    (34.06, DUR, (look(0.35, 4.05, 2.35, 2.70, 1.45, 0.60, 78), look(2.45, 1.02, 1.48, 3.35, 2.05, 1.25, 60))),      # 18 one long drift, ends on the book
+    (34.06, 38.55, (look(0.45, 0.85, 1.75, 3.30, 2.20, 1.25, 78), look(0.95, 1.05, 1.70, 3.30, 2.20, 1.30, 74))),    # 18 the finished room, wide
+    (38.75, DUR, (look(2.20, 1.00, 1.52, 3.35, 2.10, 1.25, 64), look(2.30, 1.03, 1.50, 3.35, 2.10, 1.25, 62))),      # 19 push to the hook framing
 ]
 CUTS = [s[0] for i, s in enumerate(ST) if i > 0 and abs(s[0] - ST[i - 1][1]) < 1e-6]
 
@@ -863,9 +864,9 @@ PIV_T = (12.15, 12.95, 13.15)                    # starts down (slow), seats, sc
 SKEL_T = 14.14
 TEST_T = (14.45, 15.20, 15.32, 15.95)            # open, opened, close, closed
 FLOW_T = (14.35, 14.55, 15.90, 16.15)
-BUILD_T = dict(back=16.34, shelves=(16.58, 16.76, 16.94, 17.12, 17.30), stile=16.46)
-BOOKS_T = [17.48, 17.66, 17.84, 18.02, 18.20, 18.38]
-LEVER_POP = 18.56
+BUILD_T = dict(back=16.22, shelves=(16.30, 16.42, 16.54, 16.66, 16.78), stile=16.26)
+BOOKS_T = [16.98, 17.16, 17.34, 17.52, 17.70, 17.88]
+LEVER_POP = 18.12
 W_WALK5 = (18.52, 19.42)
 PUSH_T = (19.52, 19.66, 20.30, 20.36, 20.92)     # hand on, door starts, opened, lets go, shut
 XL_T = (22.28, 22.78, 25.30, 25.53)              # latch x-ray fade in, full, fade start, gone
@@ -1037,6 +1038,7 @@ def den_level(t):
 def lights(mats4, vis):
     t = mats4['_t'][0, 3] if '_t' in mats4 else (0.0 if not REST else -1.0)
     led, den = led_level(t), den_level(t)
+    hk = 1.7 if (not REST and t < HOOK_END) else 1.0               # the hook: the den glows brighter than the room
     Ls = []
     y0, y1, z0, z1 = WIN
     Ls.append(rect_light((-0.06, y0, z0), (0, y1 - y0, 0), (0, 0, z1 - z0), LSKY, always=1))                # 0 window sky (faces +x)
@@ -1045,8 +1047,8 @@ def lights(mats4, vis):
     Ls.append(facing((1.8, 2.1, H - 0.02), (0, 0, -1), 3.0, 3.6, k(LFILL, 0.55)))                             # 2 living ceiling fill
     Ls.append(facing((1.8, 0.02, 1.5), (0, 1, 0), 3.0, 2.2, k(LFILL, 0.75)))                                  # 3 south fill
     Ls.append(facing((0.03, 2.1, 1.7), (1, 0, -0.1), 3.8, 1.6, k(LFILL, 0.70)))                               # 4 west fill: the shelf face
-    Ls.append(facing((4.56, 2.05, H - 0.02), (0, 0, -1), 1.4, 3.0, k(LFILL, 0.75 + 0.80 * den)))              # 5 den ceiling fill
-    Ls.append(facing((DX1 - 0.06, 2.05, H - 0.10), (-1, 0, -0.9), 0.10, 3.1, k(LWARM, 5.0 * led)))            # 6 den LED cove (east)
+    Ls.append(facing((4.56, 2.05, H - 0.02), (0, 0, -1), 1.4, 3.0, k(LFILL, (0.75 + 0.80 * den) * hk)))              # 5 den ceiling fill
+    Ls.append(facing((DX1 - 0.06, 2.05, H - 0.10), (-1, 0, -0.9), 0.10, 3.1, k(LWARM, 5.0 * led * hk)))            # 6 den LED cove (east)
     Ls.append(facing((4.6, DY0 + 0.03, 1.3), (0, 1, 0.05), 1.5, 1.6, k(LFILL, 0.55 + 0.50 * den)))            # 7 den fill from the south
     Ls.append(facing((DX0 + 0.04, 3.2, 1.4), (1, -0.1, 0), 0.9, 1.8, k(LFILL, 0.45 + 0.30 * den)))            # 8 den fill toward the desk/nook
     Ls.append(facing((2.85, 1.55, 2.30), (1, 0.6, -0.1), 0.5, 0.5, k(LFILL, 1.4 * ramp(t, 21.0, 25.53, 0.05))))  # 9 latch close-up: rim on the bolt
@@ -1055,7 +1057,10 @@ def lights(mats4, vis):
     Ls.append(facing((4.86, 3.40, zt_desk() + 0.27), (0, -1, 0.1), 0.5, 0.30, k((2.4, 3.2, 4.2), 1.0 if mon else 0.0)))   # 11 monitor
     Ls.append(sphere_light((5.20, 1.25, 1.47), 0.05, k(LBULB, 0.5 * (1.0 if (t < HOOK_END or t >= LED_T or (REST and not REST_BEFORE)) else 0.0))))  # 12 den floor lamp
     Ls.append(facing((2.95, 0.95, 1.2), (1, 0.35, 0), 1.0, 1.6, k(LFILL, 0.45 * (1.0 if xr(t) > 0.02 else 0.0))))  # 13 x-ray fill into the den
-    Ls.append(facing((3.05, 2.45, 0.55), (1, 0.6, -0.8), 0.6, 0.4, k(LFILL, 0.8 * ramp(t, 11.5, 14.08, 0.05))))  # 14 pivot close-up fill
+    if 27.3 <= t < 28.6:
+        Ls.append(facing((4.25, 1.55, 0.85), (1, 0.35, -0.7), 0.6, 0.5, k(LFILL, 1.3)))                         # 14 nook drawers fill
+    else:
+        Ls.append(facing((3.05, 2.45, 0.55), (1, 0.6, -0.8), 0.6, 0.4, k(LFILL, 0.8 * ramp(t, 11.5, 14.08, 0.05))))  # 14 pivot close-up fill
     Ls.append(facing((4.6, 1.4, 1.6), (0.4, 1, 0), 1.0, 1.0, k(LWARM, 0.5 * led)))                            # 15 den LED bounce toward desk
     return Ls
 
