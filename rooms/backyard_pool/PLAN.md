@@ -95,3 +95,8 @@ Length 40.0 s (voice + about 3 s of splash and final wide).
 | 31.79-34.30 | tracking the kid | the kid runs from the house across the deck and jumps (mute 34.05-34.30) |
 | 34.30-36.20 | section (aquarium) | the splash 'hit', bubbles, the kid surfaces |
 | 36.20-40.00 | final wide drift | sparkling pool, loungers, the house; a loopable drift |
+
+### Review gates (31 Dec)
+- Gate 1 (preview, the same reviewer over three rounds): 6, 7, then 8. The fixes were a wider 3/4 hook with a painted layout outline; a spray jet with the concrete wiping on behind the nozzle; a riding camera alongside the builder; one clear pump-and-pipes shot with a brighter pulse; stronger blue tiles; a slower jump; a splash crown above the water before the underwater view; the kid swimming up; one continuous cage orbit; and wider steps and coping shots.
+- Gate 2 (Blender stills): 6. Fixes applied: deeper teal water with stronger ripples, a paler deck, wet-looking shotcrete, a blue (not white) flow pulse, and the builder moved off the equipment. Not applied: the pale plinth under the cut block stays, because the cut-block diorama look is the brief's signature.
+- Shot list changes from the first draft: the hook is wider; the spray shot tracks the builder; the pipes shot is one medium section; the jump is a close side view; the ending is splash crown, aquarium, surfacing, final crane.
