@@ -396,7 +396,9 @@ def build_mountain():
                 V = np.array([[[a, 0.0, z0], [a, 0.0, z1]], [[b, 0.0, z0], [b, 0.0, z1]]])
                 add(f'cap{j}', grid_tris(V, np.full(V.shape, (0, -1.0, 0))), 'cutface')
                 for fz in np.arange(z0 + 3.5, z1 - 0.1, 3.5):           # floor lines, 4 cm proud of the face
-                    add(f'cap{j}', box(a + 1.0, -0.05, fz - 0.07, b - 1.0, -0.02, fz + 0.07), 'cutline')
+                    add(f'cap{j}', box(a + 1.0, -0.05, fz - 0.12, b - 1.0, -0.02, fz + 0.12), 'cutline')
+                if kk % 2 == 1:                                          # a heavier slab at every sky-street level
+                    add(f'cap{j}', box(a + 0.5, -0.07, z1 - 0.9, b - 0.5, -0.02, z1 - 0.02), 'cutline')
     # vertical farms on the cut face: a glowing hall in each band, deep in the wall
     for j in range(10):
         z0 = j * HB + 6.0
@@ -693,6 +695,7 @@ KINDS = ['woman', 'man', 'woman', 'man', 'woman', 'girl', 'man', 'boy']
 HOOK_P = []                                      # (fig, keys) people walking past the hook camera
 FAM = []
 STREET_P = []
+KIDS = []
 
 
 def build_people():
@@ -720,6 +723,9 @@ def build_people():
     for q, (kind, lk) in enumerate((('man', LOOKS[1]), ('woman', LOOKS[0]), ('girl', LOOKS[7]))):
         f = fg.Person(f'fam{q}', kind, look=dict(lk, fabric=True)).build('stand', at=(0, 0, 0), floor=TP_Z)
         FAM.append(f)
+    for q in range(4):                           # kids on the school court
+        f = fg.Person(f'kid{q}', ('boy', 'girl')[q % 2], look=dict(LOOKS[(q + 5) % 8], top=SHIRTS[(q * 3 + 1) % len(SHIRTS)], fabric=True)).build('stand', at=(0, 0, 0), floor=SS_Z + 0.03)
+        KIDS.append(f)
     # the sky street: walkers
     for q in range(7):
         f = fg.Person(f'sp{q}', KINDS[(q + 3) % 8], look=dict(LOOKS[(q + 2) % 8], fabric=True)).build('stand', at=(0, 0, 0), floor=SS_Z)
@@ -804,38 +810,38 @@ def slook(u, v, z, tu, tv, tz, vf=60.0):
 L = [0.08, 3.95, 9.03, 14.42, 19.48, 24.05, 29.11, 33.90, 37.63]
 FCX, FCY, FCZ = FH_C
 ST = [
-    # 0 hook: skimming low over the crowd, then a swoop up and back
-    (0.00, 3.93, (look(0.6, -1591.0, 2.7, 0.0, -1560.0, 0.6, 64), look(60.0, -2380.0, 170.0, 0.0, -1450.0, 0.0, 58))),
-    # 1 the single tower pops up at the crowd's edge
+    # 0 hook: low over the crowd, rising and moving, then a swoop up and back (still low enough to read heads)
+    (0.00, 3.93, (look(0.6, -1591.0, 3.0, 0.0, -1560.0, 0.4, 64), look(40.0, -1760.0, 55.0, 0.0, -1380.0, 0.0, 60))),
+    # 1 the single tower rises among the crowd
     (3.95, 6.25, (look(-150.0, -1270.0, 14.0, 0.0, -1060.0, 80.0, 58), look(140.0, -1240.0, 40.0, 0.0, -1060.0, 95.0, 58))),
-    # 2 two hundred towers pop up: a high wide, slow push
-    (6.25, 9.03, (look(380.0, -2250.0, 520.0, 0.0, -380.0, 60.0, 54), look(40.0, -1500.0, 480.0, 0.0, -150.0, 40.0, 54))),
-    # 3 the towers slide together and step up: a high orbit
-    (9.03, 11.75, (look(-500.0, -2500.0, 1250.0, 0.0, 0.0, 60.0, 52), look(-1700.0, -1650.0, 1050.0, 0.0, 0.0, 80.0, 52))),
-    # 4 the terraces stack ring by ring and the dome lands: lower and closer
-    (11.75, 14.42, (look(1150.0, -1300.0, 60.0, 0.0, 0.0, 40.0, 58), look(780.0, -1250.0, 250.0, 0.0, 0.0, 400.0, 58))),
-    # 5 the terrace: the family steps out (3/4 rear, looking out along the terrace to the view)
-    (14.42, 16.95, (tlook(-11.0, 10.5, TP_Z + 2.2, 0.6, -0.6, TP_Z + 1.2, 56), tlook(-9.0, 9.4, TP_Z + 2.0, 1.2, 2.4, TP_Z + 1.1, 56))),
-    # 6 pull back along the terrace rows
-    (16.95, 19.48, (tlook(-24.0, 22.0, TP_Z + 9.0, 10.0, -6.0, TP_Z + 10.0, 58), tlook(-90.0, 160.0, TP_Z + 70.0, 40.0, -30.0, TP_Z + 40.0, 54))),
-    # 7 the x-ray: the front half fades; push toward the cut
-    (19.48, 21.70, (look(-1350.0, -2400.0, 820.0, -120.0, 120.0, 110.0, 50), look(-700.0, -1150.0, 430.0, -40.0, 160.0, 110.0, 50))),
-    # 8 money shot: inside over the lake, under the glass roof (slow)
-    (21.70, 24.05, (look(-60.0, -150.0, 70.0, 80.0, 250.0, 150.0, 70), look(-40.0, -70.0, 85.0, 90.0, 300.0, 200.0, 70))),
-    # 9 the sky street: tracking along the shops
+    # 2 two hundred towers pop up: higher, looking down so the grid reads
+    (6.25, 9.03, (look(420.0, -2600.0, 1150.0, 0.0, -250.0, 0.0, 54), look(120.0, -2150.0, 980.0, 0.0, -100.0, 0.0, 54))),
+    # 3 THE WOW, one continuous high three-quarter orbit: towers slide, step up, terraces swallow them, the dome lands
+    (9.03, 14.42, None),
+    # 4 the terrace: behind the family as they step out, looking out over the planters to the plain
+    (14.42, 16.95, (tlook(4.4, 0.8, TP_Z + 2.1, -2.0, 12.0, TP_Z + 0.9, 58), tlook(3.8, 2.8, TP_Z + 2.0, -3.0, 14.0, TP_Z + 0.8, 58))),
+    # 5 outside in the sun: arc out and pull back, the balconies face the camera, the ring curves away
+    (16.95, 19.48, (tlook(-30.0, 60.0, TP_Z + 14.0, 0.0, 0.0, TP_Z + 8.0, 54), tlook(-90.0, 300.0, TP_Z + 110.0, 0.0, 0.0, TP_Z + 45.0, 54))),
+    # 6 the x-ray: the front half fades; push in to the cut face and the hollow
+    (19.48, 21.70, (look(-1350.0, -2400.0, 820.0, -150.0, 100.0, 110.0, 50), look(-950.0, -850.0, 360.0, -380.0, 60.0, 120.0, 50))),
+    # 7 money shot: inside over the lake, under the glass roof (slow crane with a lateral slide)
+    (21.70, 24.05, (look(-120.0, -160.0, 60.0, 60.0, 240.0, 140.0, 70), look(40.0, -120.0, 95.0, 120.0, 300.0, 220.0, 70))),
+    # 8 the sky street: tracking along the shops at eye height
     (24.05, 26.45, (slook(-46.0, -6.5, SS_Z + 2.3, -20.0, -3.2, SS_Z + 1.5, 60), slook(-31.0, -6.8, SS_Z + 2.6, -5.0, -3.0, SS_Z + 1.4, 60))),
-    # 10 the school yard and the clinic, higher, looking down
-    (26.45, 28.95, (slook(-6.0, -22.0, SS_Z + 12.0, 5.0, -4.0, SS_Z + 0.5, 58), slook(10.0, -21.0, SS_Z + 10.0, 22.0, -3.0, SS_Z + 1.5, 58))),
-    # 11 the cut face: the farm halls glow row by row
-    (29.11, 31.20, (look(-1150.0, -900.0, 330.0, -700.0, 0.0, 170.0, 50), look(-780.0, -420.0, 200.0, -680.0, 0.0, 150.0, 50))),
-    # 12 inside a farm hall: racks light up row by row
-    (31.20, 33.90, (look(FCX - 22.8, FCY - 3.12, FCZ + 2.7, FCX + 6.0, FCY - 2.6, FCZ + 1.7, 64), look(FCX - 18.0, FCY - 3.12, FCZ + 3.1, FCX + 12.0, FCY - 2.4, FCZ + 1.5, 64))),
+    # 9 the school yard: kids on the court
+    (26.45, 27.70, (slook(-5.0, -15.0, SS_Z + 5.5, 4.0, -5.0, SS_Z + 0.8, 58), slook(1.0, -14.0, SS_Z + 5.0, 8.0, -5.0, SS_Z + 0.6, 58))),
+    # 10 the clinic: its plain green sign, people passing
+    (27.70, 29.11, (slook(21.0, -12.0, SS_Z + 3.0, 35.0, -1.0, SS_Z + 3.0, 58), slook(25.0, -11.0, SS_Z + 2.8, 36.0, -1.0, SS_Z + 3.2, 58))),
+    # 11 inside a farm hall: the racks light up in a wave down the aisle
+    (29.11, 31.40, (look(FCX - 22.8, FCY - 3.12, FCZ + 2.7, FCX + 6.0, FCY - 2.6, FCZ + 1.7, 64), look(FCX - 17.0, FCY - 3.12, FCZ + 3.1, FCX + 12.0, FCY - 2.4, FCZ + 1.5, 64))),
+    # 12 a lateral dolly across the ends of the rows
+    (31.40, 33.90, (look(FCX - 22.6, FCY - 8.0, FCZ + 3.2, FCX + 10.0, FCY - 6.0, FCZ + 1.4, 62), look(FCX - 22.6, FCY + 6.5, FCZ + 3.0, FCX + 10.0, FCY + 7.5, FCZ + 1.4, 62))),
     # 13 the train waits at the park station
     (33.90, 35.25, None),
-    # 14 riding up the wall with the capsule
+    # 14 riding up the wall beside the train
     (35.25, 37.63, None),
-    # 15 out through the glass roof to the final wide (then a drift that could loop)
-    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(300.0, -2100.0, 640.0, 0.0, 0.0, 160.0, 52))),
+    # 15 out through the glass roof to the final wide, orbiting to the end
+    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(1300.0, -3500.0, 1700.0, 0.0, 0.0, 150.0, 50))),
 ]
 SHAKES = ((0.12, 0.8), (4.25, 1.0), (10.70, 1.4), (13.35, 1.0), (19.62, 0.8), (37.70, 0.8))
 PAN = 16.0
@@ -875,6 +881,15 @@ def shake(c, t):
     return c
 
 
+def wow_cam(t):
+    """A high three-quarter orbit around the site: the whole ring fills the frame, looking down about 35 degrees."""
+    u = c01((t - ST[3][0]) / (ST[3][1] - ST[3][0]))
+    az = math.radians(-112.0 + 52.0 * u)
+    d = 3350.0 - 450.0 * u
+    z = 2350.0 - 550.0 * u
+    return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 120.0 + 60.0 * u, 50)
+
+
 def train_cam(t):
     th = TR_THS[0]
     if t < TR_WAIT[1]:
@@ -887,10 +902,11 @@ def train_cam(t):
     z = cap_z(t)
     u = c01((t - RIDE[0]) / (RIDE[1] - RIDE[0]))
     r = rail_r(z)
-    p = np.array(polar_M(th, r - 16.0 - 6.0 * u, z) @ np.array([7.0, 0.0, -9.0 + 2.0 * u, 1.0]))[:3]
-    p[2] = max(p[2], PARK_Z + 3.0)
-    tgt = np.array(polar_M(th, rail_r(z + 14.0) - 2.0, z + 14.0) @ np.array([0.0, 0.0, 0.0, 1.0]))[:3]
-    return look(p[0], p[1], p[2], tgt[0], tgt[1], tgt[2], 66)
+    p = np.array(polar_M(th, r - 15.0, z) @ np.array([9.0, 0.0, 9.0 - 3.0 * u, 1.0]))[:3]
+    tgt = np.array(cap_M(z) @ np.array([0.0, 0.0, 7.0, 1.0]))[:3]
+    c = look(p[0], p[1], p[2], tgt[0], tgt[1], tgt[2], 60)
+    c['pitch'] += 12.0 * u
+    return c
 
 
 HOOK_SKIM = 1.2
@@ -899,10 +915,11 @@ HOOK_SKIM = 1.2
 def hook_cam(t):
     a = ST[0][2][0]
     if t < HOOK_SKIM:
-        c = dict(a); c['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * t, a['pos'][2] + 0.15 * t)
+        c = dict(a); c['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * t, a['pos'][2] + 2.2 * t)
+        c['pitch'] = a['pitch'] - 9.0 * t / HOOK_SKIM
         c['yaw'] = a['yaw'] - 10.0 + 18.0 * t / HOOK_SKIM
         c['vfov'] = c.pop('vf'); return c
-    a2 = dict(a); a2['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * HOOK_SKIM, a['pos'][2] + 0.15 * HOOK_SKIM); a2['yaw'] = a['yaw'] + 8.0
+    a2 = dict(a); a2['pos'] = (a['pos'][0], a['pos'][1] + 7.0 * HOOK_SKIM, a['pos'][2] + 2.2 * HOOK_SKIM); a2['yaw'] = a['yaw'] + 8.0; a2['pitch'] = a['pitch'] - 9.0
     u = c01((t - HOOK_SKIM) / (ST[0][1] - HOOK_SKIM))
     s = 0.6 * smooth(min(1.0, u / 0.9)) + 0.4 * u
     s = s * s * 0.25 + s * 0.75 if u < 0.15 else s
@@ -931,7 +948,9 @@ def camera(t):
     if REST:
         i = min(len(ST) - 1, int(t))
         st = ST[i][2]
-        if st is None:
+        if st is None and i == 3:
+            c = wow_cam(9.1 if not REST_END else 14.4)
+        elif st is None:
             c = train_cam(TR_WAIT[0] + 0.3 if i == 13 else (RIDE[0] + 0.9 if not REST_END else RIDE[1] - 0.2))
         else:
             c = dict(st[1] if REST_END else st[0])
@@ -940,6 +959,10 @@ def camera(t):
     for i, (t0, t1, poses) in enumerate(ST):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
+            if poses is None and i == 3:
+                c = wow_cam(t)
+                c['vfov'] = c.pop('vf')
+                return shake(c, t)
             if poses is None:
                 c = train_cam(t)
                 c['vfov'] = c.pop('vf')
@@ -951,12 +974,12 @@ def camera(t):
             elif i == 0:                                 # the hook: skim forward between the walkers, then swoop up and back
                 c = hook_cam(t)
                 return shake(c, t)
-            elif i == 8:                                 # the money shot: slow and smooth
+            elif i == 7:                                 # the money shot: slow and smooth
                 s = smooth(u)
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
-            c['yaw'] += (PAN if i % 2 else -PAN) * (s - 0.5) * (0 if i in (0, 5, 8, 15) else 1)
+            c['yaw'] += (PAN if i % 2 else -PAN) * (s - 0.5) * (0 if i in (0, 4, 7, 12, 15) else 1)
             return shake(c, t)
     return _pose(*ST[-1][2], 1.0)
 
@@ -970,14 +993,14 @@ TWS_T = (6.45, 8.10)                             # the rest pop up in a wave fro
 SLIDE_T = (9.25, 10.70)                          # towers slide together and step up ("build a mountain")
 RING_T = (10.75, 13.10)                          # the outer terraces stack bottom to top
 DOME_T = 13.35                                   # the dome lands
-TW_HIDE = 12.6                                   # the towers are fully covered
-CROWD_HIDE = 9.0
-DOOR_T = (14.75, 15.25)                          # the sliding door opens
+TW_HIDE = 13.0                                   # the towers are fully covered
+CROWD_HIDE = 14.42
+DOOR_T = (14.45, 14.90)                          # the sliding door opens
 XRAY_T = (19.65, 20.55)                          # the front half fades
 XRAY_BACK = (36.2, 36.9)                         # ... and comes back while the camera rides the back wall
 AW_T = [24.35 + 0.28 * q for q in range(len(SHOPS))]
-FARM_T = [29.35 + 0.16 * j for j in range(10)]
-ROW_T = [31.22 + 0.30 * r for r in range(FH_ROWS)]
+FARM_T = [19.95 + 0.07 * j for j in range(10)]
+ROW_T = [29.30 + 0.26 * r for r in range(FH_ROWS)]
 DING_T = 23.10                                   # "...and a glass roof"
 
 
@@ -1210,13 +1233,24 @@ def people(tl, rest=False):
             f.animate(tl, visible=False)
             continue
         u0 = HERO_U - 0.3 + 0.5 * q
-        keys = [(15.05 + 0.25 * q, (u0, -3.4 + 0.2 * q)), (16.9 + 0.2 * q, (u0 + 0.8 * q - 0.6, 3.2 + 0.9 * q)), (19.0, (u0 + 0.8 * q - 0.6, 3.6 + 0.9 * q))]
+        keys = [(14.5 + 0.22 * q, (u0, -3.4 + 0.2 * q)), (16.3 + 0.2 * q, (u0 - 0.9 * q + 0.4, 3.6 + 1.0 * q)), (19.0, (u0 - 0.9 * q + 0.4, 4.0 + 1.0 * q))]
         wk = []
         for (tk, (u, v)) in keys:
             x, y, yo = terrace_xy(u, v)
             wk.append((tk, (x, y, yo + (-12 + 18 * q))))
         pf, af = walker(f, wk, ph_=q * 1.3)
         f.animate(tl, pose=pf, at=af, floor=TP_Z + 0.32 if False else TP_Z, visible=lambda t: 14.42 <= t < XRAY_T[0])
+    # kids running across the court and back
+    for q, f in enumerate(KIDS):
+        if rest:
+            f.animate(tl, visible=False)
+            continue
+        ua, ub = SCHOOL[0] + 2.0 + 2.5 * q, SCHOOL[0] + 11.5 - 1.5 * q
+        v = -7.2 + 1.6 * q
+        pts = [street_xy(ua, v), street_xy(ub, v - 0.8), street_xy(ua + 1.0, v + 0.6)]
+        keys = [(26.3 + 0.1 * q, (pts[0][0], pts[0][1], None)), (27.45 + 0.05 * q, (pts[1][0], pts[1][1], None)), (28.6, (pts[2][0], pts[2][1], None))]
+        pf, af = walker(f, keys, ph_=q * 1.7)
+        f.animate(tl, pose=pf, at=af, floor=SS_Z + 0.03, visible=lambda t: 26.2 <= t < 29.2)
     # the sky street walkers
     for q, f in enumerate(STREET_P):
         if rest:
@@ -1224,7 +1258,7 @@ def people(tl, rest=False):
             continue
         sg = 1 if q % 2 == 0 else -1
         u0 = -36.0 + q * 10.0
-        v = -8.5 + (q % 3) * 1.8
+        v = (-9.6, -3.8, -2.4)[q % 3]
         ka, kb = (u0, v), (u0 + sg * 11.0, v)
         xa, ya, tha = street_xy(*ka); xb, yb, thb = street_xy(*kb)
         pf, af = walker(f, [(23.6, (xa, ya, None)), (29.2, (xb, yb, None))], ph_=q * 0.9)
@@ -1236,7 +1270,7 @@ def lights(mats4, vis):
     t = mats4['_t'][0, 3] if '_t' in mats4 else 0.0
     Ls = []
     cx, cy, z0 = FH_C
-    on = 1.0 if REST else (1.0 if 30.9 < t < 34.0 else 0.0)
+    on = 1.0 if REST else (1.0 if 28.9 < t < 34.0 else 0.0)
     Ls.append(rect_light((cx - FH_L / 2 + 1, cy - FH_W / 2 + 1, z0 + FH_HT - 0.3), (0, FH_W - 2, 0), (FH_L - 2, 0, 0), (0.45 * on, 0.45 * on, 0.45 * on)))   # 0 hall fill
     on = 1.0 if REST else (1.0 if 23.8 < t < 29.2 else 0.0)
     x, y, th = street_xy(0.0, -9.0)
@@ -1261,7 +1295,7 @@ BLENDER = dict(
     bake_px={'floor': 0.0015},
     shutter=0.35,
     geo_bevel=0.004,
-    geo_bevel_skip=('carpet', 'or', 'ib', 'rim', 'dome', 'cap', 'farm', 'park', 'ground', 'tw', 'proto', 'hp', 'fam', 'sp', 'rail', 'cap_',
+    geo_bevel_skip=('kid', 'carpet', 'or', 'ib', 'rim', 'dome', 'cap', 'farm', 'park', 'ground', 'tw', 'proto', 'hp', 'fam', 'sp', 'rail', 'cap_',
                     'station', 'fh', 'ss', 'aw', 'tp_plant', 'tp_fruit', 'ss_plant'),
     transparent_bounces=8,
     sun=dict(strength=4.4, color=(1.0, 0.95, 0.88), dir=tuple(SUN_DIR), angle=1.5),
@@ -1317,7 +1351,7 @@ def _key_emission(m, fn, nfr, strength=1.0, col=(1.0, 0.86, 0.95)):
         last = v
 
 
-EXP_KEYS = [(35.25, 38.4, 0.45), (31.2, 33.9, 0.15)]                                    # (t0, t1, extra EV) per shot, set from the Blender look test
+EXP_KEYS = [(35.25, 38.4, 0.45), (29.11, 33.9, 0.15)]                                    # (t0, t1, extra EV) per shot, set from the Blender look test
 
 
 def ring_points(rng, radii_z, spacing, jitter, th_skip=()):
@@ -1432,11 +1466,11 @@ def world_hook(bpy, sc, world):
             n = int((x1 - x0) * (y1 - y0) * dens)
             P_ = np.c_[rng.uniform(x0, x1, n), rng.uniform(y0, y1, n), np.zeros(n)]
             return P_
-        C = zone(-900, 900, -2500, -1100, 0.75)
+        C = zone(-900, 900, -2500, -1078, 0.75)
         dx, dy = C[:, 0] / 820.0, (C[:, 1] + 1800.0) / 690.0
         edge = np.clip((1.0 - np.hypot(dx, dy)) / 0.25, 0, 1)                          # soft edge of the crowd
         dh = np.hypot(C[:, 0] - 0.6, C[:, 1] + 1580.0)
-        dens = (0.16 + 0.55 * np.exp(-(dh / 160.0) ** 2)) * edge * np.clip((C[:, 1] + 1100.0) / -60.0, 0, 1)
+        dens = (0.14 + 0.32 * np.exp(-(dh / 330.0) ** 2) + 0.3 * np.exp(-(dh / 120.0) ** 2)) * edge * np.clip((C[:, 1] + 1078.0) / -25.0, 0, 1)
         Pn = C[rng.random(len(C)) < dens / 0.75]
         d_cam = np.hypot(Pn[:, 0] - 0.6, Pn[:, 1] + 1588.0)
         corr = (np.abs(Pn[:, 0] - 0.6) < 2.2) & (Pn[:, 1] > -1598.0) & (Pn[:, 1] < -1572.0)
@@ -1484,8 +1518,8 @@ def world_hook(bpy, sc, world):
         nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.0016; nz.inputs['Detail'].default_value = 3.0
         nt.links.new(geo.outputs['Position'], nz.inputs['Vector'])
         cr = nt.nodes.new('ShaderNodeValToRGB')
-        cr.color_ramp.elements[0].position = 0.35; cr.color_ramp.elements[0].color = (0.80, 0.86, 0.74, 1)
-        cr.color_ramp.elements[1].position = 0.65; cr.color_ramp.elements[1].color = (1.08, 1.06, 0.96, 1)
+        cr.color_ramp.elements[0].position = 0.3; cr.color_ramp.elements[0].color = (0.92, 0.95, 0.88, 1)
+        cr.color_ramp.elements[1].position = 0.7; cr.color_ramp.elements[1].color = (1.04, 1.03, 0.97, 1)
         nt.links.new(nz.outputs['Fac'], cr.inputs['Fac'])
         mu = nt.nodes.new('ShaderNodeMix'); mu.data_type = 'RGBA'; mu.blend_type = 'MULTIPLY'; mu.inputs['Factor'].default_value = 1.0
         if src is not None:
@@ -1517,6 +1551,27 @@ def world_hook(bpy, sc, world):
                     prev = v
             elif REST_XRAY and half == '_f':
                 ob.hide_render = True
+    if 'proto_person' in protos:
+        rz = [(Ro(k + 1) + 2.4, (k + 1) * HS) for k in range(NS - 1)] + [(Ri(j) + 4.5, (j + 1) * HB) for j in range(NB - 1)]
+        skip = [tuple(v % (2 * math.pi) for v in gap(TP_TH, TP_HALF + 4, Ro(TP_K))), tuple(v % (2 * math.pi) for v in gap(SS_TH, SS_HALF + 4, Ri(SS_J)))]
+        pb, pf = ring_points(rng, rz, 6.0, 2.5, th_skip=skip)
+        prz = [(rq + d, PARK_Z + 0.04) for rq in (150.0, 300.0) for d in (-1.0, 1.0)]
+        qb, qf = ring_points(rng, prz, 5.0, 1.5)
+        for nm, pts, half in (('folk_b', np.concatenate([pb, qb]), '_b'), ('folk_f', np.concatenate([pf, qf]), '_f')):
+            n_ = len(pts)
+            ob = _instancer(bpy, nm, pts, protos['proto_person'], sc, cid=rng.integers(0, len(SHIRTS), n_).astype(float),
+                            scale=rng.uniform(0.95, 1.1, n_), yaw=rng.uniform(0, 6.3, n_))
+            vis = (lambda t: t >= RING_T[1]) if half == '_b' else (lambda t: t >= RING_T[1] and xray_alpha(t) > 0.5)
+            if not REST:
+                prev = None
+                for f in range(nfr):
+                    v = bool(vis(f / FPS_R))
+                    if f == 0 or v != prev:
+                        ob.hide_render = not v; ob.keyframe_insert('hide_render', frame=f + 1)
+                    prev = v
+            elif REST_XRAY and half == '_f':
+                ob.hide_render = True
+        print(f'world_hook: {len(pb) + len(pf) + len(qb) + len(qf)} people on the terraces, streets and paths', flush=True)
     if 'proto_tree' in protos:
         cl = []
         for q in range(70):                       # tree clumps on the plain, away from the site and the crowd
@@ -1659,8 +1714,8 @@ def carpet_shader(m):
     edge = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('SUBTRACT', 1.0, rr), 0.22), 0.0), 1.0)
     hx = mathn('SUBTRACT', sep.outputs['X'], 0.6); hy = mathn('ADD', sep.outputs['Y'], 1580.0)
     dh = mathn('SQRT', mathn('ADD', mathn('MULTIPLY', hx, hx), mathn('MULTIPLY', hy, hy)))
-    near = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('SUBTRACT', dh, 9.0), 5.0), 0.0), 1.0)
-    north = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('ADD', sep.outputs['Y'], 1100.0), -60.0), 0.0), 1.0)
+    near = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('SUBTRACT', dh, 260.0), 200.0), 0.0), 1.0)
+    north = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('ADD', sep.outputs['Y'], 1080.0), -40.0), 0.0), 1.0)
     al = mathn('MULTIPLY', mathn('MULTIPLY', edge, near), north)
     tr = N.new('ShaderNodeBsdfTransparent'); ms = N.new('ShaderNodeMixShader')
     Lk.new(al, ms.inputs['Fac']); Lk.new(tr.outputs['BSDF'], ms.inputs[1]); Lk.new(bs.outputs['BSDF'], ms.inputs[2])
