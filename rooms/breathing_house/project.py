@@ -488,7 +488,7 @@ def build_pipe():
     for b in range(5):
         a = 2 * math.pi * b / 5
         Mb = T(-0.9, 0.0, zc) @ R('z', a) @ R('x', math.radians(28))
-        add('fan', xform(rbox((0.055, 0, 0), (0.075, 0.05, 0.007), 0.003), Mb), 'fanm')
+        add('fan', xform(rbox((0.052, 0, 0), (0.078, 0.062, 0.008), 0.003), Mb), 'fanm')
     add('fan', box(-0.9 - 0.006, 0.0, zc - 0.006, -0.9 + 0.006, R_IN, zc + 0.006), 'pipe_in')       # the strut
     # the intake post at the east end of the lawn (cut open by the section too): a hollow stem, a mesh band, a cap
     c = (INTAKE_X, 0.0)
@@ -637,7 +637,7 @@ def build_garden():
 
 # ------------------------------------------------------------------------------------------- fx pieces
 N_AIR = 70                                         # air bits travelling along the pipe
-N_PUFF = 22                                        # cool puff / streaks out of the vent
+N_PUFF = 36                                        # cool puff / streaks out of the vent
 N_HAZE = 10                                        # warm haze cards in the room
 N_HEAT = 24                                        # small warm motes in the room (and over the lawn)
 N_BUG = 40
@@ -647,9 +647,9 @@ N_SHAKE = 6
 
 def build_fx():
     for k in range(N_AIR):
-        add(f'air{k}', ellipsoid((0, 0, 0), (0.055, 0.055, 0.055), 8), 'air')
+        add(f'air{k}', ellipsoid((0, 0, 0), (0.062, 0.062, 0.062), 8), 'air')
     for k in range(N_PUFF):
-        add(f'puff{k}', ellipsoid((0, 0, 0), (0.09, 0.022, 0.022), 8), 'cool')
+        add(f'puff{k}', ellipsoid((0, 0, 0), (0.15, 0.035, 0.035), 8), 'cool')
     for k in range(N_HAZE):
         if BLENDER_RUN:
             card(f'haze{k}', 'haze')
@@ -763,10 +763,10 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 0.80, (look(1.0, -6.6, 2.5, -4.8, 2.4, 0.1, 56), look(-0.2, -5.4, 1.9, -4.6, 2.2, 0.0, 56)), False),       # 0 hook: house, pipe, garden
+    (0.00, 0.80, (look(13.6, -2.4, 2.3, -4.5, 1.4, -1.6, 58), look(11.2, -1.9, 1.6, -4.5, 1.2, -1.6, 58)), False),       # 0 hook: house, pipe, garden
     (0.80, 1.45, (look(9.0, -1.7, 1.9, 7.6, 0.2, 0.5, 56), look(8.6, -1.5, 0.8, 7.6, 0.2, -0.5, 56)), True),           # 1 coral air into the intake
     (1.45, 2.06, (look(5.2, -1.15, -1.55, 2.0, 0.8, -2.05, 54), look(0.6, -1.15, -1.55, -2.6, 0.8, -1.6, 54)), True),   # 2 chase along the pipe
-    (2.06, 3.02, (look(-4.6, 0.55, 0.42, -2.3, 0.75, 0.40, 62), look(-4.2, 0.62, 0.50, -2.4, 0.9, 0.45, 62)), True),    # 3 the vent puff
+    (2.06, 3.02, (look(-5.6, 0.45, 0.75, -2.4, 0.9, 0.40, 60), look(-5.0, 0.55, 0.70, -2.4, 0.9, 0.42, 60)), True),    # 3 the vent puff
     (3.02, 3.95, (look(-3.6, 0.30, 1.75, -7.8, 3.9, 1.0, 56), look(-4.6, 0.55, 1.50, -7.8, 3.9, 1.0, 54)), True),      # 4 the hot room
     (3.95, 4.85, (look(-6.3, 1.0, 1.20, -8.7, 2.8, 1.0, 54), look(-6.7, 1.45, 1.10, -8.7, 2.7, 1.0, 52)), True),       # 5 she fans herself
     (4.85, 5.95, (look(-3.95, 4.45, 1.55, -2.3, 2.2, 1.15, 60), look(-3.5, 3.9, 1.45, -2.3, 2.2, 1.15, 60)), True),     # 6 the door opens
@@ -780,13 +780,13 @@ ST = [
     (12.78, 14.20, (look(7.2, -2.6, 4.2, 4.8, 0.6, -1.6, 56), look(2.8, -2.6, 3.9, 0.6, 0.6, -1.7, 56)), True),        # 14 pipe sections land
     (14.20, 15.62, (look(10.6, -3.2, 1.6, 7.2, 0.8, 0.0, 54), look(9.2, -4.6, 2.4, 5.6, 0.8, -0.6, 54)), True),        # 15 intake rises, backfill
     (15.62, 16.90, (look(12.6, -8.4, 3.2, 2.6, 1.0, -1.2, 50), look(10.4, -9.4, 2.0, 2.0, 1.0, -1.3, 50)), True),      # 16 x-ray rises (oblique wide)
-    (16.90, 18.20, (look(7.6, -4.6, 0.8, 2.4, 1.0, -0.9, 52), look(6.0, -5.6, 0.4, 1.4, 1.0, -1.0, 52)), True),        # 17 her on the lawn above the 2 m
-    (18.20, 19.55, (look(2.6, -3.4, -0.6, 0.4, 1.0, -2.1, 52), look(1.6, -2.4, -1.4, -0.2, 1.0, -2.2, 52)), True),     # 18 push down to the pipe
-    (19.55, 22.60, (look(11.4, -4.0, 2.0, 4.6, 0.6, -1.2, 50), look(5.4, -5.4, 0.6, -0.6, 0.6, -1.6, 50)), True),      # 19 money: one wide slide, intake to house
-    (22.60, 24.40, (look(-0.1, -0.95, -0.85, -0.9, 0.08, -1.05, 58), look(-0.4, -0.85, -0.55, -0.9, 0.08, -0.85, 58)), True),  # 20 the fan, up into the house
+    (16.90, 18.20, (look(5.8, -3.4, 1.5, 3.4, 0.9, 0.5, 52), look(5.2, -3.6, 0.7, 3.2, 0.9, -0.5, 52)), True),        # 17 her on the lawn above the 2 m
+    (18.20, 19.55, (look(4.8, -3.2, 0.3, 3.4, 0.6, -0.6, 52), look(4.3, -2.9, -1.3, 3.2, 0.6, -2.0, 52)), False),     # 18 push down to the pipe
+    (19.55, 22.60, (look(9.4, -2.3, 0.9, 6.8, 0.5, -0.8, 52), look(2.6, -2.6, -0.9, -0.6, 0.6, -1.9, 52)), True),      # 19 money: one wide slide, intake to house
+    (22.60, 24.40, (look(-0.45, -0.72, -0.40, -0.9, 0.05, -1.05, 58), look(-0.55, -0.70, -0.10, -0.9, 0.05, -0.70, 58)), True),  # 20 the fan, up into the house
     (24.40, 26.25, (look(-3.4, 0.30, 1.35, -8.0, 3.3, 1.0, 56), look(-4.8, 0.70, 1.15, -8.0, 3.3, 1.0, 54)), True),    # 21 payoff: the cool puff sweeps
-    (26.25, 27.75, (look(-6.6, 0.6, 1.40, -8.6, 3.4, 1.0, 54), look(-7.0, 1.0, 1.25, -8.6, 3.3, 1.0, 52)), True),     # 22 she reads, relaxed
-    (27.75, 29.14, (look(-3.3, 2.3, 1.40, -1.9, 2.15, 1.3, 58), look(-3.0, 2.25, 1.35, -1.9, 2.15, 1.3, 56)), True),  # 23 bugs outside the glass
+    (26.25, 27.75, (look(-6.3, 4.5, 1.55, -8.7, 2.6, 0.9, 54), look(-6.7, 4.1, 1.35, -8.7, 2.6, 0.9, 52)), True),     # 22 she reads, relaxed
+    (27.75, 29.14, (look(-3.7, 1.2, 1.45, -1.9, 2.4, 1.3, 58), look(-3.3, 1.4, 1.40, -1.9, 2.4, 1.3, 56)), True),  # 23 bugs outside the glass
     (29.14, 31.20, (look(12.8, -9.6, 7.4, 1.2, 3.6, -0.4, 48), look(9.8, -11.0, 5.4, 0.4, 3.4, -0.6, 48)), True),     # 24 snow
     (31.20, 33.20, (look(11.0, -4.6, 1.8, 3.0, 0.6, -1.4, 50), look(7.0, -5.8, 0.9, 0.0, 0.6, -1.6, 50)), True),      # 25 winter: cold in, warm out
     (33.20, 35.30, (look(-1.2, -5.2, 1.0, -5.6, 2.8, 0.9, 54), look(2.4, -9.4, 5.0, -3.6, 2.8, 0.2, 52)), True),       # 26 crane up
@@ -999,6 +999,14 @@ def flow_pos(t):
     return d + v * (t - last_t)
 
 
+def fan_angle(t):
+    """The fan's angle: 3 turns a second, slowing to 1.3 for the close-up so the blades read."""
+    a = 2 * math.pi * 3.0 * min(t, 22.4)
+    if t > 22.4:
+        a += 2 * math.pi * (1.3 * min(t, 24.4) - 1.3 * 22.4 + 3.0 * max(0.0, t - 24.4))
+    return a
+
+
 def flow_on(t):
     return REST or t < HOOK_END or (XRAY[0] + 0.6 <= t < XRAY_OFF[1]) or (WINTER_END - 2.0 <= t < WINTER_END) or (PAYOFF - 0.4 <= t < 29.2)
 
@@ -1039,7 +1047,7 @@ def timeline():
     tl.custom('sec_b', lambda t: (I4, pipe_on(t)))
     tl.custom('pipe', lambda t: (I4, pipe_on(t)))
     tl.custom('duct', lambda t: (I4, pipe_on(t)))
-    tl.custom('fan', lambda t: (about((-0.9, 0.0, 0.0), R('z', 2 * math.pi * (5.0 if t < HOOK_END else 2.2) * t)), pipe_on(t)))
+    tl.custom('fan', lambda t: (about((-0.9, 0.0, 0.0), R('z', fan_angle(t))), pipe_on(t)))
     tl.custom('xglow', lambda t: (I4, False))
 
     # ================= the trench: the lid lifts, the layers step out, the pipe lands, the soil comes back
@@ -1063,7 +1071,7 @@ def timeline():
                 return I4, 'a', False
             if t >= t_back:
                 return I4, 's', False
-            dur_o, dur_b = (0.55, 0.30) if kind == 'lid' else (0.45, 0.26)
+            dur_o, dur_b = (0.70, 0.30) if kind == 'lid' else (0.45, 0.26)
             if t < t_out + dur_o:                     # flying away
                 u = (t - t_out) / dur_o
                 if kind == 'lid':
@@ -1157,7 +1165,7 @@ def timeline():
                 off = 0.045 * a_j[k, 0]
                 p = p + np.array([nrm[0] * off, 0.035 + 0.02 * a_j[k, 1], nrm[1] * off])
                 g = 1.0
-                if s > PATH_L - 0.1:
+                if s > PATH_L - 0.1 or abs(s - S_FAN) < 0.16:      # the bits pass through the fan out of sight
                     return I4, False
             return T(*p) @ S(g, g, g), True
         return f
@@ -1334,7 +1342,7 @@ def timeline():
         def f(t):
             if not (SNOW[0] - 0.2 <= t < WINTER_END):
                 return I4, False
-            u = ((t - SNOW[0]) * 0.22 + f_ph[k]) % 1.0
+            u = ((t - SNOW[0]) * 0.15 + f_ph[k]) % 1.0
             z = 6.0 - 6.6 * u
             if z < 0.02 and f_c[k, 1] > 0:
                 return I4, False
@@ -1430,7 +1438,7 @@ def wm_state(t):
     if HOOK_ROOM <= t < 4.85 or 7.04 <= t < 11.0:
         q = seated(t, 'hot')
         return q, WM.root(q, (SOFA_X + 0.16, 2.75, 90.0), seat=FLOOR + 0.40), True
-    if 16.90 <= t < 18.20:                            # on the lawn, above the pipe: a scale for "two metres down"
+    if 16.90 <= t < 19.55:                            # on the lawn, above the pipe: a scale for "two metres down"
         q = dict(fg.POSES['stand']); q['neck_turn'] = 14; q['sh_l'] = 6; q['sh_r'] = 8; q['elbow_l'] = 18; q['elbow_r'] = 22
         q['sh_l_out'] = 6; q['sh_r_out'] = 6; q['hip_l'] = 4; q['knee_l'] = 6
         return q, WM.root(q, (3.4, 0.9, 200.0), floor=0.0), True
@@ -1681,7 +1689,7 @@ def _snow_grass(m, nfr, fps):
     wh = N.new('ShaderNodeBsdfPrincipled'); wh.inputs['Base Color'].default_value = (0.86, 0.89, 0.93, 1); wh.inputs['Roughness'].default_value = 0.75
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 6.0
     mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.35; mr.inputs['From Max'].default_value = 0.6
-    mr.inputs['To Min'].default_value = 0.45; mr.inputs['To Max'].default_value = 0.92
+    mr.inputs['To Min'].default_value = 0.35; mr.inputs['To Max'].default_value = 0.78
     L.new(nz.outputs['Fac'], mr.inputs['Value'])
     mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
     L.new(mr.outputs['Result'], mul.inputs[0]); L.new(val.outputs[0], mul.inputs[1])
