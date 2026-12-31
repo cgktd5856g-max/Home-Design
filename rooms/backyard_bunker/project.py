@@ -192,7 +192,7 @@ def materials():
     mat('base', col=srgb(236, 236, 234), rough=0.9)
     mat('shell', col=srgb(244, 245, 246), rough=0.38, f0=0.04, glossy=True)        # white-painted corrugated steel
     mat('shell_in', col=srgb(246, 246, 246), rough=0.55)
-    mat('shell_cut', col=srgb(206, 210, 214), rough=0.4, f0=0.2, glossy=True)
+    mat('shell_cut', col=srgb(238, 240, 242), rough=0.6)
     rk.wood_mats('oak', srgb(222, 196, 160))
     mat('oakfloor', tex=1, col=srgb(222, 196, 160), col2=srgb(206, 178, 140), p=(0.16, 1.4), rough=0.6)
     mat('sagef', col=srgb(*SAGE), rough=0.55)                                      # the one accent: cabinet fronts, lid
@@ -207,7 +207,7 @@ def materials():
     mat('pgrav', tex=3, col=srgb(222, 218, 208), p=(0.2,))
     mat('pipe', col=srgb(*SAGE), rough=0.35, f0=0.05, glossy=True)
     mat('filter', col=srgb(196, 204, 210), rough=0.4, f0=0.06, glossy=True)
-    mat('air', col=srgb(90, 170, 255), rough=0.3, emis=(0.20, 0.65, 1.9))
+    mat('air', col=srgb(110, 180, 250), rough=0.15, f0=0.05, glossy=True, emis=(0.12, 0.40, 1.1))
     mat('dome', col=srgb(214, 232, 240), rough=0.05, f0=0.08, glossy=True)
     mat('planter', tex=2, col=srgb(206, 176, 136), p=(0, 2.0), rough=0.7)
     mat('psoil', tex=3, col=srgb(150, 126, 104), p=(0.1,))
@@ -235,7 +235,7 @@ def materials():
     mat('blk_b', tex=5, col=srgb(*DUSTY), p=(0, 0.012), rough=0.95)
     mat('pillow', col=srgb(246, 246, 244), rough=0.9)
     mat('pouf', col=srgb(*SAGE), rough=0.9)
-    mat('rug', tex=7, col=srgb(*DUSTY), col2=srgb(240, 238, 232), p=(0, 0.16), rough=0.95)
+    mat('rug', tex=7, col=srgb(*SAGE), col2=srgb(242, 240, 234), p=(0, 0.16), rough=0.95)
     mat('peg', tex=3, col=srgb(230, 214, 186), p=(0.03,))
     mat('mug', col=srgb(*CORAL), rough=0.3, f0=0.04, glossy=True)
     mat('mug_w', col=srgb(244, 244, 242), rough=0.3, f0=0.04, glossy=True)
@@ -254,11 +254,11 @@ def kit_looks():
     if ph is None or not KIT:
         return
     ph.texture('grass', 'grass_ground', tile=2.2, tint=srgb(122, 180, 88), tint_amount=0.62, detail=0.75, rough=0.95)
-    ph.texture('topsoil', 'brown_mud_dry', tile=1.4, tint=srgb(170, 150, 128), tint_amount=0.88, detail=0.5, rough=0.95)
-    ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(218, 204, 180), tint_amount=0.88, detail=0.5, rough=0.95)
-    ph.texture('sand', 'excavated_soil_wall', tile=1.8, tint=srgb(228, 218, 196), tint_amount=0.9, detail=0.45, rough=0.95)
-    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(208, 194, 170), tint_amount=0.88, detail=0.55, rough=0.95)
-    ph.texture('gravel', 'sandy_gravel', tile=1.1, tint=srgb(200, 194, 182), tint_amount=0.85, detail=1.0)
+    ph.texture('topsoil', 'brown_mud_dry', tile=1.4, tint=srgb(196, 172, 140), tint_amount=0.9, detail=0.35, rough=0.95)
+    ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(222, 204, 170), tint_amount=0.92, detail=0.22, rough=0.95)
+    ph.texture('sand', 'excavated_soil_wall', tile=1.8, tint=srgb(232, 218, 190), tint_amount=0.92, detail=0.2, rough=0.95)
+    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(216, 200, 170), tint_amount=0.9, detail=0.3, rough=0.95)
+    ph.texture('gravel', 'sandy_gravel', tile=1.1, tint=srgb(222, 212, 192), tint_amount=0.88, detail=0.6)
     ph.texture('pgrav', 'sandy_gravel', tile=0.6, tint=srgb(222, 218, 210), tint_amount=0.85, detail=1.0)
     ph.texture('concrete', 'concrete_floor_02', tile=1.2, tint=srgb(214, 214, 210), tint_amount=0.92, detail=0.6, normal=0.9)
     ph.texture('shell_in', 'white_plaster_02', tile=1.6, tint=srgb(246, 246, 246), tint_amount=0.95, detail=0.12, normal=0.3)
@@ -347,6 +347,16 @@ def build_tiles():
                     add(nm, quad((*p, TOPSOIL), (*q, TOPSOIL), (*q, 0.0), (*p, 0.0), n), 'topsoil')
                 add(nm, quad((x0, y0, TOPSOIL), (x1, y0, TOPSOIL), (x1, y1, TOPSOIL), (x0, y1, TOPSOIL), (0, 0, -1)), 'topsoil')
             TILES.append((nm, 0.5 * (xa + xb), 0.5 * (ya + yb)))
+    for (x0, x1, y0, y1) in rect_minus((HX0, HX1, 0.0, HY1), (COL[0], COL[1], COL[2], COL[3])):
+        add('lawn_h', quad((x0, y0, 0.0), (x1, y0, 0.0), (x1, y1, 0.0), (x0, y1, 0.0), (0, 0, 1)), 'grass')
+        add('lawn_h', quad((x0, y0, TOPSOIL), (x1, y0, TOPSOIL), (x1, y1, TOPSOIL), (x0, y1, TOPSOIL), (0, 0, -1)), 'topsoil')
+        if y0 < 1e-6:
+            add('lawn_h', quad((x0, 0.0, TOPSOIL), (x1, 0.0, TOPSOIL), (x1, 0.0, 0.0), (x0, 0.0, 0.0), (0, -1, 0)), 'topsoil')
+    for (a, b, c_, d, n) in (((COL[0], COL[2]), (COL[1], COL[2]), None, None, (0, 1, 0)),):
+        pass
+    for (x0, x1, y0, y1, n) in ((COL[0], COL[1], COL[2], COL[2], (0, 1, 0)), (COL[0], COL[1], COL[3], COL[3], (0, -1, 0)),
+                                (COL[0], COL[0], COL[2], COL[3], (1, 0, 0)), (COL[1], COL[1], COL[2], COL[3], (-1, 0, 0))):
+        add('lawn_h', quad((x0, y0, TOPSOIL), (x1, y1, TOPSOIL), (x1, y1, 0.0), (x0, y0, 0.0), n), 'topsoil')
     # the patch of lawn where the collar goes (only dug out, never put back)
     x0, x1, y0, y1 = COL
     add('tile_c', box(x0 + 0.004, y0 + 0.004, TOPSOIL, x1 - 0.004, y1 - 0.004, 0.0), 'topsoil')
@@ -436,7 +446,7 @@ def _mid_parts(xa, xb, ya, yb, zb, zt):
 def fill_layer(nm, zb, zt):
     m = layer_of(0.5 * (zb + zt))
     yh = HY1 - 0.004
-    for (xa, xb) in ((HX0 + 0.004, CX0 - 0.03), (CX1 + 0.03, HX1 - 0.004)):
+    for (xa, xb) in ((HX0, CX0 - 0.03), (CX1 + 0.03, HX1)):
         add(nm, box(xa, 0.0, zb, xb, yh, zt), m)
     parts = []
     sx0, sx1, sy0, sy1 = SX0 - SW - 0.003, SX1 + SW + 0.003, SY0 - SW - 0.003, SY1 + SW + 0.003
@@ -566,7 +576,7 @@ def build_planter(rng):
               (x0 - 0.02, y0 + w + 0.01, h, x0 + w + 0.01, y1 - w - 0.01, h + 0.035), (x1 - w - 0.01, y0 + w + 0.01, h, x1 + 0.02, y1 - w - 0.01, h + 0.035)):
         add(nm, box(*b), 'oak_x' if b[3] - b[0] > b[4] - b[1] else 'oak_y')
     add(nm, box(x0 + w, y0 + w, 0.02, x1 - w, y1 - w, h - 0.06), 'psoil')
-    if not (ph is not None and KIT):
+    if True:
         for k in range(26):
             cx = rng.uniform(x0 + 0.15, x1 - 0.15); cy = rng.uniform(y0 + 0.15, y1 - 0.15)
             add('planter', ellipsoid((cx, cy, h + 0.06), (0.13, 0.13, 0.12), 8), 'leaf')
@@ -691,7 +701,7 @@ def build_cubbies(rng):
     for r in range(nr):
         add(nm, box(x0, cubby_back(r), CUB_Z[r] + BOARD, x1, cubby_back(r) + 0.012, CUB_Z[r + 1]), 'shell_in')
     ztop = AZ + math.sqrt((RI - RIB) ** 2 - (CUB_YF - AY) ** 2) - 0.01
-    add(nm, box(x0, CUB_YF, CUB_Z[-1] + BOARD, x1, CUB_YF + 0.02, ztop), 'shell_in')
+    add(nm, box(x0, CUB_YF, CUB_Z[-1] + BOARD, x1, CUB_YF + 0.02, ztop), 'oak_x')
     for r in range(nr):
         yb = cubby_back(r)
         for c in range(len(CUB_X) - 1):
@@ -919,7 +929,7 @@ def add_helmet(fig):
     add(f'{fig.inst}_head', xform((P, N), fig.bind['head']), 'helmet')
 
 
-WOMAN = dict(skin=(232, 196, 170), top=(92, 128, 170), bottom=(236, 232, 222), shoes=(244, 244, 242), sole=(220, 220, 216),
+WOMAN = dict(skin=(232, 196, 170), top=(222, 132, 112), bottom=(236, 232, 222), shoes=(244, 244, 242), sole=(220, 220, 216),
              hair=(92, 62, 42), hair_style='pony', sleeves='long')
 BUILDER = dict(skin=(206, 160, 128), top=(206, 224, 72), bottom=(64, 78, 104), shoes=(70, 64, 58), sole=(60, 58, 56),
                hair=(70, 54, 42), hair_style='short', sleeves='long')
@@ -927,7 +937,7 @@ WM = BD = None
 
 
 N_DUST = 8
-N_AIR = 40
+N_AIR = 28
 
 
 def build_fx():
@@ -937,7 +947,7 @@ def build_fx():
         else:
             add(f'dst{k}', ellipsoid((0, 0, 0), (0.5, 0.5, 0.3), 8), 'dust')
     for k in range(N_AIR):
-        add(f'air{k}', ellipsoid((0, 0, 0), (0.11, 0.11, 0.11), 12), 'air')
+        add(f'air{k}', ellipsoid((0, 0, 0), (0.065, 0.065, 0.065), 12), 'air')
     # a small bird on the lawn (body, head, beak, tail)
     add('bird', ellipsoid((0, 0, 0.07), (0.05, 0.08, 0.045), 10), 'bird')
     add('bird', ellipsoid((0, 0.065, 0.115), (0.032, 0.032, 0.032), 10), 'bird')
@@ -1004,16 +1014,17 @@ SHAFT_T = 10.78
 CUT_S = 11.30                                     # the section cut: the capsule's south part goes
 FILL_T = [11.52, 11.86, 12.20, 12.54, 12.88]
 TILE_BACK = (13.02, 13.92)
+LAWN_SEAL = 14.05                                 # the tiles are swapped for one seamless lawn (no seams)
 COLLAR_T, LID_T = 14.08, 14.42
 PL_BACK = (14.78, 15.28)
 BED_T = 15.42
-XR = (15.80, 16.35, 19.30)                        # the x-ray: fade in, full, snap back at the cut
+XR = (15.80, 16.12, 19.30)                        # the x-ray: fade in, full, snap back at the cut
 PIPE_T = [16.42, 16.58, 16.74, 16.90]
 FCAP_T = 17.06
 AIR = (17.50, 19.20)
 LED_T = 19.48
-CUB_T = (19.62, 20.06)
-CB_T0, CB_DT = 20.22, 0.036
+CUB_T = (19.36, 19.72)
+CB_T0, CB_DT = 19.82, 0.034
 KB_T, KT_T, KS_T, PEG_T = 22.98, 23.26, 23.46, 23.56
 KJ_T0 = 23.70
 PAN_T0 = 24.42
@@ -1061,7 +1072,7 @@ def orbit(tx, ty, tz, az, el, dist, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 0.74, (orbit(1.45, 0.9, -1.55, 8.0, 34.0, 6.2, 60), orbit(1.45, 0.9, -1.55, 5.0, 34.0, 4.5, 60)), False),        # 0 hook: split from above, fast push in
+    (0.00, 0.74, (orbit(1.45, 0.9, -1.40, 8.0, 34.0, 6.6, 55), orbit(1.45, 0.9, -1.40, 5.0, 34.0, 4.9, 55)), False),        # 0 hook: split from above, fast push in
     (0.74, 1.04, (look(2.20, -0.50, 1.70, 2.95, 1.05, -0.4, 66), look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66)), True),           # 1 over the hatch: lid flips
     (1.04, 1.56, (look(2.90, 0.70, 1.15, 2.95, 1.05, -0.6, 66), P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68)), False),             # 2 the dive down the shaft
     (1.56, 3.52, (P_(2.95, 0.98, AZ + 0.45, -72.0, -30.0, 68), look(4.2, -6.4, 1.6, 0.6, 1.5, -1.4, 54)), False),                 # 3 pull back out and up
@@ -1083,8 +1094,8 @@ ST = [
     (30.75, 32.05, (look(1.05, -1.65, F + 1.05, -0.35, 0.62, F + 0.40, 58), look(0.85, -1.45, F + 0.95, -0.35, 0.62, F + 0.45, 58)), True),   # 18 table rises
     (32.05, 34.05, (look(1.75, -0.85, F + 0.55, 2.95, 1.25, F + 1.75, 62), look(1.90, -0.95, F + 0.60, 2.95, 1.25, F + 1.05, 62)), True),     # 19 the climb
     (34.05, 35.72, (look(2.20, -1.90, F + 1.35, 1.8, 0.9, F + 0.85, 58), look(1.55, -1.85, F + 1.25, 0.9, 0.8, F + 0.80, 58)), True),       # 20 walk to the table
-    (35.72, 37.55, (orbit(1.05, 0.9, -1.60, 4.0, 34.0, 4.5, 60), orbit(1.10, 0.9, -1.60, 1.0, 35.0, 5.0, 60)), True),      # 22 payoff: split from above
-    (37.55, 39.30, (orbit(1.20, 0.9, -1.65, -34.0, 32.0, 4.1, 60), orbit(1.20, 0.9, -1.65, -24.0, 33.0, 4.6, 60)), True),      # 23 payoff: orbit from the east
+    (35.72, 37.55, (orbit(1.05, 0.9, -1.45, 4.0, 34.0, 4.9, 55), orbit(1.10, 0.9, -1.45, 1.0, 35.0, 5.4, 55)), True),      # 22 payoff: split from above
+    (37.55, 39.30, (orbit(1.20, 0.9, -1.50, -34.0, 32.0, 4.5, 55), orbit(1.20, 0.9, -1.50, -24.0, 33.0, 5.0, 55)), True),      # 23 payoff: orbit from the east
     (39.30, DUR, (look(4.6, -7.2, 3.2, 0.3, 2.0, -1.5, 50), look(6.6, -8.6, 4.6, 0.0, 2.4, -1.4, 48)), True),                           # 23 final wide
 ]
 PAN = 7.0
@@ -1528,12 +1539,10 @@ def timeline():
         back = nm != 'tile_c'
 
         def tf(t, t_out=t_out, t_back=t_back, c=c, spin=spin, back=back):
-            if REST:
-                return I4, back
-            if t < HOOK_END:
-                return I4, back
+            if REST or t < HOOK_END:
+                return I4, False
             if t < t_out:
-                return I4, True
+                return I4, (not back) or t >= TILE_OUT[0]
             a = t - t_out
             if a < 0.75 and t < CAP_IN:
                 u = a / 0.75
@@ -1544,7 +1553,7 @@ def timeline():
                 if s < 0.02:
                     return I4, False
                 return T(*p) @ rot @ S(s, s, s) @ T(*(-c)), True
-            if not back or t < t_back - 0.32:
+            if not back or t < t_back - 0.32 or t >= LAWN_SEAL:
                 return I4, False
             return T(0, 0, land_z(t, t_back, 0.32, 1.3, 0.02)), True
         tl.custom(nm, tf)
@@ -1552,6 +1561,8 @@ def timeline():
             evd(t_out + 0.02, f'tpop{q}', 0.45 + 0.15 * (q % 3), 'pop', f0=250 + 18 * (q % 9))
         if back and q % 2 == 1:
             evd(t_back, f'tback{q}', 0.45, 'pop', f0=420 - 10 * (q % 9))
+
+    tl.custom('lawn_h', lambda t: (I4, REST or t < TILE_OUT[0] or t >= LAWN_SEAL))
 
     # ================= the dig: four chunks per layer fly up and away
     for (nm, k, j, c) in DIG:
@@ -1702,7 +1713,7 @@ def timeline():
     tl.custom('fcap', lambda t: (T(0, 0, land_z(remap(t), FCAP_T, 0.20, 0.5)), REST or remap(t) >= FCAP_T - 0.2))
     ev(FCAP_T, 'fcap', 0.6, 'tink')
     path = [np.array([px, py, 0.80]), np.array([px, py, 0.55]), np.array([px, py, ztop - 0.25]),
-            np.array([px, py - 0.3, AZ + 0.7]), np.array([px + 0.2, py - 0.9, AZ - 0.1])]
+            np.array([px, py - 0.05, AZ + 1.05]), np.array([px, py - 0.25, AZ + 0.55])]
     segL = [float(np.linalg.norm(b - a)) for a, b in zip(path, path[1:])]
 
     def along(sv):
@@ -1713,7 +1724,7 @@ def timeline():
             d -= l
         return path[-1]
     for k in range(N_AIR):
-        t0 = AIR[0] + 0.037 * k
+        t0 = AIR[0] + 0.058 * k
 
         def af(t, t0=t0, k=k):
             if REST:
@@ -1937,7 +1948,7 @@ def _glass_shader(m):
 
 
 def xr_pieces():
-    return list(FILLS) + [nm for (nm, _, _) in TILES]
+    return list(FILLS) + [nm for (nm, _, _) in TILES] + ['lawn_h']
 
 
 def world_hook(bpy, sc, world):
