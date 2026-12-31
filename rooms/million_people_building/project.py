@@ -106,7 +106,9 @@ def materials():
         mat('facade' + sfx, col=srgb(242, 243, 243), rough=0.55)
         mat('deck' + sfx, col=srgb(214, 190, 156), rough=0.75)
         mat('planter' + sfx, col=srgb(236, 236, 234), rough=0.7)
-        mat('green' + sfx, col=srgb(108, 156, 78), rough=0.9)
+        mat('green' + sfx, col=srgb(96, 170, 70), rough=0.9)
+        mat('hedge' + sfx, col=srgb(78, 158, 58), rough=0.8)        # the bold planter band on every terrace
+        mat('accent' + sfx if sfx else 'accent_rail', col=srgb(92, 122, 160), rough=0.35, f0=0.05, glossy=True)
         mat('ledge' + sfx, col=srgb(228, 226, 222), rough=0.8)
         mat('ifacade' + sfx, col=srgb(244, 244, 243), rough=0.55)
         mat('glass_dome' + sfx, col=srgb(230, 240, 246), rough=0.03)
@@ -120,10 +122,11 @@ def materials():
     mat('hallwall', col=srgb(214, 220, 226), rough=0.6)
     mat('ground', col=srgb(112, 162, 96), rough=0.95)
     mat('ground_far', col=srgb(132, 174, 98), rough=0.95)
-    mat('hill', col=srgb(120, 160, 96), rough=0.95)
+    mat('hill', col=srgb(110, 158, 112), rough=0.95)
     mat('river', col=srgb(96, 150, 196), rough=0.04, f0=0.04, glossy=True)
     mat('lake', col=srgb(92, 156, 204), rough=0.03, f0=0.04, glossy=True)
     mat('sand', col=srgb(232, 222, 200), rough=0.9)
+    mat('road', col=srgb(178, 180, 182), rough=0.85)
     mat('park', col=srgb(118, 172, 86), rough=0.95)
     mat('path', col=srgb(236, 232, 222), rough=0.85)
     mat('tower', tex=7, col=srgb(244, 244, 244), col2=srgb(168, 190, 210), rough=0.35, f0=0.05, glossy=True, p=(2, 3.5))
@@ -175,7 +178,7 @@ def materials():
 def kit_looks():
     if ph is None or not KIT:
         return
-    for m in ('ground', 'park', 'green', 'green_f', 'court_g', 'hill', 'ground_far'):
+    for m in ('ground', 'park', 'green', 'green_f', 'hedge', 'hedge_f', 'court_g', 'hill', 'ground_far'):
         ph.texture(m, 'grass_ground', tile=3.0 if m in ('ground', 'park', 'court_g') else 2.0, tint=rk.MATS[rk.MATIDX[m]][1:4],
                    tint_amount=0.6, detail=0.7, rough=0.95)
     for m in ('deck', 'deck_f'):
@@ -249,8 +252,8 @@ def ell(c, r, n=9):
 
 
 # ------------------------------------------------------------------------------------------- the plain
-RIVER = [(-14000, -5200), (-7000, -4400), (-3500, -3700), (-1200, -3900), (1500, -4300), (3600, -3500), (6000, -2400),
-         (9000, -1900), (14000, -2600)]
+RIVER = [(-14000, -5200), (-6000, -4300), (-2700, -3400), (-500, -3150), (1300, -2500), (1650, -1300), (1750, 0),
+         (2500, 1400), (5000, 2600), (12000, 3600)]
 
 
 def build_plain(rng):
@@ -280,6 +283,11 @@ def build_plain(rng):
     add('ground', grid_tris(Vb, up), 'sand')
     V[:, :, 2] = 0.12
     add('ground', grid_tris(V, up), 'river')
+    # two roads running out from the base
+    for a_ in (-32.0, 152.0):
+        th_ = math.radians(a_); c_, s_ = math.cos(th_), math.sin(th_)
+        V = np.array([[[r_ * c_ - sg * 7 * s_, r_ * s_ + sg * 7 * c_, 0.15] for sg in (-1, 1)] for r_ in np.linspace(R0 + 2, 9000, 40)])
+        add('ground', grid_tris(V, np.tile((0, 0, 1.0), (40, 2, 1))), 'road')
     # distant hills
     for q in range(16):
         a = 2 * math.pi * q / 16 + rng.uniform(-0.12, 0.12)
@@ -342,6 +350,9 @@ def build_towers():
 
 
 # ------------------------------------------------------------------------------------------- the mountain
+SLOPE_RAILS = (25.0, 85.0, 145.0, 205.0, 250.0, 315.0)   # degrees: dusty-blue lines up the outer slope
+
+
 def build_mountain():
     tp_gap = gap(TP_TH, TP_HALF, Ro(TP_K))
     ss_gap = gap(SS_TH, SS_HALF, Ri(SS_J + 1))
@@ -357,10 +368,16 @@ def build_mountain():
             # lathe normal = (dz, -dr): profiles running inward face up
             ring_halves(f'or{k}', [(r_next + WALK, z1), (r_next + 0.02, z1)], 'deck', gaps=g_)
             ring_halves(f'or{k}', [(r_o - 3.2, z1 + 0.06), (r_next + WALK, z1 + 0.06)], 'green', gaps=g_)
-            ring_halves(f'or{k}', [(r_o - 3.2, z1 + 1.1), (r_o - 3.2, z1)], 'planter', gaps=g_)      # planter: inner side
-            ring_halves(f'or{k}', [(r_o, z1 + 1.1), (r_o - 3.2, z1 + 1.1)], 'planter', gaps=g_)      # top rim
-            ring_halves(f'or{k}', [(r_o, z1), (r_o, z1 + 1.1)], 'planter', gaps=g_)                  # outer side
-            ring_halves(f'or{k}', [(r_o - 0.25, z1 + 1.13), (r_o - 2.95, z1 + 1.13)], 'green', gaps=g_)
+            ring_halves(f'or{k}', [(r_o - 3.2, z1 + 2.2), (r_o - 3.2, z1)], 'hedge', gaps=g_)        # hedge: inner side
+            ring_halves(f'or{k}', [(r_o + 0.3, z1 + 2.2), (r_o - 3.2, z1 + 2.2)], 'hedge', gaps=g_)  # top
+            ring_halves(f'or{k}', [(r_o + 0.3, z1 - 0.6), (r_o + 0.3, z1 + 2.2)], 'hedge', gaps=g_)  # outer side, spilling over
+        # dusty-blue rail lines running up the slope
+        for a_ in SLOPE_RAILS:
+            th_ = math.radians(a_); w_ = 3.0 / r_o; half_ = '_b' if th_ % (2 * math.pi) < math.pi else '_f'
+            mm_ = 'accent_rail' if half_ == '_b' else 'accent_f'
+            ring_seg(f'or{k}{half_}', [(r_o + 0.45, z0), (r_o + 0.45, z1 - 0.6)], mm_, th_ - w_, th_ + w_, 2)
+            if k < NS - 1:
+                ring_seg(f'or{k}{half_}', [(r_o - 3.3, z1 + 0.14), (r_next + 0.3, z1 + 0.14)], mm_, th_ - w_ * 1.05, th_ + w_ * 1.05, 2)
     for j in range(NB):
         z0, z1 = j * HB, (j + 1) * HB
         r_i = Ri(j)
@@ -844,7 +861,7 @@ ST = [
     # 14 riding up the wall beside the train
     (35.25, 37.63, None),
     # 15 out through the glass roof to the final wide, orbiting to the end
-    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(900.0, -2700.0, 480.0, 0.0, 0.0, 120.0, 64))),
+    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(1000.0, -2900.0, 1250.0, 0.0, 0.0, 60.0, 60))),
 ]
 SHAKES = ((0.12, 0.8), (4.25, 1.0), (10.70, 1.4), (13.35, 1.0), (19.62, 0.8), (37.70, 0.8))
 PAN = 16.0
@@ -1315,7 +1332,7 @@ BLENDER = dict(
 )
 
 BLENDER['mp_cuts'] = list(CUTS)
-FRONT_MATS = ('facade_f', 'deck_f', 'planter_f', 'green_f', 'ledge_f', 'ifacade_f', 'glass_dome_f', 'rib_f', 'roof_f')
+FRONT_MATS = ('hedge_f', 'accent_f', 'facade_f', 'deck_f', 'planter_f', 'green_f', 'ledge_f', 'ifacade_f', 'glass_dome_f', 'rib_f', 'roof_f')
 FPS_R = FPS
 
 
@@ -1588,19 +1605,22 @@ def world_hook(bpy, sc, world):
         print(f'world_hook: {len(pb) + len(pf) + len(qb) + len(qf)} people on the terraces, streets and paths', flush=True)
     if 'proto_tree' in protos:
         cl = []
-        for q in range(70):                       # tree clumps on the plain, away from the site and the crowd
+        rv = np.array(RIVER, float)
+        rvx = np.interp(np.linspace(0, 1, 600), np.linspace(0, 1, len(rv)), rv[:, 0]); rvy = np.interp(np.linspace(0, 1, 600), np.linspace(0, 1, len(rv)), rv[:, 1])
+        for q in range(60):                       # tree clusters on the plain, away from the site, crowd, river and roads
             while True:
-                d = rng.uniform(1700, 7000); a = rng.uniform(0, 2 * math.pi)
+                d = rng.uniform(1250, 4500); a = rng.uniform(0, 2 * math.pi)
                 cx_, cy_ = d * math.cos(a), d * math.sin(a)
-                if math.hypot((cx_ - 0.6) / 1000.0, (cy_ + 1800.0) / 850.0) > 1.0:
+                far_rd = all(abs((math.degrees(a) - a_ + 180) % 360 - 180) > 6 for a_ in (-32.0, 152.0))
+                if (math.hypot((cx_ - 0.6) / 1150.0, (cy_ + 1800.0) / 1000.0) > 1.0 and np.min(np.hypot(rvx - cx_, rvy - cy_)) > 220 and far_rd):
                     break
-            m_ = int(rng.uniform(40, 160))
-            rr_ = np.sqrt(rng.uniform(0, 1, m_)) * rng.uniform(60, 220)
+            m_ = int(rng.uniform(30, 80))
+            rr_ = np.sqrt(rng.uniform(0, 1, m_)) * rng.uniform(50, 130)
             aa_ = rng.uniform(0, 2 * math.pi, m_)
             cl.append(np.c_[cx_ + rr_ * np.cos(aa_), cy_ + rr_ * np.sin(aa_), np.zeros(m_)])
-        cl = np.concatenate(cl)[:0]
+        cl = np.concatenate(cl)
         if len(cl):
-            _instancer(bpy, 'forest', cl, protos['proto_tree'], sc, scale=rng.uniform(1.0, 1.7, len(cl)), yaw=rng.uniform(0, 6.3, len(cl)))
+            _instancer(bpy, 'forest', cl, protos['proto_tree'], sc, scale=rng.uniform(2.0, 3.2, len(cl)), yaw=rng.uniform(0, 6.3, len(cl)))
         print(f'world_hook: {len(cl)} trees on the plain', flush=True)
         n = 900
         rr = np.sqrt(rng.uniform(0.0, 1.0, n)) * (RI0 - 14)
@@ -1780,7 +1800,7 @@ def facade_shader(m):
     wn = N.new('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '3D'; Lk.new(cmb.outputs['Vector'], wn.inputs['Vector'])
     cr = N.new('ShaderNodeValToRGB'); cr.color_ramp.interpolation = 'CONSTANT'
     els = cr.color_ramp.elements
-    cols = [(0.52, 0.62, 0.72), (0.60, 0.68, 0.76), (0.56, 0.64, 0.70), (0.62, 0.72, 0.62), (0.80, 0.74, 0.64), (0.58, 0.68, 0.80)]
+    cols = [(0.40, 0.52, 0.64), (0.46, 0.57, 0.68), (0.42, 0.54, 0.66), (0.50, 0.60, 0.70), (0.44, 0.56, 0.70), (0.52, 0.62, 0.72)]
     while len(els) < len(cols):
         els.new(0.5)
     for q, c in enumerate(cols):
@@ -1792,12 +1812,12 @@ def facade_shader(m):
     Lk.new(cr.outputs['Color'], mix.inputs['B'])
     Lk.new(mix.outputs['Result'], bs.inputs['Base Color'])
     rmix = N.new('ShaderNodeMath'); rmix.operation = 'MULTIPLY_ADD'
-    Lk.new(g2.outputs[0], rmix.inputs[0]); rmix.inputs[1].default_value = -0.45; rmix.inputs[2].default_value = 0.55
+    Lk.new(g2.outputs[0], rmix.inputs[0]); rmix.inputs[1].default_value = -0.49; rmix.inputs[2].default_value = 0.55
     Lk.new(rmix.outputs[0], bs.inputs['Roughness'])
     for nm in ('Specular IOR Level', 'Specular'):
         if nm in bs.inputs:
             sm = N.new('ShaderNodeMath'); sm.operation = 'MULTIPLY_ADD'
-            Lk.new(g2.outputs[0], sm.inputs[0]); sm.inputs[1].default_value = 0.5; sm.inputs[2].default_value = 0.4
+            Lk.new(g2.outputs[0], sm.inputs[0]); sm.inputs[1].default_value = 0.8; sm.inputs[2].default_value = 0.4
             Lk.new(sm.outputs[0], bs.inputs[nm])
             break
 
