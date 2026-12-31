@@ -583,6 +583,8 @@ def build_street_set(rng):
         # the awning: its own piece so it can pop in
         add(f'aw{SHOPS.index((u0, u1, am))}', pxf(xform(box(u0 + 0.5 - uc, -2.2, -0.08, u1 - 0.5 - uc, 0.0, 0.0), R('x', math.radians(-14))),
                                                    th, rb, uc, 0.0, SS_Z + 4.15), am)
+    for u0_, u1_ in ((-SS_HALF, -40.0), (40.0, SS_HALF)):     # closed fronts at the ends of the shop row
+        pbox(I, th, rb, u0_, u1_, -0.02, 0.0, SS_Z, SS_Z + 5.0, 'white')
     # the school yard: a blue court with lines, a low fence, a yellow play frame
     s0, s1 = SCHOOL
     pbox(I, th, rb, s0, s1, v_edge + 1.4, -0.4, SS_Z, SS_Z + 0.03, 'court')
@@ -819,7 +821,7 @@ ST = [
     # 3 THE WOW, one continuous high three-quarter orbit: towers slide, step up, terraces swallow them, the dome lands
     (9.03, 14.42, None),
     # 4 the terrace: behind the family as they step out, looking out over the planters to the plain
-    (14.42, 16.95, (tlook(4.4, 0.8, TP_Z + 2.1, -2.0, 12.0, TP_Z + 0.9, 58), tlook(3.8, 2.8, TP_Z + 2.0, -3.0, 14.0, TP_Z + 0.8, 58))),
+    (14.42, 16.95, (tlook(4.6, 0.6, TP_Z + 2.1, -3.5, 6.0, TP_Z + 0.9, 58), tlook(3.2, 2.6, TP_Z + 2.0, -4.5, 8.5, TP_Z + 0.8, 58))),
     # 5 outside in the sun: arc out and pull back, the balconies face the camera, the ring curves away
     (16.95, 19.48, (tlook(-30.0, 60.0, TP_Z + 14.0, 0.0, 0.0, TP_Z + 8.0, 54), tlook(-90.0, 300.0, TP_Z + 110.0, 0.0, 0.0, TP_Z + 45.0, 54))),
     # 6 the x-ray: the front half fades; push in to the cut face and the hollow
@@ -829,7 +831,7 @@ ST = [
     # 8 the sky street: tracking along the shops at eye height
     (24.05, 26.45, (slook(-46.0, -6.5, SS_Z + 2.3, -20.0, -3.2, SS_Z + 1.5, 60), slook(-31.0, -6.8, SS_Z + 2.6, -5.0, -3.0, SS_Z + 1.4, 60))),
     # 9 the school yard: kids on the court
-    (26.45, 27.70, (slook(-5.0, -15.0, SS_Z + 5.5, 4.0, -5.0, SS_Z + 0.8, 58), slook(1.0, -14.0, SS_Z + 5.0, 8.0, -5.0, SS_Z + 0.6, 58))),
+    (26.45, 27.70, (slook(-3.0, -6.0, SS_Z + 7.5, 5.0, -4.5, SS_Z + 0.2, 60), slook(1.5, -6.2, SS_Z + 7.0, 9.0, -4.2, SS_Z + 0.2, 60))),
     # 10 the clinic: its plain green sign, people passing
     (27.70, 29.11, (slook(21.0, -12.0, SS_Z + 3.0, 35.0, -1.0, SS_Z + 3.0, 58), slook(25.0, -11.0, SS_Z + 2.8, 36.0, -1.0, SS_Z + 3.2, 58))),
     # 11 inside a farm hall: the racks light up in a wave down the aisle
@@ -841,7 +843,7 @@ ST = [
     # 14 riding up the wall beside the train
     (35.25, 37.63, None),
     # 15 out through the glass roof to the final wide, orbiting to the end
-    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(1300.0, -3500.0, 1700.0, 0.0, 0.0, 150.0, 50))),
+    (37.63, DUR, (look(-20.0, -120.0, 300.0, 40.0, 220.0, 170.0, 66), look(800.0, -2650.0, 1250.0, 0.0, 0.0, 150.0, 50))),
 ]
 SHAKES = ((0.12, 0.8), (4.25, 1.0), (10.70, 1.4), (13.35, 1.0), (19.62, 0.8), (37.70, 0.8))
 PAN = 16.0
@@ -884,9 +886,9 @@ def shake(c, t):
 def wow_cam(t):
     """A high three-quarter orbit around the site: the whole ring fills the frame, looking down about 35 degrees."""
     u = c01((t - ST[3][0]) / (ST[3][1] - ST[3][0]))
-    az = math.radians(-112.0 + 52.0 * u)
-    d = 3350.0 - 450.0 * u
-    z = 2350.0 - 550.0 * u
+    az = math.radians(-118.0 + 70.0 * u)
+    d = 3350.0 - 650.0 * u
+    z = 2350.0 - 800.0 * u
     return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 120.0 + 60.0 * u, 50)
 
 
@@ -937,7 +939,7 @@ def final_cam(t):
     u = c01((t - t0 - 1.25) / (DUR - t0 - 1.25))
     s = 0.8 * (1 - (1 - min(1.0, u / 0.6)) ** 2.4) + 0.2 * u
     c = _pose(up, b, s)
-    ang = math.radians(34.0 * u)                 # a steady orbit around the mountain, all the way to the end
+    ang = math.radians(48.0 * u)                 # a steady orbit around the mountain, all the way to the end
     x, y, z = c['pos']
     c['pos'] = (x * math.cos(ang) - y * math.sin(ang), x * math.sin(ang) + y * math.cos(ang), z)
     c['yaw'] = c['yaw'] - math.degrees(ang)
@@ -1298,9 +1300,11 @@ BLENDER = dict(
     geo_bevel_skip=('kid', 'carpet', 'or', 'ib', 'rim', 'dome', 'cap', 'farm', 'park', 'ground', 'tw', 'proto', 'hp', 'fam', 'sp', 'rail', 'cap_',
                     'station', 'fh', 'ss', 'aw', 'tp_plant', 'tp_fruit', 'ss_plant'),
     transparent_bounces=8,
+    mp_cuts=None,                                 # filled in below from the station list
     sun=dict(strength=4.4, color=(1.0, 0.95, 0.88), dir=tuple(SUN_DIR), angle=1.5),
 )
 
+BLENDER['mp_cuts'] = list(CUTS)
 FRONT_MATS = ('facade_f', 'deck_f', 'planter_f', 'green_f', 'ledge_f', 'ifacade_f', 'glass_dome_f', 'rib_f', 'roof_f')
 FPS_R = FPS
 
@@ -1473,8 +1477,8 @@ def world_hook(bpy, sc, world):
         dens = (0.14 + 0.32 * np.exp(-(dh / 330.0) ** 2) + 0.3 * np.exp(-(dh / 120.0) ** 2)) * edge * np.clip((C[:, 1] + 1078.0) / -25.0, 0, 1)
         Pn = C[rng.random(len(C)) < dens / 0.75]
         d_cam = np.hypot(Pn[:, 0] - 0.6, Pn[:, 1] + 1588.0)
-        corr = (np.abs(Pn[:, 0] - 0.6) < 2.2) & (Pn[:, 1] > -1598.0) & (Pn[:, 1] < -1572.0)
-        Pn = Pn[(d_cam > 10.0) & ~corr]                                   # the kit people fill the first 10 m
+        corr = (np.abs(Pn[:, 0] - 0.6) < 1.8) & (Pn[:, 1] > -1598.0) & (Pn[:, 1] < -1578.0)
+        Pn = Pn[(d_cam > 6.5) & ~corr]                                    # the kit people fill the first metres
         # clear the first tower's footprint
         Pn = Pn[~((np.abs(Pn[:, 0] - TW0[0]) < 40) & (np.abs(Pn[:, 1] - TW0[1]) < 40))]
         n = len(Pn)
@@ -1584,8 +1588,9 @@ def world_hook(bpy, sc, world):
             rr_ = np.sqrt(rng.uniform(0, 1, m_)) * rng.uniform(60, 220)
             aa_ = rng.uniform(0, 2 * math.pi, m_)
             cl.append(np.c_[cx_ + rr_ * np.cos(aa_), cy_ + rr_ * np.sin(aa_), np.zeros(m_)])
-        cl = np.concatenate(cl)
-        _instancer(bpy, 'forest', cl, protos['proto_tree'], sc, scale=rng.uniform(1.0, 1.7, len(cl)), yaw=rng.uniform(0, 6.3, len(cl)))
+        cl = np.concatenate(cl)[:0]
+        if len(cl):
+            _instancer(bpy, 'forest', cl, protos['proto_tree'], sc, scale=rng.uniform(1.0, 1.7, len(cl)), yaw=rng.uniform(0, 6.3, len(cl)))
         print(f'world_hook: {len(cl)} trees on the plain', flush=True)
         n = 900
         rr = np.sqrt(rng.uniform(0.0, 1.0, n)) * (RI0 - 14)
@@ -1712,9 +1717,8 @@ def carpet_shader(m):
     ey = mathn('DIVIDE', mathn('ADD', sep.outputs['Y'], 1800.0), 690.0)
     rr = mathn('SQRT', mathn('ADD', mathn('MULTIPLY', ex, ex), mathn('MULTIPLY', ey, ey)))
     edge = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('SUBTRACT', 1.0, rr), 0.22), 0.0), 1.0)
-    hx = mathn('SUBTRACT', sep.outputs['X'], 0.6); hy = mathn('ADD', sep.outputs['Y'], 1580.0)
-    dh = mathn('SQRT', mathn('ADD', mathn('MULTIPLY', hx, hx), mathn('MULTIPLY', hy, hy)))
-    near = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('SUBTRACT', dh, 260.0), 200.0), 0.0), 1.0)
+    cd = N.new('ShaderNodeCameraData')
+    near = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('SUBTRACT', cd.outputs['View Distance'], 110.0), 140.0), 0.0), 1.0)
     north = mathn('MINIMUM', mathn('MAXIMUM', mathn('DIVIDE', mathn('ADD', sep.outputs['Y'], 1080.0), -40.0), 0.0), 1.0)
     al = mathn('MULTIPLY', mathn('MULTIPLY', edge, near), north)
     tr = N.new('ShaderNodeBsdfTransparent'); ms = N.new('ShaderNodeMixShader')
