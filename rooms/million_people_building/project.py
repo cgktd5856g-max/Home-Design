@@ -137,7 +137,7 @@ def materials():
     mat('accent_dk', col=srgb(84, 104, 132), rough=0.3, f0=0.06, glossy=True)
     mat('train_win', col=srgb(196, 214, 228), rough=0.05, f0=0.08, glossy=True)
     mat('steel_w', col=srgb(222, 224, 228), rough=0.35, f0=0.05, glossy=True)
-    mat('leaf', col=srgb(86, 134, 66), rough=0.8); mat('leaf2', col=srgb(110, 158, 80), rough=0.8)
+    mat('leaf', col=srgb(64, 114, 50), rough=0.6); mat('leaf2', col=srgb(88, 140, 60), rough=0.6)
     mat('bark', col=srgb(124, 104, 86), rough=0.9)
     wood_mats('oak', srgb(220, 194, 158), seed=3.0)
     mat('floor', tex=1, col=srgb(226, 204, 172), col2=srgb(210, 186, 152), rough=0.4, f0=0.04, glossy=True, p=(0.19, 1.5))
@@ -161,13 +161,13 @@ def materials():
     mat('crowd_legs', col=srgb(70, 78, 96), rough=0.8)
     mat('carpet', col=srgb(150, 130, 130), rough=0.8)
     mat('crowd_hair', col=srgb(52, 40, 32), rough=0.7)
-    mat('bush', col=srgb(92, 142, 70), rough=0.85)
+    mat('bush', col=srgb(72, 124, 56), rough=0.7)
     mat('rack', col=srgb(238, 238, 240), rough=0.4, f0=0.04, glossy=True)
-    mat('tray', col=srgb(232, 234, 236), rough=0.5)
+    mat('tray', col=srgb(214, 188, 152), rough=0.55)   # light wood trays: a second tone in the farm
     mat('ledpink', col=srgb(250, 230, 244), emis=(0.0, 0.0, 0.0))  # keyed per row in world_hook
     for j in range(6):
         mat(f'led{j}', col=srgb(250, 230, 244), emis=(0.0, 0.0, 0.0))
-    mat('hallfloor', col=srgb(236, 236, 236), rough=0.5, f0=0.03, glossy=True)
+    mat('hallfloor', col=srgb(214, 216, 218), rough=0.5, f0=0.03, glossy=True)
     mat('railm', col=srgb(214, 218, 224), rough=0.35, f0=0.05, glossy=True)
     mat('proto', col=srgb(128, 128, 128))
 
@@ -889,7 +889,7 @@ def wow_cam(t):
     if t < WOW_CUT:
         u = c01((t - ST[3][0]) / (WOW_CUT - ST[3][0]))
         az = math.radians(-118.0 + 48.0 * u)
-        d = 3400.0 - 700.0 * u
+        d = 3100.0 - 700.0 * u
         z = 720.0 - 120.0 * u
         return look(d * math.cos(az), d * math.sin(az), z, 0.0, 0.0, 60.0 + 80.0 * u, 58)
     u = c01((t - WOW_CUT) / (ST[3][1] - WOW_CUT))
@@ -1120,6 +1120,10 @@ def timeline():
         d = np.array([-math.sin(th), math.cos(th), 0.0]) * (-(HOME_W - 0.44) / 3 * 0.95 * u)
         return land_M(t, ring_t(TP_K), 150.0) @ T(*d), ring_t(TP_K) - 0.22 <= t and xray_alpha(t) > 0.5
     tl.custom('tp_door', door)
+    # static sets (sky street, station, rails, farm hall) would float in the sky before the mountain stands
+    for nm in rk.ORDER:
+        if nm not in tl.anims and nm.split('_')[0].rstrip('0123456789') in ('rail', 'ss', 'station', 'fh', 'fhrow'):
+            tl.custom(nm, lambda t: (I4, REST or t >= RING_T[1]))
     E(14.55, 'swish', 0.45)
     # x-ray
     E(XRAY_T[0] + 0.05, 'hit', 0.8)
