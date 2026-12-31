@@ -3,17 +3,17 @@ out/bookshelf_hidden_room_long.mp4
   ok  dmed     9.7  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
   ok  s10     0.48  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
   ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
-  ok  camera  11.11  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  camera  11.17  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
   ok  fb       0.2  target -0.4       first clear movement in seconds
-  ok  lum      162  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  lum      163  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
   ok  sat     0.23  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
-  ok  warm    33.1  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  warm    33.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   ok  len     39.4  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
 == brightness / stills / black patches
-per-second brightness: 0:150 1:155 2:157 3:158 4:164 5:160 6:174 7:171 8:186 9:167 10:162 11:161 12:153 13:149 14:158 15:157 16:178 17:158 18:159 19:157 20:158 21:177 22:175 23:165 24:160 25:127 26:166 27:166 28:169 29:163 30:159 31:154 32:161 33:149 34:165 35:161 36:156 37:152 38:150 39:147
-min second: 126 at 25 s
+per-second brightness: 0:150 1:155 2:157 3:157 4:164 5:173 6:174 7:171 8:186 9:167 10:162 11:161 12:153 13:149 14:158 15:157 16:178 17:158 18:159 19:157 20:158 21:177 22:178 23:165 24:160 25:142 26:166 27:166 28:169 29:163 30:159 31:154 32:161 33:154 34:165 35:161 36:156 37:152 38:150 39:147
+min second: 142 at 25 s
 near-still stretches (>= 0.8 s): 8.9-9.7
-frames with luma<12 over 0.5%: 6 (worst 8.94%)
+frames with luma<12 over 0.5%: 2 (worst 0.53%)
 == qa
 video 1080x1920 h264 25/1 fps, yuv420p
 audio aac 44100 Hz 2 ch
@@ -202,6 +202,6 @@ xr_gone       33.50   33.494       -6 ms
 cut_34.06     34.05   33.494     -561 ms
 final         36.25   36.243       -7 ms
 cut_38.55     38.55   38.408     -137 ms
--rw-r--r-- 1 root root 36646169 Dec 31 17:25 out/bookshelf_hidden_room_long.mp4
--rw-r--r-- 1 root root 36627415 Dec 31 17:31 out/bookshelf_hidden_room_long_voice_sfx.mp4
--rw-r--r-- 1 root root   281383 Dec 31 17:31 out/bookshelf_hidden_room_still.jpg
+-rw-r--r-- 1 root root 36416952 Dec 31 19:42 out/bookshelf_hidden_room_long.mp4
+-rw-r--r-- 1 root root 36398198 Dec 31 19:48 out/bookshelf_hidden_room_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   281803 Dec 31 19:48 out/bookshelf_hidden_room_still.jpg
