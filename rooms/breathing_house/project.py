@@ -763,7 +763,7 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 0.80, (look(13.6, -2.4, 2.3, -4.5, 1.4, -1.6, 58), look(11.2, -1.9, 1.6, -4.5, 1.2, -1.6, 58)), False),       # 0 hook: house, pipe, garden
+    (0.00, 0.80, (look(9.8, -2.3, 1.05, 1.0, 1.0, -0.9, 60), look(8.7, -1.5, 0.55, 3.6, 1.0, -1.4, 60)), False),       # 0 hook: house, pipe, garden
     (0.80, 1.45, (look(9.0, -1.7, 1.9, 7.6, 0.2, 0.5, 56), look(8.6, -1.5, 0.8, 7.6, 0.2, -0.5, 56)), True),           # 1 coral air into the intake
     (1.45, 2.06, (look(5.2, -1.15, -1.55, 2.0, 0.8, -2.05, 54), look(0.6, -1.15, -1.55, -2.6, 0.8, -1.6, 54)), True),   # 2 chase along the pipe
     (2.06, 3.02, (look(-5.6, 0.45, 0.75, -2.4, 0.9, 0.40, 60), look(-5.0, 0.55, 0.70, -2.4, 0.9, 0.42, 60)), True),    # 3 the vent puff
@@ -781,8 +781,8 @@ ST = [
     (14.20, 15.62, (look(10.6, -3.2, 1.6, 7.2, 0.8, 0.0, 54), look(9.2, -4.6, 2.4, 5.6, 0.8, -0.6, 54)), True),        # 15 intake rises, backfill
     (15.62, 16.90, (look(12.6, -8.4, 3.2, 2.6, 1.0, -1.2, 50), look(10.4, -9.4, 2.0, 2.0, 1.0, -1.3, 50)), True),      # 16 x-ray rises (oblique wide)
     (16.90, 18.20, (look(5.8, -3.4, 1.5, 3.4, 0.9, 0.5, 52), look(5.2, -3.6, 0.7, 3.2, 0.9, -0.5, 52)), True),        # 17 her on the lawn above the 2 m
-    (18.20, 19.55, (look(4.8, -3.2, 0.3, 3.4, 0.6, -0.6, 52), look(4.3, -2.9, -1.3, 3.2, 0.6, -2.0, 52)), False),     # 18 push down to the pipe
-    (19.55, 22.60, (look(9.4, -2.3, 0.9, 6.8, 0.5, -0.8, 52), look(2.6, -2.6, -0.9, -0.6, 0.6, -1.9, 52)), True),      # 19 money: one wide slide, intake to house
+    (18.20, 19.55, (look(4.5, -3.1, -0.5, 3.3, 0.6, -1.1, 52), look(4.3, -2.9, -0.9, 3.2, 0.6, -1.7, 52)), True),     # 18 push down to the pipe
+    (19.55, 22.60, (look(8.7, -1.35, 0.35, 6.9, 0.5, -1.0, 50), look(1.8, -1.45, -1.25, -0.4, 0.5, -2.0, 50)), True),      # 19 money: one wide slide, intake to house
     (22.60, 24.40, (look(-0.45, -0.72, -0.40, -0.9, 0.05, -1.05, 58), look(-0.55, -0.70, -0.10, -0.9, 0.05, -0.70, 58)), True),  # 20 the fan, up into the house
     (24.40, 26.25, (look(-3.4, 0.30, 1.35, -8.0, 3.3, 1.0, 56), look(-4.8, 0.70, 1.15, -8.0, 3.3, 1.0, 54)), True),    # 21 payoff: the cool puff sweeps
     (26.25, 27.75, (look(-6.3, 4.5, 1.55, -8.7, 2.6, 0.9, 54), look(-6.7, 4.1, 1.35, -8.7, 2.6, 0.9, 52)), True),     # 22 she reads, relaxed
@@ -830,7 +830,7 @@ def camera(t):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
             if i == 0:
-                s = 1 - (1 - u) ** 2.0                  # the hook: the push starts fast
+                s = 1 - (1 - u) ** 3.0                  # the hook: the push starts fast
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
             elif i in (2, 19):
@@ -1230,7 +1230,18 @@ def timeline():
     def heat_fn(k):
         def f(t):
             hv = hot(t)
-            outside = XRAY[0] + 0.3 <= t < XRAY_OFF[0]       # in the x-ray: warm shimmer over the lawn
+            outside = XRAY[0] + 0.3 <= t < MONEY[0]           # in the x-ray: warm shimmer over the lawn
+            soak = MONEY[0] <= t < MONEY[1]                   # the money shot: heat leaves the pipe into the soil
+            if soak:
+                x0 = np.interp(k, [0, N_HEAT - 1], [6.6, 2.2])
+                u = (t * 0.6 + m_ph[k]) % 1.0
+                zc = float(np.interp(x0, PATH[::-1, 0], PATH[::-1, 1])) if x0 < INTAKE_X - 0.4 else -1.95
+                side = 1 if k % 2 else -1
+                c = np.array([x0 + 0.15 * math.sin(4 * u + k), -0.015, zc + side * (0.10 + 0.55 * u)])
+                g = 1.8 * math.sin(math.pi * u) * (1.0 - 0.7 * (6.6 - x0) / 4.4)
+                if g < 0.05:
+                    return I4, False
+                return T(*c) @ S(g, g, g), True
             if hv < 0.02 and not outside:
                 return I4, False
             if outside:
@@ -1439,15 +1450,17 @@ def wm_state(t):
         q = seated(t, 'hot')
         return q, WM.root(q, (SOFA_X + 0.16, 2.75, 90.0), seat=FLOOR + 0.40), True
     if 16.90 <= t < 19.55:                            # on the lawn, above the pipe: a scale for "two metres down"
-        q = dict(fg.POSES['stand']); q['neck_turn'] = 14; q['sh_l'] = 6; q['sh_r'] = 8; q['elbow_l'] = 18; q['elbow_r'] = 22
-        q['sh_l_out'] = 6; q['sh_r_out'] = 6; q['hip_l'] = 4; q['knee_l'] = 6
+        w = math.sin(2 * math.pi * 0.45 * t)
+        q = dict(fg.POSES['stand']); q['neck_turn'] = 14 + 8 * w; q['neck'] = 16; q['sh_l'] = 10; q['sh_r'] = 26; q['elbow_l'] = 30
+        q['elbow_r'] = 34; q['sh_l_out'] = 8; q['sh_r_out'] = 8; q['hip_l'] = 5 + 4 * w; q['knee_l'] = 8 + 6 * w
+        q['spine_side'] = 2 * w; q['spine'] = 6
         return q, WM.root(q, (3.4, 0.9, 200.0), floor=0.0), True
     if 4.85 <= t < 7.04:                              # at the door: hand on the handle, starts the slide, recoils, shuts it
         u = ramp(t, *DOOR_OPEN) * (1 - ramp(t, *DOOR_SHUT))
         rec = ramp(t, BUGS[0] + 0.25, BUGS[0] + 0.55) * (1 - ramp(t, DOOR_SHUT[0] - 0.25, DOOR_SHUT[0]))
         hold = 1.0 - rec                               # her right hand is on the handle except while she recoils
         q = dict(fg.POSES['stand'])
-        q['sh_r'] = 58 * hold + 18 * rec; q['sh_r_out'] = 8; q['elbow_r'] = 32 * hold + 70 * rec
+        q['sh_r'] = 48 * hold + 18 * rec; q['sh_r_out'] = 10; q['elbow_r'] = 58 * hold + 70 * rec
         q['sh_l'] = 10 + 30 * rec; q['elbow_l'] = 30 + 60 * rec; q['sh_l_out'] = 10
         q['spine'] = 6 - 10 * rec; q['neck'] = 6 - 10 * rec; q['neck_turn'] = -20
         q['knee_l'] = 6; q['hip_l'] = 4
@@ -1551,7 +1564,7 @@ def _xray_soil(m, nfr, fps):
     L.new(sep.outputs['Z'], mr.inputs['Value'])
     rp = N.new('ShaderNodeValToRGB')
     rp.color_ramp.elements[0].position = 0.0; rp.color_ramp.elements[0].color = (0.10, 0.36, 1.0, 1)
-    rp.color_ramp.elements[1].position = 1.0; rp.color_ramp.elements[1].color = (1.0, 0.40, 0.22, 1)
+    rp.color_ramp.elements[1].position = 1.0; rp.color_ramp.elements[1].color = (1.0, 0.34, 0.18, 1)
     e = rp.color_ramp.elements.new(0.55); e.color = (0.50, 0.75, 1.0, 1)
     e2 = rp.color_ramp.elements.new(0.86); e2.color = (0.95, 0.85, 0.85, 1)
     L.new(mr.outputs['Result'], rp.inputs['Fac'])
@@ -1562,9 +1575,9 @@ def _xray_soil(m, nfr, fps):
     wv = N.new('ShaderNodeValue'); _key_series(wv.outputs[0], winter, nfr, fps)
     sw_ = N.new('ShaderNodeMix'); sw_.data_type = 'RGBA'
     L.new(wv.outputs[0], sw_.inputs['Factor']); L.new(rp.outputs['Color'], sw_.inputs[6]); L.new(rw.outputs['Color'], sw_.inputs[7])
-    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 0.65
+    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 0.80
     L.new(sw_.outputs[2], em.inputs['Color'])
-    tint = N.new('ShaderNodeMixShader'); tint.inputs['Fac'].default_value = 0.36
+    tint = N.new('ShaderNodeMixShader'); tint.inputs['Fac'].default_value = 0.50
     L.new(src, tint.inputs[1]); L.new(em.outputs['Emission'], tint.inputs[2])
     lev = N.new('ShaderNodeValue'); _key_series(lev.outputs[0], xlevel, nfr, fps)
     dz = N.new('ShaderNodeMath'); dz.operation = 'SUBTRACT'
@@ -1604,7 +1617,7 @@ def _air_shader(m, nfr, fps):
     rp.color_ramp.elements[0].color = (1.0, 0.30, 0.16, 1); rp.color_ramp.elements[1].color = (0.20, 0.62, 1.0, 1)
     e = rp.color_ramp.elements.new(0.5); e.color = (0.85, 0.62, 0.80, 1)
     L.new(at.outputs['Fac'], rp.inputs['Fac'])
-    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 2.0
+    em = N.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 2.6
     L.new(rp.outputs['Color'], em.inputs['Color'])
     L.new(em.outputs['Emission'], o.inputs['Surface'])
 
@@ -1689,7 +1702,7 @@ def _snow_grass(m, nfr, fps):
     wh = N.new('ShaderNodeBsdfPrincipled'); wh.inputs['Base Color'].default_value = (0.86, 0.89, 0.93, 1); wh.inputs['Roughness'].default_value = 0.75
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0; nz.inputs['Detail'].default_value = 6.0
     mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.35; mr.inputs['From Max'].default_value = 0.6
-    mr.inputs['To Min'].default_value = 0.35; mr.inputs['To Max'].default_value = 0.78
+    mr.inputs['To Min'].default_value = 0.25; mr.inputs['To Max'].default_value = 0.62
     L.new(nz.outputs['Fac'], mr.inputs['Value'])
     mul = N.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'
     L.new(mr.outputs['Result'], mul.inputs[0]); L.new(val.outputs[0], mul.inputs[1])
@@ -1785,6 +1798,9 @@ def world_hook(bpy, sc, world):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _alpha_mat(m, col, em, g_alpha, nfr, fps)
+    m = bpy.data.materials.get('cool')
+    if m is not None:
+        _alpha_mat(m, (0.55, 0.80, 1.0), 1.2, lambda t: 0.45, nfr, fps)
     m = bpy.data.materials.get('haze')
     if m is not None:
         _card_shader(m, (1.0, 0.56, 0.42), 0.45, 0.55, alpha_fn=lambda t: max(0.0, min(1.0, hot(t))), nfr=nfr, fps=fps)
@@ -1800,7 +1816,7 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0), (26.2, 0.0), (26.3, 0.22), (27.7, 0.22), (27.8, 0.0)]                               # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (26.2, 0.0), (26.3, 0.22), (27.7, 0.22), (27.8, 0.0), (29.1, 0.0), (29.14, -0.28), (31.15, -0.28), (31.2, 0.0)]                               # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
