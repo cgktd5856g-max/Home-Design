@@ -1,0 +1,156 @@
+== hh_metrics (long)
+out/snow_door_cabin_long.mp4
+  ok  dmed    11.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.56  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   9.46  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      170  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.19  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    10.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     41.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:168 1:180 2:193 3:175 4:150 5:159 6:158 7:155 8:152 9:153 10:158 11:159 12:169 13:180 14:191 15:178 16:169 17:179 18:176 19:156 20:166 21:173 22:160 23:137 24:147 25:163 26:150 27:159 28:173 29:176 30:177 31:166 32:173 33:178 34:182 35:183 36:177 37:178 38:179 39:183 40:186
+min second: 137 at 23 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 3 (worst 0.72%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 41.000000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/snow_door_cabin/work
+landing        time   nearest sound   offset
+hook_burst     0.02    0.025       +5 ms
+hook_hit       0.05    0.045       -5 ms
+hook_swish     0.10    0.045      -55 ms
+cruncha0       1.03    1.127      +97 ms
+cut1           1.10    1.127      +27 ms
+cruncha1       1.21    1.207       -7 ms
+cruncha2       1.49    1.487       -4 ms
+cruncha3       2.02    2.285     +270 ms
+cut2           2.05    2.285     +235 ms
+cruncha4       2.29    2.285       -6 ms
+cruncha5       2.65    2.644       -6 ms
+rewind         3.47    3.462       -8 ms
+summer_creak   4.02    3.482     -538 ms
+cut4           4.45    4.774     +324 ms
+cut5           5.25    5.393     +143 ms
+stair_pop      5.40    5.393       -7 ms
+stair_flick    5.60    5.597       -3 ms
+stair_fail     6.00    5.996       -4 ms
+stair_swish    6.04    5.996      -44 ms
+cut6           6.05    5.996      -54 ms
+balc_pop       6.15    6.131      -19 ms
+balc_flick     6.35    6.346       -4 ms
+balc_fail      6.95    6.954       +4 ms
+balc_swish     6.99    7.009      +19 ms
+cut7           7.05    7.079      +29 ms
+shrug          7.45    7.448       -2 ms
+cut8           8.80    8.630     -170 ms
+crane          8.85    8.630     -220 ms
+cut9          11.15   11.020     -130 ms
+winter_swish  11.37   11.644     +274 ms
+winter_chime  11.65   11.644       -6 ms
+cut10         12.30   11.644     -656 ms
+cut11         13.40   13.719     +319 ms
+layer1        13.72   13.719       -1 ms
+storm_riser   13.72   13.719       -1 ms
+layer_pop1    13.74   13.719      -21 ms
+layer2        14.32   14.312       -8 ms
+layer_pop2    14.34   14.312      -28 ms
+layer3        14.92   14.911       -9 ms
+layer_pop3    14.94   14.911      -29 ms
+cut12         15.30   15.066     -234 ms
+layer4        15.70   15.694       -6 ms
+layer_pop4    15.72   15.694      -26 ms
+layer5        16.95   16.941       -9 ms
+layer_pop5    16.97   16.941      -29 ms
+storm_hit     16.98   16.941      -39 ms
+cut13         17.80   17.810      +10 ms
+xray_in       18.00   17.810     -190 ms
+cut14         19.55   19.411     -139 ms
+push0         19.87   19.865       -5 ms
+cut15         20.15   20.015     -135 ms
+push1         20.90   20.893       -7 ms
+nope          21.27   21.267       -3 ms
+cut16         21.55   21.416     -134 ms
+rung0         22.53   22.524       -5 ms
+cut17         22.85   22.848       -2 ms
+rung1         22.85   22.848       -6 ms
+bask0_0_pop   22.88   22.898      +18 ms
+bask2_0_pop   22.95   22.943       -7 ms
+jacket0_pop   22.95   22.943       -7 ms
+bask0_1_pop   23.02   23.018       -2 ms
+jacket1_pop   23.05   23.018      -32 ms
+knee0_pop     23.05   23.018      -32 ms
+bask2_1_pop   23.09   23.018      -72 ms
+knee1_pop     23.15   23.018     -132 ms
+rung2         23.18   23.018     -161 ms
+cut18         23.35   23.397      +47 ms
+boots3_pop    23.40   23.397       -3 ms
+boots2_pop    23.47   23.467       -3 ms
+rung3         23.50   23.537      +33 ms
+boots1_pop    23.54   23.537       -3 ms
+hats3_pop     23.55   23.537      -13 ms
+boots0_pop    23.61   23.616       +6 ms
+hats2_pop     23.62   23.616       -4 ms
+hats1_pop     23.69   23.686       -4 ms
+hats0_pop     23.76   23.761       +1 ms
+rung4         23.83   23.826       -3 ms
+cut19         23.95   23.995      +45 ms
+ski0_pop      24.00   23.995       -5 ms
+ski0_clack    24.04   24.035       -5 ms
+ski1_pop      24.09   24.085       -5 ms
+ski1_clack    24.13   24.125       -5 ms
+rung5         24.15   24.175      +21 ms
+ski2_pop      24.18   24.175       -5 ms
+ski2_clack    24.22   24.215       -5 ms
+ski3_pop      24.27   24.265       -5 ms
+sled_pop      24.30   24.305       +5 ms
+ski3_clack    24.31   24.305       -5 ms
+ski4_pop      24.36   24.355       -5 ms
+ski4_clack    24.40   24.405       +5 ms
+rung6         24.48   24.474       -5 ms
+cut20         24.55   24.474      -76 ms
+rung7         24.80   24.799       -5 ms
+dr0_slide     24.85   24.844       -6 ms
+dr1_slide     25.09   25.153      +63 ms
+dr0_pop       25.15   25.153       +3 ms
+dr2_slide     25.33   25.387      +57 ms
+dr1_pop       25.39   25.387       -3 ms
+dr2_pop       25.63   25.627       -3 ms
+cut21         26.35   26.445      +95 ms
+cub0_pop      26.45   26.445       -5 ms
+cub1_pop      26.59   26.585       -5 ms
+cub2_pop      26.73   26.724       -6 ms
+latch         27.17   27.163       -7 ms
+open_creak    27.30   27.263      -37 ms
+light_ding    27.80   27.802       +2 ms
+cut22         28.70   27.802     -898 ms
+cut23         30.59   30.411     -179 ms
+xray2         30.67   30.835     +165 ms
+payoff_hit    30.84   30.835       -5 ms
+payoff_swish  30.90   30.835      -65 ms
+crunchb0      31.66   31.907     +252 ms
+crunchb1      31.89   31.907      +21 ms
+crunchb2      32.35   32.341       -7 ms
+crunchb3      32.55   32.546       -4 ms
+crunchb4      32.75   32.746       -6 ms
+crunchb5      32.95   32.950       -4 ms
+crunchb6      33.47   33.469       -5 ms
+crunchb7      33.70   33.698       -7 ms
+crunchb8      33.91   33.903       -4 ms
+crunchb9      34.11   34.102       -7 ms
+cut25         34.45   34.167     -283 ms
+crunchb10     34.83   34.826       -5 ms
+crunchb11     35.41   35.400       -8 ms
+crunchb12     35.84   35.834       -7 ms
+crunchb13     36.19   36.293     +105 ms
+cut26         36.20   36.293      +93 ms
+final_chime   36.30   36.293       -7 ms
+crunchb14     36.56   36.293     -270 ms
+crunchb15     37.00   37.595     +599 ms
+crunchb16     37.60   37.595       -7 ms
+-rw-r--r-- 1 root root 35180361 Jan  1 09:32 out/snow_door_cabin_long.mp4
+-rw-r--r-- 1 root root 35088496 Jan  1 09:37 out/snow_door_cabin_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   173523 Jan  1 09:37 out/snow_door_cabin_still.jpg
