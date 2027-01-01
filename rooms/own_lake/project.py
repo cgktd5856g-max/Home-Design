@@ -233,6 +233,21 @@ def materials():
     mat('pylon', col=srgb(196, 200, 204), rough=0.45, f0=0.05, glossy=True)
     mat('leaf', col=srgb(92, 140, 72), rough=0.8)
     mat('sky', col=(0, 0, 0), emis=(0.78, 0.86, 0.98))
+    mat('mtn', col=srgb(164, 182, 204), rough=0.9)
+    mat('mtn2', col=srgb(150, 176, 178), rough=0.9)
+    mat('snow', col=srgb(242, 246, 250), rough=0.6)
+    mat('pulse', col=srgb(170, 236, 255), rough=0.5, emis=(1.6, 3.6, 4.6))
+    mat('boat_b', col=srgb(*DUSTY), rough=0.35, f0=0.05, glossy=True)
+    mat('boat_y', col=srgb(238, 214, 140), rough=0.35, f0=0.05, glossy=True)
+    mat('boat_s', col=srgb(150, 178, 140), rough=0.35, f0=0.05, glossy=True)
+    mat('boat_w', col=srgb(244, 244, 240), rough=0.35, f0=0.05, glossy=True)
+    mat('roof_s', col=srgb(172, 192, 166), rough=0.6)
+    mat('roof_b', col=srgb(146, 166, 188), rough=0.6)
+    mat('fl_y', col=srgb(242, 214, 96), rough=0.8)
+    mat('fl_l', col=srgb(176, 152, 204), rough=0.8)
+    mat('fl_w', col=srgb(248, 248, 244), rough=0.8)
+    mat('fl_c', col=srgb(236, 132, 106), rough=0.8)
+    mat('gtree', col=srgb(96, 150, 70), rough=0.8)
 
 
 def kit_looks():
@@ -699,10 +714,10 @@ def build_power():
         add('cables', tube([tuple(p) for p in c], 0.03, n=5), 'cable')
     for k in range(2):
         for j in range(5):
-            r = 0.24 * (1 - 0.15 * j)
-            add(f'glw{k}_{j}', ellipsoid((0, 0, 0), (r, r, r), 10), 'glow')
+            r = 0.15 * (1 - 0.22 * j)
+            add(f'glw{k}_{j}', ellipsoid((0, 0, 0), (r, r, r), 10), 'pulse')
     for k in range(len(PYLONS)):
-        add(f'pflash{k}', ellipsoid((0, 0, 0), (0.35, 0.35, 0.35), 8), 'glow')
+        add(f'pflash{k}', ellipsoid((0, 0, 0), (0.22, 0.22, 0.22), 8), 'pulse')
 
 
 # ------------------------------------------------------------------------------------------- the town
@@ -760,7 +775,7 @@ def build_town():
         add(nm, xform(walls, M), 'wall_w')
         for g in gab:
             add(nm, xform(g, M), 'wall_w')
-        rm = 'roof' if k % 3 else 'roof2'
+        rm = ('roof_s', 'roof', 'roof_b', 'roof', 'roof2')[k % 5]
         add(nm, xform(roof, M), rm)
         add(nm, xform(roof2, M), rm)
         add(nm, xform(door, M), 'door')
@@ -786,6 +801,16 @@ def build_town():
         hx = 1 if k % 2 else -1
         hedge = box(hx * (w / 2 + 0.5), -d / 2 - 0.6, 0.0, hx * (w / 2 + 0.85), d / 2 + 0.6, 0.75)
         add(nm, xform(hedge, M), 'hedge')
+        fm = ('fl_y', 'fl_l', 'fl_w', 'fl_y', 'fl_c')[k % 5]
+        bed = box(-w / 2, -d / 2 - 0.75, 0.0, w / 2 * 0.2, -d / 2 - 0.25, 0.32)
+        add(nm, xform(bed, M), 'hedge')
+        for q in range(7):
+            fx = -w / 2 + 0.2 + q * (0.6 * w - 0.4) / 6
+            add(nm, xform(ellipsoid((fx, -d / 2 - 0.5, 0.40), (0.16, 0.16, 0.10), 6), M), fm)
+        if k % 2 == 0:
+            tx = -hx * (w / 2 + 1.1)
+            add(nm, xform(tube([(tx, d / 2 + 0.6, 0.0), (tx, d / 2 + 0.6, 1.2)], 0.07, n=5), M), 'trunk')
+            add(nm, xform(ellipsoid((tx, d / 2 + 0.6, 1.9), (0.8, 0.8, 0.9), 8), M), 'gtree')
         HOUSES.append(dict(name=nm, x=x, y=y, yaw=yaw, w=w, d=d, h=h))
     # roads: a main road down the west side of the valley and one on the east, with cross lanes
     ys = np.arange(-33.8, -14.0, 0.5)
@@ -960,6 +985,41 @@ N_DUST = 8
 N_SPARK = 14
 
 
+def build_mountains():
+    rng = np.random.default_rng(31)
+    for k in range(30):
+        a = 2 * math.pi * k / 30 + rng.uniform(-0.06, 0.06)
+        r = rng.uniform(300, 380); h = rng.uniform(55, 120); rad = rng.uniform(70, 110)
+        cx, cy = r * math.sin(a), r * math.cos(a)
+        zb = BZ - 14.5
+        prof = [(rad, zb), (rad * 0.55, zb + h * 0.45), (rad * 0.26, zb + h * 0.75), (0.0, zb + h)]
+        P, N = lathe(prof[:3], n=7, c=(cx, cy), a0=rng.uniform(0, 1))
+        add('mtns', flat(P), 'mtn')
+        P, N = lathe(prof[2:], n=7, c=(cx, cy), a0=rng.uniform(0, 1))
+        add('mtns', flat(P), 'snow')
+    for k in range(22):
+        a = 2 * math.pi * (k + 0.5) / 22 + rng.uniform(-0.05, 0.05)
+        r = rng.uniform(170, 230); h = rng.uniform(18, 34); rad = rng.uniform(45, 70)
+        cx, cy = r * math.sin(a), r * math.cos(a)
+        if math.hypot(cx - SX, cy) < 70:
+            continue
+        zb = BZ - 14.5
+        P, N = lathe([(rad, zb), (rad * 0.7, zb + h * 0.5), (rad * 0.3, zb + h * 0.92), (0.0, zb + h)], n=9, c=(cx, cy))
+        add('mtns', (P, N), 'mtn2')
+
+
+BOATS = [(-6.0, 14.0, 20, 'boat_b'), (3.5, 22.0, 100, 'boat_y'), (-11.5, 26.0, 60, 'boat_w'), (8.0, 11.0, 150, 'boat_s')]
+
+
+def build_boats():
+    for k, (x, y, yaw, m) in enumerate(BOATS):
+        prof = [(0.0, -0.18), (0.32, -0.12), (0.42, 0.10), (0.44, 0.22)]
+        P, N = lathe(prof, n=14)
+        M = T(x, y, LAKE) @ R('z', math.radians(yaw)) @ S(1.0, 3.4, 1.0)
+        add(f'boat{k}', xform((P, N), M), m)
+        add(f'boat{k}', xform(box(-0.36, -0.08, 0.08, 0.36, 0.08, 0.16), T(x, y, LAKE) @ R('z', math.radians(yaw))), 'deck')
+
+
 def build_fx():
     for k in range(N_SPRAY):
         if BLENDER_RUN:
@@ -1020,6 +1080,8 @@ def build():
     build_ghost()
     build_slice()
     build_fx()
+    build_mountains()
+    build_boats()
     if not BLENDER_RUN:
         for bb in (box(-900, 900, -40, 900, 902, 300), box(-900, -902, -40, 900, -900, 300), box(-902, -900, -40, -900, 900, 300),
                    box(900, -900, -40, 902, 900, 300), box(-900, -900, 298, 900, 900, 300)):
@@ -1129,8 +1191,8 @@ ST_ = [
     (29.59, 32.12, (look(3.5, -21.5, 6.0, -9.9, -14.0, 2.2, 54), look(1.8, -19.8, 4.8, -9.9, -14.5, 1.8, 54)), True),  # 14 x-ray: turbines
     (32.12, 34.50, (look(3.0, -41.0, 16.0, -11.0, -22.0, 3.0, 54), look(0.5, -37.0, 14.5, -11.0, -22.0, 3.0, 54)), True),  # 15 the power lines
     (34.80, 36.62, (look(-3.0, -39.0, 7.5, -11.0, -27.5, 1.5, 54), look(-5.0, -36.5, 6.2, -11.0, -27.5, 1.5, 54)), True),  # 16 windows
-    (36.62, FINAL_T, (look(JX0 - 3.0, JY + 3.0, float(terrain(JX0 - 3.0, JY + 3.0)) + 4.2, JX0 + 6.0, JY - 1.5, LAKE + 0.6, 56),
-                      look(JX0 - 1.8, JY + 2.4, float(terrain(JX0 - 1.8, JY + 2.4)) + 3.6, JX0 + 6.0, JY - 1.5, LAKE + 0.6, 56)), True),  # 17 the family
+    (36.62, FINAL_T, (look(JX0 + 4.0, JY + 7.5, LAKE + 2.8, JX0 + 5.2, JY, LAKE + 1.3, 52),
+                      look(JX0 + 5.6, JY + 6.6, LAKE + 2.4, JX0 + 5.2, JY, LAKE + 1.3, 52)), True),  # 17 the family, 3/4
     (FINAL_T, DUR, (WIDE_A, WIDE_B), True),                                                                         # 18 final wide
 ]
 PAN = 10.0
@@ -1228,6 +1290,8 @@ def lights(mats4, vis):
     Ls.append(facing((-10.0, -14.5, 3.6), (0.2, 0.1, -1), 6.0, 5.0, kk((2.4, 2.4, 2.4), fx2)))               # 3 powerhouse
     fs = 1.0 if SLICE_T[0] - 0.1 < t < SLICE_T[1] + 0.1 else 0.0
     Ls.append(facing((SX - 14.0, -1.5, 8.0), (1, 0, -0.35), 16.0, 14.0, kk((1.4, 1.4, 1.45), fs)))          # 4 the slice
+    ft = 1.0 if 32.0 < t < 34.6 else 0.0
+    Ls.append(facing((-6.0, -30.0, 14.0), (-0.2, 0.3, -1), 24.0, 20.0, kk((1.6, 1.6, 1.62), ft)))            # 5 town fill
     return Ls
 
 
@@ -1238,7 +1302,7 @@ BLENDER = dict(
     separate=[],
     glass=[],
     translucent={},
-    fill_lights=[2, 3, 4],
+    fill_lights=[2, 3, 4, 5],
     bake_px={},
     shutter=0.25,
     geo_bevel=0.004,
@@ -1246,7 +1310,7 @@ BLENDER = dict(
                     'tgate', 'tguide', 'db', 'piers', 'bridge', 'rails', 'gate', 'chute', 'coolp', 'cfl', 'phs', 'phfloor', 'pens',
                     'pfl', 'casing', 'runner', 'gens', 'pyl', 'cables', 'glw', 'pflash', 'hs', 'wl', 'roads', 'pine', 'jetty',
                     'ghostdam', 'sl', 'slg', 'slw', 'arw', 'spr', 'stm', 'dst', 'spk', 'b1', 'b2', 'mom', 'dad', 'kid', 'rock',
-                    'picnic', 'shrub', 'skybox', '_t', 'wet'),
+                    'picnic', 'shrub', 'skybox', '_t', 'wet', 'mtns', 'boat'),
     transparent_bounces=16,
 )
 
@@ -1415,8 +1479,8 @@ def timeline():
                 return I4, False
             period = 0.9
             a = ((t - t0) % period) / period
-            p = np.array([x * (1 - 0.3 * a), -11.4 - 2.9 * a, 0.5 + 3.0 * a - 2.6 * a * a])
-            sz = g * (0.7 + 1.8 * a)
+            p = np.array([x * (1 - 0.3 * a), -11.2 - 2.0 * a, 0.25 + 0.9 * a - 0.8 * a * a])
+            sz = g * (0.5 + 0.9 * a)
             return billboard(t, p, sz), True
         return f
     for k in range(N_SPRAY):
@@ -1718,12 +1782,11 @@ def timeline():
             if not (GLOW[0] <= s < GLOW[1] + 0.15):
                 return I4, False
             u = c01((s - GLOW[0]) / (GLOW[1] - GLOW[0]))
-            d = max(0.0, cum[-1] * u - 0.55 * j)
+            d = max(0.0, cum[-1] * u - 0.30 * j)
             i = int(np.searchsorted(cum, d) - 1); i = max(0, min(i, len(seg) - 1))
             w = (d - cum[i]) / max(seg[i], 1e-6)
             p = c[i] + (c[i + 1] - c[i]) * w
-            g = 1.0 + 0.25 * math.sin(2 * math.pi * 6 * s)
-            return T(*p) @ S(g, g, g), True
+            return T(*p), True
           cst(f'glw{k}_{j}', gf)
     for k, (x, y) in enumerate(PYLONS):
         tk = GLOW[0] + (GLOW[1] - GLOW[0]) * py_d[k] / cum0[-1]
@@ -1756,6 +1819,9 @@ def timeline():
         cst(f'pyl{k}', lambda s, t0=t0, k=k: (about((PYLONS[k][0], PYLONS[k][1], 0.0), S(1, 1, pop_s(s, t0, 0.24) or 1e-3)), s >= t0))
     cst('cables', lambda s: (I4, s >= PWR_ON + 0.5))
     cst('jetty', lambda s: (I4, s >= FILL[1] - 0.2))
+    for k in range(len(BOATS)):
+        cst(f'boat{k}', lambda s, k=k: (T(0, 0, 0.04 * math.sin(2 * math.pi * 0.5 * s + k)), s >= FILL[1] + 0.1))
+    cst('mtns', lambda s: (I4, True))
     for nm in [n for n in rk.ORDER if n.startswith(('rock', 'picnic', 'shrub'))]:
         cst(nm, lambda s: (I4, s >= HOUSE_T[0]))
     return tl
