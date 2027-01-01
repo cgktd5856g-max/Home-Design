@@ -1,0 +1,47 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "Why does this pool have a hatch... at the bottom?",
+   "gain": 1.5
+  },
+  {
+   "text": "Because under the water, there's a secret room."
+  },
+  {
+   "text": "First, the pit is dug twice as deep as a normal pool."
+  },
+  {
+   "text": "A waterproof concrete box goes in first. That's the dry room."
+  },
+  {
+   "text": "The pool is built right on top, with thick steel inside."
+  },
+  {
+   "text": "The hatch is really a window. Clear acrylic, thicker than your hand."
+  },
+  {
+   "text": "It's curved like a dome, so the water's weight presses it tighter."
+  },
+  {
+   "text": "A hidden stair from the garden shed leads all the way down."
+  },
+  {
+   "text": "Down here, every wall is storage. Books, baskets and blankets."
+  },
+  {
+   "text": "The sofa's deep drawers slide out, and the lamp clicks on."
+  },
+  {
+   "text": "And the bed... has the whole pool for a ceiling.",
+   "t": 37.2
+  },
+  {
+   "text": "Would you sleep here?"
+  }
+ ]
+}
