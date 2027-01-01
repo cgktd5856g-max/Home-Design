@@ -339,6 +339,16 @@ def build_block():
         add('path', xform(rbox((0, 0, 0), (0.50, 0.70, 0.045), 0.012), M), 'pave')
     for k, (r0, r1, z1) in enumerate(((6.22, 6.60, FLOOR - 0.02), (6.60, 6.95, 0.66), (6.95, 7.30, 0.33))):
         add('step', xform(box(r0, -0.75, 0.0, r1, 0.75, z1), R('z', PATH_A * D2R)), 'pave')
+    # two oak garden benches: fixed references in the sunrise and sunset shots (the house turns past them)
+    for a_deg in (-157.0, 6.0):
+        M = T(*pol(10.0, a_deg)) @ R('z', a_deg * D2R)
+        for k in range(4):
+            add('bench', xform(box(-0.22 + k * 0.12, -0.80, 0.42, -0.13 + k * 0.12, 0.80, 0.455), M), 'oak')
+        for k in range(2):
+            add('bench', xform(box(0.24, -0.80, 0.55 + k * 0.14, 0.27, 0.80, 0.64 + k * 0.14), M), 'oak')
+        for sy in (-0.68, 0.68):
+            add('bench', xform(box(-0.22, sy - 0.03, 0.0, 0.27, sy + 0.03, 0.42), M), 'oak_d')
+            add('bench', xform(box(0.22, sy - 0.03, 0.42, 0.27, sy + 0.03, 0.86), M), 'oak_d')
     # sunflowers by the path (their heads follow the sun)
     for k, (x, y, h) in enumerate(SUNFLOWERS):
         add('sfstem', tube([(x, y, 0), (x + 0.02, y, h * 0.5), (x, y + 0.02, h - 0.06)], 0.018, n=8), 'stem')
@@ -657,7 +667,7 @@ def module_run(kind, tag, a0, a1, n):
         d, z1 = 0.42, CEIL - 0.05
         sh = [FLOOR + 0.12 + k * 0.48 for k in range(5)]
         carcass(f'{tag}_c', b, d, FLOOR, z1, sh[1:])
-        cols = ['basket', 'bx_sage', 'bx_blue', 'bx_butter', 'bx_white', 'basket', 'bx_grey', 'bx_coral']
+        cols = ['basket', 'bx_sage', 'bx_blue', 'bx_butter', 'bx_sage', 'basket', 'bx_blue', 'bx_coral']
         k = 0
         for i, (c0, c1) in enumerate(zip(b, b[1:])):
             for j, z in enumerate(sh):
@@ -903,6 +913,7 @@ WAKE = (15.55, 16.25)                            # she sits up in bed
 TAP = (38.05, 38.45)                             # her finger reaches the switch
 TURN = (38.62, 40.45)                            # the half turn
 PAYOFF = 37.57
+HOOK_RIDE = 0.55
 GLINT_T = 19.45
 
 
@@ -923,7 +934,7 @@ def sun(t):
         return DAY['a'], DAY['e'], DAY['col'], 1.0
     if t < NOON[0]:
         u = c01((t - MORNING[0]) / (MORNING[1] - MORNING[0]))
-        return 12.0 - 6.0 * u, 9.0 + 7.0 * u, soft, 0.88
+        return 12.0 - 6.0 * u, 9.0 + 7.0 * u, soft, 1.15
     if t < EVENING[0]:
         u = smooth(c01((t - NOON[0]) / 2.6))
         col = tuple(a + (b - a) * u for a, b in zip((1.0, 0.93, 0.87), (1.0, 0.985, 0.97)))
@@ -1225,7 +1236,7 @@ def lcl(room, p, tgt, vf=60.0):
 
 # (t0, t1, (start, end), frame 'W' world or 'H' house, ease)
 ST = [
-    (0.00, 2.43, (lc(6.95, -52.0, 1.02, 5.3, -41.0, 0.72, 68), lc(11.8, -34.0, 1.75, 0.0, 0.0, 1.25, 58)), 'W', 'hook'),      # 0 wheel at the lens -> the whole house
+    (0.00, 2.43, (lc(6.45, -18.5, 0.58, 5.3, -11.25, 0.62, 52), lc(12.5, -30.0, 2.6, 0.0, 0.0, 1.25, 58)), 'W', 'hook'),      # 0 wheel at the lens -> the whole house
     (2.43, 4.02, (lc(12.0, -74.0, 15.5, 0.0, 0.0, 1.6, 52), lc(11.6, -52.0, 14.8, 0.0, 0.0, 1.6, 52)), 'W', 'glide'),     # 1 "it's round": high over the roof
     (4.02, 6.27, (lc(15.2, -32.0, 8.6, 0.0, 0.0, 1.4, 54), lc(14.6, -16.0, 7.8, 0.0, 0.0, 1.2, 54)), 'W', 'glide'),      # 2 the lift, the ring of wheels
     (6.27, 8.10, (lc(9.6, -2.0, 2.5, 5.3, 28.0, 0.30, 54), lc(9.1, 12.0, 2.1, 5.3, 42.0, 0.30, 54)), 'W', 'glide'),  # 3 along the rail
@@ -1248,12 +1259,20 @@ ST = [
     (33.90, 35.62, (lc(3.9, 178.0, 2.05, 5.5, 212.0, 1.05, 64), lc(4.1, 190.0, 1.95, 5.5, 214.0, 1.05, 60)), 'H', 'glide'),  # 20 the kitchen curves
     (35.62, 37.32, (lc(4.15, 152.0, 2.30, 5.6, 144.5, 2.55, 56), lc(4.05, 147.0, 2.26, 5.6, 144.5, 2.55, 56)), 'H', 'glide'),  # 21 dishes
     (37.32, 38.62, (lc(5.35, -79.0, 1.80, 3.05, -51.0, 1.42, 54), lc(5.15, -75.0, 1.74, 3.05, -51.0, 1.42, 54)), 'H', 'glide'),  # 22 the switch
-    (38.62, 39.70, (lc(15.0, -108.0, 4.8, 0.0, 0.0, 1.7, 54), lc(14.2, -98.0, 4.4, 0.0, 0.0, 1.7, 54)), 'W', 'glide'),     # 23 the half turn, seen whole
+    (38.62, 39.70, (lc(15.8, -126.0, 3.0, 0.0, 0.0, 1.9, 54), lc(15.0, -120.0, 2.8, 0.0, 0.0, 1.9, 54)), 'W', 'glide'),     # 23 the half turn, seen whole
     (39.70, 40.45, (lc(9.2, -118.0, 0.95, 5.3, -96.0, 0.65, 54), lc(8.8, -108.0, 0.90, 5.3, -88.0, 0.65, 54)), 'W', 'glide'),  # 24 the wheels roll, the meadow behind
-    (40.45, DUR, (lc(17.5, -72.0, 8.0, 0.0, 0.0, 0.8, 56), lc(15.0, -86.0, 3.2, 0.0, 0.0, 1.2, 58)), 'W', 'final'),       # 25 final wide
+    (40.45, DUR, (lc(18.5, -78.0, 8.2, 0.0, 0.0, 0.9, 56), lc(17.0, -88.0, 6.4, 0.0, 0.0, 1.0, 56)), 'W', 'final'),       # 25 final wide
 ]
 CUTS = [s[0] for s in ST[1:]]
 PAN = 7.0
+
+
+def _push(a, d):
+    """Pose a moved d metres forward along its view."""
+    yw, pt = math.radians(a['yaw']), math.radians(a['pitch'])
+    f = np.array([math.sin(yw) * math.cos(pt), math.cos(yw) * math.cos(pt), math.sin(pt)])
+    b = dict(a); b['pos'] = tuple(np.array(a['pos']) + f * d)
+    return b
 
 
 def _pose(a, b, s):
@@ -1287,8 +1306,15 @@ def camera(t):
     t0, t1, (a, b), fr, ease = ST[i]
     u = c01((t - t0) / (t1 - t0))
     if ease == 'hook':
-        v = u * u / 0.06 if u < 0.03 else u - 0.015              # a 0.07 s ease-in keeps frame 0 sharp
-        s = 1 - (1 - v / 0.985) ** 4.2
+        # 0-HOOK_RIDE: ride the house beside the wheel (the wheel stays big and sharp, the rail and lawn slide past),
+        # then a fast eased pull back and up from where that ride ended, in the world frame
+        if t < HOOK_RIDE:
+            c = _pose(a, _push(a, 0.18), t / HOOK_RIDE)
+            return to_world(c, t)
+        c0 = to_world(_pose(a, _push(a, 0.18), 1.0), HOOK_RIDE)
+        c0['vf'] = c0['vfov']
+        u = c01((t - HOOK_RIDE) / (t1 - HOOK_RIDE))
+        return _pose(c0, b, 1 - (1 - u) ** 3.6)
     elif ease == 'final':
         s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
     elif ease == 'money':
@@ -1514,6 +1540,10 @@ def lights(mats4, vis):
         Ls.append(facing(tuple(c), (math.cos(ca), math.sin(ca), -0.9), 2.6, 0.5, kk(LFILL, k_under)))
     else:
         Ls.append(facing((0, 0, -50.0), (0, 0, -1), 1.0, 1.0, (0, 0, 0)))
+    for k, rc in enumerate(ROOMS.values()):                                                                     # 5-8 room glow
+        c = R('z', th) @ np.array([*pol(3.0, rc, CEIL - 0.03), 1.0])
+        c[2] += lift(t)
+        Ls.append(facing(tuple(c[:3]), (0, 0, -1), 2.4, 1.8, kk(LFILL, 0.75 if room is None else 0.35)))
     return Ls
 
 
@@ -1524,12 +1554,12 @@ BLENDER = dict(
     separate=['sundisc', 'sunglow'],
     glass=[],
     translucent={'blind': 0.25},
-    fill_lights=[2, 3, 4],
+    fill_lights=[2, 3, 4, 5, 6, 7, 8],
     bake_px={},
     shutter=0.25,
     mp_cuts=CUTS,
     geo_bevel=0.004,
-    geo_bevel_skip=('lawn', 'block', 'base', 'path', 'step', 'sf', 'meadow', 'fnd', 'rail', 'gear', 'pier', 'chev', 'house', 'glass',
+    geo_bevel_skip=('bench', 'lawn', 'block', 'base', 'path', 'step', 'sf', 'meadow', 'fnd', 'rail', 'gear', 'pier', 'chev', 'house', 'glass',
                     'roof', 'glintc', 'sunhalo', 'bogies', 'wheel', 'motor', 'pinion', 'wm', 'tree', 'shrub', 'sundisc', 'skybox', '_t', 'book',
                     'blind', 'lrug', 'bed', 'duvet', 'sofa', 'lplant', 'splant', 'bvase', 'kfruit'),
     transparent_bounces=int(os.environ.get('RH_TB', '4')),
