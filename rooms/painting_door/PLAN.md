@@ -50,33 +50,31 @@ Changes from the beat sheet, and why:
 - The painting is a generated image (rooms/painting_door/paint_art.py): soft hills, a lake, a butter sun and clouds; no figures or letters.
 - Pull-back (line 10): from the foot of the stair, out through the doorway; the painting swings shut in front of the lens (clunk at 37.10), then a hard cut to the cutaway.
 
-## Shot list (seconds; a hard cut with a 'cut' whoosh at every boundary)
+## Shot list (seconds; a hard cut with a 'cut' whoosh at every boundary; after 3 gate-1 rounds and gate 2)
 | # | Time | Voice | Shot | What happens |
 |---|---|---|---|---|
-| 0 | 0.00-2.88 | 1 | hook: keyed fly-through | the painting swings open at the lens (35 deg at frame 0), the camera pushes through, up the stair and turns into the finished attic |
-| 1 | 2.88-3.95 | 2 | low slide on the landing | rewind: plain landing; the runner rug and plant land |
-| 2 | 3.95-5.15 | 2 | console side | console, lamp, vase, apples, a small print |
-| 3 | 5.15-6.62 | 2 | push in on the painting | the picture light lands and clicks on |
-| 4 | 6.62-7.95 | 3 | orbit front | the wall's front skin fades: a pocket with the hinge; the door-leaf outline glows |
-| 5 | 7.95-9.25 | 3 | crane down the pocket | two dusty-blue hinges glow (tink, pop) |
-| 6 | 9.25-10.83 | 3 | above the hinge edge | a 22 deg test swing and back (click) |
-| 7 | 10.83-12.40 | 4 | mid shot, 3/4 rear | she crouches and presses the lower corner (click); latch pocket, pale-blue pulse (ding) |
-| 8 | 12.40-13.75 | 4 | high wide | the painting swings open (swish, creak) |
-| 9 | 13.75-14.68 | 4 | low push at the doorway | the empty shaft behind |
-| 10 | 14.68-16.40 | 5 | top-down section at 1.25 m | it closes flush; a blue line traces the hidden gap (click, ding) |
-| 11 | 16.40-18.14 | 5 | grazing track along the wall | the frame sits on the wall: no edge |
-| 12 | 18.14-19.85 | 6 | section from the landing | money shot: stringers, then 13 treads drop in (rising thuds) |
-| 13 | 19.85-21.48 | 6 | side section, rising | she climbs, left hand on the rail |
-| 14 | 21.48-22.95 | 7 | attic cut-block from the south | floorboards slide in (clunk x5) |
-| 15 | 22.95-24.45 | 7 | under the east slope | insulation batts pop in between the rafters |
-| 16 | 24.45-25.25 | 7 | along the ridge | the plaster fades in white |
-| 17 | 25.25-26.20 | 7 | up at the east slope | the roof window lands with sun (thud, ding) |
-| 18 | 26.20-27.40 | 8 | west knee wall | the drawer bank lands; drawers slide out full of blankets and shut |
-| 19 | 27.40-28.60 | 8 | east, south | cubbies land and fill (pops) |
-| 20 | 28.60-30.02 | 8 | east aisle, north | the long cubby unit lands and fills |
-| 21 | 30.02-31.20 | 9 | window seat | seat, blue cushion, pillows, throw, rug, pouf |
-| 22 | 31.20-32.30 | 9 | desk | desk, stool, caddy, plant, lamps |
-| 23 | 32.30-33.88 | 9 | wide from the north end | the ridge strips click on (click, ding); music mute 33.63-33.88 |
-| 24 | 33.88-35.45 | 10 | 3/4 from the south | hit: she sits reading on the window seat |
-| 25 | 35.45-37.45 | 10 | pull back from the stair foot | out through the doorway; the painting swings shut (clunk 37.10) |
-| 26 | 37.45-40.00 | - | exterior cutaway, orbit | landing with the painting, the stair behind, the attic above |
+| 0 | 0.00-2.88 | 1 | hook: keyed fly-through | frame 0: the painting already swung 64 deg open with the lit stair in the gap; push through, up the stair, turn into the finished attic |
+| 1 | 2.88-4.50 | 2 | low slide past the rug to the console | rewind: plain landing; rug, plant, console, lamp, vase, apples, print land |
+| 2 | 4.50-6.62 | 2 | push in past the plant | an ordinary picture; the picture light lands and clicks on |
+| 3 | 6.62-8.00 | 3 | orbit front | the wall's front skin fades: a pocket; the door-leaf outline glows |
+| 4 | 8.00-10.83 | 3 | close orbit + crane down the pocket | two blue hinges (plates, knuckles, screws) glow and pulse in turn; a 22 deg test swing |
+| 5 | 10.83-12.40 | 4 | mid shot, 3/4 rear | she crouches and presses the lower corner (click); latch pocket, pale-blue pulse (ding) |
+| 6 | 12.40-13.75 | 4 | high wide | the painting swings open |
+| 7 | 13.75-14.68 | 4 | low push at the doorway | the empty shaft behind |
+| 8 | 14.68-16.50 | 5 | top-down section at 1.25 m | it closes flush; a blue line traces the hidden gap (click, ding) |
+| 9 | 16.50-18.14 | 5 | raking crane up the frame edge | the thick frame stands proud of the wall: no edge |
+| 10 | 18.14-20.40 | 6 | elevated side section, push in | money shot: stringers, then 13 treads drop in 0.15 s apart (rising thuds) |
+| 11 | 20.40-21.48 | 6 | rear view through the doorway | she climbs, left hand on the rail |
+| 12 | 21.48-22.95 | 7 | attic cut-block from the south | floorboards slide in over bare joists (clunk x5) |
+| 13 | 22.95-24.25 | 7 | under the east slope | pale insulation batts pop in between the rafters |
+| 14 | 24.25-25.15 | 7 | along the ridge | the plaster fades in white |
+| 15 | 25.15-26.20 | 7 | up at the east slope | the roof window lands with sun (thud, ding) |
+| 16 | 26.20-27.40 | 8 | above the west knee wall | the drawer bank lands; drawers slide out packed with rolls, printed stacks, boxes |
+| 17 | 27.40-28.60 | 8 | east, south | cubbies land and fill (pops) |
+| 18 | 28.60-30.02 | 8 | east aisle, north | the long cubby unit lands and fills |
+| 19 | 30.02-31.20 | 9 | window seat | seat, its two drawers slide out packed, blue cushion, pillows, throw, rug, pouf |
+| 20 | 31.20-32.30 | 9 | desk | desk, stool, caddy, plant, lamps |
+| 21 | 32.30-33.88 | 9 | wide from the north end | the ridge strips click on (click, ding); music mute 33.63-33.88 |
+| 22 | 33.88-35.45 | 10 | 3/4 from the south | hit: she sits reading on the window seat |
+| 23 | 35.45-37.45 | 10 | pull back from the stair foot | out through the doorway; the painting swings shut (clunk 37.10) |
+| 24 | 37.45-40.00 | - | exterior cutaway, orbit to square-on | the landing with the painting, the attic above |

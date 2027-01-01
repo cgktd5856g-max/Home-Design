@@ -216,8 +216,8 @@ def materials():
     wood_mats('frame', srgb(218, 194, 158), seed=7.0)
     mat('rafter', tex=3, col=srgb(230, 208, 172), p=(0.02,))
     mat('joist', tex=3, col=srgb(214, 190, 152), p=(0.03,))
-    mat('boards', tex=3, col=srgb(238, 230, 214), p=(0.03,))                 # roof sarking seen from inside (before)
-    mat('insul', tex=6, col=srgb(246, 234, 196))                             # warm pale insulation batts
+    mat('boards', tex=3, col=srgb(232, 232, 228), p=(0.03,))                 # roof sarking seen from inside (before)
+    mat('insul', tex=6, col=srgb(238, 240, 238))                             # warm pale insulation batts
     mat('slate', tex=3, col=srgb(176, 184, 196), p=(0.03,))
     mat('canvas', col=srgb(170, 190, 180), rough=0.7)                        # the painting (Blender: paint_art.png)
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(0.0, 1.0))
@@ -243,7 +243,7 @@ def materials():
     mat('strip_on', col=(0, 0, 0), emis=(12.0, 11.0, 9.4))
     mat('strip_off', col=srgb(236, 236, 232), rough=0.5)
     mat('xr_glow', col=srgb(150, 186, 226), emis=(0.60, 1.00, 1.70))       # x-ray outline (cool blue)
-    mat('hinge_m', col=srgb(96, 136, 196), rough=0.3, emis=(0.35, 0.60, 1.10))   # dusty-blue hinges
+    mat('hinge_m', col=srgb(110, 146, 200), rough=0.22, f0=0.3, glossy=True, emis=(0.22, 0.38, 0.70))   # dusty-blue hinges
     mat('magnet', col=srgb(120, 128, 140), rough=0.3, metal=1)
     mat('pulse', col=srgb(190, 220, 250), emis=(1.6, 2.4, 3.6))
     mat('leaf2', col=srgb(84, 128, 66))
@@ -271,7 +271,7 @@ def kit_looks():
         ph.texture(m, 'white_plaster_02', tile=1.6, tint=rk.MATS[rk.MATIDX[m]][1:4], detail=0.18, normal=0.3)
     ph.texture('rafter', 'oak_veneer_01', tile=0.6, tint=srgb(232, 212, 178), tint_amount=0.9, grain=0, rough=0.9, normal=0.4)
     ph.texture('joist', 'oak_veneer_01', tile=0.6, tint=srgb(214, 190, 152), tint_amount=0.9, grain=1, rough=0.9, normal=0.4)
-    ph.texture('boards', 'oak_veneer_01', tile=0.8, tint=srgb(238, 230, 214), tint_amount=0.9, grain=1, rough=0.9, normal=0.3)
+    ph.texture('boards', 'oak_veneer_01', tile=0.8, tint=srgb(232, 232, 228), tint_amount=0.9, grain=1, rough=0.9, normal=0.3)
     ph.texture('marble', 'marble_01', tile=0.8, tint=srgb(242, 242, 240), tint_amount=0.6, rough=0.6, detail=0.6)
     for m, tex, tile in (('cush_blue', 'rough_linen', 0.2), ('cush_w', 'rough_linen', 0.2), ('cush_s', 'rough_linen', 0.2),
                          ('cush_b', 'knitted_fleece', 0.14), ('throw', 'knitted_fleece', 0.14), ('insul', 'knitted_fleece', 0.3)):
@@ -336,7 +336,7 @@ def build_landing():
     add('nw_eh', box(x1, LD, ZC, 2.40, NW1, oz1), 'wall')
     add('nw_et', box(x1, LD, oz1, 2.40, NW1, HL), 'wall')
     # cut caps at the section height (visible only in the top-down section)
-    for nm, a, b in (('cap_w', 0.55, x0), ('cap_e', x1, 2.40)):
+    for nm, a, b in (('cap_w', -0.12, x0), ('cap_e', x1, LW + 0.12)):
         add('cap_sec', box(a, LD, ZC - 0.002, b, NW1, ZC), 'cutface')
     # skirting
     for b in (box(0.0, LD - 0.012, 0, 1.02, LD, 0.07), box(2.18, LD - 0.012, 0, LW, LD, 0.07),
@@ -424,8 +424,12 @@ DOOR_PIECES = ['dr_lo', 'dr_hi', 'dr_fr_lo', 'dr_fr_hi', 'dr_cv_lo', 'dr_cv_hi',
 def build_hardware():
     """Concealed hinges in the west jamb, the magnetic latch in the east jamb, the gap outline (line 5)."""
     for i, zh in enumerate((0.72, 1.78)):
-        add(f'hinge{i}', box(0.88, LD + 0.012, zh - 0.10, OP[0], NW1 - 0.012, zh + 0.10), 'hinge_m')     # jamb body
-        add(f'hinge{i}', tube([(1.08, LD + 0.02, zh - 0.08), (1.08, LD + 0.02, zh + 0.08)], 0.014, 12), 'hinge_m')
+        add(f'hinge{i}', box(0.90, LD + 0.030, zh - 0.09, 1.06, LD + 0.050, zh + 0.09), 'hinge_m')      # jamb leaf
+        for dz in (-0.09, -0.03, 0.03):
+            add(f'hinge{i}', tube([(1.075, LD + 0.040, zh + dz), (1.075, LD + 0.040, zh + dz + 0.058)], 0.022, 16), 'hinge_m')   # knuckles
+        add(f'hinge{i}', box(1.075, LD + 0.034, zh - 0.08, 1.11, LD + 0.046, zh + 0.08), 'hinge_m')     # door leaf
+        for dz in (-0.05, 0.05):
+            add(f'hinge{i}', tube([(0.95, LD + 0.030, zh + dz), (0.95, LD + 0.026, zh + dz)], 0.009, 10), 'steel_m')   # screws
         # glowing outline around the pocketed hinge
         o = [(0.86, LD - 0.003, zh - 0.12), (1.12, LD - 0.003, zh - 0.12), (1.12, LD - 0.003, zh + 0.12),
              (0.86, LD - 0.003, zh + 0.12), (0.86, LD - 0.003, zh - 0.12)]
@@ -655,6 +659,29 @@ def fill_cell(inst, xf, face, cell, kind, rng, depth=KF):
                         (xf - face * 0.14, (ya + yb) / 2 + 0.17)), 'ceramic_s')
 
 
+def drawer_fill(inst, xf, y0, y1, z0, z1, rng, face=1, depth=0.42):
+    """Pack an open drawer (front at xf, box toward -x for face=1 / +x for face=-1): rolled blankets in a row, then a
+    printed folded stack and a small printed box. Seen from above it reads as packed, varied and colourful."""
+    d = -face
+    h = z1 - z0
+    r = min(0.055, h / 2)
+    x_a, x_b = xf + d * 0.02, xf + d * (depth - 0.02)
+    yy = y0
+    while yy + 2 * r <= y0 + (y1 - y0) * 0.55:
+        c = BLANKETS[int(rng.integers(len(BLANKETS)))]
+        m = kp.fabric_mat(f'ff_knitted_fleece_{c[0]}_{c[1]}_{c[2]}', c, 'knitted_fleece')
+        add(inst, tube([(x_a, yy + r, z0 + r), (x_b, yy + r, z0 + r)], r * 0.96, 14), m)
+        yy += 2 * r + 0.004
+    ys = yy + 0.01
+    prints = ['stripes', 'check', 'dots', 'melange']
+    cols = [BLANKETS[int(rng.integers(len(BLANKETS)))] for _ in range(3)]
+    n = max(2, int(h / 0.05))
+    kp.folded(inst, (x_a + x_b) / 2 + d * 0.06, (ys + y1) / 2, z0, (depth - 0.18, y1 - ys - 0.01, 0.045), cols, n, rng,
+              axis='y', prints=[prints[int(rng.integers(4))], None][:1])
+    kp.boxed(inst, (x_a + d * 0.07, (ys + y1) / 2, z0), (0.11, min(0.16, y1 - ys - 0.02), min(0.12, h)), print_='geo',
+             palette='pastel', seed=int(rng.integers(99)), yaw=0)
+
+
 def build_storage(rng):
     # ---- west knee wall: 8 deep drawers (4 x 2), fronts facing east at x = AX0 + KF
     xf = AX0 + KF
@@ -669,7 +696,7 @@ def build_storage(rng):
     for c in range(4):
         for rr in range(2):
             ya, yb = y0 + 0.022 + c * cw + 0.004, y0 + 0.022 + (c + 1) * cw - 0.004
-            za, zb = z0 + 0.055 + rr * 0.36, z0 + 0.055 + rr * 0.36 + 0.35
+            za, zb = z0 + 0.055 + rr * 0.36, z0 + 0.055 + rr * 0.36 + 0.355
             nm = f'drw{c}{rr}'
             wood(nm, xf - 0.022, ya, za, xf, yb, zb, 'oak')                                # front
             add(nm, box(xf - 0.03, (ya + yb) / 2 - 0.08, zb - 0.045, xf - 0.021, (ya + yb) / 2 + 0.08, zb - 0.030), 'c_grey')  # finger pull
@@ -677,12 +704,7 @@ def build_storage(rng):
             add(nm, box(xf - 0.47, yb - 0.024, za + 0.02, xf - 0.022, yb - 0.012, zb - 0.06), 'white_in')
             add(nm, box(xf - 0.47, ya + 0.012, za + 0.02, xf - 0.022, yb - 0.012, za + 0.035), 'white_in')
             add(nm, box(xf - 0.47, ya + 0.012, za + 0.02, xf - 0.458, yb - 0.012, zb - 0.06), 'white_in')
-            cols = [BLANKETS[int(rng.integers(len(BLANKETS)))] for _ in range(3)]
-            kp.folded(nm + '_in', xf - 0.24, (ya + yb) / 2 - 0.08, za + 0.035, (0.36, (yb - ya) / 2 - 0.05, 0.06), cols, 4, rng,
-                      axis='y', tex='knitted_fleece')
-            cols = [BLANKETS[int(rng.integers(len(BLANKETS)))] for _ in range(3)]
-            kp.folded(nm + '_in', xf - 0.24, (ya + yb) / 2 + 0.085, za + 0.035, (0.36, (yb - ya) / 2 - 0.05, 0.06), cols, 4, rng,
-                      axis='y', tex='knitted_fleece')
+            drawer_fill(nm + '_in', xf - 0.024, ya + 0.025, yb - 0.025, za + 0.035, zb - 0.07, rng, face=1)
             DRW.append((nm, ya, yb, za, zb))
     # sill decor on the drawers' top (a plant model later, books, a jar)
     book_row('wtop', xf - 0.05, 0.50, 0.80, z1, rng, face=1, depth=0.18, h=(0.18, 0.24))
@@ -721,8 +743,7 @@ def build_storage(rng):
         for b in (box(x0 + 0.022, ya + 0.01, FA + 0.08, x0 + 0.46, ya + 0.022, zt - 0.08), box(x0 + 0.022, yb - 0.022, FA + 0.08, x0 + 0.46, yb - 0.01, zt - 0.08),
                   box(x0 + 0.022, ya + 0.01, FA + 0.08, x0 + 0.46, yb - 0.01, FA + 0.095), box(x0 + 0.448, ya + 0.01, FA + 0.08, x0 + 0.46, yb - 0.01, zt - 0.08)):
             add(nm, b, 'white_in')
-        cols = [BLANKETS[int(rng.integers(len(BLANKETS)))] for _ in range(4)]
-        kp.folded(nm + '_in', x0 + 0.24, (ya + yb) / 2, FA + 0.095, (0.36, yb - ya - 0.10, 0.06), cols, 4, rng, axis='y', tex='knitted_fleece')
+        drawer_fill(nm + '_in', x0 + 0.024, ya + 0.025, yb - 0.025, FA + 0.095, zt - 0.09, rng, face=-1)
     add('seat_cu', rbox(((x0 + x1) / 2 + 0.01, (y0 + y1) / 2, zt + 0.045), (x1 - x0 - 0.02, y1 - y0 - 0.04, 0.09), 0.035, 4), 'cush_blue')
     for k, (yy, m) in enumerate(((y0 + 0.32, 'cush_w'), (y0 + 0.72, 'cush_s'), (y1 - 0.30, 'cush_b'))):
         pillow(f'seat_p{k}', (x1 - 0.13, yy, zt + 0.27), (0.40, 0.13, 0.38), -0.25, m, yaw=math.pi / 2)
@@ -1101,12 +1122,12 @@ BLENDER = dict(
     geo_bevel_skip=('w_', 'room', 'ground', 'backdrop', 'gsky', 'rsky', 'blinds', 'lceil', 'downl', 'cap_', 'dr_cap', 'dr_outline',
                     'hglow', 'lglow', 'pulse', 'gapline', 'strip', 'ins', 'plaster', 'roof', 'rafters', 'a_scut', 'a_cut', 'lcut',
                     'sh_cap', 'gable', 'knee', 'pk_back', 'joists', 'a_base', 'shaft', 'sh_', 'nw_', 'xh_', 'xl_', 'lwall', 'lfloor', 's_str'),
-    transparent_bounces=8,
+    transparent_bounces=4,
 )
 
 
 # ------------------------------------------------------------------------------------------- timeline
-TOP_HIDE = ['plant', 'sh_e', 'xh_hi', 'nw_head', 'nw_eh', 'nw_et', 'nw_ct', 'plight', 'dr_hi', 'dr_fr_hi', 'dr_cv_hi', 'hinge1', 'hglow1', 'dr_outline']
+TOP_HIDE = ['plant', 'sh_e', 'nw_a', 'nw_b', 'xh_hi', 'nw_head', 'nw_eh', 'nw_et', 'nw_ct', 'plight', 'dr_hi', 'dr_fr_hi', 'dr_cv_hi', 'hinge1', 'hglow1', 'dr_outline']
 STAIR_HIDE = ['pk_back_e', 'nw_b', 'nw_eb', 'xl_pk', 'nw_em', 'nw_eh', 'nw_et', 'sh_e', 'lwall_e', 'eart', 'latch', 'lglow']
 ATTIC_HIDE = ['gable_s', 'gsky', 'rsky']
 FINAL_HIDE = ['gable_s', 'gsky', 'rsky', 'lwall_e', 'nw_b', 'nw_eb', 'xl_pk', 'nw_em', 'nw_eh', 'nw_et', 'sh_e', 'eart', 'latch',
@@ -1397,7 +1418,8 @@ def seated_state():
 
     def pose(t):
         q = dict(q0)
-        q['neck_turn'] = 8 + 4 * math.sin(t * 0.9)
+        q['neck_turn'] = 20 + 4 * math.sin(t * 0.9)
+        q['neck'] = 18
         return q
     return pose, (lambda t: M0)
 
