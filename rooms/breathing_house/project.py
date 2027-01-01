@@ -768,7 +768,7 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 0.80, (look(10.6, -2.6, 1.3, 1.65, 1.86, -0.8, 72), look(9.6, -2.0, 0.9, 1.4, 1.6, -1.1, 70)), False),       # 0 hook: house, pipe, garden
+    (0.00, 0.80, (look(12.2, -3.9, 2.3, 0.6, 2.4, -0.2, 80), look(9.6, -2.0, 0.9, 1.4, 1.6, -1.1, 70)), False),       # 0 hook: house, pipe, garden
     (0.80, 1.45, (look(9.0, -1.7, 1.9, 7.6, 0.2, 0.5, 56), look(8.6, -1.5, 0.8, 7.6, 0.2, -0.5, 56)), True),           # 1 coral air into the intake
     (1.45, 2.06, (look(5.2, -1.15, -1.55, 2.0, 0.8, -2.05, 54), look(0.6, -1.15, -1.55, -2.6, 0.8, -1.6, 54)), True),   # 2 chase along the pipe
     (2.06, 3.02, (look(-5.6, 0.45, 0.75, -2.4, 0.9, 0.40, 60), look(-5.0, 0.55, 0.70, -2.4, 0.9, 0.42, 60)), True),    # 3 the vent puff
@@ -835,7 +835,7 @@ def camera(t):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
             if i == 0:
-                s = 1 - (1 - u) ** 3.0                  # the hook: the push starts fast
+                s = 1 - (1 - u) ** 4.0                  # the hook: the push starts fast
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
             elif i in (2, 19):
