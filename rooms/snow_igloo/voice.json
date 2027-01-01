@@ -1,0 +1,41 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "How does a pile of snow... become a warm little house?",
+   "gain": 1.5
+  },
+  {
+   "text": "First, the snow is packed down hard, so it can be cut like bricks."
+  },
+  {
+   "text": "Blocks are sawn out, and laid in a spiral that rises as it goes."
+  },
+  {
+   "text": "Each row leans in a little more, until the walls meet at the top."
+  },
+  {
+   "text": "The last block, the key, drops in and locks the whole dome."
+  },
+  {
+   "text": "The door tunnel sits low, so the heavy cold air stays down there."
+  },
+  {
+   "text": "The bed is raised up high, because warm air rises."
+  },
+  {
+   "text": "A tiny hole in the roof lets fresh air in, and a lamp does the rest."
+  },
+  {
+   "text": "Shelves carved into the walls hold everything you need."
+  },
+  {
+   "text": "Outside, it's freezing. Inside, it can be forty degrees warmer.",
+   "t": 35.33
+  }
+ ]
+}

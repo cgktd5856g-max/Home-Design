@@ -1,0 +1,230 @@
+== hh_metrics (long)
+out/snow_igloo_long.mp4
+  ok  dmed    10.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.53  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   5.33  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      172  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.18  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm     3.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     41.4  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:163 1:173 2:173 3:166 4:163 5:175 6:179 7:173 8:155 9:149 10:168 11:172 12:160 13:163 14:160 15:160 16:142 17:154 18:172 19:176 20:182 21:185 22:186 23:186 24:186 25:185 26:188 27:161 28:153 29:171 30:190 31:184 32:180 33:168 34:182 35:175 36:170 37:171 38:170 39:171 40:173 41:175
+min second: 142 at 16 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 0 (worst 0.38%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 41.500000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/snow_igloo/work
+landing        time   nearest sound   offset
+hook_hit       0.05    0.045       -5 ms
+hook_swish     0.08    0.045      -35 ms
+hook_thud      0.22    0.220       -0 ms
+hook_riser     1.00    1.078      +78 ms
+cut1           1.00    1.078      +78 ms
+cut2           2.20    2.030     -170 ms
+rewind         3.35    3.342       -8 ms
+crunch0        3.55    3.367     -184 ms
+crunch1        3.71    4.036     +322 ms
+pack0          3.77    4.036     +269 ms
+crunch2        3.88    4.036     +159 ms
+crunch3        4.04    4.036       -4 ms
+pack1          4.20    4.225      +25 ms
+crunch4        4.20    4.225      +22 ms
+crunch5        4.37    4.360       -5 ms
+crunch6        4.54    4.535       -7 ms
+pack2          4.63    4.714      +81 ms
+crunch7        4.72    4.714       -4 ms
+crunch8        4.89    4.889       -6 ms
+pack3          5.07    4.914     -153 ms
+crunch9        5.07    4.914     -157 ms
+crunch10       5.26    4.914     -347 ms
+cut4           5.30    5.677     +377 ms
+crunch11       5.46    5.677     +213 ms
+pack4          5.50    5.677     +177 ms
+crunch12       5.68    5.677       -5 ms
+crunch13       5.88    5.737     -148 ms
+pack5          5.93    5.737     -196 ms
+pack_swish     6.35    6.944     +594 ms
+bricks         6.95    6.944       -6 ms
+bricks2        7.01    7.004       -6 ms
+cut5           7.40    7.538     +138 ms
+rasp0          7.53    7.538       +8 ms
+rasp1          7.90    7.922      +22 ms
+rasp2          8.27    8.321      +51 ms
+cut6           8.60    8.321     -279 ms
+lift_pop       8.72    8.321     -399 ms
+lift_swish     8.75    8.321     -429 ms
+b0_thud        9.62    9.613       -7 ms
+b1_thud        9.80    9.798       -2 ms
+b2_thud        9.81    9.798      -10 ms
+b3_thud        9.82    9.798      -23 ms
+b3_pop         9.83    9.863      +32 ms
+b4_thud        9.84    9.863      +24 ms
+b5_thud        9.86    9.863       +3 ms
+b6_thud        9.88    9.898      +14 ms
+b6_pop         9.89    9.898       +4 ms
+cut7           9.90    9.898       -2 ms
+b7_thud        9.91    9.898      -13 ms
+lg0_tink       9.92    9.898      -21 ms
+b8_thud        9.94    9.947       +7 ms
+b9_thud        9.97    9.967       -4 ms
+b9_pop         9.98    9.967      -14 ms
+b10_thud      10.00    9.967      -37 ms
+b11_thud      10.04   10.052      +13 ms
+b12_thud      10.07   10.052      -23 ms
+b12_pop       10.09   10.107      +22 ms
+b13_thud      10.11   10.107       -7 ms
+b14_thud      10.15   10.107      -47 ms
+lg7_tink      10.15   10.107      -48 ms
+b16_thud      10.24   10.257      +19 ms
+b18_thud      10.33   10.337       +8 ms
+b18_pop       10.34   10.337       -2 ms
+b20_thud      10.43   10.426       +1 ms
+b22_thud      10.53   10.531       +5 ms
+lg1_tink      10.55   10.531      -24 ms
+b24_thud      10.63   10.531     -101 ms
+b24_pop       10.64   10.531     -111 ms
+b26_thud      10.74   10.860     +117 ms
+b28_thud      10.86   10.860       +1 ms
+b30_thud      10.98   10.990      +11 ms
+b30_pop       10.99   10.990       +1 ms
+lg8_tink      11.00   10.990       -8 ms
+b32_thud      11.10   11.120      +17 ms
+b34_thud      11.23   11.229       -2 ms
+b36_thud      11.36   11.364       +1 ms
+b36_pop       11.37   11.364       -9 ms
+lg2_tink      11.44   11.499      +56 ms
+b38_thud      11.50   11.499       +1 ms
+b40_thud      11.64   11.649      +11 ms
+b42_thud      11.78   11.878      +97 ms
+b42_pop       11.79   11.878      +87 ms
+cut8          11.80   11.878      +78 ms
+b44_thud      11.93   11.923       -5 ms
+lg9_tink      11.93   11.923      -11 ms
+b46_thud      12.08   12.078       -0 ms
+b48_thud      12.23   12.227       -5 ms
+b48_pop       12.24   12.227      -15 ms
+b50_thud      12.39   12.382       -6 ms
+lg3_tink      12.47   12.472       +4 ms
+b52_thud      12.55   12.551       +2 ms
+b54_thud      12.71   12.716       +4 ms
+b54_pop       12.72   12.716       -6 ms
+b56_thud      12.88   12.881       +3 ms
+lg10_tink     12.96   12.881      -77 ms
+b58_thud      13.05   13.055       +7 ms
+b60_thud      13.22   13.220       -0 ms
+b60_pop       13.23   13.220      -10 ms
+b62_thud      13.39   13.400       +5 ms
+lg4_tink      13.47   13.469       -6 ms
+b64_thud      13.57   13.574       +0 ms
+b66_thud      13.76   13.754       -1 ms
+b66_pop       13.77   13.754      -11 ms
+cut9          13.80   13.754      -46 ms
+lg11_tink     13.84   13.754      -81 ms
+b68_thud      13.94   13.943       +4 ms
+b70_thud      14.12   14.128       +3 ms
+lg5_tink      14.21   14.128      -77 ms
+b72_thud      14.31   14.312       -3 ms
+b72_pop       14.32   14.312      -13 ms
+lg12_tink     14.49   14.402      -89 ms
+b74_thud      14.51   14.597      +90 ms
+b76_thud      14.70   14.697       -5 ms
+lg6_tink      14.78   14.697      -85 ms
+cut10         15.85   15.659     -191 ms
+cut11         17.55   17.405     -145 ms
+key_clunk     17.78   17.775       -5 ms
+key_thud      17.80   17.815      +15 ms
+shim_hit      18.15   18.144       -6 ms
+shim_chime    18.20   18.144      -56 ms
+cut12         19.55   19.625      +75 ms
+dig0          19.85   19.845       -5 ms
+dig1          20.22   20.214       -6 ms
+dig2          20.60   20.593       -7 ms
+tr0_thud      21.00   20.992       -8 ms
+tr0_pop       21.01   20.992      -18 ms
+tr1_thud      21.10   21.102       +2 ms
+tr1_pop       21.11   21.102       -8 ms
+tr2_thud      21.20   21.102      -98 ms
+tr2_pop       21.21   21.307      +97 ms
+tr3_thud      21.30   21.307       +7 ms
+tr3_pop       21.31   21.307       -3 ms
+tr4_thud      21.40   21.421      +21 ms
+tr4_pop       21.41   21.421      +11 ms
+cut13         21.60   21.626      +26 ms
+cold_whoosh   21.80   21.766      -34 ms
+cold_swish    22.00   21.766     -234 ms
+cut14         23.75   23.571     -179 ms
+plA_thud      23.95   23.946       -4 ms
+plB_thud      24.22   24.215       -5 ms
+plC_thud      24.49   24.484       -6 ms
+warm_riser    24.62   24.704      +84 ms
+warm_swish    24.67   24.704      +34 ms
+cut15         25.45   25.307     -143 ms
+blk0_swish    25.60   25.307     -293 ms
+sbag_swish    25.84   25.307     -533 ms
+blk1_swish    26.08   25.307     -773 ms
+blk2_swish    26.32   27.158     +838 ms
+pillow_swish  26.56   27.158     +598 ms
+rug_swish     26.62   27.158     +538 ms
+cut16         27.30   27.158     -142 ms
+vent_pop      27.92   27.912       -8 ms
+vent_tink     27.95   27.912      -38 ms
+lan_thud      29.25   29.244       -6 ms
+cut17         29.25   29.244       -6 ms
+lamp_click    29.76   29.752       -8 ms
+lamp_ding     30.02   30.017       -3 ms
+cut18         31.60   31.613      +13 ms
+nicheA_thud   31.62   31.613       -7 ms
+flaskA_pop    31.64   31.613      -27 ms
+mugA0_pop     31.68   31.613      -72 ms
+mugA1_pop     31.73   31.613     -117 ms
+jarA_pop      31.77   31.613     -162 ms
+mugA2_pop     31.82   32.017     +197 ms
+canA_pop      31.86   32.017     +152 ms
+jarA2_pop     31.91   32.017     +107 ms
+mugA3_pop     31.95   32.017      +62 ms
+bowlA0_pop    32.02   32.017       -3 ms
+bowlA1_pop    32.07   32.017      -53 ms
+bowlA2_pop    32.12   32.167      +47 ms
+clothA_pop    32.17   32.167       -3 ms
+cut19         32.30   32.327      +27 ms
+nicheB_thud   32.33   32.327       -3 ms
+booksB_riffl  32.41   32.327      -83 ms
+glovesB0_pop  32.51   32.506       -4 ms
+glovesB1_pop  32.58   32.576       -4 ms
+hatB0_pop     32.65   32.646       -4 ms
+hatB1_pop     32.72   32.716       -4 ms
+cut20         32.95   32.975      +25 ms
+nicheC_thud   32.98   32.975       -5 ms
+foodC0_pop    33.00   32.975      -25 ms
+foodC1_pop    33.05   32.975      -70 ms
+foodC2_pop    33.09   33.180      +90 ms
+foodC3_pop    33.13   33.180      +45 ms
+foodC4_pop    33.18   33.180       -0 ms
+foodC5_pop    33.23   33.180      -45 ms
+foodC6_pop    33.27   33.180      -90 ms
+cut21         33.60   33.673      +73 ms
+duffel_thud   33.68   33.673       -7 ms
+basket_thud   33.90   33.898       -2 ms
+basketfill_p  34.02   33.898     -122 ms
+stackP_pop    34.04   33.898     -142 ms
+booksP_riffl  34.10   33.898     -202 ms
+gloves_pop    34.14   34.352     +212 ms
+cut22         34.30   34.352      +52 ms
+stove_clank   34.36   34.352       -8 ms
+kettle_clink  34.52   34.352     -168 ms
+boots_thud    34.78   34.776       -4 ms
+payoff_hit    35.33   35.325       -5 ms
+gust          35.38   35.325      -55 ms
+payoff_swish  35.39   35.325      -65 ms
+cut24         37.45   35.325    -2125 ms
+gust2         38.53   35.325    -3205 ms
+cut25         39.45   35.325    -4125 ms
+final_chime   39.55   35.325    -4225 ms
+-rw-r--r-- 1 root root 33933614 Jan  1 22:02 out/snow_igloo_long.mp4
+-rw-r--r-- 1 root root 33918018 Jan  1 22:09 out/snow_igloo_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   172405 Jan  1 22:09 out/snow_igloo_still.jpg
