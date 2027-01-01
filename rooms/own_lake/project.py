@@ -194,6 +194,7 @@ def materials():
     mat('conc_p', tex=3, col=srgb(222, 222, 218), p=(0.04,))        # the penstock columns (x-ray)
     mat('conc_s', tex=3, col=srgb(222, 222, 218), p=(0.04,))        # the section slice
     mat('fresh', tex=3, col=srgb(196, 198, 198), p=(0.04,))         # a fresh, wet pour
+    mat('wet', col=srgb(150, 154, 158), rough=0.18, f0=0.05, glossy=True)
     mat('road', tex=3, col=srgb(226, 222, 212), p=(0.04,))
     mat('rail', col=srgb(236, 238, 238), rough=0.35, f0=0.05, glossy=True)
     mat('gate', col=srgb(*DUSTY), rough=0.40, f0=0.05, glossy=True)   # the accent: spillway gates, turbine casings
@@ -203,7 +204,7 @@ def materials():
     mat('roof2', col=srgb(214, 208, 198), rough=0.6)
     mat('door', col=srgb(206, 176, 134), rough=0.6)
     mat('winoff', col=srgb(150, 170, 184), rough=0.08, f0=0.06, glossy=True)
-    mat('winon', col=srgb(255, 240, 210), rough=0.5, emis=(7.0, 5.9, 4.2))
+    mat('winon', col=srgb(255, 240, 210), rough=0.5, emis=(11.0, 9.0, 6.2))
     mat('hedge', col=srgb(72, 118, 58), rough=0.85)
     mat('ph_x', col=srgb(244, 244, 242), rough=0.7)                 # the powerhouse shell (x-ray)
     mat('pine', col=srgb(*PINE), rough=0.75)
@@ -219,10 +220,10 @@ def materials():
     mat('steam', col=srgb(248, 250, 252), rough=0.95)
     mat('tun', col=srgb(214, 222, 228), rough=0.5, emis=(0.18, 0.30, 0.38))
     mat('tunrim', col=srgb(120, 210, 255), rough=0.5, emis=(0.35, 1.2, 2.2))
-    mat('flow', col=srgb(60, 170, 255), rough=0.3, emis=(0.12, 0.85, 2.4))
+    mat('flow', col=srgb(60, 200, 255), rough=0.3, emis=(0.2, 1.6, 3.6))
     mat('cool', col=srgb(80, 180, 255), rough=0.3, emis=(0.2, 0.9, 2.4))
     mat('pen', col=srgb(232, 236, 238), rough=0.35, f0=0.05, glossy=True)
-    mat('glow', col=srgb(255, 246, 226), rough=0.5, emis=(6.0, 5.5, 4.4))
+    mat('glow', col=srgb(255, 246, 226), rough=0.5, emis=(9.0, 8.2, 6.4))
     mat('arrow', col=srgb(120, 196, 240), rough=0.4, emis=(0.25, 0.75, 1.3))
     mat('ghost', col=srgb(170, 214, 240), rough=0.4, emis=(0.5, 0.9, 1.3))
     mat('gwater', col=srgb(110, 200, 220), rough=0.1)
@@ -523,6 +524,21 @@ def build_dam():
     for a in np.linspace(aL, aR, 4):
         da = 0.38 / DAM_R
         add('piers', block_mesh(a - da, a + da, SPILL_TOP - 0.05, CREST - 0.32, gap=0.0, r_out=DAM_R + 0.5, n=2), 'conc')
+    # training walls down the spillway face, one per pier (they split the chute into three)
+    for a in np.linspace(aL, aR, 4):
+        da = 0.24 / DAM_R
+        zs = np.linspace(SPILL_TOP - 0.05, 0.3, 22)
+        rows_in = [DAM_R - th(z) + 0.25 for z in zs]
+        rows_out = [DAM_R - th(z) - 1.1 for z in zs]
+        parts = []
+        for aa, sg in ((a - da, -1), (a + da, 1)):
+            V = np.array([[polar(ri, aa, z), polar(ro, aa, z)] for z, ri, ro in zip(zs, rows_in, rows_out)])
+            parts.append(oriented(gtri(V), (math.cos(aa) * sg, -math.sin(aa) * sg, 0)))
+        V = np.array([[polar(ro, a - da, z), polar(ro, a + da, z)] for z, ro in zip(zs, rows_out)])
+        parts.append(oriented(gtri(V), (-math.sin(a), -math.cos(a), 0.5)))
+        z = zs[-1]; ri, ro = rows_in[-1], rows_out[-1]
+        parts.append(quad(polar(ri, a - da, z), polar(ro, a - da, z), polar(ro, a + da, z), polar(ri, a + da, z), (0, 0, -1)))
+        add('piers', cat(parts), 'conc')
     # the crest road over the spillway (a thin deck between the piers' tops)
     add('bridge', block_mesh(aL + 0.001, aR - 0.001, CREST - 0.30, CREST, gap=0.0, r_out=DAM_R - 0.4, n=9), 'conc')
     # railings on both edges of the crest (posts + rail)
@@ -571,6 +587,16 @@ PEN_COLS = (1, 2)
 PEN_X = (-11.2, -8.6)
 PH = (-13.2, -6.8, -17.8, -13.4)                           # powerhouse x0, x1, y0, y1
 PH_H = 4.4
+
+
+def build_wet():
+    i, k = 5, 4
+    a0, a1 = COL_A[i] + 0.02 / DAM_R, COL_A[i + 1] - 0.02 / DAM_R
+    z = ZL[k + 1] - 0.014 + 0.012
+    ri, ro = DAM_R - th(z) + 0.03, DAM_R - 0.03
+    As = np.linspace(a0, a1, 6)
+    V = np.array([[polar(ri, a, z), polar(ro, a, z)] for a in As])
+    add('wet', oriented(gtri(V), (0, 0, 1)), 'wet')
 
 
 def build_cooling():
@@ -672,7 +698,9 @@ def build_power():
     for c in CABLES:
         add('cables', tube([tuple(p) for p in c], 0.03, n=5), 'cable')
     for k in range(2):
-        add(f'glw{k}', ellipsoid((0, 0, 0), (0.22, 0.22, 0.22), 8), 'glow')
+        for j in range(5):
+            r = 0.42 * (1 - 0.15 * j)
+            add(f'glw{k}_{j}', ellipsoid((0, 0, 0), (r, r, r), 10), 'glow')
     for k in range(len(PYLONS)):
         add(f'pflash{k}', ellipsoid((0, 0, 0), (0.35, 0.35, 0.35), 8), 'glow')
 
@@ -791,7 +819,7 @@ def build_pines():
     rng = np.random.default_rng(9)
     pts = []
     tries = 0
-    while len(pts) < 320 and tries < 40000:
+    while len(pts) < 420 and tries < 60000:
         tries += 1
         x = rng.uniform(BX0 + 0.8, BX1 - 0.8); y = rng.uniform(BY0 + 0.8, BY1 - 0.8)
         z = float(terrain(x, y))
@@ -983,6 +1011,7 @@ def build():
     build_water()
     build_tunnel()
     build_cooling()
+    build_wet()
     build_powerhouse()
     build_power()
     build_town()
@@ -1039,7 +1068,7 @@ FRESH_T = 14.93                                  # the fresh (steaming) block la
 NEXT_T = 17.45                                   # the next block lands on top of it
 COOL_X = (18.80, 19.10, 20.55)
 SLICE_T = (22.30, 25.90)
-SW_T = (22.45, 23.30)                            # the ghost water rises on the slice
+SW_T = (22.40, 23.55)                            # the ghost water rises on the slice
 ARW_T0, ARW_DT = 23.45, 0.30
 GATE_T = 26.35
 FILL = (27.30, 29.30)
@@ -1080,28 +1109,31 @@ WIDE_B = look(5.0, -82.0, 54.0, 0.0, -1.0, 2.0, 46)
 
 # (t0, t1, (start, end), hard cut into this station)
 ST_ = [
-    (0.00, 0.85, (look(2.2, -15.6, 1.3, 0.0, -6.0, 7.5, 64), look(2.6, -18.0, 2.0, 0.0, -5.0, 8.0, 62)), False),     # 0 hook: the surge
+    (0.00, 0.85, (look(1.8, -14.2, 1.6, 0.0, -9.5, -0.8, 66), look(2.6, -18.0, 2.0, 0.0, -5.0, 8.0, 62)), False),    # 0 hook: the surge
     (0.85, 2.46, (look(2.6, -18.0, 2.0, 0.0, -5.0, 8.0, 62), WIDE_A), False),                                       # 1 pull back and up
-    (2.48, 4.56, (look(-9.0, -38.0, 13.0, 3.0, -12.0, 2.0, 56), look(-6.5, -29.0, 14.5, 4.0, -2.0, 2.5, 56)), True),       # 2 along the river
-    (4.56, 6.86, (look(-7.0, -38.0, 21.0, 0.0, 0.0, 5.0, 52), look(-3.5, -25.0, 17.5, 0.0, 0.0, 6.0, 52)), True),     # 3 the narrowest spot
-    (6.90, 8.70, (look(31.0, -17.0, 34.0, XT, -0.5, 10.0, 52), look(29.0, -9.0, 35.0, XT, 0.5, 10.0, 52)), True),        # 4 x-ray: the tunnel bores
-    (8.70, 10.56, (look(12.0, -24.0, 17.0, 3.0, 2.0, 0.0, 54), look(7.0, -17.0, 19.0, 3.0, 3.0, 0.0, 54)), True),     # 5 the river swings in
-    (10.62, 14.84, (look(-15.0, -22.0, 9.5, 0.0, -2.0, 4.5, 54), look(-3.0, -26.0, 12.0, 0.0, -2.0, 5.5, 54)), True),  # 6 money shot
-    (14.91, 16.80, (look(3.0, -15.5, 15.5, 0.0, -1.6, 8.6, 56), look(1.6, -13.8, 14.6, 0.0, -1.6, 8.6, 56)), True),     # 7 the fresh block
+    (2.48, 4.56, (look(-14.0, -62.0, 32.0, 4.0, -10.0, 2.0, 52), look(-10.0, -53.0, 29.0, 5.0, -4.0, 3.0, 52)), True),       # 2 along the river
+    (4.56, 6.86, (look(-6.0, -48.0, 27.0, 0.0, 0.0, 5.0, 50), look(-3.0, -40.0, 24.0, 0.0, 0.0, 6.0, 50)), True),     # 3 the narrowest spot
+    (6.90, 8.70, (look(18.0, -16.0, 36.0, XT, -1.5, 4.0, 52), look(16.0, -9.5, 37.5, XT, 0.5, 4.0, 52)), True),        # 4 x-ray: the tunnel bores
+    (8.70, 10.56, (look(3.0, -20.0, 30.0, 6.5, 0.0, 0.0, 54), look(1.0, -13.5, 31.5, 6.5, 1.5, 0.0, 54)), True),     # 5 the river swings in
+    (10.62, 14.84, (look(-16.0, -36.0, 25.0, 0.0, -1.0, 5.0, 52), look(-3.0, -39.0, 26.0, 0.0, -1.0, 6.0, 52)), True),  # 6 money shot
+    (14.91, 15.85, (look(2.6, -14.0, 14.4, 0.0, -1.4, 8.8, 56), look(1.6, -12.9, 13.8, 0.0, -1.4, 8.8, 56)), True),
+    (15.85, 16.80, (look(-6.6, -6.8, 10.8, 0.5, -1.6, 9.6, 54), look(-5.4, -7.8, 10.5, 0.5, -1.6, 9.6, 54)), True),   # 7b side: steam     # 7 the fresh block
     (16.80, 18.75, (look(-8.5, -14.0, 12.5, 0.0, -1.2, 9.0, 52), look(-6.0, -13.0, 14.0, 0.0, -1.2, 9.6, 52)), True),  # 8 next block on top
     (18.75, 20.62, (look(4.2, -7.4, 12.6, 0.0, -1.0, 9.6, 48), look(3.0, -6.2, 11.8, 0.0, -1.0, 9.6, 48)), True),     # 9 x-ray: cooling pipes
-    (20.62, 22.22, (look(-15.0, -25.0, 8.0, 0.0, -1.0, 9.0, 52), look(-12.5, -27.0, 18.0, 0.0, -1.0, 8.0, 52)), True),  # 10 the dam completes
-    (22.30, 25.90, (look(SX - 30.0, 1.6, 6.6, SX, 1.6, 5.6, 58), look(SX - 26.0, 1.2, 6.3, SX, 1.2, 5.4, 58)), True),  # 11 the section
-    (25.98, 27.25, (look(7.5, Y_IN + 7.5, 3.4, XT, Y_IN + 0.5, 1.2, 56), look(8.6, Y_IN + 6.2, 2.7, XT, Y_IN + 0.5, 1.2, 56)), True),  # 12 gate
-    (27.25, 29.52, (look(-17.0, 34.0, 23.0, 0.0, 0.0, 6.0, 54), look(-12.0, 30.0, 20.0, 0.0, 0.0, 6.0, 54)), True),   # 13 the fill
-    (29.59, 32.12, (look(-25.0, -25.0, 12.5, -9.6, -10.5, 3.2, 52), look(-21.5, -23.0, 11.2, -9.6, -10.5, 3.0, 52)), True),  # 14 x-ray: turbines
-    (32.12, 34.50, (look(-1.5, -14.5, 9.0, -12.0, -26.0, 3.0, 56), look(-4.0, -17.5, 8.0, -13.0, -28.0, 2.5, 56)), True),  # 15 the power lines
-    (34.80, 36.62, (look(5.0, -41.0, 14.0, -6.0, -25.5, 1.0, 52), look(2.5, -37.5, 12.0, -6.0, -25.5, 1.0, 52)), True),  # 16 windows
+    (20.62, 22.22, (look(-20.0, -33.0, 12.0, 0.0, -2.0, 8.0, 52), look(-15.0, -35.0, 22.0, 0.0, -2.0, 7.0, 52)), True),  # 10 the dam completes
+    (22.30, 24.10, (look(SX - 29.0, 6.0, 10.0, SX, 1.4, 5.8, 58), look(SX - 25.0, 2.0, 7.0, SX, 1.0, 5.6, 58)), True),
+    (24.10, 25.90, (look(SX - 13.0, 3.5, 1.2, SX, -2.0, 2.6, 56), look(SX - 11.5, 0.5, 4.4, SX, -2.5, 3.8, 56)), True),  # 11b the base  # 11 the section
+    (25.98, 27.25, (look(3.0, Y_IN + 14.0, 7.5, XT, Y_IN + 0.5, 1.2, 56), look(5.5, Y_IN + 10.0, 5.0, XT, Y_IN + 0.5, 1.2, 56)), True),  # 12 gate
+    (27.25, 28.40, (look(-17.0, 34.0, 23.0, 0.0, 0.0, 6.0, 54), look(-13.0, 31.0, 21.0, 0.0, 0.0, 6.0, 54)), True),   # 13 the fill
+    (28.40, 29.52, (look(-7.0, 11.0, 11.2, 1.0, -1.0, 8.0, 58), look(-5.5, 8.5, 14.6, 1.0, -1.0, 10.0, 58)), True),   # 13b up the dam face
+    (29.59, 32.12, (look(3.5, -21.5, 6.0, -9.9, -14.0, 2.2, 54), look(1.8, -19.8, 4.8, -9.9, -14.5, 1.8, 54)), True),  # 14 x-ray: turbines
+    (32.12, 34.50, (look(3.0, -41.0, 16.0, -11.0, -22.0, 3.0, 54), look(0.5, -37.0, 14.5, -11.0, -22.0, 3.0, 54)), True),  # 15 the power lines
+    (34.80, 36.62, (look(-1.0, -42.0, 10.0, -10.0, -27.0, 1.2, 52), look(-3.5, -38.5, 8.2, -10.0, -27.0, 1.2, 52)), True),  # 16 windows
     (36.62, FINAL_T, (look(JX0 - 3.0, JY + 3.0, float(terrain(JX0 - 3.0, JY + 3.0)) + 4.2, JX0 + 6.0, JY - 1.5, LAKE + 0.6, 56),
                       look(JX0 - 1.8, JY + 2.4, float(terrain(JX0 - 1.8, JY + 2.4)) + 3.6, JX0 + 6.0, JY - 1.5, LAKE + 0.6, 56)), True),  # 17 the family
     (FINAL_T, DUR, (WIDE_A, WIDE_B), True),                                                                         # 18 final wide
 ]
-PAN = 7.0
+PAN = 10.0
 SHAKES = []                                      # (t, amplitude)
 
 
@@ -1123,12 +1155,16 @@ def shake(c, t):
 
 
 def pan_of(i):
-    if i in (0, 1, 11, len(ST_) - 1):
+    if ST_[i][0] in (0.0, 0.85, SLICE_T[0], FINAL_T) or i == len(ST_) - 1:
         return 0.0
     return PAN * (1 if i % 2 else -1)
 
 
 def camera(t):
+    if os.environ.get('OL_CAM'):                          # debug: a fixed camera "x,y,z,tx,ty,tz,vf"
+        v = [float(q) for q in os.environ['OL_CAM'].split(',')]
+        c = look(*v); c['vfov'] = c.pop('vf')
+        return c
     if REST:
         st = ST_[min(len(ST_) - 1, int(t))][2]
         c = dict(st[1] if REST_END else st[0])
@@ -1141,8 +1177,8 @@ def camera(t):
                 s = 1 - (1 - u) ** 3
             elif i == len(ST_) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
-            elif i == 0:
-                s = u
+            elif i == 0:                                  # the hook: a fast tilt up from the white water
+                s = 1 - (1 - u) ** 2.4
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
@@ -1210,7 +1246,7 @@ BLENDER = dict(
                     'tgate', 'tguide', 'db', 'piers', 'bridge', 'rails', 'gate', 'chute', 'coolp', 'cfl', 'phs', 'phfloor', 'pens',
                     'pfl', 'casing', 'runner', 'gens', 'pyl', 'cables', 'glw', 'pflash', 'hs', 'wl', 'roads', 'pine', 'jetty',
                     'ghostdam', 'sl', 'slg', 'slw', 'arw', 'spr', 'stm', 'dst', 'spk', 'b1', 'b2', 'mom', 'dad', 'kid', 'rock',
-                    'picnic', 'shrub', 'skybox', '_t'),
+                    'picnic', 'shrub', 'skybox', '_t', 'wet'),
     transparent_bounces=16,
 )
 
@@ -1256,7 +1292,7 @@ def xray1(t):
     """Opacity of the hill over the tunnel (real time)."""
     if t < XRAY1[0] or t >= XRAY1[2]:
         return 1.0
-    return 1.0 - 0.78 * smooth(c01((t - XRAY1[0]) / (XRAY1[1] - XRAY1[0])))
+    return 1.0 - 0.65 * smooth(c01((t - XRAY1[0]) / (XRAY1[1] - XRAY1[0])))
 
 
 def xray_cool(t):
@@ -1268,7 +1304,7 @@ def xray_cool(t):
 def xray2(t):
     if t < XRAY2[0] or t >= XRAY2[2]:
         return 1.0
-    return 1.0 - 0.80 * smooth(c01((t - XRAY2[0]) / (XRAY2[1] - XRAY2[0])))
+    return 1.0 - 0.90 * smooth(c01((t - XRAY2[0]) / (XRAY2[1] - XRAY2[0])))
 
 
 def lift_order(k):
@@ -1278,9 +1314,9 @@ def lift_order(k):
     ev_.sort(key=lambda c: abs(c - 5)); od.sort(key=lambda c: abs(c - 5))
     order = ev_ + od
     if k == 4:                                       # the fresh block first, then the builders' two, then the rest
-        order = [5] + [c for c in (3, 7) if c in cols] + [c for c in order if c not in (5, 3, 7)]
+        order = [5] + [c for c in (4, 6) if c in cols] + [c for c in order if c not in (5, 4, 6)]
     if k == 5:
-        order = [5] + [c for c in order if c not in (5, 3, 7)] + [c for c in (3, 7) if c in cols]
+        order = [5] + [c for c in order if c not in (5, 4, 6)] + [c for c in (4, 6) if c in cols]
     return order
 
 
@@ -1292,16 +1328,16 @@ def block_times():
         n = len(order)
         for q, c in enumerate(order):
             if k == 4:
-                t1 = FRESH_T if q == 0 else (a + 0.05 * q if q < 3 else 15.75 + (b - 15.75) * (q - 3) / max(1, n - 4))
+                t1 = FRESH_T - 0.40 + 0.12 * q if q in (1, 2) else (FRESH_T if q == 0 else 15.75 + (b - 15.75) * (q - 3) / max(1, n - 4))
             elif k == 5:
-                t1 = NEXT_T if q == 0 else (a + 0.35 + (b - a - 0.35) * (q - 1) / max(1, n - 2) if c not in (3, 7) else 18.85 + 0.12 * (c == 7))
+                t1 = NEXT_T if q == 0 else (a + 0.35 + (b - a - 0.35) * (q - 1) / max(1, n - 4) if c not in (4, 6) else 18.85 + 0.12 * (c == 6))
             else:
                 t1 = a + (b - a) * q / max(1, n - 1)
             tt[(c, k)] = t1
     return tt
 
 
-BUILDER_SPOTS = [(3, 4, 0.55), (7, 4, -0.40)]            # (column, lift under the feet, offset across the block)
+BUILDER_SPOTS = [(4, 4, 0.55), (6, 4, -0.40)]            # (column, lift under the feet, offset across the block)
 
 
 # ------------------------------------------------------------------------------------------- timeline
@@ -1379,7 +1415,7 @@ def timeline():
                 return I4, False
             period = 0.9
             a = ((t - t0) % period) / period
-            p = np.array([x * (1 - 0.3 * a), -11.6 - 5.0 * a, 0.5 + 3.2 * a - 2.6 * a * a])
+            p = np.array([x * (1 - 0.3 * a), -11.4 - 2.9 * a, 0.5 + 3.0 * a - 2.6 * a * a])
             sz = g * (0.7 + 1.8 * a)
             return billboard(t, p, sz), True
         return f
@@ -1536,9 +1572,10 @@ def timeline():
             if a < 0 or a > 1.9 or s > NEXT_T - 0.05:
                 return I4, False
             p = ctop + off + np.array([0.15 * a, 0.0, 0.2 + 0.9 * a])
-            return billboard(s, p, 0.7 + 0.8 * a), True
+            return billboard(s, p, 1.2 + 1.3 * a), True
         cst(f'stm{k}', sf)
     evd(FRESH_T + 0.35, 'steam_hiss', 0.4, 'bs_hiss', dur=1.6)
+    cst('wet', lambda s: (T(0, 0, drop_z(s, FRESH_T, h=2.8, dur=0.30) or 0.0), FRESH_T - 0.30 <= s < NEXT_T - 0.02))
 
     # the cooling pipes (x-ray of the block on top of the fresh one) and their glow beads
     cst('coolp', lambda s: (I4, COOL_X[0] <= s < COOL_X[2]))
@@ -1576,7 +1613,7 @@ def timeline():
             if not (t0 <= s < SLICE_T[1] + 0.1):
                 return I4, False
             g = pop_s(s, t0, 0.22)
-            push = 0.18 * (1 + q * 0.3) * math.sin(2 * math.pi * 1.6 * (s - t0)) if s > t0 + 0.3 else 0.0
+            push = 0.35 * (1 + q * 0.35) * abs(math.sin(2 * math.pi * 1.3 * (s - t0))) if s > t0 + 0.3 else 0.0
             return T(SX - 2.1, 0.08 + push, ARROW_Z[q]) @ S(1, g, g), True
         cst(f'arw{q}', af)
         evd(t0 + 0.03, f'arw_pop{q}', 0.45 + 0.1 * q, 'pop', f0=520 - 50 * q)
@@ -1676,17 +1713,18 @@ def timeline():
     for k in range(2):
         c, seg, cum = cl_len[k]
 
-        def gf(s, c=c, seg=seg, cum=cum):
+        for j in range(5):
+          def gf(s, c=c, seg=seg, cum=cum, j=j):
             if not (GLOW[0] <= s < GLOW[1] + 0.15):
                 return I4, False
             u = c01((s - GLOW[0]) / (GLOW[1] - GLOW[0]))
-            d = cum[-1] * u
+            d = max(0.0, cum[-1] * u - 0.55 * j)
             i = int(np.searchsorted(cum, d) - 1); i = max(0, min(i, len(seg) - 1))
             w = (d - cum[i]) / max(seg[i], 1e-6)
             p = c[i] + (c[i + 1] - c[i]) * w
             g = 1.0 + 0.25 * math.sin(2 * math.pi * 6 * s)
             return T(*p) @ S(g, g, g), True
-        cst(f'glw{k}', gf)
+          cst(f'glw{k}_{j}', gf)
     for k, (x, y) in enumerate(PYLONS):
         tk = GLOW[0] + (GLOW[1] - GLOW[0]) * py_d[k] / cum0[-1]
 
@@ -1958,7 +1996,7 @@ def _foam_shader(m, nfr, fps):
     nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 2.2; nz.inputs['Detail'].default_value = 6.0
     L.new(mp.outputs['Vector'], nz.inputs['Vector'])
     cr = N.new('ShaderNodeValToRGB')
-    cr.color_ramp.elements[0].position = 0.35; cr.color_ramp.elements[0].color = (0.10, 0.62, 0.70, 1.0)
+    cr.color_ramp.elements[0].position = 0.42; cr.color_ramp.elements[0].color = (0.02, 0.50, 0.58, 1.0)
     cr.color_ramp.elements[1].position = 0.70; cr.color_ramp.elements[1].color = (0.92, 0.98, 1.0, 1.0)
     L.new(nz.outputs['Fac'], cr.inputs['Fac'])
     L.new(cr.outputs['Color'], pr.inputs['Base Color'])
@@ -2009,7 +2047,7 @@ def world_hook(bpy, sc, world):
         mp.inputs['Rotation'].default_value = (0.0, 0.0, rot)
         nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
         nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
-        wt = float(os.environ.get('OL_WARM', '0.6'))           # warm only the light that falls on surfaces
+        wt = float(os.environ.get('OL_WARM', '0.9'))           # warm only the light that falls on surfaces
         lp = nt.nodes.new('ShaderNodeLightPath'); mulc = nt.nodes.new('ShaderNodeMix'); mulc.data_type = 'RGBA'
         mulc.blend_type = 'MULTIPLY'; mulc.inputs['Factor'].default_value = 1.0
         mulc.inputs[7].default_value = (1.0 + 0.14 * wt, 1.0 + 0.01 * wt, 1.0 - 0.16 * wt, 1.0)
@@ -2050,7 +2088,7 @@ def world_hook(bpy, sc, world):
         if m is not None:
             _fade(m, fn, nfr, fps)
     for nm, col, em, ka in (('spray', (0.95, 0.98, 1.0), 0.55, 0.9), ('dust', (0.80, 0.76, 0.68), 0.30, 0.8),
-                            ('steam', (0.97, 0.98, 1.0), 0.55, 0.55)):
+                            ('steam', (0.97, 0.98, 1.0), 0.6, 0.9)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _card_shader(m, col, em, ka)
@@ -2061,7 +2099,7 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0)]                                     # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (29.55, 0.0), (29.6, 0.35), (32.08, 0.35), (32.12, 0.0)]                                     # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
