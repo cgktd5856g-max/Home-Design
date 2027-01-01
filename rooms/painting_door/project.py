@@ -804,22 +804,22 @@ A = FA
 # (t0, t1, (start, end)) or (t0, t1, 'path_name'); every shot starts where the previous one ends: a hard cut
 ST = [
     (0.00, 2.88, 'hook'),                                                                                              # 0 hook
-    (2.88, 4.50, (look(0.85, 0.22, 0.55, 1.90, 2.40, 0.95, 74), look(2.05, 0.30, 0.90, 2.40, 2.00, 0.95, 72))),        # 1 low slide: rug, console, lamp
-    (4.50, 6.62, (look(1.45, 0.15, 1.42, 1.60, 2.40, 1.25, 72), look(1.70, 0.95, 1.38, 1.60, 2.40, 1.25, 64))),        # 2 push in: an ordinary picture
+    (2.88, 4.50, (look(0.60, 0.50, 0.32, 1.60, 2.40, 0.95, 76), look(1.95, 0.55, 0.50, 2.10, 2.40, 1.00, 72))),        # 1 low slide: rug, console, lamp
+    (4.50, 6.62, (look(0.50, 0.25, 1.15, 1.60, 2.40, 1.25, 72), look(1.35, 0.85, 1.35, 1.60, 2.40, 1.25, 64))),        # 2 push in: an ordinary picture
     (6.62, 8.00, (look(2.75, 0.85, 1.45, 1.25, 2.40, 1.25, 68), look(2.05, 0.60, 1.50, 1.05, 2.40, 1.22, 66))),        # 3 x-ray: the pocket, the leaf
-    (8.00, 10.83, (look(1.62, 1.32, 1.25, 0.86, 2.42, 1.25, 66), look(0.40, 1.42, 1.30, 0.95, 2.42, 1.25, 64))),       # 4 close orbit: both hinges, test swing
+    (8.00, 10.83, (look(1.62, 1.32, 1.85, 0.86, 2.42, 1.55, 66), look(0.40, 1.42, 0.95, 0.95, 2.42, 1.05, 64))),       # 4 close orbit: both hinges, test swing
     (10.83, 12.40, (look(1.28, 0.72, 1.10, 2.28, 2.30, 0.52, 54), look(1.42, 0.86, 1.00, 2.26, 2.32, 0.50, 48))),      # 5 press the corner
     (12.40, 13.75, (look(2.95, 0.45, 2.25, 1.45, 2.00, 0.85, 74), look(2.70, 0.32, 2.30, 1.40, 2.00, 0.85, 74))),      # 6 it swings open
     (13.75, 14.68, (look(1.95, 0.95, 0.60, 1.60, 3.50, 1.30, 70), look(1.78, 1.50, 0.82, 1.60, 3.60, 1.40, 68))),      # 7 push at the empty shaft
     (14.68, 16.50, (P(1.22, 2.22, 2.15, 90.0, -86.0, 62), P(1.26, 2.24, 2.02, 100.0, -87.0, 60))),                     # 8 top-down section
-    (16.50, 18.14, (look(0.40, 1.30, 1.35, 1.60, 2.40, 1.20, 66), look(2.80, 1.30, 1.30, 1.60, 2.40, 1.20, 66))),      # 9 orbit the closed painting: no edge
-    (18.14, 20.40, (look(1.60, 0.75, 1.15, 1.60, 4.00, 1.75, 72), look(1.60, 1.25, 1.22, 1.60, 4.10, 1.95, 70))),      # 10 money shot: treads, through the door
-    (20.40, 21.48, (look(3.30, 2.95, 1.55, 1.60, 3.30, 1.25, 70), look(3.30, 3.70, 2.15, 1.60, 4.00, 1.70, 70))),      # 11 she climbs
+    (16.50, 18.14, (look(2.52, 2.16, 0.50, 2.02, 2.40, 1.45, 60), look(2.40, 2.14, 1.75, 1.98, 2.40, 2.15, 60))),      # 9 orbit the closed painting: no edge
+    (18.14, 20.40, (look(3.80, 2.20, 2.40, 1.60, 4.10, 1.30, 70), look(3.45, 2.55, 2.22, 1.60, 4.20, 1.35, 64))),      # 10 money shot: treads, through the door
+    (20.40, 21.48, (look(1.60, 0.50, 1.45, 1.60, 4.00, 1.85, 64), look(1.60, 0.95, 1.55, 1.60, 4.20, 2.05, 62))),      # 11 she climbs
     (21.48, 22.95, (look(1.60, -3.70, 4.70, 1.60, 2.60, 3.45, 60), look(2.15, -3.10, 4.45, 1.60, 2.60, 3.40, 58))),    # 12 section: floorboards
     (22.95, 24.25, (look(0.25, 0.45, A + 0.75, 2.80, 2.40, A + 1.70, 76), look(0.45, 1.10, A + 1.05, 2.80, 3.10, A + 1.55, 72))),   # 13 insulation
     (24.25, 25.15, (look(1.10, 0.40, A + 1.25, 1.60, 3.60, A + 1.60, 76), look(1.40, 0.70, A + 1.30, 1.70, 3.60, A + 1.55, 74))),   # 14 plaster fades in
     (25.15, 26.20, (look(0.70, 1.05, A + 0.95, 2.45, 2.10, A + 1.95, 70), look(0.85, 1.25, A + 1.05, 2.45, 2.10, A + 1.80, 66))),   # 15 the roof window
-    (26.20, 27.40, (look(1.85, 0.95, A + 0.95, 0.20, 1.75, A + 0.42, 66), look(1.65, 1.40, A + 0.95, 0.20, 1.85, A + 0.42, 62))),   # 16 west drawers, front-on
+    (26.20, 27.40, (look(1.80, 1.00, A + 1.45, 0.15, 1.75, A + 0.35, 66), look(1.60, 1.40, A + 1.35, 0.15, 1.85, A + 0.35, 62))),   # 16 west drawers, front-on
     (27.40, 28.60, (look(1.15, 2.15, A + 1.05, 3.05, 0.85, A + 0.45, 66), look(1.35, 1.95, A + 0.95, 3.05, 0.90, A + 0.42, 63))),   # 17 east cubbies
     (28.60, 30.02, (look(2.38, 2.85, A + 1.30, 3.10, 5.40, A + 0.40, 70), look(2.42, 3.25, A + 1.20, 3.10, 5.60, A + 0.40, 66))),   # 18 north storage
     (30.02, 31.20, (look(1.15, 1.15, A + 1.15, 3.05, 2.10, A + 0.45, 66), look(1.40, 1.45, A + 1.05, 3.05, 2.10, A + 0.45, 62))),   # 19 window seat
@@ -844,7 +844,7 @@ def catmull(pts, u):
 
 
 # camera paths: keys (t, pos, yaw, pitch, vfov); Catmull-Rom on position, yaw and pitch interpolated smoothly
-HOOK_KEYS = [(0.00, (1.62, 0.05, 1.50), 0.0, -2.0, 64), (0.50, (1.62, 1.05, 1.50), 0.0, 3.0, 70),
+HOOK_KEYS = [(0.00, (1.50, 0.30, 1.38), 7.0, 0.0, 70), (0.55, (1.70, 1.30, 1.45), 2.0, 4.0, 72),
              (1.00, (1.62, 2.20, 1.55), 0.0, 12.0, 76), (1.40, (1.60, 3.00, 1.72), 0.0, 24.0, 80),
              (1.85, (1.60, 4.00, 2.62), 8.0, 22.0, 80), (2.32, (1.62, 4.80, A + 1.15), 100.0, 4.0, 76),
              (2.88, (1.66, 5.12, A + 1.55), 172.0, -14.0, 72)]
@@ -905,7 +905,7 @@ def camera(t):
 
 # ------------------------------------------------------------------------------------------- beat sheet (seconds)
 HOOK_END = 2.88
-DOOR_HOOK = (0.0, 0.75)                          # 35 deg at frame 0 -> fully open
+DOOR_HOOK = (0.0, 0.70)                          # 35 deg at frame 0 -> fully open
 POP_L = dict(rug=3.08, plant=3.40, console=4.10, lamp=4.34, vase=4.48, apples=4.58, eart=4.78, plight=5.34)
 XR_T = (6.80, 7.30, 10.70, 10.83)                # hinge pocket fade in, full, fade out, gone
 OUTL_T = (7.40, 7.95)                            # door-leaf outline glow
@@ -928,7 +928,7 @@ INS_T = (23.08, 0.040)                           # insulation batts
 PLAS_T = (24.55, 24.98)                          # plaster fades in
 RWIN_T = 25.35                                   # roof window lands
 DRW_C = 26.30                                    # west drawer bank lands
-DRW_OPEN = (26.62, 0.07, 27.12)                  # first open, step, first close
+DRW_OPEN = (26.55, 0.07, 27.75)                  # first open, step, first close
 CUB1_T = 27.46
 CUB1_F = (27.62, 0.075)
 CUB3_T = 28.66
@@ -972,7 +972,7 @@ def section(t):
     if REST:
         return 'final' if REST_SEC else None
     i = shot(t)
-    return {8: 'top', 11: 'stair', 12: 'attic', 24: 'final'}.get(i)
+    return {8: 'top', 10: 'stair', 12: 'attic', 24: 'final'}.get(i)
 
 
 def door_angle(t):
@@ -981,7 +981,7 @@ def door_angle(t):
         return REST_OPEN
     if t < HOOK_END:
         u = c01((t - DOOR_HOOK[0]) / (DOOR_HOOK[1] - DOOR_HOOK[0]))
-        a = 50.0 + (OPEN_A - 50.0) * eoc(u)
+        a = 52.0 + (OPEN_A - 52.0) * eoc(u)
         return a
     if TEST_T[0] <= t < TEST_T[3] + 0.2:
         o0, o1, c0, c1 = TEST_T
@@ -1208,7 +1208,12 @@ def timeline():
     ev(XR_T[0] + 0.03, 'xr_in', 0.5, 'swish'); ev(XR_T[1], 'xr_full', 0.4, 'chime2')
     for i in range(2):
         reg(f'hinge{i}', lambda t: (I4, True))
-        reg(f'hglow{i}', lambda t, i=i: (I4, t < XR_T[3] and t >= HG_T[i] and xh(t) > 0.5))
+        def hg(t, i=i):
+            on = t < XR_T[3] and t >= HG_T[i] and xh(t) > 0.5
+            zh = (0.72, 1.78)[i]
+            k = 1.0 + 0.35 * math.exp(-((t - HG_T[i]) % 0.9) / 0.15)
+            return about((0.99, LD, zh), S(k, 1.0, k)), on
+        reg(f'hglow{i}', hg)
         ev(HG_T[i], f'hinge_tink{i}', 0.5, 'tink'); ev(HG_T[i] + 0.01, f'hinge_pop{i}', 0.35, 'pop'); tl.events[-1]['f0'] = 420 + 80 * i
     ev(TEST_T[0] + 0.02, 'test_sw', 0.4, 'swish'); ev(TEST_T[3], 'test_shut', 0.45, 'click')
 
@@ -1290,7 +1295,6 @@ def timeline():
             return M0 @ T(0.40 * (1 - smooth(c01((t - tc) / 0.18))), 0, 0), v
         if opens:
             ev(to + 0.04, f'{nm}_sw', 0.40, 'swish'); ev(to + 0.20, f'{nm}_pop', 0.35, 'pop'); tl.events[-1]['f0'] = 330 + 40 * i
-            ev(tc + 0.18, f'{nm}_shut', 0.45, 'clunk')
         return f
     for i, (nm, *_r) in enumerate(DRW):
         f = drawer(i, nm)
