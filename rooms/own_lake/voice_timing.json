@@ -1,0 +1,56 @@
+[
+ {
+  "i": 0,
+  "text": "How do you build... your very own lake?",
+  "t0": 0.08,
+  "t1": 2.256
+ },
+ {
+  "i": 1,
+  "text": "Start with a valley, and a river running through it. Find the narrowest spot.",
+  "t0": 2.476,
+  "t1": 6.679
+ },
+ {
+  "i": 2,
+  "text": "First, the river is sent around, through a tunnel in the hillside.",
+  "t0": 6.899,
+  "t1": 10.397
+ },
+ {
+  "i": 3,
+  "text": "Now the riverbed is dry, and the dam can rise, block by block.",
+  "t0": 10.617,
+  "t1": 14.692
+ },
+ {
+  "i": 4,
+  "text": "Each giant pour of concrete has to cool before the next one goes on. Cold water pipes inside stop it cracking.",
+  "t0": 14.912,
+  "t1": 22.08
+ },
+ {
+  "i": 5,
+  "text": "It's thickest at the bottom, where the water pushes the hardest.",
+  "t0": 22.3,
+  "t1": 25.756
+ },
+ {
+  "i": 6,
+  "text": "Then the tunnel is closed... and the whole valley slowly fills.",
+  "t0": 25.976,
+  "t1": 29.368
+ },
+ {
+  "i": 7,
+  "text": "Water rushes down through turbines inside the dam, and spins out electricity.",
+  "t0": 29.588,
+  "t1": 34.324
+ },
+ {
+  "i": 8,
+  "text": "A brand new lake... and power for every house in town.",
+  "t0": 34.8,
+  "t1": 38.128
+ }
+]
