@@ -250,9 +250,9 @@ def calm(i):
 
 def materials():
     mat('grass', tex=3, col=srgb(110, 170, 80), p=(0.10,))
-    mat('topsoil', tex=3, col=srgb(176, 158, 134), p=(0.06,))
-    mat('clay', tex=3, col=srgb(216, 204, 182), p=(0.05,))
-    mat('sand', tex=3, col=srgb(228, 218, 196), p=(0.05,))
+    mat('topsoil', tex=3, col=srgb(170, 160, 144), p=(0.06,))
+    mat('clay', tex=3, col=srgb(214, 210, 200), p=(0.05,))
+    mat('sand', tex=3, col=srgb(226, 224, 216), p=(0.05,))
     mat('gravel', tex=3, col=srgb(210, 206, 196), p=(0.16,))
     mat('dirt_in', tex=3, col=srgb(210, 196, 172), p=(0.05,))
     mat('base', col=srgb(236, 236, 234), rough=0.9)
@@ -264,7 +264,7 @@ def materials():
     rk.wood_mats('oak', srgb(222, 196, 160))
     mat('oakfloor', tex=1, col=srgb(226, 202, 168), col2=srgb(210, 184, 146), p=(0.16, 1.4), rough=0.6)
     mat('tread', tex=2, col=srgb(222, 196, 160), p=(0, 3.0), rough=0.6)
-    mat('tile', tex=12, col=srgb(236, 242, 244), col2=srgb(206, 214, 220), p=(0.10, 0.006), rough=0.25, f0=0.04, glossy=True)
+    mat('tile', tex=12, col=srgb(200, 226, 234), col2=srgb(236, 242, 244), p=(0.10, 0.006), rough=0.25, f0=0.04, glossy=True)
     mat('tile_line', tex=12, col=srgb(120, 166, 196), col2=srgb(206, 214, 220), p=(0.10, 0.006), rough=0.25, f0=0.04, glossy=True)
     mat('coping', tex=3, col=srgb(236, 232, 224), p=(0.03,))
     mat('pave', tex=3, col=srgb(230, 226, 218), p=(0.04,))
@@ -273,7 +273,7 @@ def materials():
     mat('acrylic', col=srgb(220, 236, 242), rough=0.03, f0=0.05, glossy=True)
     mat('acr_cut', col=srgb(150, 196, 236), rough=0.1, f0=0.05, glossy=True, emis=(0.10, 0.18, 0.24))
     mat('acr_edge', col=srgb(*DUSTY), rough=0.3, emis=(0.35, 0.55, 0.95))
-    mat('steel', col=srgb(206, 210, 214), rough=0.25, f0=0.35, glossy=True)
+    mat('steel', col=srgb(150, 158, 166), rough=0.25, f0=0.35, glossy=True)
     mat('rebar', col=srgb(*DUSTY), rough=0.35, emis=(0.30, 0.50, 0.95))
     mat('ghost', col=srgb(170, 210, 240), rough=0.5, emis=(0.30, 0.50, 0.80))
     mat('ghost_e', col=srgb(150, 200, 245), rough=0.5, emis=(0.6, 1.0, 1.6))
@@ -293,6 +293,8 @@ def materials():
     mat('mattress', col=srgb(244, 244, 242), rough=0.9)
     mat('duvet', tex=7, col=srgb(244, 244, 242), col2=srgb(150, 176, 204), p=(0, 0.08), rough=0.95)
     mat('throw', tex=5, col=srgb(*BUTTER), p=(0, 0.012), rough=0.95)
+    for m_, c_ in (('roll_s', SAGE), ('roll_b', DUSTY), ('roll_y', BUTTER), ('roll_w', (240, 238, 232))):
+        mat(m_, tex=5, col=srgb(*c_), p=(0, 0.012), rough=0.95)
     mat('pillow', col=srgb(246, 246, 244), rough=0.9)
     mat('rug', tex=7, col=srgb(*DUSTY), col2=srgb(180, 198, 218), p=(0, 0.22), rough=0.95)
     mat('lounger', col=srgb(244, 244, 242), rough=0.8)
@@ -317,9 +319,9 @@ def kit_looks():
         return
     ph.texture('grass', 'grass_ground', tile=2.2, tint=srgb(122, 180, 88), tint_amount=0.62, detail=0.75, rough=0.95)
     ph.texture('topsoil', 'brown_mud_dry', tile=1.4, tint=srgb(200, 180, 150), tint_amount=0.92, detail=0.3, rough=0.95)
-    ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(224, 212, 188), tint_amount=0.94, detail=0.2, rough=0.95)
-    ph.texture('sand', 'excavated_soil_wall', tile=1.8, tint=srgb(234, 224, 202), tint_amount=0.94, detail=0.18, rough=0.95)
-    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(218, 204, 180), tint_amount=0.92, detail=0.28, rough=0.95)
+    ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(218, 214, 204), tint_amount=0.95, detail=0.18, rough=0.95)
+    ph.texture('sand', 'excavated_soil_wall', tile=1.8, tint=srgb(230, 228, 220), tint_amount=0.95, detail=0.16, rough=0.95)
+    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(214, 208, 196), tint_amount=0.94, detail=0.24, rough=0.95)
     ph.texture('gravel', 'sandy_gravel', tile=1.1, tint=srgb(222, 216, 204), tint_amount=0.9, detail=0.5)
     ph.texture('concrete', 'concrete_floor_02', tile=1.2, tint=srgb(224, 224, 220), tint_amount=0.92, detail=0.5, normal=0.8)
     ph.texture('conc_cut', 'concrete_floor_02', tile=0.9, tint=srgb(210, 212, 210), tint_amount=0.92, detail=0.6, normal=0.8)
@@ -342,6 +344,9 @@ def kit_looks():
     ph.texture('mattress', 'cotton_jersey', tile=0.3, tint=srgb(244, 244, 242), tint_amount=0.9, detail=0.5)
     ph.texture('pillow', 'cotton_jersey', tile=0.3, tint=srgb(246, 246, 244), tint_amount=0.9, detail=0.5)
     ph.texture('throw', 'knitted_fleece', tile=0.25, tint=srgb(*BUTTER), tint_amount=0.9, detail=0.6)
+    for m_, c_ in (('roll_s', SAGE), ('roll_b', DUSTY), ('roll_y', BUTTER), ('roll_w', (240, 238, 232))):
+        ph.texture(m_, 'knitted_fleece', tile=0.22, tint=srgb(*c_), tint_amount=0.9, detail=0.6)
+        ph.shade(m_, sheen=0.25)
     ph.texture('lounger', 'rough_linen', tile=0.4, tint=srgb(244, 244, 242), tint_amount=0.9, detail=0.5)
     ph.texture('stone_top', 'marble_01', tile=0.8, tint=srgb(242, 242, 240), tint_amount=0.6, rough=0.4, detail=0.6)
     for m in ('sofa', 'cush_b', 'cush_s', 'mattress', 'pillow', 'throw', 'duvet', 'rug', 'lounger'):
@@ -531,7 +536,7 @@ def build_ghost():
              ((x0, y1, za + 0.03), (x0, y1, zb_)), ((x1, y1, za + 0.03), (x1, y1, zb_)),
              ((x0, y0, za + 0.03), (x0, y1, za + 0.03)), ((x1, y0, za + 0.03), (x1, y1, za + 0.03))]
         for a, b in E:
-            add(nm + 'e', tube([a, b], 0.03, 8), 'ghost_e')
+            add(nm + 'e', tube([a, b], 0.055, 8), 'ghost_e')
 
 
 # ------------------------------------------------------------------------------------------- the concrete box
@@ -769,6 +774,9 @@ def build_stair():
         V4 = np.zeros((len(xs_c), 2, 3))
         V4[:, 0] = np.stack([xs_c, np.zeros_like(xs_c), cc + 0.16], 1); V4[:, 1] = np.stack([xs_c, np.full_like(xs_c, TUN_Y1 + 0.15), cc + 0.16], 1)
         add('tun', oriented(gtri(V4), (0, 0, 1)), 'concrete')
+        V5 = np.zeros((len(xs_c), 2, 3))                 # the ceiling slab in the section face (closes the seam)
+        V5[:, 0] = np.stack([xs_c, np.full_like(xs_c, -0.004), cc - 0.03], 1); V5[:, 1] = np.stack([xs_c, np.full_like(xs_c, -0.004), cc + 0.17], 1)
+        add('tun', oriented(gtri(V5), (0, -1, 0)), 'concrete')
     # the handrail on the north wall (oak on steel brackets) and a soft LED strip under it
     rail = [(x, TUN_Y1 - 0.06, tun_floor(x) + 0.92) for x in np.linspace(ST_X0 - 0.5, ST_X1 - 0.1, 14)]
     add('rail', tube(rail, 0.022, 10), 'oak_x')
@@ -998,10 +1006,11 @@ def build_sofa():
                       (x1 + 0.045, (ya + yb) / 2 + 0.12, zb - 0.06), (x1 + 0.022, (ya + yb) / 2 + 0.12, zb - 0.06)], 0.008, 8), 'handle')
         # contents: blankets (left part) and board games (right part)
         xm = (x0 + 0.07 + x1 - 0.02) / 2
-        if k == 0:
-            kp.folded(nm + 'c', x0 + 0.27, (ya + yb) / 2 - 0.19, za + 0.013, (0.36, 0.34, 0.06), [DUSTY, WHITE, SAGE], 4, rng, axis='y')
-            kp.folded(nm + 'c', x0 + 0.27, (ya + yb) / 2 + 0.19, za + 0.013, (0.36, 0.34, 0.06), [BUTTER, WHITE, (222, 206, 160)], 4, rng, axis='y')
-            kp.folded(nm + 'c', x1 - 0.16, (ya + yb) / 2, za + 0.013, (0.2, 0.6, 0.05), [SAGE, (200, 214, 196), WHITE], 5, rng, axis='y')
+        if k == 0:                                   # rolled knit blankets, side by side, and a folded stack
+            for q, (m_, yy) in enumerate((('roll_s', -0.31), ('roll_b', -0.11), ('roll_y', 0.09), ('roll_w', 0.29))):
+                yc, zc = (ya + yb) / 2 + yy, za + 0.013 + 0.092
+                add(nm + 'c', tube([(x0 + 0.10, yc, zc), (x1 - 0.24, yc, zc)], 0.092, 20), m_)
+            kp.folded(nm + 'c', x1 - 0.13, (ya + yb) / 2, za + 0.013, (0.16, 0.6, 0.05), [SAGE, (200, 214, 196), WHITE], 5, rng, axis='y')
         else:
             for g in range(3):
                 pal, sd = calm(20 + g)
@@ -1242,36 +1251,36 @@ F = FZ
 WX, WY = WIN
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 1.25, (look(0.34, 2.02, -3.55, WX, WY + 0.08, -0.9, 66), look(0.10, 2.42, -2.95, WX, WY + 0.06, -0.9, 66)), False),        # 0 hook: up through the window
-    (1.25, 3.18, (look(0.10, 2.42, -2.95, WX, WY + 0.06, -0.9, 66), look(2.30, 0.22, F + 1.62, -0.55, 2.75, F + 0.85, 62)), False),     # 1 fast pull down and back
-    (3.18, 4.55, (look(7.6, -9.2, 6.8, 0.6, 2.2, -0.6, 50), look(6.2, -8.0, 5.6, 0.4, 2.2, -0.8, 50)), True),                             # 2 the garden, whole
-    (4.55, 5.92, (look(6.2, -8.0, 5.6, 0.4, 2.2, -0.8, 50), look(3.8, -8.6, 1.2, 0.2, 2.2, -2.4, 54)), False),                            # 3 the ground cuts away
+    (0.00, 1.25, (look(0.62, 1.30, -3.45, WX, WY + 0.15, -1.05, 66), look(0.30, 1.80, -3.05, WX, WY + 0.12, -1.05, 66)), False),        # 0 hook: up through the window
+    (1.25, 3.18, (look(0.30, 1.80, -3.05, WX, WY + 0.12, -1.05, 66), look(2.30, 0.22, F + 1.62, -0.55, 2.75, F + 0.85, 62)), False),     # 1 fast pull down and back
+    (3.18, 4.55, (look(6.4, -7.6, 7.2, 0.2, 2.4, -1.2, 50), look(3.2, -4.6, 4.6, 0.0, 2.4, -1.4, 50)), True),                             # 2 the garden, whole
+    (4.55, 5.92, (look(3.2, -4.6, 4.6, 0.0, 2.4, -1.4, 50), look(3.8, -8.6, 1.2, 0.2, 2.2, -2.4, 54)), False),                            # 3 the ground cuts away
     (5.92, 7.55, (look(-6.4, -8.6, 2.6, 0.0, 2.0, -1.6, 54), look(-5.2, -8.2, 1.6, 0.0, 2.0, -2.0, 54)), True),                           # 4 empty lawn, the dig
-    (7.55, 9.44, (look(3.8, -7.6, -0.6, 0.0, 2.0, -2.7, 56), look(2.8, -7.0, -1.6, 0.0, 2.0, -3.0, 56)), True),                           # 5 deeper: twice a pool
+    (7.55, 9.44, (look(5.0, -10.2, 0.4, 0.0, 2.0, -2.6, 54), look(3.6, -9.6, -0.8, 0.0, 2.0, -2.8, 54)), True),                           # 5 deeper: twice a pool
     (9.44, 11.00, (look(6.4, -6.6, 1.2, 0.0, 2.0, -3.5, 56), look(5.4, -6.0, 0.5, 0.0, 2.0, -3.5, 56)), True),                            # 6 floor slab, cage
     (11.00, 12.40, (look(-3.6, -4.6, -2.0, 0.0, 2.2, -3.3, 60), look(-2.9, -4.2, -2.5, 0.0, 2.2, -3.3, 60)), True),                       # 7 walls rise (x-ray)
     (12.40, 13.85, (look(4.6, -8.0, 0.4, 0.0, 2.0, -3.0, 54), look(3.8, -7.4, -0.3, 0.0, 2.0, -3.1, 54)), True),                          # 8 roof slab, the dry room
     (13.85, 15.30, (look(-6.2, -6.2, 3.2, 0.0, 2.2, -1.3, 56), look(-5.2, -5.6, 2.5, 0.0, 2.2, -1.3, 56)), True),                         # 9 pool cage, walls
     (15.30, 16.40, (look(3.0, 0.55, -0.95, -1.4, 3.3, -1.55, 64), look(2.3, 0.85, -1.05, -1.6, 3.3, -1.55, 64)), True),                   # 10 tiles wave
-    (16.40, 17.56, (look(5.2, -7.2, 5.2, 0.0, 2.2, -1.0, 50), look(4.2, -6.6, 4.4, 0.0, 2.2, -1.1, 50)), True),                           # 11 coping, the empty pool
+    (16.40, 17.56, (look(0.9, -0.9, 6.8, 0.0, 2.2, -1.6, 50), look(0.5, 0.2, 5.6, 0.0, 2.2, -1.6, 50)), True),                           # 11 coping, the empty pool
     (17.56, 18.95, (look(1.75, 0.75, -0.62, WX, WY, -1.45, 60), look(1.40, 1.00, -0.88, WX, WY, -1.45, 60)), True),                       # 12 the dome goes in
     (18.95, 20.15, (look(0.95, 0.65, -1.30, WX, WY, -1.45, 56), look(0.62, 0.95, -1.34, WX, WY, -1.45, 56)), True),                       # 13 x-ray cut: thickness
-    (20.15, 21.45, (look(0.70, 1.70, -1.12, WX + 0.10, WY + 0.02, -1.33, 46), look(0.22, 2.05, -1.26, WX + 0.04, WY + 0.02, -1.33, 46)), True),         # 14 thicker than a hand
+    (20.15, 21.45, (look(0.62, 1.98, -1.10, WX + 0.08, WY + 0.04, -1.30, 40), look(0.30, 2.14, -1.20, WX + 0.05, WY + 0.04, -1.30, 40)), True),         # 14 thicker than a hand
     (21.45, 23.05, (look(2.6, -4.2, -0.5, WX, WY, -1.35, 56), look(2.0, -3.8, -0.8, WX, WY, -1.40, 56)), True),                           # 15 the water fills
     (23.05, 24.10, (look(1.6, -2.9, -0.95, WX, WY, -1.35, 56), look(0.9, -2.3, -1.20, WX, WY, -1.40, 56)), True),
     (24.10, 25.13, (look(-1.1, -0.9, -1.05, WX, WY, -1.42, 52), look(-0.7, -0.5, -1.22, WX, WY, -1.42, 52)), True),                         # 16 the pressure arrows
-    (25.13, 26.25, (look(7.8, -7.4, -0.4, 6.6, 1.0, -1.9, 56), look(6.0, -6.8, -1.2, 6.4, 1.0, -2.1, 56)), True),                         # 17 the stair pops in
+    (25.13, 26.25, (look(9.6, -8.6, 0.8, 7.4, 1.0, -0.9, 58), look(7.4, -8.2, -0.2, 6.6, 1.0, -1.5, 58)), True),                         # 17 the stair pops in
     (26.25, 27.40, (look(9.15, -3.4, 1.55, 9.75, 1.0, 1.0, 58), look(9.45, -2.6, 1.45, 9.75, 1.0, 1.0, 58)), True),                       # 18 the shed door
     (27.40, 28.93, (look(4.6, -3.4, F + 1.9, 4.2, 0.6, F + 0.9, 58), look(3.6, -3.2, F + 1.7, 3.2, 0.6, F + 0.9, 58)), True),              # 19 down the stair
     (28.93, 30.00, (look(-0.30, 0.55, F + 1.55, -1.75, 4.0, F + 1.25, 60), look(-0.55, 0.90, F + 1.50, -1.75, 4.0, F + 1.20, 60)), True),   # 20 shelves, books
     (30.00, 31.00, (look(0.55, 1.15, F + 1.05, 1.80, 4.0, F + 0.70, 60), look(0.85, 1.45, F + 0.95, 1.80, 4.0, F + 0.65, 60)), True),      # 21 baskets, boxes
     (31.00, 32.00, (look(-0.05, 2.35, F + 0.95, -1.20, 4.0, F + 0.45, 58), look(-0.25, 2.55, F + 0.85, -1.20, 4.0, F + 0.45, 58)), True),  # 22 towels, blankets
     (32.00, 33.27, (look(2.20, 0.25, F + 1.80, -0.6, 2.9, F + 0.70, 62), look(1.80, 0.30, F + 1.60, -0.6, 2.9, F + 0.70, 62)), True),     # 23 bed, rug, cabinet
-    (33.27, 34.60, (look(0.45, 0.20, F + 1.25, -2.1, 1.45, F + 0.30, 60), look(0.10, 0.45, F + 1.15, -2.1, 1.45, F + 0.30, 60)), True),   # 24 the sofa drawers
-    (34.60, 35.75, (look(-0.95, 0.75, F + 1.25, -1.85, 1.85, F + 0.20, 58), look(-1.10, 0.95, F + 1.20, -1.85, 1.85, F + 0.20, 58)), True),  # 25 into a drawer
+    (33.27, 34.60, (look(0.35, 0.25, F + 1.65, -1.70, 1.40, F + 0.20, 60), look(0.05, 0.45, F + 1.50, -1.70, 1.40, F + 0.20, 60)), True),   # 24 the sofa drawers
+    (34.60, 35.75, (look(-0.55, 0.55, F + 1.40, -1.55, 0.95, F + 0.20, 56), look(-0.75, 1.05, F + 1.30, -1.55, 1.40, F + 0.20, 56)), True),  # 25 into a drawer
     (35.75, 37.20, (look(0.95, 0.60, F + 1.35, 2.35, 2.30, F + 0.85, 58), look(1.30, 0.85, F + 1.30, 2.35, 2.30, F + 0.85, 58)), True),   # 26 the lamp
-    (37.20, 38.60, (look(1.25, 1.05, F + 1.00, 0.0, 2.80, F + 1.60, 70), look(1.10, 1.25, F + 1.05, 0.0, 2.80, F + 1.62, 70)), True),       # 27 payoff: on the bed
-    (38.60, FINAL_T, (look(2.2, -4.6, -2.0, 0.0, 2.4, -2.6, 56), look(1.7, -4.2, -2.1, 0.0, 2.4, -2.6, 56)), True),                       # 28 payoff: the section
+    (37.20, 38.60, (look(1.75, 2.20, F + 0.90, 0.05, 3.20, -2.92, 80), look(1.60, 2.36, F + 0.95, 0.05, 3.20, -2.88, 80)), True),       # 27 payoff: on the bed
+    (38.60, FINAL_T, (look(1.5, -2.9, -2.1, 0.0, 2.4, -2.35, 60), look(1.0, -2.5, -2.2, 0.0, 2.4, -2.35, 60)), True),                       # 28 payoff: the section
     (FINAL_T, 41.55, (look(8.8, -9.8, 5.2, 1.4, 2.2, -2.0, 50), look(6.4, -11.0, 4.0, 1.0, 2.2, -2.1, 50)), True),
     (41.55, DUR, (look(-5.8, -8.6, 2.6, 0.2, 2.2, -2.2, 52), look(-3.6, -7.6, 1.6, 0.4, 2.2, -2.4, 52)), True),                         # 29 final wide
 ]
@@ -1315,7 +1324,7 @@ def camera(t):
             if i == 0:
                 s = 0.5 * u + 0.5 * (1 - (1 - u) ** 2)
                 c = _pose(a, b, s)
-                c['yaw'] += 55.0 * (1 - (1 - u) ** 2) - 55.0
+                c['yaw'] += 35.0 * (1 - (1 - u) ** 2) - 35.0
                 return shake(c, t)
             elif i == 1:
                 s = smooth(u) * 0.35 + 0.65 * (1 - (1 - u) ** 3)
@@ -1517,8 +1526,8 @@ def swim_pose(ph_):
 
 SWIMS = [(-0.55, 1.75, (-2.5, 2.48), (2.5, 2.74)),     # (t0, t1, start xy, end xy) on the real clock
          (3.0, 6.0, (-2.4, 3.1), (2.6, 2.2)),
-         (36.9, 40.2, (-2.6, 2.35), (2.4, 2.85)),
-         (40.2, 43.6, (2.9, 3.3), (-2.2, 1.9))]
+         (36.8, 39.4, (-2.2, 2.45), (2.0, 2.75)),
+         (39.4, 43.6, (2.9, 3.3), (-2.2, 1.9))]
 
 
 def sw_state(t):
@@ -1542,7 +1551,7 @@ def _swim_M(x, y, yaw, bob=0.0):
 
 
 def _swim_z(t):
-    return -0.98 if t < 3.0 else SW_Z
+    return -1.08 if (t < 3.0 or 36.8 <= t < 39.4) else SW_Z
 
 
 # ------------------------------------------------------------------------------------------- the woman
@@ -1658,9 +1667,9 @@ def timeline():
             if a > 0.55:
                 return I4, False
             u = a / 0.55
-            p = c + np.array([(j - 3.5) * 0.35 * u, -3.0 * u, 4.0 * u * (1.5 - 0.6 * u)])
+            p = c + np.array([(j - 3.5) * 0.35 * u, 2.5 * u, 4.0 * u * (1.5 - 0.6 * u)])
             rot = R('x', 0.9 * u * (1 if j % 2 else -1)) @ R('y', 0.6 * u)
-            s = 1.0 - 0.95 * smooth(c01((u - 0.35) / 0.65))
+            s = 1.0 - 0.95 * smooth(c01((u - 0.15) / 0.6))
             return T(*p) @ rot @ S(s, s, s) @ T(*(-c)), True
         tl.custom(nm, df)
     for k, t0 in enumerate(DIG_T):
@@ -1749,7 +1758,7 @@ def timeline():
             s = pop_s(tt, t0, 0.16)
             if s <= 0:
                 return I4, False
-            return T(0, 0, 0.25 * (1 - min(1.0, s))), True
+            return T(0, 0, 0.7 * (1 - min(1.0, s))), True
         frontify(nm, tf)
         evd(t0 + 0.03, f'tile{q}', 0.35, 'tink', freq=2300 + 90 * q)
     frontify('coping', drop_f(COP_T, 0.2, 0.5, 0.02))
@@ -2144,10 +2153,10 @@ def _water_shader(m, nfr, fps):
     L.new(mxm.outputs['Value'], mx2.inputs['Fac']); L.new(mx.outputs['Shader'], mx2.inputs[1]); L.new(tr2.outputs['BSDF'], mx2.inputs[2])
     # seen from below (a back face): mostly clear turquoise with a soft sheen, so the swimmer and the sky show through
     geo = N.new('ShaderNodeNewGeometry')
-    tru = N.new('ShaderNodeBsdfTransparent'); tru.inputs['Color'].default_value = (0.50, 0.86, 0.92, 1.0)
+    tru = N.new('ShaderNodeBsdfTransparent'); tru.inputs['Color'].default_value = (0.26, 0.72, 0.82, 1.0)
     glu = N.new('ShaderNodeBsdfGlossy'); glu.inputs['Roughness'].default_value = 0.08
     L.new(bu.outputs['Normal'], glu.inputs['Normal'])
-    emu = N.new('ShaderNodeEmission'); emu.inputs['Color'].default_value = (0.25, 0.76, 0.86, 1.0); emu.inputs['Strength'].default_value = 0.40
+    emu = N.new('ShaderNodeEmission'); emu.inputs['Color'].default_value = (0.08, 0.60, 0.76, 1.0); emu.inputs['Strength'].default_value = 0.70
     mu = N.new('ShaderNodeMixShader'); mu.inputs['Fac'].default_value = 0.10
     L.new(tru.outputs['BSDF'], mu.inputs[1]); L.new(glu.outputs['BSDF'], mu.inputs[2])
     au = N.new('ShaderNodeAddShader'); L.new(mu.outputs['Shader'], au.inputs[0]); L.new(emu.outputs['Emission'], au.inputs[1])
@@ -2417,7 +2426,7 @@ def world_hook(bpy, sc, world):
             sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0), (26.20, 0.0), (26.30, 0.15), (27.35, 0.15), (27.45, 0.0), (28.88, 0.0), (28.98, 0.28), (38.55, 0.28), (38.65, 0.0), (43.0, 0.0)]                  # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, -0.28), (1.20, -0.28), (1.60, 0.0), (26.20, 0.0), (26.30, 0.15), (27.35, 0.15), (27.45, 0.0), (28.88, 0.0), (28.98, 0.28), (38.55, 0.28), (38.65, 0.0), (43.0, 0.0)]                  # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
