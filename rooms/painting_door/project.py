@@ -209,6 +209,7 @@ def materials():
     mat('ceiling', col=srgb(249, 249, 248))
     mat('ground', col=srgb(236, 237, 238), emis=(0.80, 0.80, 0.81))
     mat('cutface', col=srgb(252, 252, 251), emis=(0.10, 0.10, 0.10), rough=0.8)
+    mat('cavity', tex=3, col=srgb(186, 200, 218), p=(0.03,))
     mat('white_cab', col=srgb(245, 245, 243), rough=0.42)
     mat('white_in', col=srgb(240, 240, 238))
     wood_mats('oak', srgb(224, 200, 166), seed=3.0)
@@ -216,7 +217,7 @@ def materials():
     mat('rafter', tex=3, col=srgb(230, 208, 172), p=(0.02,))
     mat('joist', tex=3, col=srgb(214, 190, 152), p=(0.03,))
     mat('boards', tex=3, col=srgb(232, 216, 188), p=(0.03,))                 # roof sarking seen from inside (before)
-    mat('insul', tex=6, col=srgb(240, 222, 170))                             # warm pale insulation batts
+    mat('insul', tex=6, col=srgb(246, 234, 196))                             # warm pale insulation batts
     mat('slate', tex=3, col=srgb(176, 184, 196), p=(0.03,))
     mat('canvas', col=srgb(170, 190, 180), rough=0.7)                        # the painting (Blender: paint_art.png)
     mat('backdrop', tex=9, emis=(1.35, 1.35, 1.35), p=(0.0, 1.0))
@@ -316,21 +317,27 @@ def build_landing():
     add('lwall_e', box(LW - 0.012, 0.012, 0, LW, LD - 0.012, 0.07), 'white_cab')
     # north wall: a grid of pieces around the opening (x-ray pockets, the section cut at ZC)
     x0, x1, oz0, oz1 = OP
-    add('nw_a', box(-0.12, LD, -0.012, 0.80, NW1, HL), 'wall')
+    add('nw_a', box(-0.12, LD, -0.012, 0.55, NW1, HL), 'wall')
     add('nw_b', box(2.40, LD, -0.012, LW + 0.12, NW1, HL), 'wall')
-    add('nw_cb', box(0.80, LD, -0.012, x0, NW1, oz0), 'wall')              # west jamb column, under the pocket
-    add('xh_lo', box(0.80, LD, oz0, x0, NW1, ZC), 'wall')                 # hinge pocket (fades), lower half
-    add('xh_hi', box(0.80, LD, ZC, x0, NW1, oz1), 'wall')                 # hinge pocket, upper half
-    add('nw_ct', box(0.80, LD, oz1, x0, NW1, HL), 'wall')
+    add('nw_cb', box(0.55, LD, -0.012, x0, NW1, oz0), 'wall')              # west jamb column, under the pocket
+    PK = LD + 0.075                                                          # pockets: the front skin fades, a back stays
+    add('xh_lo', box(0.55, LD, oz0, x0, PK, ZC), 'wall')                  # hinge pocket (fades), lower half
+    add('xh_hi', box(0.55, LD, ZC, x0, PK, oz1), 'wall')                  # hinge pocket, upper half
+    add('pk_back', box(0.55, PK + 0.028, oz0, x0, NW1, oz1), 'cavity')
+    add('pk_back', box(0.55, PK, oz0, 0.60, PK + 0.028, oz1), 'joist')         # a stud and the jamb timber in the cavity
+    add('pk_back', box(1.06, PK, oz0, x0, PK + 0.028, oz1), 'joist')
+    add('pk_back', box(x1, PK + 0.028, oz0, 2.40, NW1, 0.80), 'cavity')
+    add('pk_back', box(2.35, PK, oz0, 2.40, PK + 0.028, 0.80), 'joist')
+    add('nw_ct', box(0.55, LD, oz1, x0, NW1, HL), 'wall')
     add('nw_sill', box(x0, LD, -0.012, x1, NW1, oz0), 'wall')
     add('nw_head', box(x0, LD, oz1, x1, NW1, HL), 'wall')
     add('nw_eb', box(x1, LD, -0.012, 2.40, NW1, oz0), 'wall')
-    add('xl_pk', box(x1, LD, oz0, 2.40, NW1, 0.80), 'wall')               # latch pocket (fades)
+    add('xl_pk', box(x1, LD, oz0, 2.40, PK, 0.80), 'wall')                # latch pocket (fades)
     add('nw_em', box(x1, LD, 0.80, 2.40, NW1, ZC), 'wall')
     add('nw_eh', box(x1, LD, ZC, 2.40, NW1, oz1), 'wall')
     add('nw_et', box(x1, LD, oz1, 2.40, NW1, HL), 'wall')
     # cut caps at the section height (visible only in the top-down section)
-    for nm, a, b in (('cap_w', 0.80, x0), ('cap_e', x1, 2.40)):
+    for nm, a, b in (('cap_w', 0.55, x0), ('cap_e', x1, 2.40)):
         add('cap_sec', box(a, LD, ZC - 0.002, b, NW1, ZC), 'cutface')
     # skirting
     for b in (box(0.0, LD - 0.012, 0, 1.02, LD, 0.07), box(2.18, LD - 0.012, 0, LW, LD, 0.07),
@@ -418,11 +425,11 @@ DOOR_PIECES = ['dr_lo', 'dr_hi', 'dr_fr_lo', 'dr_fr_hi', 'dr_cv_lo', 'dr_cv_hi',
 def build_hardware():
     """Concealed hinges in the west jamb, the magnetic latch in the east jamb, the gap outline (line 5)."""
     for i, zh in enumerate((0.72, 1.78)):
-        add(f'hinge{i}', box(0.98, LD + 0.012, zh - 0.08, OP[0], NW1 - 0.012, zh + 0.08), 'hinge_m')     # jamb body
+        add(f'hinge{i}', box(0.88, LD + 0.012, zh - 0.10, OP[0], NW1 - 0.012, zh + 0.10), 'hinge_m')     # jamb body
         add(f'hinge{i}', tube([(1.08, LD + 0.02, zh - 0.08), (1.08, LD + 0.02, zh + 0.08)], 0.014, 12), 'hinge_m')
         # glowing outline around the pocketed hinge
-        o = [(0.965, LD - 0.003, zh - 0.095), (1.12, LD - 0.003, zh - 0.095), (1.12, LD - 0.003, zh + 0.095),
-             (0.965, LD - 0.003, zh + 0.095), (0.965, LD - 0.003, zh - 0.095)]
+        o = [(0.86, LD - 0.003, zh - 0.12), (1.12, LD - 0.003, zh - 0.12), (1.12, LD - 0.003, zh + 0.12),
+             (0.86, LD - 0.003, zh + 0.12), (0.86, LD - 0.003, zh - 0.12)]
         add(f'hglow{i}', tube(o, 0.005, 6, caps=True), 'xr_glow')
     add('latch', box(OP[1], LD + 0.015, 0.43, OP[1] + 0.10, NW1 - 0.015, 0.55), 'magnet')
     add('latch', box(OP[1], LD + 0.02, 0.445, OP[1] + 0.006, NW1 - 0.02, 0.535), 'steel_m')
@@ -767,7 +774,7 @@ def build():
         add('w_book', xform(box(0.004 if sg > 0 else -0.146, -0.100, 0.004, 0.146 if sg > 0 else -0.004, 0.100, 0.016), Mp), 'page')
     if ph is not None and KIT:
         kit_looks()
-        ph.model('plant', 'potted_plant_04', at=(0.42, 2.02, 0.0), height=1.05, yaw=30)
+        ph.model('plant', 'potted_plant_04', at=(0.34, 0.42, 0.0), height=1.05, yaw=30)
         ph.model('a_plant', 'potted_plant_01', at=(DESK[1] - 0.18, DESK[3] - 0.15, DESK[4]), height=0.36, yaw=200)
         ph.model('vase', 'ceramic_vase_02', at=(3.00, 0.80, 0.83), height=0.28, yaw=10)
         ph.model('apples', 'food_apple_01', at=(3.03, 1.18, 0.83), height=0.075, yaw=30)
@@ -775,8 +782,8 @@ def build():
         ph.model('a_bask', 'wicker_basket_02', at=(0.55, 0.55, FA), height=0.30, yaw=15)
         ph.credits(HERE)
     else:
-        add('plant', lathe([(0, 0), (0.16, 0), (0.18, 0.32), (0, 0.32)], 20, (0.42, 2.02)), 'ceramic')
-        add('plant', ellipsoid((0.42, 2.02, 0.72), (0.30, 0.30, 0.40), 14), 'leaf2')
+        add('plant', lathe([(0, 0), (0.16, 0), (0.18, 0.32), (0, 0.32)], 20, (0.34, 0.42)), 'ceramic')
+        add('plant', ellipsoid((0.34, 0.42, 0.72), (0.30, 0.30, 0.40), 14), 'leaf2')
         add('a_plant', ellipsoid((DESK[1] - 0.18, DESK[3] - 0.15, DESK[4] + 0.18), (0.12, 0.12, 0.18), 10), 'leaf2')
         add('vase', lathe([(0, 0.83), (0.06, 0.83), (0.07, 0.95), (0.03, 1.10), (0, 1.10)], 18, (3.00, 0.80)), 'ceramic')
         add('apples', ellipsoid((3.03, 1.18, 0.87), (0.04, 0.04, 0.04), 8), 'c_coral')
@@ -798,29 +805,35 @@ A = FA
 # (t0, t1, (start, end)) or (t0, t1, 'path_name'); every shot starts where the previous one ends: a hard cut
 ST = [
     (0.00, 2.88, 'hook'),                                                                                              # 0 hook
-    (2.88, 4.60, (look(0.35, 0.22, 1.58, 1.95, 2.40, 1.18, 74), look(0.80, 0.30, 1.52, 1.80, 2.40, 1.18, 70))),        # 1 the plain landing
-    (4.60, 6.62, (look(2.55, 0.70, 1.32, 1.60, 2.40, 1.25, 70), look(2.15, 0.62, 1.36, 1.60, 2.40, 1.25, 66))),        # 2 an ordinary picture
-    (6.62, 8.40, (look(2.75, 0.85, 1.45, 1.20, 2.40, 1.25, 68), look(2.50, 0.95, 1.42, 1.12, 2.40, 1.22, 64))),        # 3 x-ray: the leaf, the pocket
-    (8.40, 10.83, (look(1.85, 1.40, 1.42, 0.98, 2.42, 1.25, 60), look(1.68, 1.52, 1.34, 0.98, 2.42, 1.22, 56))),       # 4 the hinges
-    (10.83, 12.40, (look(1.28, 0.72, 1.10, 2.28, 2.30, 0.52, 54), look(1.42, 0.86, 1.00, 2.26, 2.32, 0.50, 48))),      # 5 press the corner
-    (12.40, 14.68, (look(2.95, 0.45, 2.25, 1.45, 2.00, 0.85, 74), look(2.75, 0.32, 2.32, 1.40, 2.00, 0.85, 74))),      # 6 it swings open
-    (14.68, 16.55, (P(1.60, 2.05, 2.55, 90.0, -87.0, 80), P(1.62, 2.07, 2.42, 97.0, -88.0, 80))),                      # 7 top-down section
-    (16.55, 18.14, (look(2.56, 2.05, 1.05, 2.12, 2.40, 1.30, 56), look(2.46, 2.00, 1.55, 2.13, 2.40, 1.62, 54))),      # 8 no edge shows
-    (18.14, 19.85, (look(2.70, 1.15, 0.70, 1.55, 3.60, 1.35, 72), look(2.62, 1.35, 1.35, 1.55, 4.20, 1.95, 72))),      # 9 money shot: treads
-    (19.85, 21.48, (look(3.30, 2.90, 1.45, 1.60, 3.20, 1.15, 70), look(3.30, 3.85, 2.25, 1.60, 4.20, 1.85, 70))),      # 10 she climbs
-    (21.48, 23.00, (look(1.60, -3.70, 4.70, 1.60, 2.60, 3.45, 60), look(1.95, -3.30, 4.55, 1.60, 2.60, 3.45, 58))),    # 11 section: floorboards
-    (23.00, 24.45, (look(0.25, 0.45, A + 0.95, 2.80, 2.70, A + 1.75, 76), look(0.40, 0.80, A + 1.00, 2.80, 2.90, A + 1.70, 74))),   # 12 insulation
-    (24.45, 26.20, (look(0.55, 0.75, A + 1.00, 2.45, 2.10, A + 1.85, 72), look(0.80, 1.05, A + 1.05, 2.45, 2.10, A + 1.75, 70))),   # 13 plaster + roof window
-    (26.20, 27.40, (look(1.75, 0.50, A + 1.40, 0.05, 1.90, A + 0.35, 70), look(1.62, 0.72, A + 1.30, 0.05, 1.90, A + 0.35, 66))),   # 14 west drawers
-    (27.40, 28.60, (look(1.15, 2.15, A + 1.05, 3.05, 0.85, A + 0.45, 66), look(1.28, 2.02, A + 0.98, 3.05, 0.90, A + 0.42, 63))),   # 15 east cubbies
-    (28.60, 30.02, (look(2.38, 2.85, A + 1.30, 3.10, 5.40, A + 0.40, 70), look(2.40, 3.10, A + 1.25, 3.10, 5.50, A + 0.40, 66))),   # 16 north storage
-    (30.02, 31.20, (look(1.15, 1.15, A + 1.15, 3.05, 2.10, A + 0.45, 66), look(1.32, 1.32, A + 1.10, 3.05, 2.10, A + 0.45, 62))),   # 17 window seat
-    (31.20, 32.30, (look(1.40, 2.95, A + 1.35, 0.10, 4.40, A + 0.70, 66), look(1.22, 3.10, A + 1.30, 0.10, 4.40, A + 0.70, 63))),   # 18 desk
-    (32.30, 33.88, (look(2.05, 6.25, A + 1.80, 1.45, 0.50, A + 0.70, 74), look(1.80, 6.15, A + 1.75, 1.50, 0.50, A + 0.70, 72))),   # 19 lights on
-    (33.88, 35.45, (look(2.15, 0.35, A + 1.55, 3.10, 2.02, A + 0.80, 60), look(2.30, 0.50, A + 1.48, 3.10, 2.02, A + 0.78, 56))),   # 20 she reads
-    (35.45, 37.45, 'pull'),                                                                                            # 21 pull back, it shuts
-    (37.45, DUR, (look(5.60, -4.40, 4.10, 1.50, 2.80, 2.55, 58), look(4.60, -5.10, 4.40, 1.55, 2.80, 2.65, 56))),       # 22 the cutaway, orbit
+    (2.88, 3.95, (look(0.85, 0.22, 0.55, 1.70, 2.40, 0.95, 74), look(1.50, 0.26, 0.78, 1.85, 2.40, 1.05, 72))),        # 1 low slide: the rug lands
+    (3.95, 5.15, (look(1.95, 0.25, 1.35, 3.00, 1.50, 0.95, 70), look(1.55, 0.30, 1.42, 2.75, 1.85, 1.05, 70))),        # 2 the console fills
+    (5.15, 6.62, (look(1.60, 0.15, 1.40, 1.60, 2.40, 1.25, 72), look(1.75, 0.85, 1.38, 1.60, 2.40, 1.25, 66))),        # 3 push in: an ordinary picture
+    (6.62, 7.95, (look(2.75, 0.85, 1.45, 1.25, 2.40, 1.25, 68), look(2.05, 0.60, 1.50, 1.05, 2.40, 1.22, 66))),        # 4 x-ray: the pocket, the leaf
+    (7.95, 9.25, (look(1.70, 1.50, 2.00, 0.95, 2.42, 1.70, 56), look(1.62, 1.55, 0.95, 0.95, 2.42, 0.78, 56))),        # 5 the hinges (crane down)
+    (9.25, 10.83, (look(1.85, 1.30, 2.40, 1.08, 2.35, 1.00, 62), look(1.62, 1.38, 2.30, 1.10, 2.35, 1.00, 58))),       # 6 test swing from above-west
+    (10.83, 12.40, (look(1.28, 0.72, 1.10, 2.28, 2.30, 0.52, 54), look(1.42, 0.86, 1.00, 2.26, 2.32, 0.50, 48))),      # 7 press the corner
+    (12.40, 13.75, (look(2.95, 0.45, 2.25, 1.45, 2.00, 0.85, 74), look(2.70, 0.32, 2.30, 1.40, 2.00, 0.85, 74))),      # 8 it swings open
+    (13.75, 14.68, (look(1.95, 0.95, 0.60, 1.60, 3.50, 1.30, 70), look(1.78, 1.50, 0.82, 1.60, 3.60, 1.40, 68))),      # 9 push at the empty shaft
+    (14.68, 16.40, (P(1.60, 2.05, 2.55, 90.0, -87.0, 80), P(1.62, 2.07, 2.42, 100.0, -88.0, 80))),                     # 10 top-down section
+    (16.40, 18.14, (look(0.50, 2.02, 1.32, 1.70, 2.40, 1.25, 62), look(1.85, 2.02, 1.18, 3.05, 2.40, 1.20, 62))),      # 11 track along the frame
+    (18.14, 19.85, (look(2.70, 1.15, 0.70, 1.55, 3.60, 1.35, 72), look(2.62, 1.35, 1.35, 1.55, 4.20, 1.95, 72))),      # 12 money shot: treads
+    (19.85, 21.48, (look(3.30, 2.90, 1.45, 1.60, 3.20, 1.15, 70), look(3.30, 3.85, 2.25, 1.60, 4.20, 1.85, 70))),      # 13 she climbs
+    (21.48, 22.95, (look(1.60, -3.70, 4.70, 1.60, 2.60, 3.45, 60), look(2.15, -3.10, 4.45, 1.60, 2.60, 3.40, 58))),    # 14 section: floorboards
+    (22.95, 24.45, (look(0.25, 0.45, A + 0.75, 2.80, 2.40, A + 1.85, 76), look(0.45, 1.10, A + 1.15, 2.80, 3.10, A + 1.65, 72))),   # 15 insulation
+    (24.45, 25.25, (look(1.10, 0.40, A + 1.25, 1.60, 3.60, A + 1.60, 76), look(1.40, 0.70, A + 1.30, 1.70, 3.60, A + 1.55, 74))),   # 16 plaster fades in
+    (25.25, 26.20, (look(0.70, 1.05, A + 0.95, 2.45, 2.10, A + 1.95, 70), look(0.85, 1.25, A + 1.05, 2.45, 2.10, A + 1.80, 66))),   # 17 the roof window
+    (26.20, 27.40, (look(1.75, 0.50, A + 1.40, 0.05, 1.90, A + 0.35, 70), look(1.55, 0.80, A + 1.28, 0.05, 1.95, A + 0.35, 66))),   # 18 west drawers
+    (27.40, 28.60, (look(1.15, 2.15, A + 1.05, 3.05, 0.85, A + 0.45, 66), look(1.35, 1.95, A + 0.95, 3.05, 0.90, A + 0.42, 63))),   # 19 east cubbies
+    (28.60, 30.02, (look(2.38, 2.85, A + 1.30, 3.10, 5.40, A + 0.40, 70), look(2.42, 3.25, A + 1.20, 3.10, 5.60, A + 0.40, 66))),   # 20 north storage
+    (30.02, 31.20, (look(1.15, 1.15, A + 1.15, 3.05, 2.10, A + 0.45, 66), look(1.40, 1.45, A + 1.05, 3.05, 2.10, A + 0.45, 62))),   # 21 window seat
+    (31.20, 32.30, (look(1.40, 2.95, A + 1.35, 0.10, 4.40, A + 0.70, 66), look(1.15, 3.15, A + 1.25, 0.10, 4.40, A + 0.70, 62))),   # 22 desk
+    (32.30, 33.88, (look(2.05, 6.25, A + 1.80, 1.45, 0.50, A + 0.70, 74), look(1.70, 5.95, A + 1.65, 1.50, 0.50, A + 0.70, 70))),   # 23 lights on
+    (33.88, 35.45, (look(2.00, 0.30, A + 1.60, 3.10, 2.02, A + 0.80, 60), look(2.55, 0.55, A + 1.40, 3.10, 2.05, A + 0.78, 54))),   # 24 she reads
+    (35.45, 37.45, 'pull'),                                                                                            # 25 pull back, it shuts
+    (37.45, DUR, (look(5.90, -4.10, 4.30, 1.50, 2.80, 2.55, 58), look(3.90, -5.40, 4.00, 1.55, 2.80, 2.60, 55))),      # 26 the cutaway, orbit
 ]
+PAN = 9.0                                        # degrees of slow pan across every plain shot (alternating sides)
+NO_PAN = (10, 26)
 CUTS = [s[0] for s in ST[1:]]
 
 
@@ -886,18 +899,21 @@ def camera(t):
             if st == 'pull':
                 return keyed_cam(PULL_KEYS, t)
             s = math.sin(math.pi * u / 2) if i == len(ST) - 1 else u
-            return _pose(st[0], st[1], s)
+            c = _pose(st[0], st[1], s)
+            if i not in NO_PAN:
+                c['yaw'] += PAN * (1 if i % 2 else -1) * (s - 0.5)
+            return c
     return _pose(*ST[-1][2], 1.0)
 
 
 # ------------------------------------------------------------------------------------------- beat sheet (seconds)
 HOOK_END = 2.88
 DOOR_HOOK = (0.0, 0.80)                          # 35 deg at frame 0 -> fully open
-POP_L = dict(rug=3.02, plant=3.30, console=3.55, lamp=3.80, vase=3.95, apples=4.05, eart=4.25, plight=5.05)
+POP_L = dict(rug=3.08, plant=3.40, console=4.10, lamp=4.34, vase=4.48, apples=4.58, eart=4.78, plight=5.34)
 XR_T = (6.80, 7.30, 10.70, 10.83)                # hinge pocket fade in, full, fade out, gone
-OUTL_T = (7.45, 8.40)                            # door-leaf outline glow
-HG_T = (8.70, 8.95)                              # each hinge glows (tink)
-TEST_T = (9.35, 9.85, 10.05, 10.55)              # test swing: open, opened, close, shut (22 deg)
+OUTL_T = (7.40, 7.95)                            # door-leaf outline glow
+HG_T = (8.20, 8.62)                              # each hinge glows (tink)
+TEST_T = (9.42, 9.92, 10.08, 10.58)              # test swing: open, opened, close, shut (22 deg)
 PRESS_T = (11.10, 11.38, 11.62)                  # hand on, press (click), hand off
 XL_T = (11.30, 11.55, 12.35, 12.40)              # latch pocket fade
 PULSE_T = (11.70, 12.15)
@@ -959,7 +975,7 @@ def section(t):
     if REST:
         return 'final' if REST_SEC else None
     i = shot(t)
-    return {7: 'top', 9: 'stair', 10: 'stair', 11: 'attic', 22: 'final'}.get(i)
+    return {10: 'top', 12: 'stair', 13: 'stair', 14: 'attic', 26: 'final'}.get(i)
 
 
 def door_angle(t):
@@ -1081,13 +1097,13 @@ BLENDER = dict(
     geo_bevel=0.004,
     geo_bevel_skip=('w_', 'room', 'ground', 'backdrop', 'gsky', 'rsky', 'blinds', 'lceil', 'downl', 'cap_', 'dr_cap', 'dr_outline',
                     'hglow', 'lglow', 'pulse', 'gapline', 'strip', 'ins', 'plaster', 'roof', 'rafters', 'a_scut', 'a_cut', 'lcut',
-                    'sh_cap', 'gable', 'knee', 'joists', 'a_base', 'shaft', 'sh_', 'nw_', 'xh_', 'xl_', 'lwall', 'lfloor', 's_str'),
+                    'sh_cap', 'gable', 'knee', 'pk_back', 'joists', 'a_base', 'shaft', 'sh_', 'nw_', 'xh_', 'xl_', 'lwall', 'lfloor', 's_str'),
     transparent_bounces=8,
 )
 
 
 # ------------------------------------------------------------------------------------------- timeline
-TOP_HIDE = ['xh_hi', 'nw_head', 'nw_eh', 'nw_et', 'nw_ct', 'plight', 'dr_hi', 'dr_fr_hi', 'dr_cv_hi', 'hinge1', 'hglow1', 'dr_outline']
+TOP_HIDE = ['plant', 'xh_hi', 'nw_head', 'nw_eh', 'nw_et', 'nw_ct', 'plight', 'dr_hi', 'dr_fr_hi', 'dr_cv_hi', 'hinge1', 'hglow1', 'dr_outline']
 STAIR_HIDE = ['nw_b', 'nw_eb', 'xl_pk', 'nw_em', 'nw_eh', 'nw_et', 'sh_e', 'lwall_e', 'eart', 'latch', 'lglow']
 ATTIC_HIDE = ['gable_s', 'gsky', 'rsky']
 FINAL_HIDE = ['gable_s', 'gsky', 'rsky', 'lwall_e', 'nw_b', 'nw_eb', 'xl_pk', 'nw_em', 'nw_eh', 'nw_et', 'sh_e', 'eart', 'latch',
