@@ -1188,7 +1188,7 @@ COP_T = 16.52
 RING_T = 17.66
 DOME_T0, DOME_LAND = 17.78, 18.56
 DCUT = (18.95, 21.45)                             # the dome's south half hides (x-ray cut)
-HAND_T = (20.22, 20.58)
+HAND_T = (20.22, 20.80)
 FILL = (21.52, 23.00)                             # the water fills
 ARW = (23.12, 24.62)
 SEAT_T = 23.96
@@ -1242,7 +1242,7 @@ F = FZ
 WX, WY = WIN
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 1.25, (look(0.22, 2.22, -3.30, WX, WY + 0.08, -0.9, 66), look(0.10, 2.42, -2.95, WX, WY + 0.06, -0.9, 66)), False),        # 0 hook: up through the window
+    (0.00, 1.25, (look(0.34, 2.02, -3.55, WX, WY + 0.08, -0.9, 66), look(0.10, 2.42, -2.95, WX, WY + 0.06, -0.9, 66)), False),        # 0 hook: up through the window
     (1.25, 3.18, (look(0.10, 2.42, -2.95, WX, WY + 0.06, -0.9, 66), look(2.30, 0.22, F + 1.62, -0.55, 2.75, F + 0.85, 62)), False),     # 1 fast pull down and back
     (3.18, 4.55, (look(7.6, -9.2, 6.8, 0.6, 2.2, -0.6, 50), look(6.2, -8.0, 5.6, 0.4, 2.2, -0.8, 50)), True),                             # 2 the garden, whole
     (4.55, 5.92, (look(6.2, -8.0, 5.6, 0.4, 2.2, -0.8, 50), look(3.8, -8.6, 1.2, 0.2, 2.2, -2.4, 54)), False),                            # 3 the ground cuts away
@@ -1256,10 +1256,10 @@ ST = [
     (16.40, 17.56, (look(5.2, -7.2, 5.2, 0.0, 2.2, -1.0, 50), look(4.2, -6.6, 4.4, 0.0, 2.2, -1.1, 50)), True),                           # 11 coping, the empty pool
     (17.56, 18.95, (look(1.75, 0.75, -0.62, WX, WY, -1.45, 60), look(1.40, 1.00, -0.88, WX, WY, -1.45, 60)), True),                       # 12 the dome goes in
     (18.95, 20.15, (look(0.95, 0.65, -1.30, WX, WY, -1.45, 56), look(0.62, 0.95, -1.34, WX, WY, -1.45, 56)), True),                       # 13 x-ray cut: thickness
-    (20.15, 21.45, (look(0.42, 1.88, -1.22, WX + 0.08, WY + 0.02, -1.33, 46), look(0.32, 2.00, -1.24, WX + 0.06, WY + 0.02, -1.33, 46)), True),         # 14 thicker than a hand
+    (20.15, 21.45, (look(0.70, 1.70, -1.12, WX + 0.10, WY + 0.02, -1.33, 46), look(0.22, 2.05, -1.26, WX + 0.04, WY + 0.02, -1.33, 46)), True),         # 14 thicker than a hand
     (21.45, 23.05, (look(2.6, -4.2, -0.5, WX, WY, -1.35, 56), look(2.0, -3.8, -0.8, WX, WY, -1.40, 56)), True),                           # 15 the water fills
     (23.05, 25.13, (look(1.3, -2.5, -1.15, WX, WY, -1.40, 56), look(0.9, -2.2, -1.25, WX, WY, -1.42, 56)), True),                         # 16 the pressure arrows
-    (25.13, 26.25, (look(7.2, -9.4, -0.9, 6.6, 1.0, -2.3, 56), look(6.2, -8.8, -1.6, 6.4, 1.0, -2.4, 56)), True),                         # 17 the stair pops in
+    (25.13, 26.25, (look(7.8, -7.4, -0.4, 6.6, 1.0, -1.9, 56), look(6.0, -6.8, -1.2, 6.4, 1.0, -2.1, 56)), True),                         # 17 the stair pops in
     (26.25, 27.40, (look(9.15, -3.4, 1.55, 9.75, 1.0, 1.0, 58), look(9.45, -2.6, 1.45, 9.75, 1.0, 1.0, 58)), True),                       # 18 the shed door
     (27.40, 28.93, (look(4.6, -3.4, F + 1.9, 4.2, 0.6, F + 0.9, 58), look(3.6, -3.2, F + 1.7, 3.2, 0.6, F + 0.9, 58)), True),              # 19 down the stair
     (28.93, 30.00, (look(-0.30, 0.55, F + 1.55, -1.75, 4.0, F + 1.25, 60), look(-0.55, 0.90, F + 1.50, -1.75, 4.0, F + 1.20, 60)), True),   # 20 shelves, books
@@ -1271,7 +1271,7 @@ ST = [
     (35.75, 37.20, (look(0.95, 0.60, F + 1.35, 2.35, 2.30, F + 0.85, 58), look(1.30, 0.85, F + 1.30, 2.35, 2.30, F + 0.85, 58)), True),   # 26 the lamp
     (37.20, 38.60, (look(1.25, 1.05, F + 1.00, 0.0, 2.80, F + 1.60, 70), look(1.10, 1.25, F + 1.05, 0.0, 2.80, F + 1.62, 70)), True),       # 27 payoff: on the bed
     (38.60, FINAL_T, (look(2.2, -4.6, -2.0, 0.0, 2.4, -2.6, 56), look(1.7, -4.2, -2.1, 0.0, 2.4, -2.6, 56)), True),                       # 28 payoff: the section
-    (FINAL_T, DUR, (look(7.8, -10.6, 4.4, 1.2, 2.2, -2.0, 50), look(6.2, -11.2, 3.8, 1.0, 2.2, -2.0, 50)), True),                         # 29 final wide
+    (FINAL_T, DUR, (look(8.8, -9.8, 5.2, 1.4, 2.2, -2.0, 50), look(4.6, -11.8, 3.0, 0.8, 2.2, -2.1, 50)), True),                         # 29 final wide
 ]
 PAN = 5.0
 SHAKES = [(0.05, 0.6), (FLOOR_T, 0.7), (ROOF_T, 0.8)]
@@ -1312,6 +1312,9 @@ def camera(t):
             u = c01((t - t0) / (t1 - t0))
             if i == 0:
                 s = 0.5 * u + 0.5 * (1 - (1 - u) ** 2)
+                c = _pose(a, b, s)
+                c['yaw'] += 55.0 * (1 - (1 - u) ** 2) - 55.0
+                return shake(c, t)
             elif i == 1:
                 s = smooth(u) * 0.35 + 0.65 * (1 - (1 - u) ** 3)
             elif i == 3:
@@ -1510,7 +1513,7 @@ def swim_pose(ph_):
     return q
 
 
-SWIMS = [(-0.9, 2.0, (-2.6, 2.50), (2.6, 2.72)),     # (t0, t1, start xy, end xy) on the real clock
+SWIMS = [(-0.55, 1.75, (-2.5, 2.48), (2.5, 2.74)),     # (t0, t1, start xy, end xy) on the real clock
          (3.0, 6.0, (-2.4, 3.1), (2.6, 2.2)),
          (36.9, 40.2, (-2.6, 2.35), (2.4, 2.85)),
          (40.2, 43.6, (2.9, 3.3), (-2.2, 1.9))]
@@ -1526,7 +1529,7 @@ def sw_state(t):
             yaw = math.degrees(math.atan2(b[0] - a[0], b[1] - a[1]))
             ph_ = (t - t0) / 1.35
             bob = 0.03 * math.sin(2 * math.pi * ph_)
-            return swim_pose(ph_), _swim_M(x, y, yaw, bob), True
+            return swim_pose(ph_), _swim_M(x, y, yaw, bob + _swim_z(t) - SW_Z), True
     return 'stand', I4, False
 
 
@@ -1534,6 +1537,10 @@ def _swim_M(x, y, yaw, bob=0.0):
     """Prone, heading yaw (east of north): the figure's up axis points along the heading, its front faces down."""
     h = math.radians(yaw)
     return T(x, y, SW_Z + bob) @ R('z', -h) @ R('x', math.radians(-92)) @ T(0, 0, -0.55)
+
+
+def _swim_z(t):
+    return -0.98 if t < 3.0 else SW_Z
 
 
 # ------------------------------------------------------------------------------------------- the woman
@@ -2341,7 +2348,7 @@ def world_hook(bpy, sc, world):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _pool_caustics(m, nfr, fps, 0.45)
-    for nm, g in (('wall_in', 0.40), ('ceil_in', 0.30), ('oakfloor', 0.35)):
+    for nm, g in (('wall_in', 0.30), ('ceil_in', 0.30), ('oakfloor', 0.22)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _room_caustics(m, nfr, fps, g)
@@ -2408,7 +2415,7 @@ def world_hook(bpy, sc, world):
             sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0), (43.0, 0.0)]                  # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (26.20, 0.0), (26.30, 0.15), (27.35, 0.15), (27.45, 0.0), (28.88, 0.0), (28.98, 0.28), (38.55, 0.28), (38.65, 0.0), (43.0, 0.0)]                  # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
