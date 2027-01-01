@@ -295,7 +295,6 @@ def build_landing():
     for b in (box(-16, -16, -3.0, 16, -15.9, 16), box(-16, 15.9, -3.0, 16, 16, 16), box(-16, -16, -3.0, -15.9, 16, 16),
               box(15.9, -16, -3.0, 16, 16, 16), box(-16, -16, 15.9, 16, 16, 16)):
         add('studio', b, 'ground')                           # a pale studio box: the cutaways float in it
-    add('lceil', box(-0.12, 0.0, HL, LW + 0.12, LD + WT, HL + 0.02), 'ceiling')
     # west wall with the window (blinds, stone sill)
     y0, y1, z0, z1 = WIN
     for b in (box(-0.12, 0.0, -0.012, 0, y0, HL), box(-0.12, y1, -0.012, 0, LD, HL),
@@ -326,8 +325,8 @@ def build_landing():
     add('pk_back', box(0.55, PK + 0.028, oz0, x0, NW1, oz1), 'cavity')
     add('pk_back', box(0.55, PK, oz0, 0.60, PK + 0.028, oz1), 'joist')         # a stud and the jamb timber in the cavity
     add('pk_back', box(1.06, PK, oz0, x0, PK + 0.028, oz1), 'joist')
-    add('pk_back', box(x1, PK + 0.028, oz0, 2.40, NW1, 0.80), 'cavity')
-    add('pk_back', box(2.35, PK, oz0, 2.40, PK + 0.028, 0.80), 'joist')
+    add('pk_back_e', box(x1, PK + 0.028, oz0, 2.40, NW1, 0.80), 'cavity')
+    add('pk_back_e', box(2.35, PK, oz0, 2.40, PK + 0.028, 0.80), 'joist')
     add('nw_ct', box(0.55, LD, oz1, x0, NW1, HL), 'wall')
     add('nw_sill', box(x0, LD, -0.012, x1, NW1, oz0), 'wall')
     add('nw_head', box(x0, LD, oz1, x1, NW1, HL), 'wall')
@@ -440,18 +439,20 @@ def build_hardware():
     # the gap outline in plan (the section): along the jamb gaps and behind the frame overlap
     z = ZC + 0.004
     for xa, xf in ((OP[0] + 0.006, FRM[0]), (OP[1] - 0.006, FRM[1])):
-        add('gapline', tube([(xf, LD - 0.001, z), (xa, LD - 0.001, z), (xa, NW1, z)], 0.0045, 6, caps=True), 'xr_glow')
+        add('gapline', tube([(xf, LD - 0.001, z), (xa, LD - 0.001, z), (xa, NW1, z)], 0.010, 8, caps=True), 'xr_glow')
 
 
 # ------------------------------------------------------------------------------------------- the stair and shaft
 def build_shaft():
     r = 'shaft'
-    add(r, box(SHW[0], NW1, -0.012, SHW[1], STOP, FA), 'wall')                   # west wall
-    add('sh_e', box(SHE[0], NW1, -0.012, SHE[1], STOP, FA), 'wall')              # east wall (cut in the section shots)
+    add(r, box(SHW[0], NW1, -0.012, SHW[1], STOP, HL), 'wall')                   # west wall (up to the old ceiling)
+    add(r, box(SHW[0], WELL[2], HL, SHW[1], STOP, FA - 0.025), 'wall')           # ... and up the stairwell to the boards
+    add('sh_e', box(SHE[0], NW1, -0.012, SHE[1], STOP, HL), 'wall')              # east wall (cut in the section shots)
+    add('sh_e', box(SHE[0], WELL[2], HL, SHE[1], STOP, FA - 0.025), 'wall')
+    add('sec_cap', box(SHE[1], NW1, HL - 0.01, SHE[1] + 0.006, WELL[2], FA), 'cutface')   # the floor sandwich's cut side
     add('sh_n', box(SHW[0], STOP, -0.012, SHE[1], STOP + 0.12, FA - 0.2), 'wall')   # end wall under the top
     add(r, box(SHW[1], NW1, -0.012, SHE[0], SY0, 0.0), 'floor')
     add(r, box(SHW[1], SY0, -0.012, SHE[0], STOP, 0.0), 'subfloor')
-    add('sh_cap', box(SHE[0], NW1, FA - 0.002, SHE[1], STOP, FA + 0.002), 'cutface')
     # the handrail on the west wall (oak) with brackets
     a = (SHW[1] + 0.05, SY0 - 0.25, 0.90)
     b = (SHW[1] + 0.05, STOP - 0.10, 0.90 + (STOP - 0.10 - SY0) / GO * RISE)
@@ -494,21 +495,19 @@ def build_attic():
     # joists over the landing + shaft (always there), the old ceiling below them is the landing ceiling
     for i in range(12):
         yy = 0.15 + i * 0.55
-        for xa, xb in ((AX0, WELL[0]), (WELL[1], AX1)) if WELL[2] - 0.05 < yy < WELL[3] else ((AX0, AX1),):
+        for xa, xb in ((AX0, SHW[0]), (SHE[1], AX1)) if WELL[2] - 0.05 < yy < WELL[3] else ((AX0, AX1),):
             add('joists', box(xa, yy - 0.03, HL + 0.02, xb, yy + 0.03, FA - 0.02), 'joist')
-    add('joists', box(WELL[0] - 0.06, WELL[2], HL + 0.02, WELL[0], WELL[3], FA - 0.02), 'joist')     # trimmers
-    add('joists', box(WELL[1], WELL[2], HL + 0.02, WELL[1] + 0.06, WELL[3], FA - 0.02), 'joist')
     add('joists', box(WELL[0], WELL[2] - 0.06, HL + 0.02, WELL[1], WELL[2], FA - 0.02), 'joist')
     for b in (box(AX0, AY0, HL, AX1, WELL[2], HL + 0.02), box(AX0, WELL[3], HL, AX1, AY1, HL + 0.02),
-              box(AX0, WELL[2], HL, WELL[0] - 0.06, WELL[3], HL + 0.02), box(WELL[1] + 0.06, WELL[2], HL, AX1, WELL[3], HL + 0.02)):
+              box(AX0, WELL[2], HL, SHW[0], WELL[3], HL + 0.02), box(SHE[1], WELL[2], HL, AX1, WELL[3], HL + 0.02)):
         add('a_base', b, 'ceiling')                                            # the ceiling boards seen between joists
     # floorboards (5 groups sliding in), around the stairwell
     bands = [(AY0, 1.30), (1.30, 2.60), (2.60, WELL[2]), (WELL[2], WELL[3]), (WELL[3], AY1)]
     for i, (ya, yb) in enumerate(bands):
         nm = f'fb{i}'
         if i == 3:
-            add(nm, box(AX0, ya, FA - 0.02, WELL[0], yb, FA), 'afloor')
-            add(nm, box(WELL[1], ya, FA - 0.02, AX1, yb, FA), 'afloor')
+            add(nm, box(AX0, ya, FA - 0.02, WELL[0] + 0.02, yb, FA), 'afloor')
+            add(nm, box(WELL[1] - 0.02, ya, FA - 0.02, AX1, yb, FA), 'afloor')
         else:
             add(nm, box(AX0, ya, FA - 0.02, AX1, yb, FA), 'afloor')
     add('a_cut', box(AX0, AY0 - 0.004, HL, AX1, AY0, FA), 'cutface')
@@ -814,7 +813,7 @@ ST = [
     (10.83, 12.40, (look(1.28, 0.72, 1.10, 2.28, 2.30, 0.52, 54), look(1.42, 0.86, 1.00, 2.26, 2.32, 0.50, 48))),      # 7 press the corner
     (12.40, 13.75, (look(2.95, 0.45, 2.25, 1.45, 2.00, 0.85, 74), look(2.70, 0.32, 2.30, 1.40, 2.00, 0.85, 74))),      # 8 it swings open
     (13.75, 14.68, (look(1.95, 0.95, 0.60, 1.60, 3.50, 1.30, 70), look(1.78, 1.50, 0.82, 1.60, 3.60, 1.40, 68))),      # 9 push at the empty shaft
-    (14.68, 16.40, (P(1.60, 2.05, 2.55, 90.0, -87.0, 80), P(1.62, 2.07, 2.42, 100.0, -88.0, 80))),                     # 10 top-down section
+    (14.68, 16.40, (P(1.22, 2.22, 2.15, 90.0, -86.0, 62), P(1.26, 2.24, 2.02, 100.0, -87.0, 60))),                     # 10 top-down section
     (16.40, 18.14, (look(0.50, 2.02, 1.32, 1.70, 2.40, 1.25, 62), look(1.85, 2.02, 1.18, 3.05, 2.40, 1.20, 62))),      # 11 track along the frame
     (18.14, 19.85, (look(2.70, 1.15, 0.70, 1.55, 3.60, 1.35, 72), look(2.62, 1.35, 1.35, 1.55, 4.20, 1.95, 72))),      # 12 money shot: treads
     (19.85, 21.48, (look(3.30, 2.90, 1.45, 1.60, 3.20, 1.15, 70), look(3.30, 3.85, 2.25, 1.60, 4.20, 1.85, 70))),      # 13 she climbs
@@ -1063,7 +1062,7 @@ def lights(mats4, vis):
     Ls.append(facing((1.60, LD - 0.15, 2.44), (0, 0.35, -1), 0.6, 0.05, kk(LWARM, 2.2 if (t < HOOK_END or t >= POP_L['plight'] or REST) else 0.0)))  # 4 picture light
     Ls.append(facing((1.60, 3.00, HL - 0.05), (0, -0.2, -1), 0.9, 0.7, kk(LFILL, 3.2)))                         # 5 shaft fill (low)
     Ls.append(facing((1.60, 4.10, FA + 0.5), (0, 0.5, -1), 0.9, 1.6, kk(LFILL, 2.8)))                          # 6 shaft fill (top)
-    Ls.append(facing((XRG, 3.3, ZR - 0.35), (0, 0, -1), 1.6, 6.0, kk(LFILL, 0.60 + 0.45 * lit)))                 # 7 attic fill under the ridge
+    Ls.append(facing((XRG, 3.3, ZR - 0.35), (0, 0, -1), 1.6, 6.0, kk(LFILL, 1.00 + 0.70 * lit)))                 # 7 attic fill under the ridge
     wy0, wy1, u0, u1 = RWIN
     M, _ = slope_M('e')
     cw = (M @ np.array([(u0 + u1) / 2, (wy0 + wy1) / 2, -0.10, 1.0]))[:3]
@@ -1103,11 +1102,11 @@ BLENDER = dict(
 
 
 # ------------------------------------------------------------------------------------------- timeline
-TOP_HIDE = ['plant', 'xh_hi', 'nw_head', 'nw_eh', 'nw_et', 'nw_ct', 'plight', 'dr_hi', 'dr_fr_hi', 'dr_cv_hi', 'hinge1', 'hglow1', 'dr_outline']
-STAIR_HIDE = ['nw_b', 'nw_eb', 'xl_pk', 'nw_em', 'nw_eh', 'nw_et', 'sh_e', 'lwall_e', 'eart', 'latch', 'lglow']
+TOP_HIDE = ['plant', 'sh_e', 'xh_hi', 'nw_head', 'nw_eh', 'nw_et', 'nw_ct', 'plight', 'dr_hi', 'dr_fr_hi', 'dr_cv_hi', 'hinge1', 'hglow1', 'dr_outline']
+STAIR_HIDE = ['pk_back_e', 'nw_b', 'nw_eb', 'xl_pk', 'nw_em', 'nw_eh', 'nw_et', 'sh_e', 'lwall_e', 'eart', 'latch', 'lglow']
 ATTIC_HIDE = ['gable_s', 'gsky', 'rsky']
 FINAL_HIDE = ['gable_s', 'gsky', 'rsky', 'lwall_e', 'nw_b', 'nw_eb', 'xl_pk', 'nw_em', 'nw_eh', 'nw_et', 'sh_e', 'eart', 'latch',
-              'lglow', 'backdrop']
+              'lglow', 'backdrop', 'pk_back_e']
 FADE_PIECES = {}          # piece -> fn(t) (Blender xa fade; preview: hidden above 0.5)
 
 
@@ -1157,7 +1156,7 @@ def timeline():
             reg(nm, lambda t: (door_M(t), True))
         for nm in ('hglow0', 'hglow1', 'lglow', 'dr_outline'):
             reg(nm, lambda t, nm=nm: (door_M(t) if nm.startswith('dr_') else I4, REST_XR))
-        for nm in ('pulse', 'gapline', 'strip_off', 'rpatch'):
+        for nm in ('pulse', 'gapline', 'strip_off', 'rpatch', 'sec_cap'):
             reg(nm, lambda t: (I4, False))
         for nm in static:
             if nm not in registered:
@@ -1237,6 +1236,7 @@ def timeline():
     ev(GAP_T[0], 'gap_pop', 0.4, 'pop'); tl.events[-1]['f0'] = 520
     ev(CLOSE5[1], 'flush_click', 0.55, 'click'); ev(CLOSE5[1] + 0.05, 'flush_ding', 0.65, 'ding')
     reg('cap_sec', lambda t: (I4, section(t) == 'top'))
+    reg('sec_cap', lambda t: (I4, section(t) in ('stair', 'final')))
     reg('dr_cap', lambda t: (door_M(t), section(t) == 'top'))
 
     # ================= line 6: the stair (money shot) and the climb
@@ -1422,15 +1422,15 @@ def woman_state(t):
         return p(t), M(t), True
     if PRESS_T[0] - 0.27 <= t < 14.68:                              # line 4: crouch at the corner, press, rise, watch
         at = (2.62, 2.10, -55.0)
-        if t < PRESS_T[2]:
-            u = smooth(c01((t - (PRESS_T[0] - 0.27)) / 0.25))
+        if t < 12.40:
+            u = smooth(c01((t - (PRESS_T[0] - 0.27)) / 0.25)) * (1 - 0.35 * smooth(c01((t - PRESS_T[2]) / 0.3)))
             q = fg.lerp_pose(dict(fg.POSES['crouch'], sh_r=30, elbow_r=30), PRESS, u)
             push = 0.012 * smooth(c01((t - PRESS_T[0]) / 0.2)) * (1 - smooth(c01((t - PRESS_T[1]) / 0.2)))
             q['sh_r'] = q['sh_r'] + 60 * push
             return q, W_.root(q, at), True
-        u = smooth(c01((t - PRESS_T[2]) / 0.55))
+        u = smooth(c01((t - 12.40) / 0.45))
         q = fg.lerp_pose(PRESS, RELAX, u)
-        back = smooth(c01((t - 12.2) / 0.40))
+        back = smooth(c01((t - 12.40) / 0.45))
         x = 2.62 + 0.20 * back; y = 2.10 - 0.36 * back
         yaw = -55 + 25 * back
         if t > 12.7:
@@ -1473,6 +1473,12 @@ def people(tl):
 
 # ------------------------------------------------------------------------------------------- Blender: fades, exposure
 def expo(t):
+    """Per-shot exposure offsets (Blender), from the look test: the attic interior shots read 85-115 against 180 on the landing."""
+    if 2.0 <= t < HOOK_END:
+        return 0.45 * smooth(c01((t - 2.0) / 0.5))
+    i = shot(t)
+    if 15 <= i <= 24:
+        return 0.95
     return 0.0
 
 
