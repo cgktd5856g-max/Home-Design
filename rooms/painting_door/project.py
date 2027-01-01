@@ -209,7 +209,7 @@ def materials():
     mat('ceiling', col=srgb(249, 249, 248))
     mat('ground', col=srgb(236, 237, 238), emis=(0.80, 0.80, 0.81))
     mat('cutface', col=srgb(252, 252, 251), emis=(0.10, 0.10, 0.10), rough=0.8)
-    mat('cavity', tex=3, col=srgb(186, 200, 218), p=(0.03,))
+    mat('cavity', tex=3, col=srgb(214, 222, 232), p=(0.03,))
     mat('white_cab', col=srgb(245, 245, 243), rough=0.42)
     mat('white_in', col=srgb(240, 240, 238))
     wood_mats('oak', srgb(224, 200, 166), seed=3.0)
@@ -243,7 +243,7 @@ def materials():
     mat('strip_on', col=(0, 0, 0), emis=(12.0, 11.0, 9.4))
     mat('strip_off', col=srgb(236, 236, 232), rough=0.5)
     mat('xr_glow', col=srgb(150, 186, 226), emis=(0.60, 1.00, 1.70))       # x-ray outline (cool blue)
-    mat('hinge_m', col=srgb(140, 166, 198), rough=0.3, emis=(0.30, 0.44, 0.70))   # dusty-blue hinges
+    mat('hinge_m', col=srgb(96, 136, 196), rough=0.3, emis=(0.35, 0.60, 1.10))   # dusty-blue hinges
     mat('magnet', col=srgb(120, 128, 140), rough=0.3, metal=1)
     mat('pulse', col=srgb(190, 220, 250), emis=(1.6, 2.4, 3.6))
     mat('leaf2', col=srgb(84, 128, 66))
@@ -452,7 +452,7 @@ def build_shaft():
     add('sec_cap', box(SHE[1], NW1, HL - 0.01, SHE[1] + 0.006, WELL[2], FA), 'cutface')   # the floor sandwich's cut side
     add('sh_n', box(SHW[0], STOP, -0.012, SHE[1], STOP + 0.12, FA - 0.2), 'wall')   # end wall under the top
     add(r, box(SHW[1], NW1, -0.012, SHE[0], SY0, 0.0), 'floor')
-    add(r, box(SHW[1], SY0, -0.012, SHE[0], STOP, 0.0), 'subfloor')
+    add(r, box(SHW[1], SY0, -0.012, SHE[0], STOP, 0.0), 'white_in')
     # the handrail on the west wall (oak) with brackets
     a = (SHW[1] + 0.05, SY0 - 0.25, 0.90)
     b = (SHW[1] + 0.05, STOP - 0.10, 0.90 + (STOP - 0.10 - SY0) / GO * RISE)
@@ -715,8 +715,14 @@ def build_storage(rng):
     add('seat', box(x0 + 0.02, y0 + 0.022, FA, x1, y1 - 0.022, FA + 0.05), 'oak_y')
     for c in range(2):
         ya, yb = y0 + 0.03 + c * (y1 - y0 - 0.06) / 2 + 0.004, y0 + 0.03 + (c + 1) * (y1 - y0 - 0.06) / 2 - 0.004
-        wood('seat', x0, ya, FA + 0.06, x0 + 0.022, yb, zt - 0.04, 'oak')
-        add('seat', box(x0 - 0.008, (ya + yb) / 2 - 0.08, zt - 0.10, x0 + 0.001, (ya + yb) / 2 + 0.08, zt - 0.085), 'c_grey')
+        nm = f'sdrw{c}'
+        wood(nm, x0, ya, FA + 0.06, x0 + 0.022, yb, zt - 0.04, 'oak')
+        add(nm, box(x0 - 0.008, (ya + yb) / 2 - 0.08, zt - 0.10, x0 + 0.001, (ya + yb) / 2 + 0.08, zt - 0.085), 'c_grey')
+        for b in (box(x0 + 0.022, ya + 0.01, FA + 0.08, x0 + 0.46, ya + 0.022, zt - 0.08), box(x0 + 0.022, yb - 0.022, FA + 0.08, x0 + 0.46, yb - 0.01, zt - 0.08),
+                  box(x0 + 0.022, ya + 0.01, FA + 0.08, x0 + 0.46, yb - 0.01, FA + 0.095), box(x0 + 0.448, ya + 0.01, FA + 0.08, x0 + 0.46, yb - 0.01, zt - 0.08)):
+            add(nm, b, 'white_in')
+        cols = [BLANKETS[int(rng.integers(len(BLANKETS)))] for _ in range(4)]
+        kp.folded(nm + '_in', x0 + 0.24, (ya + yb) / 2, FA + 0.095, (0.36, yb - ya - 0.10, 0.06), cols, 4, rng, axis='y', tex='knitted_fleece')
     add('seat_cu', rbox(((x0 + x1) / 2 + 0.01, (y0 + y1) / 2, zt + 0.045), (x1 - x0 - 0.02, y1 - y0 - 0.04, 0.09), 0.035, 4), 'cush_blue')
     for k, (yy, m) in enumerate(((y0 + 0.32, 'cush_w'), (y0 + 0.72, 'cush_s'), (y1 - 0.30, 'cush_b'))):
         pillow(f'seat_p{k}', (x1 - 0.13, yy, zt + 0.27), (0.40, 0.13, 0.38), -0.25, m, yaw=math.pi / 2)
@@ -804,7 +810,7 @@ A = FA
 # (t0, t1, (start, end)) or (t0, t1, 'path_name'); every shot starts where the previous one ends: a hard cut
 ST = [
     (0.00, 2.88, 'hook'),                                                                                              # 0 hook
-    (2.88, 4.50, (look(0.60, 0.50, 0.32, 1.60, 2.40, 0.95, 76), look(1.95, 0.55, 0.50, 2.10, 2.40, 1.00, 72))),        # 1 low slide: rug, console, lamp
+    (2.88, 4.50, (look(0.60, 0.50, 0.32, 1.60, 2.40, 0.95, 76), look(2.10, 0.35, 1.05, 3.05, 1.35, 0.90, 66))),        # 1 low slide: rug, console, lamp
     (4.50, 6.62, (look(0.50, 0.25, 1.15, 1.60, 2.40, 1.25, 72), look(1.35, 0.85, 1.35, 1.60, 2.40, 1.25, 64))),        # 2 push in: an ordinary picture
     (6.62, 8.00, (look(2.75, 0.85, 1.45, 1.25, 2.40, 1.25, 68), look(2.05, 0.60, 1.50, 1.05, 2.40, 1.22, 66))),        # 3 x-ray: the pocket, the leaf
     (8.00, 10.83, (look(1.62, 1.32, 1.85, 0.86, 2.42, 1.55, 66), look(0.40, 1.42, 0.95, 0.95, 2.42, 1.05, 64))),       # 4 close orbit: both hinges, test swing
@@ -813,7 +819,7 @@ ST = [
     (13.75, 14.68, (look(1.95, 0.95, 0.60, 1.60, 3.50, 1.30, 70), look(1.78, 1.50, 0.82, 1.60, 3.60, 1.40, 68))),      # 7 push at the empty shaft
     (14.68, 16.50, (P(1.22, 2.22, 2.15, 90.0, -86.0, 62), P(1.26, 2.24, 2.02, 100.0, -87.0, 60))),                     # 8 top-down section
     (16.50, 18.14, (look(2.52, 2.16, 0.50, 2.02, 2.40, 1.45, 60), look(2.40, 2.14, 1.75, 1.98, 2.40, 2.15, 60))),      # 9 orbit the closed painting: no edge
-    (18.14, 20.40, (look(3.80, 2.20, 2.40, 1.60, 4.10, 1.30, 70), look(3.45, 2.55, 2.22, 1.60, 4.20, 1.35, 64))),      # 10 money shot: treads, through the door
+    (18.14, 20.40, (look(3.55, 2.45, 2.30, 1.60, 4.05, 1.30, 64), look(3.15, 2.80, 2.05, 1.60, 4.15, 1.35, 58))),      # 10 money shot: treads, through the door
     (20.40, 21.48, (look(1.60, 0.50, 1.45, 1.60, 4.00, 1.85, 64), look(1.60, 0.95, 1.55, 1.60, 4.20, 2.05, 62))),      # 11 she climbs
     (21.48, 22.95, (look(1.60, -3.70, 4.70, 1.60, 2.60, 3.45, 60), look(2.15, -3.10, 4.45, 1.60, 2.60, 3.40, 58))),    # 12 section: floorboards
     (22.95, 24.25, (look(0.25, 0.45, A + 0.75, 2.80, 2.40, A + 1.70, 76), look(0.45, 1.10, A + 1.05, 2.80, 3.10, A + 1.55, 72))),   # 13 insulation
@@ -927,8 +933,8 @@ FB_T = (21.70, 0.24)                             # floorboards: first, step
 INS_T = (23.08, 0.040)                           # insulation batts
 PLAS_T = (24.55, 24.98)                          # plaster fades in
 RWIN_T = 25.35                                   # roof window lands
-DRW_C = 26.30                                    # west drawer bank lands
-DRW_OPEN = (26.55, 0.07, 27.75)                  # first open, step, first close
+DRW_C = 26.26                                    # west drawer bank lands
+DRW_OPEN = (26.40, 0.05, 27.75)                  # first open, step, first close
 CUB1_T = 27.46
 CUB1_F = (27.62, 0.075)
 CUB3_T = 28.66
@@ -981,7 +987,7 @@ def door_angle(t):
         return REST_OPEN
     if t < HOOK_END:
         u = c01((t - DOOR_HOOK[0]) / (DOOR_HOOK[1] - DOOR_HOOK[0]))
-        a = 52.0 + (OPEN_A - 52.0) * eoc(u)
+        a = 64.0 + (OPEN_A - 64.0) * eoc(u)
         return a
     if TEST_T[0] <= t < TEST_T[3] + 0.2:
         o0, o1, c0, c1 = TEST_T
@@ -1060,7 +1066,7 @@ def lights(mats4, vis):
     Ls.append(facing((1.60, LD - 0.15, 2.44), (0, 0.35, -1), 0.6, 0.05, kk(LWARM, 2.2 if (t < HOOK_END or t >= POP_L['plight'] or REST) else 0.0)))  # 4 picture light
     Ls.append(facing((1.60, 3.00, HL - 0.05), (0, -0.2, -1), 0.9, 0.7, kk(LFILL, 3.2)))                         # 5 shaft fill (low)
     Ls.append(facing((1.60, 4.10, FA + 0.5), (0, 0.5, -1), 0.9, 1.6, kk(LFILL, 2.8)))                          # 6 shaft fill (top)
-    Ls.append(facing((XRG, 3.3, ZR - 0.35), (0, 0, -1), 1.6, 6.0, kk(LFILL, 1.00 + 0.70 * lit)))                 # 7 attic fill under the ridge
+    Ls.append(facing((XRG, 3.3, ZR - 0.35), (0, 0, -1), 1.6, 6.0, kk((1.80, 1.90, 2.08), 1.20 + 0.80 * lit)))    # 7 attic fill under the ridge (cool white)
     wy0, wy1, u0, u1 = RWIN
     M, _ = slope_M('e')
     cw = (M @ np.array([(u0 + u1) / 2, (wy0 + wy1) / 2, -0.10, 1.0]))[:3]
@@ -1250,7 +1256,7 @@ def timeline():
     stage('s_str_e', f_)
     for k in range(1, NTR + 1):
         tt = TREAD_T[0] + TREAD_T[1] * (k - 1)
-        stage(f'tr{k}', tl.drop(f'tr{k}', tt - 0.20, tt, 0.60, 0.05, 0.0, 'none'))
+        stage(f'tr{k}', tl.drop(f'tr{k}', tt - 0.26, tt, 0.60, 0.05, 0.0, 'none'))
         ev(tt, f'tread{k}', 0.50, 'thud'); tl.events[-1]['f0'] = 70 + 9 * k
         if k % 3 == 0:
             ev(tt + 0.01, f'tread_pop{k}', 0.3, 'pop'); tl.events[-1]['f0'] = 300 + 25 * k
@@ -1322,6 +1328,16 @@ def timeline():
     # ================= line 9: window seat, desk, lights
     st_ = tl.slide('seat', SEAT_T - 0.20, SEAT_T, (-1.0, 0, 0.0), 0.5, 0.75, 'thud')
     stage('seat', st_)
+    for c in range(2):
+        to = SEAT_T + 0.55 + 0.10 * c
+
+        def sd(t, to=to):
+            M0, v = st_(t)
+            if t < to:
+                return M0, v
+            return M0 @ T(-0.38 * eob(c01((t - to) / 0.22), 1.1) * (1 - smooth(c01((t - 31.40) / 0.2))), 0, 0), v
+        stage(f'sdrw{c}', sd); stage(f'sdrw{c}_in', sd)
+        ev(to + 0.04, f'sdrw_sw{c}', 0.4, 'swish'); ev(to + 0.18, f'sdrw_pop{c}', 0.35, 'pop'); tl.events[-1]['f0'] = 420 + 60 * c
     stage('seat_cu', tl.drop('seat_cu', SEAT_T + 0.08, SEAT_T + 0.22, 0.35, 0.10, 0.5, 'bwomp'))
     for k in range(3):
         tt = SEAT_T + 0.32 + 0.10 * k
