@@ -1,0 +1,47 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "Why is this house... sitting on wheels?",
+   "gain": 1.5
+  },
+  {
+   "text": "It's round, and underneath, it rests on a ring of steel wheels."
+  },
+  {
+   "text": "They roll on a circular steel rail, set in concrete."
+  },
+  {
+   "text": "A small electric motor turns the whole house, very slowly."
+  },
+  {
+   "text": "In the morning, the bedroom turns to face the sunrise."
+  },
+  {
+   "text": "At noon, the solar panels on the roof point straight at the sun."
+  },
+  {
+   "text": "In the evening, the living room swings round for the sunset."
+  },
+  {
+   "text": "All day long, it follows the sun... like a sunflower."
+  },
+  {
+   "text": "And inside, every curved wall is packed with storage."
+  },
+  {
+   "text": "Books, baskets and blankets, all the way round."
+  },
+  {
+   "text": "Even the kitchen curves, with a shelf for every dish."
+  },
+  {
+   "text": "Tired of the view? Just turn your house around.",
+   "t": 37.57
+  }
+ ]
+}
