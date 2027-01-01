@@ -1481,6 +1481,8 @@ def expo(t):
     i = shot(t)
     if i == 13:
         return 1.30
+    if i in (14, 16, 22):
+        return 1.25
     if 13 <= i <= 22:
         return 0.95
     if 1 <= i <= 11 or i == 23:
