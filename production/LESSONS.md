@@ -233,6 +233,11 @@ looks better.
 - In an x-ray cut, fade the cut in while the camera is above the water, then hard-cut to the low station. A camera below the waterline during the fade renders a dark frame. (V3)
 - Under transparent water, a surface coplanar with another renders as a dark disc, and an open-ended lathe segment shows a black square at the x-ray cut. Offset surfaces by 6 cm and cap the ends. (V3)
 
+- A thin band at eye height on a figure reads as goggles, and a coral face reads as a mask: use natural skin and a plain beanie shell. (V14)
+- Particles read as dirt or mould unless they are small, bright and emissive (pale-cyan cold dots, pale-gold warm dots, white steam wisps). (V14)
+- Coplanar cut caps where two section solids meet render as a black square: end one solid short of the other, or merge the caps. Sort strata lists before building quads, or the faces invert and render black. (V14)
+- Make the final render pipeline resumable: a container restart killed V14's render at frame 787, and the resumable frame check restarted it cleanly. (V14)
+
 - Packed storage with coral or red as the main item colour reads as an orange wall: keep coral at most 1 item in 5, and let sage, dusty blue, butter, white and wood carry the rest. (V10)
 - A camera diving down a shaft through backfill gives a 100% black frame: cut the shaft out of every fill layer, not only the lawn. (V10)
 - A packed interior renders 1.5-2x slower than the outdoor shots: estimate the total render time from a probe of the packed room, not from the opening frames. (V10)
@@ -312,6 +317,7 @@ Fill in the views after posting (7 days).
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
 | E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
+| V14 How a Pile of Snow Becomes a Warm Little House (voiced explainer, 27M-view format replica, 41.4 s, Kokoro voice, pro chain, whole igloo room) | 10.3 / 1.0 s / 5.33 / 0.2 s / 172 / 0.18 / 3.2: misses warm (kept cool on snow on purpose); every second 142 or brighter, 0 dark frames | 6 / 6 | | |
 | V10 How a Hole in Your Backyard Becomes a Secret Bunker (voiced explainer, top-viewed format replica, 42.0 s, Kokoro voice, pro chain, whole hidden room) | 10.3 / 1.4 s / 6.63 / 0.2 s / 169 / 0.25 / 38.9: all pass; every second 147 or brighter, 0 black frames; 11 h 54 min render | 8 / 6 | | |
 | V11 Why Does This Cabin Have a Door Three Metres Up the Wall? (voiced explainer, fastest-rising replica, 41.0 s, Kokoro voice, pro chain, whole cabin + snow) | 11.3 / 0.6 s / 9.46 / 0.2 s / 171 / 0.19 / 10.3: misses warm (kept cool on snow on purpose); every second 146 or brighter after an encode lift at 23 s; 6 h 33 min render | 6 / 6 | | |
 | V9 What's Hidden Above First Class? (voiced explainer, top-viewed replica, 43.0 s, Kokoro voice, pro chain, hidden room cutaway) | 11.5 / 2.0 s / 8.23 / 0.2 s / 168 / 0.19 / 27.9: all pass (calm within the 2.2 explainer allowance); every second 141 or brighter after an encode lift at 27 s; 8 h 02 min render | 6.5 / 6 | | |
