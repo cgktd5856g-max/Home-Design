@@ -60,17 +60,20 @@ Line 9 is pinned at 34.80 s after a planned stop, with the music muted 34.55-34.
 | 6.90-8.70 | High over the east hill | x-ray: the hill fades to see-through; the tunnel bores through in 8 steps ('thud' and a dust puff each) |
 | 8.70-10.56 | High from the south over the gorge | the river swings into the tunnel; the old riverbed drains dry |
 | 10.62-14.84 | Money shot, slow orbit | the dam rises lift by lift, blocks dropping in a checkerboard, a 'thud' each, rising in pitch |
-| 14.91-16.80 | Close over the top lift | a fresh block lands and steams; two builders in hi-vis vests stand on the finished lift beside it |
+| 14.91-15.85 | Close over the top lift | a fresh block lands; two builders in hi-vis vests stand on the finished lift beside it |
+| 15.85-16.80 | Side, low | the fresh block steams ('hiss'); the rest of the lift lands |
 | 16.80-18.75 | Medium | the next block lands on top of the steaming one ('ding', 'thud'); the rest of the lift follows |
 | 18.75-20.62 | Close | x-ray: that block fades and cool-blue cooling pipes glow inside, with flowing beads |
 | 20.62-22.22 | Crane up | the last lifts, the piers, the bridge, the rails and the three dusty-blue gates land; the powerhouse lands |
-| 22.30-25.90 | The section slice (a separate diagram block) | the dam in section, thick at the bottom; ghost water rises; 5 pressure arrows pop in, bigger with depth |
+| 22.30-24.10 | The section slice (a separate diagram block) | the dam in section, thick at the bottom; ghost water rises; the first pressure arrows pop in |
+| 24.10-25.98 | Closer on the slice | the last arrows pop in, bigger with depth; a 'riser' and 'hit' as the water pushes |
 | 25.98-27.25 | Close on the tunnel intake | the gate slams down over the portal ('clunk', 'hit') |
-| 27.25-29.52 | High from upstream | time-lapse fill: the lake rises up the valley to the dam, with sparkles ('riser') |
-| 29.59-32.12 | 3/4 on the powerhouse | x-ray: the dam columns and powerhouse fade; water beads run down the penstocks; the turbine runners spin up ('hum', 'riser') |
-| 32.12-34.50 | Over the power lines | a glow pulse runs along the cables to the town, a 'tink' at each pylon |
+| 27.25-28.40 | High from upstream | time-lapse fill: the lake starts rising up the valley |
+| 28.40-29.59 | Lower, toward the dam | the lake reaches the dam, with sparkles ('riser'); four small boats in dusty blue, butter, sage and white |
+| 29.59-32.12 | Side view of the powerhouse from the east | x-ray: the dam columns and powerhouse fade; water beads run down the penstocks; the turbine runners spin up ('hum', 'riser') |
+| 32.12-34.80 | Over the power lines | a small pale-cyan bead runs along each cable to the town, a 'tink' at each pylon; music mutes at 34.55 |
 | 34.80-36.62 | High over the town | PAYOFF: after the mute and a 'hit', every house's windows pop on warm-white in a cascade ('pop' each) |
-| 36.62-38.20 | From the hillside behind the jetty | the family on the new jetty; the girl and her mother wave with relaxed half-raised arms |
+| 36.62-38.20 | 3/4 from the north, over the water | the family on the new jetty, close; the girl and her mother wave with relaxed half-raised arms |
 | 38.20-40.20 | Final wide from the south | the floating cut block: town, dam and lake; a slow drift (the hook's pull back ends on this framing too) |
 
 ### Design decisions and changes from the plan
@@ -80,5 +83,6 @@ Line 9 is pinned at 34.80 s after a planned stop, with the music muted 34.55-34.
   one side, arrows growing with depth.
 - The x-ray over the tunnel is an opaque hill patch that fades to about 22%, over a pale rock pocket with the bored tunnel
   inside (V11: an opaque block with one clear pocket).
-- No far snow peaks: the block floats over a pale ground under the HDRI sky (clouds). Judgment call; the cut block is the look.
+- Far horizon: a ring of 30 low-poly blue-grey peaks with snow caps (r 300-380) and 22 hills (r 170-230) fills the horizon
+  (coordinator fix; the first build had a white void there).
 - The turbine hum uses the existing 'hum' plus a 'riser' (no new shared sound).
