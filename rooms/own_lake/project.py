@@ -932,7 +932,7 @@ ARROW_Z = [11.0, 8.6, 6.2, 3.8, 1.3]
 
 def arrow_mesh(L):
     """An arrow pointing -y, tip at the origin, length L (a flat, chunky shape, thick in x)."""
-    hw, sw, hl = 0.55 + 0.12 * L, 0.22 + 0.06 * L, 0.6 + 0.12 * L
+    hw, sw, hl = 0.30 + 0.22 * L, 0.12 + 0.08 * L, 0.35 + 0.22 * L
     pts2 = [(0.0, 0.0), (hl, hw), (hl, sw), (L, sw), (L, -sw), (hl, -sw), (hl, -hw)]
     parts = []
     xa, xb = -0.2, 0.2
@@ -1109,14 +1109,14 @@ WIDE_B = look(4.0, -68.0, 72.0, 0.0, 4.0, 0.0, 48)
 
 # (t0, t1, (start, end), hard cut into this station)
 ST_ = [
-    (0.00, 0.85, (look(1.8, -14.2, 1.6, 0.0, -9.5, -0.8, 66), look(2.6, -18.0, 2.0, 0.0, -5.0, 8.0, 62)), False),    # 0 hook: the surge
+    (0.00, 0.85, (look(1.8, -14.2, 1.6, 0.0, -9.5, 2.0, 66), look(2.6, -18.0, 2.0, 0.0, -5.0, 8.0, 62)), False),    # 0 hook: the surge
     (0.85, 2.46, (look(2.6, -18.0, 2.0, 0.0, -5.0, 8.0, 62), WIDE_A), False),                                       # 1 pull back and up
     (2.48, 4.56, (look(-14.0, -62.0, 32.0, 4.0, -10.0, 2.0, 52), look(-10.0, -53.0, 29.0, 5.0, -4.0, 3.0, 52)), True),       # 2 along the river
     (4.56, 6.86, (look(-8.0, -60.0, 34.0, 0.0, 0.0, 5.0, 46), look(-4.5, -52.0, 30.0, 0.0, 0.0, 6.0, 46)), True),     # 3 the narrowest spot
     (6.90, 8.70, (look(18.0, -16.0, 36.0, XT, -1.5, 4.0, 52), look(16.0, -9.5, 37.5, XT, 0.5, 4.0, 52)), True),        # 4 x-ray: the tunnel bores
     (8.70, 10.56, (look(3.0, -20.0, 30.0, 6.5, 0.0, 0.0, 54), look(1.0, -13.5, 31.5, 6.5, 1.5, 0.0, 54)), True),     # 5 the river swings in
-    (10.62, 14.84, (look(-13.0, -50.0, 24.0, 0.0, -2.0, 4.0, 50), look(-2.0, -47.0, 29.0, 0.0, -2.0, 7.0, 50)), True),  # 6 money shot
-    (14.91, 15.85, (look(2.6, -14.0, 14.4, 0.0, -1.4, 8.8, 56), look(1.6, -12.9, 13.8, 0.0, -1.4, 8.8, 56)), True),
+    (10.62, 14.84, (look(-10.0, -40.0, 19.0, 0.0, -2.0, 5.0, 48), look(-2.0, -37.5, 22.5, 0.0, -2.0, 6.5, 48)), True),  # 6 money shot
+    (14.91, 15.85, (look(2.2, -11.2, 12.6, 0.0, -1.4, 8.9, 56), look(1.3, -10.2, 12.0, 0.0, -1.4, 8.9, 56)), True),
     (15.85, 16.80, (look(-6.6, -6.8, 10.8, 0.5, -1.6, 9.6, 54), look(-5.4, -7.8, 10.5, 0.5, -1.6, 9.6, 54)), True),   # 7b side: steam     # 7 the fresh block
     (16.80, 18.75, (look(-8.5, -14.0, 12.5, 0.0, -1.2, 9.0, 52), look(-6.0, -13.0, 14.0, 0.0, -1.2, 9.6, 52)), True),  # 8 next block on top
     (18.75, 20.62, (look(4.2, -7.4, 12.6, 0.0, -1.0, 9.6, 48), look(3.0, -6.2, 11.8, 0.0, -1.0, 9.6, 48)), True),     # 9 x-ray: cooling pipes
@@ -2087,7 +2087,7 @@ def world_hook(bpy, sc, world):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _fade(m, fn, nfr, fps)
-    for nm, col, em, ka in (('spray', (0.95, 0.98, 1.0), 0.55, 0.9), ('dust', (0.80, 0.76, 0.68), 0.30, 0.8),
+    for nm, col, em, ka in (('spray', (0.95, 0.98, 1.0), 0.55, 0.55), ('dust', (0.80, 0.76, 0.68), 0.30, 0.8),
                             ('steam', (0.97, 0.98, 1.0), 0.6, 0.9)):
         m = bpy.data.materials.get(nm)
         if m is not None:
@@ -2099,7 +2099,7 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0), (29.55, 0.0), (29.6, 0.35), (32.08, 0.35), (32.12, 0.30), (34.5, 0.30), (34.55, -0.20), (36.6, -0.20), (36.65, 0.0)]                                     # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (29.55, 0.0), (29.6, 0.35), (32.08, 0.35), (32.12, 0.55), (34.5, 0.55), (34.55, -0.20), (36.6, -0.20), (36.65, 0.0)]                                     # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):

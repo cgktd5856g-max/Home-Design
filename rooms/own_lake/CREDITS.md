@@ -9,8 +9,8 @@ Every asset below is from Poly Haven (https://polyhaven.com) under CC0 (public d
 | brown_mud_dry | texture | Rob Tuytel | https://polyhaven.com/a/brown_mud_dry |
 | coast_sand_03 | texture | Rob Tuytel | https://polyhaven.com/a/coast_sand_03 |
 | concrete_floor_02 | texture | Rob Tuytel | https://polyhaven.com/a/concrete_floor_02 |
+| concrete_layers_02 | texture | Rob Tuytel | https://polyhaven.com/a/concrete_layers_02 |
 | concrete_pavement | texture | Charlotte Baglioni | https://polyhaven.com/a/concrete_pavement |
-| concrete_wall_008 | texture | Dario Barresi, Charlotte Baglioni | https://polyhaven.com/a/concrete_wall_008 |
 | cotton_jersey | texture | colormass, Rico Cilliers | https://polyhaven.com/a/cotton_jersey |
 | denim_fabric | texture | Rob Tuytel | https://polyhaven.com/a/denim_fabric |
 | dry_riverbed_rock | texture | Amal Kumar | https://polyhaven.com/a/dry_riverbed_rock |
