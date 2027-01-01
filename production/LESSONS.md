@@ -233,6 +233,11 @@ looks better.
 - In an x-ray cut, fade the cut in while the camera is above the water, then hard-cut to the low station. A camera below the waterline during the fade renders a dark frame. (V3)
 - Under transparent water, a surface coplanar with another renders as a dark disc, and an open-ended lathe segment shows a black square at the x-ray cut. Offset surfaces by 6 cm and cap the ends. (V3)
 
+- A saturated coral surface next to a big white ceiling gives a pink cast in Cycles: keep strong colours away from large white bounce surfaces, or lower their saturation. (V9)
+- A door that swings through the camera gives black frames: move the camera, or open only the doors facing away from it. Curtains that bunch towards the camera block close-ups: bunch them at the far end. (V9)
+- A short dim second can be fixed in the encode alone (a ramped gamma of about 1.16 over 1 s) in minutes, with no re-render. (V9)
+- A hidden-room explainer with a floating cutaway section (the crown bunks, then the cabin, then the cargo) makes a strong, loopable signature image for the final wide. (V9)
+
 - Measure fb at the final samples and size (render frames 1 and 6 and diff them at 45x80), not on a 270x480, 8 spp preview: noise at low samples doubled the score, so a 0.2 pass became a 0.8 fail. Re-rendering only the hook frames and re-encoding fixes it in about 25 min. (V8)
 - Keying a shader colour only at its change points makes Blender interpolate across the jump (the air turned pink mid-shot): key the frame before each change too, or drive the colour from a keyed object property. (V8)
 - A "teaser then rewind" hook (the payoff in the first 2 s, then back to the problem) plus a translucent "wrong way" ghost (the AC box shaking and fading) explained the idea without any words on screen. (V8)
@@ -297,6 +302,7 @@ Fill in the views after posting (7 days).
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
 | E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
+| V9 What's Hidden Above First Class? (voiced explainer, top-viewed replica, 43.0 s, Kokoro voice, pro chain, hidden room cutaway) | 11.5 / 2.0 s / 8.23 / 0.2 s / 168 / 0.19 / 27.9: all pass (calm within the 2.2 explainer allowance); every second 141 or brighter after an encode lift at 27 s; 8 h 02 min render | 6.5 / 6 | | |
 | V8 How Does This House Breathe Through Its Garden? (voiced explainer, top-viewed replica, 39.2 s, Kokoro voice, pro chain, room + cut-block garden) | 10.0 / 0.4 s / 9.52 / 0.2 s / 169 / 0.21 / 24.8: all pass after the hook re-render; every second 145 or brighter; about 14 h render + 25 min hook fix | 6 / 6.5 | | |
 | V6 How Does a Bookshelf Become the Door to a Secret Room? (voiced explainer, top-viewed replica, 39.4 s, Kokoro voice, pro chain, whole room) | 9.7 / 1.6 s / 11.17 / 0.2 s / 163 / 0.23 / 33.2: all pass; every second 141 or brighter; 14 h 02 min render + 1 h 54 min black-frame fix | 8 / 6.5 | | |
 | V5 How Do You Fit One Million People in One Building? (voiced explainer, top-viewed replica, 42.6 s, Kokoro voice, pro chain, outdoors) | 9.2 / 0.8 s / 5.86 / 0.2 s / 169 / 0.21 / 16.4: misses warm (kept pale); every second 142 or brighter except 133 at 29 s (farm corridor cut); 8 h 52 min render | 6.5 / 6 | | |
