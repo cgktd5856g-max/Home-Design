@@ -2,7 +2,7 @@
 
 **"Why Does This Cabin Have a Door Three Metres Up the Wall?"** is a 41.0 s narrated explainer at 1080x1920 and 25 fps, rendered in Blender Cycles.
 
-## Outputs (committed in b5ec808)
+## Outputs (the final render was committed in b5ec808; both cuts were re-encoded afterwards with the 23 s lift)
 - `out/snow_door_cabin_long.mp4`: voice, music and sound effects (35 MB).
 - `out/snow_door_cabin_long_voice_sfx.mp4`: voice and sound effects, with no music (35 MB).
 - `out/snow_door_cabin_still.jpg`: the still at 39.5 s.
@@ -59,17 +59,17 @@
 | Metric | Result | Target |
 |---|---|---|
 | dmed | 11.3 | 7.5 or more |
-| s10 | 0.56 | 0.39 or more |
+| s10 | 0.55 | 0.39 or more |
 | calm | 0.6 | 1.8 or less |
 | camera | 9.46 | 1.8 or more |
 | fb | 0.2 | 0.4 or less |
-| lum | 170 | 138-178 |
+| lum | 171 | 138-178 |
 | sat | 0.19 | 0.17-0.38 |
-| **warm** | **10.4 (misses)** | 22-57 |
+| **warm** | **10.3 (misses)** | 22-57 |
 | len | 41.0 | 34-46 |
 
-- **Lowest second:** 137 at 23 s, the boots-and-hats shot (the brief's target is 140 or more).
-- **Dark frames:** 3 frames have more than 0.5 % of pixels below luma 12; the worst has 0.72 %. The pipeline flagged 0 black frames.
+- **Lowest second:** 146 at 23 s (the brief's target is 140; the coordinator asked for 145). It was 137 before an encode-only fix: a gamma lift of 1.18 over 21.5-24.0 s, ramped in and out over 0.4 s (`--window` in `encode.py`). Both cuts were re-encoded; there was no re-render.
+- **Dark frames:** 1 frame has more than 0.5 % of pixels below luma 12 (0.62 %). The pipeline flagged 0 black frames.
 
 ## Render time
 - **Final:** 1,025 frames from 02:54 to 09:27 UTC, 6 h 33 min (about 23 s a frame, up to about 29 s in the interior shots). The encode, checks and push finished at 09:38.
@@ -78,7 +78,7 @@
 ## Honest notes
 - **Reviews:** gate 1 scored 4.5, 6 and 6 out of 10 and stopped at its 3-round limit. Gate 2 scored 6. The coordinator's five fixes were applied; the one not done is below.
 - **warm misses on purpose.** A warm sun and grade gave the snow and walls a cream cast, which the owner's rules forbid, so the look is kept neutral.
-- **The lowest second is 137, below the 140 target.** The boots-and-hats shot at 23 s is low and inside; I didn't lift it further.
+- **Footprint trail (checked in the 1080 final):** it is clear behind him at 32.5 s and 34 s. In the east-side shot (34.45-36.20 s) he is framed close, so the trail behind him is out of frame until the final orbit shows it again.
 - **Two cuts have no sound found near them.** The QA sound-match found no sound within 0.5 s of cut10 (12.30 s) or cut22 (28.70 s). Both cuts are under narration, and I haven't checked them by ear.
 - **No folded blankets on a loft bed.** The coordinator asked for them, but this design has no loft bed (the loft holds drawers and cubbies).
 - **The logs are static.** The log store is off camera in every reveal shot, so it doesn't pop in.

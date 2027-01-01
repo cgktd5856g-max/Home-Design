@@ -53,7 +53,7 @@ fi
 mkdir -p out
 for v in long:final_voice.wav long_voice_sfx:final_voice_sfx.wav; do
   name=${v%%:*}; wav=${v##*:}
-  python3 rooms/$S/encode.py $F/frames 25 $W/work/frames.json $W/work/$wav out/${S}_$name.mp4 --grade 1.30,0.03,0.92 --crf 20 --target 152 --vf "curves=all='0/0 0.08/0.08 0.5/0.465 0.85/0.82 1/0.975',eq=saturation=1.07" >> $LOG 2>&1
+  python3 rooms/$S/encode.py $F/frames 25 $W/work/frames.json $W/work/$wav out/${S}_$name.mp4 --grade 1.30,0.03,0.92 --crf 20 --target 152 --window 21.5,24.0,1.18 --vf "curves=all='0/0 0.08/0.08 0.5/0.465 0.85/0.82 1/0.975',eq=saturation=1.07" >> $LOG 2>&1
   sz=$(stat -c %s out/${S}_$name.mp4)
   if [ "$sz" -gt 50000000 ]; then
     ffmpeg -v error -y -i out/${S}_$name.mp4 -c:v libx264 -crf 21 -preset medium -pix_fmt yuv420p -movflags +faststart -c:a copy out/${S}_$name.tmp.mp4 && mv out/${S}_$name.tmp.mp4 out/${S}_$name.mp4

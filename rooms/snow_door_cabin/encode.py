@@ -3,6 +3,7 @@
 re-encode at a chosen crf with the audio copied.
 
 usage: encode.py <frames_dir> <fps> <frames.json> <audio.wav> <out.mp4> [--grade S,W,G] [--crf 20] [--target 148] [--vf FILTER]
+    [--window T0,T1,G]  extra gamma lift G over T0-T1 seconds, ramped in and out over 0.4 s
 """
 import glob
 import os
@@ -41,6 +42,12 @@ def main():
         if m < target:
             lift[i] = min(1.28, 1.0 + (target - m) / 120.0)
     lift = np.convolve(np.pad(lift, k, mode='edge'), np.ones(2 * k + 1) / (2 * k + 1), 'valid')
+    win = opt('--window', None)
+    if win:
+        t0, t1, g = (float(v) for v in win.split(','))
+        t = (np.arange(len(files)) + 0.5) / float(fps)
+        w = np.clip(np.minimum((t - t0) / 0.4, (t1 - t) / 0.4), 0.0, 1.0)
+        lift = lift * (1.0 + (g - 1.0) * w)
     ldir = fdir.rstrip('/') + '_lift'
     os.makedirs(ldir, exist_ok=True)
     n_l = 0
