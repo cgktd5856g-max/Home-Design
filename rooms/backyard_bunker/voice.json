@@ -1,0 +1,44 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "How does a hole in your backyard... become a secret bunker?",
+   "gain": 1.5
+  },
+  {
+   "text": "First, you dig deep. About four metres, straight down."
+  },
+  {
+   "text": "A steel shell is lowered in by crane, like a giant tin can."
+  },
+  {
+   "text": "Then it's buried. Only a small hatch is left, hidden under a planter."
+  },
+  {
+   "text": "Fresh air comes down a pipe, through a filter that cleans it."
+  },
+  {
+   "text": "Inside, every wall is storage. Food, water, games, and a tiny kitchen."
+  },
+  {
+   "text": "Every shelf is packed, and not one corner goes to waste."
+  },
+  {
+   "text": "Beds fold out of the walls, and the table hides under the floor."
+  },
+  {
+   "text": "Climb down the ladder, and it's bright, warm and cosy."
+  },
+  {
+   "text": "From above, it's just a garden... nobody knows it's there.",
+   "t": 35.72
+  },
+  {
+   "text": "Would you build one?"
+  }
+ ]
+}

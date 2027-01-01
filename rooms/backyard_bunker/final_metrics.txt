@@ -1,0 +1,194 @@
+== hh_metrics (long)
+out/backyard_bunker_long.mp4
+  ok  dmed    10.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.52  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.63  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      169  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.25  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    38.9  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     42.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:170 1:183 2:173 3:155 4:159 5:159 6:154 7:160 8:157 9:165 10:166 11:157 12:155 13:156 14:149 15:148 16:161 17:158 18:168 19:176 20:180 21:172 22:169 23:188 24:186 25:185 26:172 27:171 28:188 29:181 30:163 31:158 32:184 33:183 34:182 35:171 36:168 37:168 38:169 39:156 40:152 41:154
+min second: 147 at 15 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 8 (worst 0.58%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 42.000000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/backyard_bunker/work
+landing        time   nearest sound   offset
+hook_hit       0.05    0.045       -5 ms
+pl_scrape      0.45    0.045     -405 ms
+cut0.74        0.74    0.943     +203 ms
+lid_open       0.95    0.943       -7 ms
+dive_riser     1.60    1.616      +16 ms
+reveal_hit     1.62    1.616       -4 ms
+rewind         3.52    3.577      +57 ms
+cut3.52        3.52    3.577      +57 ms
+tpop0          3.58    3.577       -3 ms
+tpop2          3.70    3.577     -125 ms
+tpop4          3.81    4.001     +194 ms
+tpop6          3.91    4.001      +94 ms
+tpop8          4.00    4.001       -3 ms
+tpop10         4.10    4.096       -2 ms
+tpop12         4.19    4.185       -6 ms
+tpop14         4.28    4.280       -2 ms
+tpop16         4.37    4.365       -6 ms
+tpop18         4.46    4.455       -5 ms
+tpop20         4.55    4.540       -7 ms
+tpop22         4.63    4.629       -5 ms
+tpop24         4.72    4.714       -6 ms
+cut5.06        5.06    5.173     +113 ms
+dig0           5.18    5.173       -7 ms
+dig1           5.50    5.493       -7 ms
+dig2           5.82    5.817       -3 ms
+dig3           6.14    6.136       -4 ms
+dig4           6.46    6.455       -5 ms
+hole_done      6.74    6.735       -5 ms
+cut7.02        7.02    7.039      +19 ms
+crane_in       7.25    7.039     -211 ms
+cut9.1         9.10    8.915     -185 ms
+cap_riser      9.85   10.351     +501 ms
+cap_land       9.85   10.351     +501 ms
+cap_deep       9.86   10.351     +491 ms
+unhook        10.25   10.351     +101 ms
+shaft         10.78   10.771       -9 ms
+cut11.3       11.30   11.514     +214 ms
+fill0         11.52   11.514       -6 ms
+fill1         11.86   11.853       -7 ms
+fill2         12.20   12.192       -8 ms
+fill3         12.54   12.532       -8 ms
+fill4         12.88   12.876       -4 ms
+tback23       13.06   12.985      -72 ms
+tback21       13.13   13.130       -3 ms
+tback19       13.21   13.280      +73 ms
+tback17       13.28   13.280       -2 ms
+tback15       13.36   13.355       -2 ms
+tback13       13.43   13.429       -3 ms
+tback11       13.51   13.454      -54 ms
+cut13.55      13.55   13.454      -96 ms
+tback9        13.58   13.659      +77 ms
+tback7        13.66   13.659       +1 ms
+tback5        13.73   13.729       -3 ms
+tback3        13.81   13.804       -3 ms
+tback1        13.88   13.878       -5 ms
+collar        14.08   14.073       -7 ms
+lid           14.42   14.412       -8 ms
+pl_back       14.83   14.821       -9 ms
+pl_clack      15.28   15.275       -5 ms
+bed           15.42   15.415       -5 ms
+dome          15.54   15.535       -5 ms
+cut15.62      15.62   15.535      -85 ms
+pipe0         16.42   16.413       -7 ms
+pipe1         16.58   16.577       -3 ms
+pipe2         16.74   16.737       -3 ms
+pipe3         16.90   16.897       -3 ms
+air_whoosh    17.00   17.051      +51 ms
+fcap          17.06   17.051       -9 ms
+cut17.45      17.45   17.051     -399 ms
+air_ding      18.32   18.313       -7 ms
+cut19.3       19.30   19.476     +176 ms
+led0          19.48   19.476       -4 ms
+led1          19.60   19.595       -5 ms
+cub           19.72   19.715       -5 ms
+cub_hit       19.72   19.715       -5 ms
+cbp0          19.87   19.825      -45 ms
+cbp2          19.94   19.825     -113 ms
+cbp4          20.01   19.825     -181 ms
+cbp6          20.07   20.209     +135 ms
+cbp8          20.14   20.209      +67 ms
+cbp10         20.21   20.209       -1 ms
+cbp12         20.28   20.209      -69 ms
+cbp14         20.35   20.209     -137 ms
+cbp16         20.41   20.209     -205 ms
+cbp18         20.48   20.683     +201 ms
+cbp20         20.55   20.683     +133 ms
+cbp22         20.62   20.683      +65 ms
+cbp24         20.69   20.683       -3 ms
+cbp26         20.75   20.818      +64 ms
+cbp28         20.82   20.818       -4 ms
+cbp30         20.89   20.893       +3 ms
+cbp32         20.96   20.957       -1 ms
+cbp34         21.03   21.027       +1 ms
+cbp36         21.09   21.092       -2 ms
+cbp38         21.16   21.232      +70 ms
+cbp40         21.23   21.232       +2 ms
+cbp42         21.30   21.361      +63 ms
+cut21.3       21.30   21.361      +61 ms
+cbp44         21.37   21.361       -5 ms
+cbp46         21.43   21.431       -3 ms
+cbp48         21.50   21.431      -71 ms
+cut22.9       22.90   22.973      +73 ms
+kbase         22.98   22.973       -7 ms
+ktop          23.26   23.252       -8 ms
+kshelf        23.46   23.452       -8 ms
+peg           23.56   23.556       -4 ms
+kj0           23.74   23.736       -4 ms
+kj1           23.81   23.806       -4 ms
+kj2           23.88   23.876       -4 ms
+kj3           23.95   23.946       -4 ms
+kj4           24.02   24.020       +0 ms
+kj5           24.09   24.090       +0 ms
+kj6           24.16   24.155       -5 ms
+plates        24.30   24.295       -5 ms
+cut24.35      24.35   24.395      +45 ms
+mugs          24.40   24.395       -5 ms
+peg0          24.42   24.395      -25 ms
+peg1          24.51   24.594      +84 ms
+peg2          24.60   24.594       -6 ms
+kplant        24.60   24.594       -6 ms
+peg4          24.78   24.774       -6 ms
+peg5          24.87   24.863       -7 ms
+eshelf        24.98   24.978       -2 ms
+jug0          25.12   25.118       -2 ms
+jug1          25.20   25.198       -2 ms
+jug2          25.28   25.278       -2 ms
+jug3          25.36   25.437      +77 ms
+jug4          25.44   25.437       -3 ms
+jug5          25.52   25.517       -3 ms
+bunk_in0      25.62   25.612       -8 ms
+bunk_in1      25.84   25.831       -9 ms
+bas0          26.02   26.016       -4 ms
+bas1          26.12   26.116       -4 ms
+cut26.2       26.20   26.116      -84 ms
+bas2          26.22   26.116     -104 ms
+rug           26.42   26.714     +294 ms
+pouf          26.72   26.714       -6 ms
+cut28.05      28.05   27.852     -198 ms
+bunk0         28.86   28.854       -6 ms
+blk0          28.98   28.854     -126 ms
+bunk1         29.56   29.553       -7 ms
+blk1          29.68   29.553     -127 ms
+cut29.85      29.85   29.952     +102 ms
+fh_click      29.96   29.952       -8 ms
+fh_open       30.32   29.952     -368 ms
+cut30.75      30.75   29.952     -798 ms
+tab_riser     31.56   31.613      +53 ms
+tab_ding      31.62   31.613       -7 ms
+bowl          31.80   31.613     -187 ms
+cut32.05      32.05   32.142      +92 ms
+rung0         32.15   32.142       -6 ms
+rung1         32.43   32.426       -6 ms
+rung2         32.72   32.706       -9 ms
+rung3         33.00   32.990       -8 ms
+rung4         33.28   33.274       -8 ms
+rung5         33.56   33.559       -6 ms
+step0         33.80   33.793       -7 ms
+cut34.05      34.05   34.093      +43 ms
+step1         34.10   34.093       -7 ms
+step2         34.40   34.392       -8 ms
+step3         34.70   34.691       -9 ms
+sit           35.57   35.564       -6 ms
+payoff        35.72   35.629      -91 ms
+cut35.72      35.72   35.629      -91 ms
+bird36.45     36.75   36.746       -4 ms
+cut37.55      37.55   37.694     +144 ms
+bird37.4      37.70   37.694       -6 ms
+bird38.35     38.65   38.642       -8 ms
+cut39.3       39.30   39.041     -259 ms
+-rw-r--r-- 1 root root 41606780 Jan  1 11:01 out/backyard_bunker_long.mp4
+-rw-r--r-- 1 root root 41535729 Jan  1 11:07 out/backyard_bunker_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   252875 Jan  1 11:07 out/backyard_bunker_still.jpg
