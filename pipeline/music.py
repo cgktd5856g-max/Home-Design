@@ -19,6 +19,7 @@ the tree video's 'tr_rewind' (a tape rewind; 'dur'), 'tr_drill' (a screw pile sp
 'hs_rewind' (tape rewind; 'dur'), 'hs_drip' (a water drop; 'note'), 'hs_gush' (water out of a pipe) and 'hs_rain' (light rain; 'dur'), and the bridge video's 'bp_splash' (a
 splash into a river), 'bp_clang' (a steel sheet pile ringing as it bites), 'bp_pour' (concrete pouring; 'dur'), 'bp_drain'
 (a cofferdam draining, a deep gurgle; 'dur') and 'bp_rush' (water rushing back in; 'dur').
+The igloo video's 'ig_rasp' (a snow saw stroke; 'dur').
 Explainer kinds (voiced videos): 'cut' (a whoosh ending on a hard camera cut; 'len'), 'hit' (a sub boom for the hook
 and reveals), 'riser' (ends at t; 'len'), 'pop' (something appearing; 'f0') and 'ding' (an aha moment; 'note').
 MUSIC "pluck_bars": "all" plays the bright plucked arp on every bar after the drop (a livelier explainer bed).
@@ -667,6 +668,13 @@ def build(cfg, sfx_only=False):
                 x[i0:i0 + m_] += gg * bp(rng.standard_normal(m_), 700, 3200) * np.exp(-t_arr(m_) / 0.018)
             x += 0.5 * lp(rng.standard_normal(n), 320) * np.exp(-t_arr(n) / 0.05)
             add(sfx, x, t, g)
+        elif k == 'ig_rasp':                   # igloo video: a snow saw stroke, a toothy filtered-noise rasp ('dur')
+            n = int(s.get('dur', 0.3) * SR)
+            tt_ = t_arr(n)
+            teeth = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 62 * tt_ + 3 * np.sin(2 * np.pi * 5 * tt_)))
+            x = bp(rng.standard_normal(n), 1100, 5200) * teeth * np.sin(np.pi * np.clip(tt_ / (n / SR), 0, 1)) ** 0.8
+            x += 0.35 * lp(rng.standard_normal(n), 400) * np.sin(np.pi * np.clip(tt_ / (n / SR), 0, 1))
+            add(sfx, x, t, g)
         elif k == 'cut':                       # explainer: a whoosh ending on a hard camera cut at t
             w, L = ex_cut(s.get('len', 0.22)); add(sfx, w, t - L, g)
         elif k == 'hit':                       # explainer: the hook or reveal boom at t
@@ -813,6 +821,8 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
         elif k == 'sd_crunch':
             sfx = dict(kind='sd_crunch', gain=0.30 + 0.3 * a)
+        elif k == 'ig_rasp':
+            sfx = dict(kind='ig_rasp', gain=0.30 + 0.35 * a, dur=e.get('dur', 0.3))
         elif k == 'kr_chalk':
             sfx = dict(kind='kr_chalk', gain=0.30 + 0.3 * a, dur=e.get('dur', 0.22))
         elif k in ('bp_splash', 'bp_clang'):
