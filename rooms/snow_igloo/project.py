@@ -242,7 +242,7 @@ def materials():
     mat('blk_in', col=srgb(246, 248, 252), rough=0.7)
     mat('blk_side', col=srgb(232, 240, 250), rough=0.7)
     mat('blk_sec', col=srgb(230, 238, 250), rough=0.7)
-    mat('joint', col=srgb(160, 182, 210), rough=0.7)
+    mat('joint', col=srgb(190, 206, 230), rough=0.7)
     mat('qline', col=srgb(150, 174, 206), rough=0.7)
     mat('qhole', col=srgb(196, 214, 238), rough=0.8)
     mat('guide', col=srgb(110, 170, 240), rough=0.4, emis=(0.5, 0.8, 1.4))
@@ -269,7 +269,7 @@ def materials():
         mat(nm, col=srgb(*c), rough=0.85)
     mat('rug', tex=7, col=srgb(240, 236, 228), col2=srgb(126, 150, 172), p=(0.30, 0.06, 0.0), rough=0.95)
     mat('wrapm', col=srgb(*SAGE), rough=0.95)
-    mat('beanie', col=srgb(*BUTTER), rough=0.95)
+    mat('beanie', col=srgb(*CORAL), rough=0.95)
     mat('mugc', col=srgb(*CORAL), rough=0.35, f0=0.04)
     mat('mugw', col=srgb(244, 244, 240), rough=0.35, f0=0.04)
     mat('mugs', col=srgb(*SAGE), rough=0.35, f0=0.04)
@@ -292,7 +292,7 @@ def kit_looks():
     ph.texture('oak', 'oak_veneer_01', tile=0.9, tint=srgb(232, 206, 168), tint_amount=0.88, rough=0.85, normal=0.6)
     ph.texture('basket', 'hessian_230', tile=0.12, tint=srgb(206, 174, 126), tint_amount=0.9, detail=0.9, normal=1.3)
     ph.texture('duffel', 'rough_linen', tile=0.25, tint=srgb(*SAGE), tint_amount=0.9, detail=0.5)
-    ph.texture('beanie', 'knitted_fleece', tile=0.08, tint=srgb(*BUTTER), tint_amount=0.9, detail=0.6)
+    ph.texture('beanie', 'knitted_fleece', tile=0.08, tint=srgb(*CORAL), tint_amount=0.9, detail=0.6)
     ph.image('wrapm', textures.make_print('check', 6, [(136, 170, 140), (240, 238, 230), (120, 148, 172)]), tile=(0.35, 0.35), rough=0.95,
              normal_from='knitted_fleece')
     ph.image('rug', textures.make_print('stripes', 4, [(240, 236, 228), (120, 148, 174), (222, 210, 190)]), tile=(0.8, 0.8), rough=0.95)
@@ -587,7 +587,7 @@ def build_ground():
     add('base', quad((-400, -400, BZ - 0.02), (400, -400, BZ - 0.02), (400, 400, BZ - 0.02), (-400, 400, BZ - 0.02), (0, 0, 1)), 'base')
 
 
-TR_Y = np.linspace(-4.30, -1.70, 6)               # tunnel roof segments along y
+TR_Y = np.linspace(-4.30, -1.86, 6)               # tunnel roof segments along y
 TR_RI, TR_RO = 0.46, 0.66
 
 
@@ -645,6 +645,7 @@ def build_platform():
     slab('plB', platform_poly(PL_X[1] + 0.003, PL_X[2] - 0.003), 0.0, Z_PL)
     slab('plBc', platform_poly(PL_X[1] + 0.003, 0.0), 0.0, Z_PL, cut_x=0.0)
     slab('plC', platform_poly(PL_X[2] + 0.003, PL_X[3] - 0.003), 0.0, Z_PL)
+    slab('plABc', platform_poly(PL_X[0] + 0.003, 0.0, n=24), 0.0, Z_PL, cut_x=0.0)      # the kept half in one piece (no seam)
 
 
 # ------------------------------------------------------------------------------------------- the powder pad and the quarry
@@ -975,6 +976,12 @@ def build_storage():
         add('gloves', rbox((-0.90, 0.02, Z_PL + 0.03), (0.2, 0.14, 0.05), 0.02), 'c_sage')
     STORE.append(('kettle', T_STOVE + 0.16, 'clink', 0)); STORE.append(('boots', T_STOVE + 0.42, 'thud', 2))
     STORE.append(('gloves', T_BASKET + 0.24, 'item', 640))
+    if kp is not None:
+        kp.folded('stackP', -0.05 - 0.22, 1.30, Z_PL, (0.36, 0.26, 0.055), [BUTTER, DUSTY, WHITE, SAGE, CORAL, OAT], 6, rng, axis='x')
+        yb = kp.books('booksP', 0.0, 0.0, 0.0, 7, rng, along='y', depth=0.16, h=(0.16, 0.22),
+                      pal=[(110, 138, 166), (134, 170, 138), (238, 208, 122), (240, 238, 230), (120, 148, 174), (226, 128, 106), (176, 180, 186)])
+        move_piece('booksP', T(-1.30, -0.15, Z_PL) @ R('z', math.radians(0)) @ T(0, -0.5 * float(yb), 0))
+        STORE.append(('stackP', T_BASKET + 0.14, 'item', 540)); STORE.append(('booksP', T_BASKET + 0.20, 'books', 0))
     # the lantern on a snow block at the platform's back
     add('lanblock', rbox((-1.02, 0.92, Z_PL + 0.09), (0.26, 0.26, 0.18), 0.03), 'blk_in')
     if ph is not None and KIT:
@@ -1052,7 +1059,8 @@ def build_fx():
     # the saw, the ski pole
     add('saw', box(-0.13, -0.016, -0.016, 0.13, 0.016, 0.016), 'oak')                           # the two-hand grip
     add('saw', box(-0.012, -0.004, -0.03, 0.012, 0.004, 0.0), 'dark_metal')
-    add('saw', xform(box(-0.0012, -0.045, -0.62, 0.0012, 0.045, -0.03), T(0, 0.0, 0)), 'metal')   # the blade (along -z)
+    add('saw', box(-0.002, -0.06, -0.66, 0.002, 0.06, -0.03), 'dark_metal')   # the blade (along -z)
+    add('saw', box(-0.0035, 0.045, -0.66, 0.0035, 0.065, -0.05), 'metal')    # its toothed edge
     add('pole', tube([(0, 0, -0.55), (0, 0, 1.15)], 0.011, n=8), 'dark_metal')
     add('pole', tube([(0, 0, -0.60), (0, 0, -0.35)], 0.016, n=8), 'c_navy')
     # the mug in the hands (coral)
@@ -1153,7 +1161,7 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), cut mode)
 ST = [
-    (0.00, 1.00, (look(1.30, -0.80, 2.30, -0.20, 0.10, 2.02, 62), look(3.6, -2.2, 2.05, -0.45, 0.15, 1.05, 52)), True),     # 0 hook: the key block slams in at the lens, glowing section below
+    (0.00, 1.00, (look(1.20, -0.75, 2.28, -0.15, 0.08, 2.15, 62), look(3.6, -2.2, 2.05, -0.45, 0.15, 1.05, 52)), True),     # 0 hook: the key block slams in at the lens, glowing section below
     (1.00, 2.20, (look(5.6, -2.9, 2.55, -0.55, 0.15, 0.78, 46), look(4.5, -2.2, 2.15, -0.6, 0.2, 0.82, 46)), True),     # 1 the cut: the glowing packed interior
     (2.20, 3.40, (look(2.0, -1.35, 1.30, -0.75, 0.45, 0.82, 50), look(1.6, -1.0, 1.22, -0.75, 0.45, 0.84, 50)), True),  # 2 closer: wrapped up with a mug
     (3.40, 5.30, (look(1.2, -3.6, 0.75, -1.0, -0.5, 0.25, 50), look(2.0, -3.7, 0.80, 0.0, -1.3, 0.25, 50)), False),     # 3 rewind: powder, stomping (low, at the feet)
@@ -1227,7 +1235,7 @@ def camera(t):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
             if i == 0:
-                s = 1 - (1 - u) ** 2.2
+                s = 0.5 * (1 - math.cos(PI * u))            # eases out of a still, sharp first frame
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(PI * u / 2)
             elif i == 11:
@@ -1289,7 +1297,7 @@ def lights(mats4, vis):
     Ls.append(facing((1.4, 0.1, 1.15), (-1, 0, -0.15), 1.8, 1.6, kk(W, 2.2 * cut)))                              # 2 interior fill from the cut
     Ls.append(facing((-0.5, 0.2, 1.78), (0, 0, -1), 1.2, 1.2, kk(W, 1.6 * cut)))                                 # 3 from the top, inside
     Ls.append(sphere_light((-1.02, 0.92, Z_PL + 0.31), 0.03, kk((60.0, 54.0, 46.0), lm * cut)))                  # 4 the lantern (warm white)
-    Ls.append(facing((0.9, -2.6, 0.05), (-1, 0.1, -0.6), 2.6, 1.0, kk(W, 1.6 * cut)))                            # 5 the trench and pit in section
+    Ls.append(facing((0.7, -1.9, 0.35), (-1, 0.2, -0.7), 2.8, 1.3, kk(W, 2.2 * cut)))                            # 5 the trench and pit in section
     Ls.append(facing((-0.2, 0.7, 1.2), (-0.3, 0.2, -1), 1.0, 0.8, kk((2.2, 1.9, 1.6), lm * cut)))                # 6 lantern bounce (soft warm)
     return Ls
 
@@ -1309,7 +1317,7 @@ BLENDER = dict(
                     'man', 'skybox', '_t', 'b', 'key', 'tr', 'pl', 'lg', 'saw', 'pole', 'hmug', 'wrap', 'niche', 'flask', 'mug',
                     'jar', 'can', 'books', 'gloves', 'hat', 'duffel', 'basket', 'stove', 'kettle', 'boots', 'lan', 'sbag',
                     'pillow', 'rug'),
-    transparent_bounces=4,
+    transparent_bounces=24,
     sun=dict(strength=4.0, color=(1.0, 0.975, 0.95), dir=tuple(SUN_DIR), angle=1.2),
 )
 
@@ -1519,6 +1527,8 @@ def people(tl):
         hl_, hr_ = hand(Ms, 'l'), hand(Ms, 'r')
         mid = 0.5 * (hl_ + hr_)
         fa = (hl_ - elbow(Ms, 'l')) + (hr_ - elbow(Ms, 'r'))
+        fa[2] = 0.0
+        fa = fa / (np.linalg.norm(fa) + 1e-9) + np.array([0, 0, -0.55])     # forward and down, the tip biting into the snow
         blade_dir = fa / (np.linalg.norm(fa) + 1e-9)
         return frame_from(hr_ - hl_, -blade_dir, mid), vis and t < SAW[1] + 0.25
     tl.custom('saw', saw_fn)
@@ -1704,11 +1714,12 @@ def timeline():
         fn = lambda t, t1=t1: (I4 if finished(t) else arrive(t, t1, (0, 0, 0.7), 0.28), finished(t) or t >= t1 - 0.28)
         if nm == 'plB':
             tl.custom('plB', lambda t, fn=fn: (fn(t)[0], fn(t)[1] and not cut_on(t)))
-            tl.custom('plBc', lambda t, fn=fn: (fn(t)[0], fn(t)[1] and cut_on(t)))
+            tl.custom('plBc', lambda t, fn=fn, t1=t1: (fn(t)[0], fn(t)[1] and cut_on(t) and not (finished(t) or t >= t1 + 0.25)))
+            tl.custom('plABc', lambda t, t1=t1: (I4, cut_on(t) and (finished(t) or t >= t1 + 0.25)))
         elif nm == 'plC':
             tl.custom('plC', lambda t, fn=fn: (fn(t)[0], fn(t)[1] and not cut_on(t)))
         else:
-            tl.custom(nm, fn)
+            tl.custom(nm, lambda t, fn=fn: (fn(t)[0], fn(t)[1] and not (cut_on(t) and (finished(t) or t >= PL_T[1] + 0.25))))
         evd(t1, f'{nm}_thud', 0.7, 'thud')
         PUFF_EVENTS.append((t1, (-0.9 + 0.6 * i, -0.45, Z_PL), (0.0, -0.3, 0.3), 0.3, 2, 0.6))
 
@@ -1775,7 +1786,7 @@ def timeline():
             e = smooth(u)
             p = cold_start[k] * (1 - e) + cold_end[k] * e
             p = p + np.array([0, 0, 0.35 * math.sin(PI * e) * (1 - e)]) + 0.025 * np.array([0, math.sin(1.3 * t + cph[k]), math.cos(1.1 * t + cph[k])])
-            g = 0.34 * (0.6 + 0.4 * smooth(c01(u * 4)))
+            g = 0.20 * (0.6 + 0.4 * smooth(c01(u * 4)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_COLD):
@@ -1800,7 +1811,7 @@ def timeline():
 
     def warm_fn(k):
         def f(t):
-            if not cut_on(t) and not REST:
+            if REST or finished(t) or not (WARM_T[0] <= t < POLE_T[2] + 0.9) or not cut_on(t):
                 return I4, False
             if not finished(t) and t < WARM_T[0] + warm_t[k]:
                 return I4, False
@@ -1811,7 +1822,7 @@ def timeline():
                 v = ((t - VENT - 0.15) * 0.55 + k * 0.13) % 1.0
                 p = np.array([0.0, 0.0, 1.55]) * (1 - v) + np.array([0.0, 0.0, 2.55]) * v + np.array([-0.05 * math.sin(6 * v + k), 0.0, 0.0])
                 p = warm_end[k] * (1 - smooth(c01((t - VENT - 0.15) / 0.5))) + p * smooth(c01((t - VENT - 0.15) / 0.5))
-            g = 0.22 * (0.5 + 0.5 * smooth(c01(u * 3)))
+            g = 0.11 * (0.5 + 0.5 * smooth(c01(u * 3)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_WARM):
@@ -1987,13 +1998,17 @@ def _add_emission(m, col, strength_fn, nfr, fps, zband=None):
     L.new(ad.outputs['Shader'], out.inputs['Surface'])
 
 
-def _card_shader(m, col, emis, k_alpha=0.75, noise=4.0):
+def _card_shader(m, col, emis, k_alpha=0.75, noise=4.0, glow=False):
     nt, N, L = _nodes(m)
     N.clear()
     o = N.new('ShaderNodeOutputMaterial'); tr = N.new('ShaderNodeBsdfTransparent')
-    df = N.new('ShaderNodeBsdfPrincipled')
-    df.inputs['Base Color'].default_value = (*col, 1.0); df.inputs['Roughness'].default_value = 1.0
-    df.inputs['Emission Color'].default_value = (*col, 1.0); df.inputs['Emission Strength'].default_value = emis
+    if glow:                                       # pure light: never reads darker than the snow behind it
+        df = N.new('ShaderNodeEmission')
+        df.inputs['Color'].default_value = (*col, 1.0); df.inputs['Strength'].default_value = emis
+    else:
+        df = N.new('ShaderNodeBsdfPrincipled')
+        df.inputs['Base Color'].default_value = (*col, 1.0); df.inputs['Roughness'].default_value = 1.0
+        df.inputs['Emission Color'].default_value = (*col, 1.0); df.inputs['Emission Strength'].default_value = emis
     tc = N.new('ShaderNodeTexCoord')
     ln = N.new('ShaderNodeVectorMath'); ln.operation = 'LENGTH'
     mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = 0.5
@@ -2009,7 +2024,7 @@ def _card_shader(m, col, emis, k_alpha=0.75, noise=4.0):
     L.new(pw.outputs['Value'], m1.inputs[0]); L.new(nz.outputs['Fac'], m1.inputs[1])
     L.new(m1.outputs['Value'], m2.inputs[0]); L.new(m2.outputs['Value'], mc.inputs[0])
     L.new(mc.outputs['Value'], mx.inputs['Fac'])
-    L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(df.outputs['BSDF'], mx.inputs[2])
+    L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(df.outputs[0], mx.inputs[2])
     L.new(mx.outputs['Shader'], o.inputs['Surface'])
 
 
@@ -2056,10 +2071,10 @@ def world_hook(bpy, sc, world):
     if m is not None:
         _add_emission(m, (1.0, 0.92, 0.80), lambda t: 14.0 * lamp_level(t), nfr, fps)
     for nm, col, em, ka, nz in (('flake', (0.97, 0.98, 1.0), 0.7, 1.2, 8.0), ('puff', (0.97, 0.98, 1.0), 0.45, 0.85, 3.0),
-                                ('cold', (0.60, 0.78, 1.0), 3.6, 0.75, 2.5), ('warm', (1.0, 0.72, 0.58), 3.2, 0.40, 2.5)):
+                                ('cold', (0.42, 0.66, 1.0), 1.0, 1.2, 2.5), ('warm', (1.0, 0.70, 0.55), 2.4, 0.75, 2.5)):
         m = bpy.data.materials.get(nm)
         if m is not None:
-            _card_shader(m, col, em, ka, noise=nz)
+            _card_shader(m, col, em, ka, noise=nz, glow=nm in ('cold', 'warm', 'puff'))
     base = BLENDER['exposure']
     for f in range(nfr):
         t = f / fps
