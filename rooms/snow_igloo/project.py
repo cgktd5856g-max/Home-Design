@@ -884,7 +884,7 @@ def build_storage():
             kp.jar(nm, tuple(p), 0.042, 0.15, ['beans', 'lentils', 'rice'][i % 3])
         else:
             kp.can(nm, tuple(p), 0.036, 0.11, 'waves', pal[(i + 1) % 4], 200 + i)
-        STORE.append((nm, T_NICHEC + 0.08 + 0.05 * i, 'item', 480 + 40 * i))
+        STORE.append((nm, T_NICHEC + 0.02 + 0.045 * i, 'item', 480 + 40 * i))
     # a second row on top of shelf A: bowls and a folded cloth stack
     az, z, sp = NICHES['A']
     ztop = z + 0.34 + 0.05
@@ -914,7 +914,7 @@ def build_storage():
             mug(nm, p, 'flask' if kind == 'mugb' else kind, yaw=az + 180 + 40)
         else:
             add(nm, rbox(tuple(p + np.array([0, 0, 0.06])), (0.08, 0.08, 0.12), 0.02), 'c_sage')
-        STORE.append((nm, T_SHELF[0] + 0.08 + 0.055 * i, 'item', 520 + 45 * i))
+        STORE.append((nm, T_SHELF[0] + 0.02 + 0.045 * i, 'item', 520 + 45 * i))
     # shelf B: books, rolled gloves and two knit hats
     az, z, sp = NICHES['B']
     if kp is not None:
@@ -1075,13 +1075,20 @@ def build_person():
     c = np.array([0, 0.010 * g, zc + 0.012 * hz])
     rx, ry, rz = hx * 1.13, hy * 1.10, hz * 1.02
     # a knit beanie with a folded cuff, riding the head
-    prof_ = [(rx * math.cos(a), c[2] + rz * math.sin(a)) for a in np.linspace(math.radians(-8), math.radians(90), 12)]
+    prof_ = [(rx * math.cos(a), c[2] + rz * math.sin(a)) for a in np.linspace(math.radians(22), math.radians(90), 10)]
     bean = xform(lathe([(r, z) for r, z in prof_], 24), T(0, c[1], 0) @ S(1, ry / rx, 1))
-    cuff = xform(lathe([(rx * 1.04, c[2] - rz * 0.16), (rx * 1.07, c[2] - rz * 0.05), (rx * 1.06, c[2] + rz * 0.16), (rx * 0.98, c[2] + rz * 0.2)], 24),
+    cuff = xform(lathe([(rx * 0.97, c[2] + rz * 0.30), (rx * 1.0, c[2] + rz * 0.38), (rx * 0.97, c[2] + rz * 0.52), (rx * 0.90, c[2] + rz * 0.56)], 24),
                  T(0, c[1], 0) @ S(1, ry / rx, 1))
-    tilt = about(tuple(c), R('x', -0.16))
+    tilt = about(tuple(c), R('x', -0.30))
     for PN in (bean, cuff):
         add('man_head', xform(xform(PN, tilt), MAN.bind['head']), 'beanie')
+    tor = [(r * g * 1.05, z * tz) for r, z in fg.TORSO_PERSON]
+    for zb in (0.05, 0.15, 0.25):
+        band_ = [(float(np.interp(z, [q[1] for q in tor], [q[0] for q in tor])) * 1.07, z) for z in np.linspace(zb - 0.045, zb + 0.045, 5)]
+        band_ = [(r * (1 + 0.05 * math.sin(PI * k / 4)), z) for k, (r, z) in enumerate(band_)]
+        add('man_torso', xform(xform(lathe(band_, 32), S(1, fg.DEPTH_TORSO, 1)), MAN.bind['torso']), 'man_top')
+    add('man_torso', xform(xform(lathe([(0.075 * g, p['sh'][1] + 0.005), (0.09 * g, p['sh'][1] + 0.03), (0.085 * g, p['sh'][1] + 0.075), (0.07 * g, p['sh'][1] + 0.08)], 24),
+                                S(1, 0.9, 1)), MAN.bind['torso']), 'man_top')
     # the blanket round the shoulders (in the torso frame: rides the torso when visible)
     sx, sz = p['sh']
     prof2 = [(0.10 * g, sz + 0.07), (0.20 * g, sz + 0.03), (0.25 * g, sz - 0.08), (0.27 * g, sz - 0.30), (0.29 * g, -0.08), (0.27 * g, -0.13)]
@@ -1146,7 +1153,7 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), cut mode)
 ST = [
-    (0.00, 1.00, (look(1.30, -0.80, 2.02, -0.25, 0.10, 1.80, 60), look(3.6, -2.2, 1.95, -0.45, 0.15, 1.05, 52)), True),     # 0 hook: the key block slams in at the lens, glowing section below
+    (0.00, 1.00, (look(1.30, -0.80, 2.30, -0.20, 0.10, 2.02, 62), look(3.6, -2.2, 2.05, -0.45, 0.15, 1.05, 52)), True),     # 0 hook: the key block slams in at the lens, glowing section below
     (1.00, 2.20, (look(5.6, -2.9, 2.55, -0.55, 0.15, 0.78, 46), look(4.5, -2.2, 2.15, -0.6, 0.2, 0.82, 46)), True),     # 1 the cut: the glowing packed interior
     (2.20, 3.40, (look(2.0, -1.35, 1.30, -0.75, 0.45, 0.82, 50), look(1.6, -1.0, 1.22, -0.75, 0.45, 0.84, 50)), True),  # 2 closer: wrapped up with a mug
     (3.40, 5.30, (look(1.2, -3.6, 0.75, -1.0, -0.5, 0.25, 50), look(2.0, -3.7, 0.80, 0.0, -1.3, 0.25, 50)), False),     # 3 rewind: powder, stomping (low, at the feet)
@@ -1157,7 +1164,7 @@ ST = [
     (11.80, 13.80, (look(3.7, 1.15, 1.10, 0.0, 0.95, 0.85, 50), look(3.3, 0.95, 1.20, 0.0, 0.95, 0.90, 50)), True),       # 8 section: each row leans in
     (13.80, 15.85, (look(3.3, -0.9, 1.75, 0.0, -0.55, 1.45, 50), look(2.9, -0.7, 1.95, 0.0, -0.45, 1.60, 50)), True),        # 9 ... until they meet at the top
     (15.85, 17.55, (look(2.3, -1.0, 0.55, -0.15, 0.0, 1.70, 58), look(2.0, -0.8, 0.65, -0.15, 0.0, 1.80, 58)), True),   # 10 the key block, pushed up from inside (low, looking up)
-    (17.55, 19.55, (look(1.0, -1.3, 2.72, 0.0, 0.0, 1.98, 56), look(4.6, -5.2, 3.9, 0.0, 0.0, 0.95, 50)), False),       # 11 it drops in; the shimmer
+    (17.55, 19.55, (look(0.65, -0.85, 2.50, 0.0, 0.0, 2.02, 58), look(3.4, -3.9, 3.3, 0.0, 0.0, 1.0, 50)), False),       # 11 it drops in; the shimmer
     (19.55, 21.60, (look(3.9, -5.9, 1.55, -0.2, -1.8, -0.35, 50), look(3.5, -5.3, 1.35, -0.2, -1.7, -0.35, 50)), True),  # 12 the tunnel digs in: tunnel, pit, platform in one 3/4
     (21.60, 23.75, (look(3.1, -4.9, 0.55, -0.2, -2.2, -0.50, 52), look(2.7, -4.3, 0.45, -0.2, -2.0, -0.45, 52)), True),  # 13 cold air slides down and pools
     (23.75, 25.45, (look(4.1, -1.0, 1.65, -0.6, 0.4, 0.45, 48), look(3.5, -0.7, 2.00, -0.6, 0.4, 0.60, 48)), True),     # 14 the platform rises, warm air
@@ -1170,7 +1177,7 @@ ST = [
     (33.60, 34.30, (look(0.95, -0.55, 1.55, -0.70, 0.90, 0.50, 50), look(0.75, -0.40, 1.48, -0.70, 0.90, 0.50, 50)), True),    # 21 duffel, basket
     (34.30, 35.33, (look(1.35, -2.25, 0.62, -0.30, -1.05, -0.45, 50), look(1.12, -1.95, 0.52, -0.30, -1.05, -0.45, 50)), True),  # 22 the pit: stove, boots
     (35.33, 37.45, (look(3.6, 3.0, 1.75, -0.5, 0.1, 0.80, 48), look(3.1, 2.5, 1.65, -0.5, 0.1, 0.80, 48)), True),       # 23 payoff: gust outside, warm inside (from the north-east)
-    (37.45, 39.45, (look(0.60, 1.95, 1.45, -0.8, 0.35, 0.80, 50), look(0.95, 1.65, 1.45, -0.8, 0.35, 0.80, 50)), True),   # 24 inside, warm, with the lantern
+    (37.45, 39.45, (look(1.45, 1.95, 1.75, -0.8, 0.40, 0.80, 48), look(1.75, 1.55, 1.70, -0.8, 0.40, 0.80, 48)), True),   # 24 inside, warm, with the lantern
     (39.45, DUR, (look(5.0, -4.4, 2.9, -0.4, 0.1, 0.55, 46), look(5.9, -2.2, 3.0, -0.4, 0.1, 0.55, 46)), True),         # 25 final wide
 ]
 PAN = 10.0
@@ -1768,7 +1775,7 @@ def timeline():
             e = smooth(u)
             p = cold_start[k] * (1 - e) + cold_end[k] * e
             p = p + np.array([0, 0, 0.35 * math.sin(PI * e) * (1 - e)]) + 0.025 * np.array([0, math.sin(1.3 * t + cph[k]), math.cos(1.1 * t + cph[k])])
-            g = 0.26 * (0.6 + 0.4 * smooth(c01(u * 4)))
+            g = 0.34 * (0.6 + 0.4 * smooth(c01(u * 4)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_COLD):
@@ -1804,7 +1811,7 @@ def timeline():
                 v = ((t - VENT - 0.15) * 0.55 + k * 0.13) % 1.0
                 p = np.array([0.0, 0.0, 1.55]) * (1 - v) + np.array([0.0, 0.0, 2.55]) * v + np.array([-0.05 * math.sin(6 * v + k), 0.0, 0.0])
                 p = warm_end[k] * (1 - smooth(c01((t - VENT - 0.15) / 0.5))) + p * smooth(c01((t - VENT - 0.15) / 0.5))
-            g = 0.15 * (0.5 + 0.5 * smooth(c01(u * 3)))
+            g = 0.22 * (0.5 + 0.5 * smooth(c01(u * 3)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_WARM):
@@ -2049,7 +2056,7 @@ def world_hook(bpy, sc, world):
     if m is not None:
         _add_emission(m, (1.0, 0.92, 0.80), lambda t: 14.0 * lamp_level(t), nfr, fps)
     for nm, col, em, ka, nz in (('flake', (0.97, 0.98, 1.0), 0.7, 1.2, 8.0), ('puff', (0.97, 0.98, 1.0), 0.45, 0.85, 3.0),
-                                ('cold', (0.45, 0.70, 1.0), 2.6, 1.25, 3.0), ('warm', (1.0, 0.64, 0.50), 1.8, 0.7, 3.0)):
+                                ('cold', (0.60, 0.78, 1.0), 3.6, 0.75, 2.5), ('warm', (1.0, 0.72, 0.58), 3.2, 0.40, 2.5)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _card_shader(m, col, em, ka, noise=nz)
@@ -2062,7 +2069,7 @@ def world_hook(bpy, sc, world):
 
 OUT_EXPO = -0.30                                  # exteriors (snow) a touch darker
 CUT_EXPO = -0.10                                   # the section shots
-SHOT_EXPO = {16: 0.45, 17: 0.15}                                    # per-shot tweaks from the look tests
+SHOT_EXPO = {10: 0.45, 12: -0.25, 13: -0.25, 16: 0.45, 17: 0.15}                                    # per-shot tweaks from the look tests
 
 
 def exposure_extra(t):
