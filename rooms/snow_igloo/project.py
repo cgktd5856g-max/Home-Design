@@ -58,7 +58,7 @@ BUTTER = (238, 208, 122)
 CORAL = (226, 128, 106)
 WHITE = (242, 242, 238)
 OAT = (222, 208, 184)
-PINE = (64, 114, 50)
+PINE = (46, 96, 44)
 
 # ------------------------------------------------------------------------------------------- the dome
 A_M, B_M = 1.70, 1.98                            # mid-surface of the shell: a half ellipse (radius, height)
@@ -247,7 +247,7 @@ def materials():
     mat('qhole', col=srgb(196, 214, 238), rough=0.8)
     mat('guide', col=srgb(110, 170, 240), rough=0.4, emis=(0.5, 0.8, 1.4))
     mat('pine', col=srgb(*PINE), rough=0.75)
-    mat('pine_far', col=srgb(78, 124, 66), rough=0.8)
+    mat('pine_far', col=srgb(60, 106, 56), rough=0.8)
     mat('bark', col=srgb(112, 88, 70), rough=0.9)
     mat('rock', col=srgb(164, 172, 184), rough=0.85)
     mat('cap', col=srgb(244, 247, 251), rough=0.7)
@@ -258,6 +258,7 @@ def materials():
     mat('warm', col=srgb(246, 170, 140), rough=0.9, emis=(0.7, 0.4, 0.3))
     mat('fprint', col=srgb(168, 190, 224), rough=0.8)
     mat('trench', col=srgb(214, 226, 244), rough=0.75)
+    mat('coldtint', col=srgb(170, 214, 250), rough=0.9)
     mat('xedge', col=srgb(70, 100, 150), rough=0.5, emis=(0.04, 0.06, 0.1))
     mat('metal', col=srgb(150, 156, 164), rough=0.35, f0=0.3, glossy=True)
     mat('dark_metal', col=srgb(70, 74, 80), rough=0.4, f0=0.2, glossy=True)
@@ -269,7 +270,7 @@ def materials():
         mat(nm, col=srgb(*c), rough=0.85)
     mat('rug', tex=7, col=srgb(240, 236, 228), col2=srgb(126, 150, 172), p=(0.30, 0.06, 0.0), rough=0.95)
     mat('wrapm', col=srgb(*SAGE), rough=0.95)
-    mat('beanie', col=srgb(*CORAL), rough=0.95)
+    mat('beanie', col=srgb(*SAGE), rough=0.95)
     mat('mugc', col=srgb(*CORAL), rough=0.35, f0=0.04)
     mat('mugw', col=srgb(244, 244, 240), rough=0.35, f0=0.04)
     mat('mugs', col=srgb(*SAGE), rough=0.35, f0=0.04)
@@ -292,7 +293,7 @@ def kit_looks():
     ph.texture('oak', 'oak_veneer_01', tile=0.9, tint=srgb(232, 206, 168), tint_amount=0.88, rough=0.85, normal=0.6)
     ph.texture('basket', 'hessian_230', tile=0.12, tint=srgb(206, 174, 126), tint_amount=0.9, detail=0.9, normal=1.3)
     ph.texture('duffel', 'rough_linen', tile=0.25, tint=srgb(*SAGE), tint_amount=0.9, detail=0.5)
-    ph.texture('beanie', 'knitted_fleece', tile=0.08, tint=srgb(*CORAL), tint_amount=0.9, detail=0.6)
+    ph.texture('beanie', 'knitted_fleece', tile=0.08, tint=srgb(*SAGE), tint_amount=0.9, detail=0.6)
     ph.image('wrapm', textures.make_print('check', 6, [(136, 170, 140), (240, 238, 230), (120, 148, 172)]), tile=(0.35, 0.35), rough=0.95,
              normal_from='knitted_fleece')
     ph.image('rug', textures.make_print('stripes', 4, [(240, 236, 228), (120, 148, 174), (222, 210, 190)]), tile=(0.8, 0.8), rough=0.95)
@@ -580,6 +581,9 @@ def build_ground():
     for s in range(4):
         dig_geom(f'dig{s}', s, False)
         dig_geom(f'digc{s}', s, True)
+        if s == 3:                                   # the faint pale-blue cold pool filling the trench (seen through the cut)
+            add('coldtint', quad((-0.02, Y_RAMP + 0.05, Z_TR + 0.01), (-0.02, Y_STEP + 0.6, Z_TR + 0.01), (-0.02, Y_STEP + 0.6, Z_TR + 0.42),
+                                 (-0.02, Y_RAMP + 0.05, Z_TR + 0.42), (1, 0, 0)), 'coldtint')
         pr = ground_profile(s)
         pts = [(0.012, y, z + 0.004) for (y, z) in pr]
         add(f'xedge{s}', tube(pts, 0.022, n=6), 'xedge')
@@ -873,14 +877,14 @@ def build_storage():
     # niche C: food packets, tins and jars, packed two deep
     az, z, sp = NICHES['C']
     pal = [[(120, 150, 176), (240, 240, 236), (134, 170, 138)], [(238, 208, 122), (250, 246, 236), (110, 138, 166)],
-           [(134, 170, 138), (244, 242, 236), (238, 208, 122)], [(226, 128, 106), (250, 246, 236), (238, 208, 122)]]
+           [(134, 170, 138), (244, 242, 236), (238, 208, 122)], [(244, 242, 236), (110, 138, 166), (134, 170, 138)]]
     for i in range(7):
         nm = f'foodC{i}'
         p = wall_pt(az - sp + 3 + i * (2 * sp - 6) / 6, z, inset=0.08 + 0.08 * (i % 2))
         if kp is None:
             add(nm, rbox(tuple(p + np.array([0, 0, 0.08])), (0.1, 0.06, 0.16), 0.02), 'c_butter')
         elif i % 3 == 0:
-            kp.packet(nm, tuple(p), (0.13, 0.05, 0.19), 'confetti', pal[i % 4], 100 + i, yaw=az + 90)
+            kp.packet(nm, tuple(p), (0.13, 0.05, 0.19), 'dots', pal[i % 4], 100 + i, yaw=az + 90)
         elif i % 3 == 1:
             kp.jar(nm, tuple(p), 0.042, 0.15, ['beans', 'lentils', 'rice'][i % 3])
         else:
@@ -933,7 +937,7 @@ def build_storage():
         for k, m in enumerate((c1, c2)):
             add(nm, rbox(tuple(p + np.array([0.0, 0.0, 0.03 + 0.055 * k])), (0.16, 0.10, 0.05), 0.022), m)
         STORE.append((nm, T_SHELF[1] + 0.18 + 0.07 * i, 'item', 600 + 40 * i))
-    for i, (nm, m) in enumerate((('hatB0', 'c_coral'), ('hatB1', 'c_sage'))):
+    for i, (nm, m) in enumerate((('hatB0', 'c_butter'), ('hatB1', 'c_sage'))):
         p = wall_pt(az - 12 - i * 4.5, z, inset=0.12 + 0.04 * i)
         zu = z
         add(nm, lathe([(0.0, zu), (0.085, zu), (0.09, zu + 0.04), (0.08, zu + 0.10), (0.05, zu + 0.145), (0.0, zu + 0.155)], n=16, c=(p[0], p[1])), m)
@@ -977,9 +981,9 @@ def build_storage():
     STORE.append(('kettle', T_STOVE + 0.16, 'clink', 0)); STORE.append(('boots', T_STOVE + 0.42, 'thud', 2))
     STORE.append(('gloves', T_BASKET + 0.24, 'item', 640))
     if kp is not None:
-        kp.folded('stackP', -0.05 - 0.22, 1.30, Z_PL, (0.36, 0.26, 0.055), [BUTTER, DUSTY, WHITE, SAGE, CORAL, OAT], 6, rng, axis='x')
+        kp.folded('stackP', -0.05 - 0.22, 1.30, Z_PL, (0.36, 0.26, 0.055), [BUTTER, DUSTY, WHITE, SAGE, DUSTY, OAT], 6, rng, axis='x')
         yb = kp.books('booksP', 0.0, 0.0, 0.0, 7, rng, along='y', depth=0.16, h=(0.16, 0.22),
-                      pal=[(110, 138, 166), (134, 170, 138), (238, 208, 122), (240, 238, 230), (120, 148, 174), (226, 128, 106), (176, 180, 186)])
+                      pal=[(110, 138, 166), (134, 170, 138), (238, 208, 122), (240, 238, 230), (120, 148, 174), (134, 170, 138), (176, 180, 186)])
         move_piece('booksP', T(-1.30, -0.15, Z_PL) @ R('z', math.radians(0)) @ T(0, -0.5 * float(yb), 0))
         STORE.append(('stackP', T_BASKET + 0.14, 'item', 540)); STORE.append(('booksP', T_BASKET + 0.20, 'books', 0))
     # the lantern on a snow block at the platform's back
@@ -1011,8 +1015,8 @@ BLANKETS = []
 N_FLAKE = 230
 N_PUFF = 30
 N_FP = 14
-N_COLD = 64
-N_WARM = 14
+N_COLD = 34
+N_WARM = 24
 N_GUIDE = 12
 
 
@@ -1081,15 +1085,9 @@ def build_person():
     hx, hy, hz = p['head']
     zc = p['neck'] + 0.6 * hz
     c = np.array([0, 0.010 * g, zc + 0.012 * hz])
-    rx, ry, rz = hx * 1.13, hy * 1.10, hz * 1.02
-    # a knit beanie with a folded cuff, riding the head
-    prof_ = [(rx * math.cos(a), c[2] + rz * math.sin(a)) for a in np.linspace(math.radians(22), math.radians(90), 10)]
-    bean = xform(lathe([(r, z) for r, z in prof_], 24), T(0, c[1], 0) @ S(1, ry / rx, 1))
-    cuff = xform(lathe([(rx * 0.97, c[2] + rz * 0.30), (rx * 1.0, c[2] + rz * 0.38), (rx * 0.97, c[2] + rz * 0.52), (rx * 0.90, c[2] + rz * 0.56)], 24),
-                 T(0, c[1], 0) @ S(1, ry / rx, 1))
-    tilt = about(tuple(c), R('x', -0.30))
-    for PN in (bean, cuff):
-        add('man_head', xform(xform(PN, tilt), MAN.bind['head']), 'beanie')
+    # a plain knit beanie: a thick shell over the crown, down to the forehead (well above the eyes) and the nape
+    bean = fg._hair_shell(c, (hx, hy, hz * 0.94), 62, 98, 1.6, 0.03)
+    add('man_head', xform(bean, MAN.bind['head']), 'beanie')
     tor = [(r * g * 1.05, z * tz) for r, z in fg.TORSO_PERSON]
     for zb in (0.05, 0.15, 0.25):
         band_ = [(float(np.interp(z, [q[1] for q in tor], [q[0] for q in tor])) * 1.07, z) for z in np.linspace(zb - 0.045, zb + 0.045, 5)]
@@ -1161,7 +1159,7 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), cut mode)
 ST = [
-    (0.00, 1.00, (look(1.20, -0.75, 2.28, -0.15, 0.08, 2.15, 62), look(3.6, -2.2, 2.05, -0.45, 0.15, 1.05, 52)), True),     # 0 hook: the key block slams in at the lens, glowing section below
+    (0.00, 1.00, (look(0.85, -0.55, 2.42, -0.05, 0.05, 2.18, 58), look(3.6, -2.2, 2.05, -0.45, 0.15, 1.05, 52)), True),     # 0 hook: the key block slams in at the lens, glowing section below
     (1.00, 2.20, (look(5.6, -2.9, 2.55, -0.55, 0.15, 0.78, 46), look(4.5, -2.2, 2.15, -0.6, 0.2, 0.82, 46)), True),     # 1 the cut: the glowing packed interior
     (2.20, 3.40, (look(2.0, -1.35, 1.30, -0.75, 0.45, 0.82, 50), look(1.6, -1.0, 1.22, -0.75, 0.45, 0.84, 50)), True),  # 2 closer: wrapped up with a mug
     (3.40, 5.30, (look(1.2, -3.6, 0.75, -1.0, -0.5, 0.25, 50), look(2.0, -3.7, 0.80, 0.0, -1.3, 0.25, 50)), False),     # 3 rewind: powder, stomping (low, at the feet)
@@ -1178,14 +1176,14 @@ ST = [
     (23.75, 25.45, (look(4.1, -1.0, 1.65, -0.6, 0.4, 0.45, 48), look(3.5, -0.7, 2.00, -0.6, 0.4, 0.60, 48)), True),     # 14 the platform rises, warm air
     (25.45, 27.30, (look(1.7, -1.0, 2.15, -0.7, 0.5, 0.45, 54), look(1.35, -0.6, 2.28, -0.7, 0.6, 0.45, 54)), True),    # 15 blankets and the rug
     (27.30, 29.25, (look(1.75, -0.75, 1.30, -0.15, 0.05, 1.72, 52), look(1.45, -0.55, 1.38, -0.15, 0.05, 1.78, 52)), True),  # 16 the vent
-    (29.25, 31.60, (look(0.35, 1.25, 1.22, -0.95, 0.82, 0.72, 46), look(0.15, 1.18, 1.16, -0.95, 0.82, 0.72, 46)), True),  # 17 the lamp, big
+    (29.25, 31.60, (look(0.45, 1.20, 1.50, -0.95, 0.82, 0.62, 48), look(0.25, 1.12, 1.45, -0.95, 0.82, 0.62, 48)), True),  # 17 the lamp, big
     (31.60, 32.30, (look(0.40, -0.30, 1.28, -1.30, -0.62, 1.12, 44), look(0.28, -0.36, 1.25, -1.30, -0.62, 1.12, 44)), True),  # 18 shelf A
     (32.30, 32.95, (look(1.10, 0.35, 1.55, -0.86, 1.08, 1.12, 42), look(0.95, 0.45, 1.50, -0.86, 1.08, 1.12, 42)), True),    # 19 shelf B
     (32.95, 33.60, (look(0.15, -0.95, 0.75, -1.08, -1.20, 0.62, 48), look(0.00, -0.98, 0.72, -1.08, -1.20, 0.62, 48)), True),  # 20 niche C: food
     (33.60, 34.30, (look(0.95, -0.55, 1.55, -0.70, 0.90, 0.50, 50), look(0.75, -0.40, 1.48, -0.70, 0.90, 0.50, 50)), True),    # 21 duffel, basket
     (34.30, 35.33, (look(1.35, -2.25, 0.62, -0.30, -1.05, -0.45, 50), look(1.12, -1.95, 0.52, -0.30, -1.05, -0.45, 50)), True),  # 22 the pit: stove, boots
     (35.33, 37.45, (look(3.6, 3.0, 1.75, -0.5, 0.1, 0.80, 48), look(3.1, 2.5, 1.65, -0.5, 0.1, 0.80, 48)), True),       # 23 payoff: gust outside, warm inside (from the north-east)
-    (37.45, 39.45, (look(1.45, 1.95, 1.75, -0.8, 0.40, 0.80, 48), look(1.75, 1.55, 1.70, -0.8, 0.40, 0.80, 48)), True),   # 24 inside, warm, with the lantern
+    (37.45, 39.45, (look(1.55, -0.75, 1.75, -0.8, 0.45, 0.85, 46), look(1.75, -0.30, 1.70, -0.8, 0.45, 0.85, 46)), True),   # 24 inside, warm, with the lantern
     (39.45, DUR, (look(5.0, -4.4, 2.9, -0.4, 0.1, 0.55, 46), look(5.9, -2.2, 3.0, -0.4, 0.1, 0.55, 46)), True),         # 25 final wide
 ]
 PAN = 10.0
@@ -1296,9 +1294,9 @@ def lights(mats4, vis):
     W = (1.9, 1.9, 1.95)
     Ls.append(facing((1.4, 0.1, 1.15), (-1, 0, -0.15), 1.8, 1.6, kk(W, 2.2 * cut)))                              # 2 interior fill from the cut
     Ls.append(facing((-0.5, 0.2, 1.78), (0, 0, -1), 1.2, 1.2, kk(W, 1.6 * cut)))                                 # 3 from the top, inside
-    Ls.append(sphere_light((-1.02, 0.92, Z_PL + 0.31), 0.03, kk((60.0, 54.0, 46.0), lm * cut)))                  # 4 the lantern (warm white)
+    Ls.append(sphere_light((-1.02, 0.92, Z_PL + 0.31), 0.03, kk((40.0, 38.0, 34.0), lm * cut)))                  # 4 the lantern (warm white)
     Ls.append(facing((0.7, -1.9, 0.35), (-1, 0.2, -0.7), 2.8, 1.3, kk(W, 2.2 * cut)))                            # 5 the trench and pit in section
-    Ls.append(facing((-0.2, 0.7, 1.2), (-0.3, 0.2, -1), 1.0, 0.8, kk((2.2, 1.9, 1.6), lm * cut)))                # 6 lantern bounce (soft warm)
+    Ls.append(facing((-0.2, 0.7, 1.2), (-0.3, 0.2, -1), 1.0, 0.8, kk((2.0, 2.0, 2.05), lm * cut)))                # 6 lantern bounce (soft warm)
     return Ls
 
 
@@ -1313,7 +1311,7 @@ BLENDER = dict(
     bake_px={},
     shutter=0.25,
     geo_bevel=0.004,
-    geo_bevel_skip=('gnd', 'dig', 'xedge', 'base', 'pw', 'quarry', 'qgrid', 'qhole', 'pine', 'fpine', 'mtn', 'flk', 'puf', 'cld', 'wrm', 'fp',
+    geo_bevel_skip=('gnd', 'dig', 'xedge', 'coldtint', 'stackP', 'booksP', 'foodC', 'bowlA', 'clothA', 'base', 'pw', 'quarry', 'qgrid', 'qhole', 'pine', 'fpine', 'mtn', 'flk', 'puf', 'cld', 'wrm', 'fp',
                     'man', 'skybox', '_t', 'b', 'key', 'tr', 'pl', 'lg', 'saw', 'pole', 'hmug', 'wrap', 'niche', 'flask', 'mug',
                     'jar', 'can', 'books', 'gloves', 'hat', 'duffel', 'basket', 'stove', 'kettle', 'boots', 'lan', 'sbag',
                     'pillow', 'rug'),
@@ -1619,6 +1617,7 @@ def timeline():
         tl.custom(f'dig{s}', lambda t, s=s: (I4, dstage(t) == s and not cut_on(t)))
         tl.custom(f'digc{s}', lambda t, s=s: (I4, dstage(t) == s and cut_on(t)))
         tl.custom(f'xedge{s}', lambda t, s=s: (I4, dstage(t) == s and cut_on(t)))
+    tl.custom('coldtint', lambda t: (I4, cut_on(t) and (finished(t) or t >= COLD_T[0] + 0.3)))
     for i, td in enumerate(DIG_T):
         evd(td, f'dig{i}', 0.55, 'thud')
         PUFF_EVENTS.append((td, (-0.1, -0.9 - 0.9 * i, 0.15), (0.2, -0.3, 0.5), 0.35, 3, 0.7))
@@ -1786,7 +1785,7 @@ def timeline():
             e = smooth(u)
             p = cold_start[k] * (1 - e) + cold_end[k] * e
             p = p + np.array([0, 0, 0.35 * math.sin(PI * e) * (1 - e)]) + 0.025 * np.array([0, math.sin(1.3 * t + cph[k]), math.cos(1.1 * t + cph[k])])
-            g = 0.20 * (0.6 + 0.4 * smooth(c01(u * 4)))
+            g = 0.075 * (0.6 + 0.4 * smooth(c01(u * 4)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_COLD):
@@ -1807,7 +1806,7 @@ def timeline():
     warm_start = warm_end * np.array([1, 1, 0]) + np.array([0, 0, Z_PL + 0.15])
     warm_t = rg.uniform(0, 0.45, N_WARM)
     wph = rg.uniform(0, 2 * PI, N_WARM)
-    vent_k = set(range(0, N_WARM, 3))
+    vent_k = set()
 
     def warm_fn(k):
         def f(t):
@@ -1822,7 +1821,7 @@ def timeline():
                 v = ((t - VENT - 0.15) * 0.55 + k * 0.13) % 1.0
                 p = np.array([0.0, 0.0, 1.55]) * (1 - v) + np.array([0.0, 0.0, 2.55]) * v + np.array([-0.05 * math.sin(6 * v + k), 0.0, 0.0])
                 p = warm_end[k] * (1 - smooth(c01((t - VENT - 0.15) / 0.5))) + p * smooth(c01((t - VENT - 0.15) / 0.5))
-            g = 0.11 * (0.5 + 0.5 * smooth(c01(u * 3)))
+            g = 0.06 * (0.5 + 0.5 * smooth(c01(u * 3)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_WARM):
@@ -1833,6 +1832,8 @@ def timeline():
     evd(VENT, 'vent_pop', 0.7, 'pop', f0=620)
     evd(VENT + 0.03, 'vent_tink', 0.4, 'tink')
     PUFF_EVENTS.append((VENT, (0.0, 0.0, 2.15), (0.0, 0.0, 0.4), 0.22, 4, 0.7))
+    for k in range(10):                             # soft white steam wisps out of the vent
+        PUFF_EVENTS.append((VENT + 0.25 + 0.28 * k, (0.0, 0.0, 2.12), (0.05 * math.sin(k), 0.0, 0.55), 0.16, 1, 1.0))
 
     # ================= flakes: the gust at the payoff (outside the dome only)
     rngs = np.random.default_rng(12)
@@ -2063,7 +2064,7 @@ def world_hook(bpy, sc, world):
         zc = lambda t: 2.4 - 2.8 * c01((t - SHIM[0]) / (SHIM[1] - SHIM[0]))
         st = lambda t: 2.2 * math.sin(PI * c01((t - SHIM[0]) / (SHIM[1] - SHIM[0]))) if SHIM[0] <= t <= SHIM[1] and not REST else 0.0
         _add_emission(m, (0.80, 0.90, 1.0), st, nfr, fps, zband=(zc, 0.22))
-    for nm, k in (('blk_in', 0.10), ('blk_sec', 0.05)):
+    for nm, k in (('blk_in', 0.0), ('blk_sec', 0.0)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _add_emission(m, (1.0, 0.93, 0.84), lambda t, k=k: k * lamp_level(t), nfr, fps)
@@ -2071,10 +2072,17 @@ def world_hook(bpy, sc, world):
     if m is not None:
         _add_emission(m, (1.0, 0.92, 0.80), lambda t: 14.0 * lamp_level(t), nfr, fps)
     for nm, col, em, ka, nz in (('flake', (0.97, 0.98, 1.0), 0.7, 1.2, 8.0), ('puff', (0.97, 0.98, 1.0), 0.45, 0.85, 3.0),
-                                ('cold', (0.42, 0.66, 1.0), 1.0, 1.2, 2.5), ('warm', (1.0, 0.70, 0.55), 2.4, 0.75, 2.5)):
+                                ('cold', (0.62, 0.92, 1.0), 4.5, 1.6, 1.5), ('warm', (1.0, 0.84, 0.58), 4.5, 1.6, 1.5)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _card_shader(m, col, em, ka, noise=nz, glow=nm in ('cold', 'warm', 'puff'))
+    m = bpy.data.materials.get('coldtint')
+    if m is not None:
+        nt, N, L = _nodes(m); N.clear()
+        o = N.new('ShaderNodeOutputMaterial'); tr = N.new('ShaderNodeBsdfTransparent'); em = N.new('ShaderNodeEmission')
+        em.inputs['Color'].default_value = (0.62, 0.84, 1.0, 1.0); em.inputs['Strength'].default_value = 1.1
+        mx = N.new('ShaderNodeMixShader'); mx.inputs['Fac'].default_value = 0.20
+        L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(em.outputs['Emission'], mx.inputs[2]); L.new(mx.outputs['Shader'], o.inputs['Surface'])
     base = BLENDER['exposure']
     for f in range(nfr):
         t = f / fps
@@ -2084,7 +2092,7 @@ def world_hook(bpy, sc, world):
 
 OUT_EXPO = -0.30                                  # exteriors (snow) a touch darker
 CUT_EXPO = -0.10                                   # the section shots
-SHOT_EXPO = {10: 0.45, 12: -0.25, 13: -0.25, 16: 0.45, 17: 0.15}                                    # per-shot tweaks from the look tests
+SHOT_EXPO = {10: 0.45, 12: -0.25, 13: -0.25, 16: 0.45, 17: 0.30}                                    # per-shot tweaks from the look tests
 
 
 def exposure_extra(t):
