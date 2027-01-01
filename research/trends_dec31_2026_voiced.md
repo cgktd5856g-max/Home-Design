@@ -61,3 +61,32 @@ Next in line:
 - stone circles in the ocean (21M)
 - the crocodile river (13M)
 - What's above first class (6.2M)
+
+## 1 Jan refresh (the same 21 channels, one day later)
+
+Fastest gains in 24 h:
+| Gain in 24 h | Total | Title | Channel |
+|---|---|---|---|
+| +2.2M | 6.4M | Breaking down the design of Lucky Knot Bridge | architecturetimmy |
+| +1.7M | 11.0M | How to Fit 1 Million People in One Building | influxpicture (our V5) |
+| +1.7M | 10.0M | How Do You Build Your Own Lake? | NeuronCandy3D |
+| +1.6M | 1.7M | This door hangs three meters high | Construido (Selbstgebaut3Des): our V11 |
+| +1.5M | 4.0M | Why Don't Airplanes Flap Their Wings? | aviontra |
+| +1.3M | 5.1M | Why Do Train Wires Zigzag Instead of Running Straight | OhThatIsHow |
+| +1.1M | 1.6M | Can 180 People Pedal an Airliner Into the Air? | aviontra |
+| +1.0M | 13.0M | This house breathes through the garden | Construido (our V8) |
+| +0.6M | 3.2M | Why does this pool have a hatch at the bottom? | Construido |
+
+New since 31 Dec:
+| Views | Title | Channel |
+|---|---|---|
+| 1.6M | Build Your Own Projector | 3D Eye |
+| 1.0M | This Is What Happens When You Put Crocodiles in Your Pool | Construido |
+| 0.6M | This Is What Happens When You Put Wheels on Your House | Construido |
+
+Notes:
+- Construido's home "mystery feature" format ("This door hangs three meters high", "Why does this pool have a hatch…") is the hottest home-based format right now. Each is a strange feature of a house, then the clever reason.
+- Next in line for us:
+  - a house on wheels;
+  - the pool hatch;
+  - the lake (10M and still climbing).
