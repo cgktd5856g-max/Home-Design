@@ -233,6 +233,11 @@ looks better.
 - In an x-ray cut, fade the cut in while the camera is above the water, then hard-cut to the low station. A camera below the waterline during the fade renders a dark frame. (V3)
 - Under transparent water, a surface coplanar with another renders as a dark disc, and an open-ended lathe segment shows a black square at the x-ray cut. Offset surfaces by 6 cm and cap the ends. (V3)
 
+- Interior rooms seen through glass need always-on room glow lights, or they read dark grey from outside. (V12)
+- Use a per-shot exposure table and per-shot fills: they fix dim seconds fastest, because one fixed light rig can't brighten both the interiors and the exteriors. (V12)
+- A camera riding a turning object needs its pose converted from the object's frame to the world frame on every frame: build that helper before writing any shots. (V12)
+- transparent_bounces 8 cost about 40% more per frame than 4 with no visible gain in plain glass: use 4 unless alpha cards or x-ray fades stack (then 16-32). (V12)
+
 - An empty HDRI horizon reads as a white void: put a ring of low-poly peaks and hills at 5-6x the block size from the first build. (V13)
 - Outdoors, judge framing from Blender stills at 216x384 and 8 spp: the code renderer washes out outdoor scenes. (V13)
 - Low-poly pine tiers leave near-black slivers underneath: check for luma under 12 on the low-res preview, and plan a curves toe lift (0 to 0.058) in the encode rather than re-rendering. (V13)
@@ -322,6 +327,7 @@ Fill in the views after posting (7 days).
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
 | E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
+| V12 Why Is This House Sitting on Wheels? (voiced explainer, fast-rising replica, 42.4 s, Kokoro voice, pro chain, a whole round house) | 10.9 / 1.6 s / 8.29 / 0.2 s / 161 / 0.25 / 26.1: all pass; every second 140 or brighter; contact shadows under the house reach 1.35% dark pixels in the hook | 5.5 / 6 | | |
 | V13 How Do You Build Your Own Lake? (voiced explainer, 10M + 8M dam-topic replica, 40.2 s, Kokoro voice, pro chain, a valley, dam and town) | 9.3 / 0.8 s / 7.43 / 0.2 s / 161 / 0.24 / 3.6: misses warm (kept cool on purpose, no cream); every second 141 or brighter, 0 dark frames after an encode toe lift; 9 h 54 min render | 6.5 / 5 | | |
 | V14 How a Pile of Snow Becomes a Warm Little House (voiced explainer, 27M-view format replica, 41.4 s, Kokoro voice, pro chain, whole igloo room) | 10.3 / 1.0 s / 5.33 / 0.2 s / 172 / 0.18 / 3.2: misses warm (kept cool on snow on purpose); every second 142 or brighter, 0 dark frames | 6 / 6 | | |
 | V10 How a Hole in Your Backyard Becomes a Secret Bunker (voiced explainer, top-viewed format replica, 42.0 s, Kokoro voice, pro chain, whole hidden room) | 10.3 / 1.4 s / 6.63 / 0.2 s / 169 / 0.25 / 38.9: all pass; every second 147 or brighter, 0 black frames; 11 h 54 min render | 8 / 6 | | |
