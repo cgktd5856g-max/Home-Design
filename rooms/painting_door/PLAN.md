@@ -53,12 +53,12 @@ Changes from the beat sheet, and why:
 ## Shot list (seconds; a hard cut with a 'cut' whoosh at every boundary; after 3 gate-1 rounds and gate 2)
 | # | Time | Voice | Shot | What happens |
 |---|---|---|---|---|
-| 0 | 0.00-2.88 | 1 | hook: keyed fly-through | frame 0: the painting already swung 64 deg open with the lit stair in the gap; push through, up the stair, turn into the finished attic |
+| 0 | 0.00-2.88 | 1 | hook: keyed fly-through | frame 0: the painting big at the lens, swinging open from 40 deg, the lit stair in the gap; push through, up the stair, turn into the finished attic |
 | 1 | 2.88-4.50 | 2 | low slide past the rug to the console | rewind: plain landing; rug, plant, console, lamp, vase, apples, print land |
 | 2 | 4.50-6.62 | 2 | push in past the plant | an ordinary picture; the picture light lands and clicks on |
 | 3 | 6.62-8.00 | 3 | orbit front | the wall's front skin fades: a pocket; the door-leaf outline glows |
 | 4 | 8.00-10.83 | 3 | close orbit + crane down the pocket | two blue hinges (plates, knuckles, screws) glow and pulse in turn; a 22 deg test swing |
-| 5 | 10.83-12.40 | 4 | mid shot, 3/4 rear | she crouches and presses the lower corner (click); latch pocket, pale-blue pulse (ding) |
+| 5 | 10.83-12.40 | 4 | mid shot, 3/4 rear | she half-kneels and presses the lower corner (click); latch pocket, pale-blue pulse (ding) |
 | 6 | 12.40-13.75 | 4 | high wide | the painting swings open |
 | 7 | 13.75-14.68 | 4 | low push at the doorway | the empty shaft behind |
 | 8 | 14.68-16.50 | 5 | top-down section at 1.25 m | it closes flush; a blue line traces the hidden gap (click, ding) |
@@ -78,3 +78,5 @@ Changes from the beat sheet, and why:
 | 22 | 33.88-35.45 | 10 | 3/4 from the south | hit: she sits reading on the window seat |
 | 23 | 35.45-37.45 | 10 | pull back from the stair foot | out through the doorway; the painting swings shut (clunk 37.10) |
 | 24 | 37.45-40.00 | - | exterior cutaway, orbit to square-on | the landing with the painting, the attic above |
+
+Coordinator review (1 Jan): hook opens on the painting at the lens; paler attic build (pale oak, pale-grey batts); every cubby filled (books, lidded boxes, baskets with blankets); desk dressed (caddy, plant, lamp, paper, mug); half-kneel press; brown hair. All applied and checked in Blender stills before the final.

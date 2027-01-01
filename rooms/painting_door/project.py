@@ -214,7 +214,7 @@ def materials():
     mat('white_in', col=srgb(240, 240, 238))
     wood_mats('oak', srgb(224, 200, 166), seed=3.0)
     wood_mats('frame', srgb(218, 194, 158), seed=7.0)
-    mat('rafter', tex=3, col=srgb(230, 208, 172), p=(0.02,))
+    mat('rafter', tex=3, col=srgb(236, 222, 196), p=(0.02,))
     mat('joist', tex=3, col=srgb(214, 190, 152), p=(0.03,))
     mat('boards', tex=3, col=srgb(232, 232, 228), p=(0.03,))                 # roof sarking seen from inside (before)
     mat('insul', tex=6, col=srgb(238, 240, 238))                             # warm pale insulation batts
@@ -269,7 +269,7 @@ def kit_looks():
             ph.texture(f'{nm}_{ax}', 'oak_veneer_01', tile=0.9, tint=col, tint_amount=0.85, grain=i, rough=0.85, normal=0.6)
     for m in ('wall', 'plaster'):
         ph.texture(m, 'white_plaster_02', tile=1.6, tint=rk.MATS[rk.MATIDX[m]][1:4], detail=0.18, normal=0.3)
-    ph.texture('rafter', 'oak_veneer_01', tile=0.6, tint=srgb(232, 212, 178), tint_amount=0.9, grain=0, rough=0.9, normal=0.4)
+    ph.texture('rafter', 'oak_veneer_01', tile=0.6, tint=srgb(238, 226, 202), tint_amount=0.9, grain=0, rough=0.9, normal=0.4)
     ph.texture('joist', 'oak_veneer_01', tile=0.6, tint=srgb(214, 190, 152), tint_amount=0.9, grain=1, rough=0.9, normal=0.4)
     ph.texture('boards', 'oak_veneer_01', tile=0.8, tint=srgb(232, 232, 228), tint_amount=0.9, grain=1, rough=0.9, normal=0.3)
     ph.texture('marble', 'marble_01', tile=0.8, tint=srgb(242, 242, 240), tint_amount=0.6, rough=0.6, detail=0.6)
@@ -633,11 +633,11 @@ def fill_cell(inst, xf, face, cell, kind, rng, depth=KF):
     ya, yb, za, zb = cell
     h = zb - za
     if kind == 'books':
-        book_row(inst, xf - face * 0.02, ya + 0.01, yb - 0.01, za, rng, face=face, depth=min(0.24, depth - 0.1), h=(0.60 * h, 0.90 * h))
+        book_row(inst, xf - face * 0.02, ya + 0.01, yb - 0.01, za, rng, face=face, depth=min(0.26, depth - 0.1), h=(0.72 * h, 0.94 * h))
     elif kind == 'basket':
         col = [(206, 184, 146), (222, 206, 176), (190, 170, 136)][int(rng.integers(3))]
         basket(inst, (xf - face * (depth / 2 - 0.02), (ya + yb) / 2, za), (depth - 0.10, yb - ya - 0.05, 0.78 * h), col)
-        if rng.uniform() < 0.7:
+        if True:
             c = BLANKETS[int(rng.integers(len(BLANKETS)))]
             m = kp.fabric_mat(f'ff_knitted_fleece_{c[0]}_{c[1]}_{c[2]}', c, 'knitted_fleece')
             add(inst, rbox((xf - face * (depth / 2 - 0.02), (ya + yb) / 2, za + 0.78 * h), (depth - 0.16, yb - ya - 0.10, 0.08), 0.035, 3), m)
@@ -645,6 +645,17 @@ def fill_cell(inst, xf, face, cell, kind, rng, depth=KF):
         cols = [BLANKETS[int(rng.integers(len(BLANKETS)))] for _ in range(4)]
         kp.folded(inst, xf - face * (depth / 2), (ya + yb) / 2, za, (depth - 0.12, yb - ya - 0.06, 0.055), cols,
                   max(2, int(0.85 * h / 0.055)), rng, axis='y', tex='knitted_fleece')
+    elif kind == 'lidded':
+        w = (yb - ya - 0.05) / 2
+        for k in range(2):
+            c = BLANKETS[int(rng.integers(len(BLANKETS)))]
+            kp.boxed(inst, (xf - face * (depth / 2 - 0.02), ya + 0.02 + w / 2 + k * (w + 0.01), za), (depth - 0.12, w, 0.70 * h),
+                     print_='stripes' if k else 'dots', palette=[c, (250, 248, 242)], seed=int(rng.integers(99)), yaw=90)
+            kp.boxed(inst, (xf - face * (depth / 2 - 0.02), ya + 0.02 + w / 2 + k * (w + 0.01), za + 0.70 * h), (depth - 0.10, w + 0.012, 0.05),
+                     print_='melange', palette=[c, c], seed=3, yaw=90)
+        c = BLANKETS[int(rng.integers(len(BLANKETS)))]
+        m = kp.fabric_mat(f'ff_knitted_fleece_{c[0]}_{c[1]}_{c[2]}', c, 'knitted_fleece')
+        add(inst, rbox((xf - face * (depth / 2), (ya + yb) / 2, za + 0.75 * h + 0.05), (depth - 0.16, yb - ya - 0.08, 0.07), 0.03, 3), m)
     elif kind == 'boxes':
         kp.boxed(inst, (xf - face * (depth / 2 - 0.02), (ya + yb) / 2, za), (depth - 0.12, yb - ya - 0.06, 0.80 * h),
                  print_='geo', palette='pastel', seed=int(rng.integers(99)), yaw=90)
@@ -726,7 +737,7 @@ def build_storage(rng):
         nm = f'ce2_{i}'; fill_cell(nm, AX1 - KF, -1, cell, kind, rng); CUB.append(nm)
     cells = carcass_x('ecub3_c', AX1 - KF, -1, 3.45, 6.45, FA, FA + 0.80, 3, 2)
     CUB_UNITS.append('ecub3_c')
-    for i, (cell, kind) in enumerate(zip(cells, ('basket', 'books', 'folded', 'books', 'basket', 'jars'))):
+    for i, (cell, kind) in enumerate(zip(cells, ('basket', 'books', 'lidded', 'books', 'folded', 'lidded'))):
         nm = f'ce3_{i}'; fill_cell(nm, AX1 - KF, -1, cell, kind, rng); CUB.append(nm)
     book_row('etop', AX1 - KF + 0.06, 3.9, 4.25, FA + 0.80, rng, face=-1, depth=0.18, h=(0.18, 0.24))
     # ---- the window seat under the roof window (east, facing west): a base with 2 drawers, a cushion, backs
@@ -761,6 +772,10 @@ def build_storage(rng):
         add('desk_it', tube([(dx0 + 0.45 + 0.02 * math.cos(a), dy0 + 0.55 + 0.02 * math.sin(a), dz + 0.05),
                              (dx0 + 0.45 + 0.03 * math.cos(a), dy0 + 0.55 + 0.03 * math.sin(a), dz + 0.19)], 0.004, 6), c)
     kp.boxed('desk_it', (dx0 + 0.36, dy1 - 0.35, dz), (0.24, 0.32, 0.06), print_='waves', palette='pastel', seed=3, yaw=90)
+    for k in range(6):
+        add('desk_it', box(dx0 + 0.30 + 0.004 * k, dy0 + 0.75 - 0.003 * k, dz + 0.004 * k, dx0 + 0.51 + 0.004 * k, dy0 + 1.05 - 0.003 * k, dz + 0.004 * k + 0.0035), 'page')
+    add('desk_it', lathe([(0, dz), (0.040, dz), (0.043, dz + 0.095), (0.036, dz + 0.095), (0.034, dz + 0.01), (0, dz + 0.01)], 20, (dx0 + 0.58, dy0 + 0.30)), 'ceramic_s')
+    add('desk_it', tube([(dx0 + 0.58, dy0 + 0.345, dz + 0.075), (dx0 + 0.58, dy0 + 0.37, dz + 0.055), (dx0 + 0.58, dy0 + 0.345, dz + 0.030)], 0.007, 8), 'ceramic_s')
     add('stool', lathe([(0, FA + 0.44), (0.19, FA + 0.44), (0.19, FA + 0.47), (0, FA + 0.47)], 24, (dx1 + 0.28, (dy0 + dy1) / 2)), 'oak_z')
     for a in range(3):
         ang = a * 2 * math.pi / 3
@@ -777,7 +792,7 @@ def build_storage(rng):
 
 # ------------------------------------------------------------------------------------------- build
 WOMAN = None
-LOOK = dict(top=(150, 176, 154), bottom=(150, 170, 196), shoes=(246, 246, 244), hair=(74, 52, 38), hair_style='bun', sleeves='long')
+LOOK = dict(top=(150, 176, 154), bottom=(150, 170, 196), shoes=(246, 246, 244), hair=(62, 44, 34), hair_style='bun', sleeves='long')
 W_SEAT = (SEAT[0] + 0.28, (SEAT[2] + SEAT[3]) / 2 - 0.05, -90.0)
 
 
@@ -871,7 +886,7 @@ def catmull(pts, u):
 
 
 # camera paths: keys (t, pos, yaw, pitch, vfov); Catmull-Rom on position, yaw and pitch interpolated smoothly
-HOOK_KEYS = [(0.00, (1.50, 0.30, 1.38), 7.0, 0.0, 70), (0.55, (1.70, 1.30, 1.45), 2.0, 4.0, 72),
+HOOK_KEYS = [(0.00, (1.95, 0.75, 1.40), -15.0, -1.0, 72), (0.55, (1.80, 1.45, 1.45), -6.0, 4.0, 72),
              (1.00, (1.62, 2.20, 1.55), 0.0, 12.0, 76), (1.40, (1.60, 3.00, 1.72), 0.0, 24.0, 80),
              (1.85, (1.60, 4.00, 2.62), 8.0, 22.0, 80), (2.32, (1.62, 4.80, A + 1.15), 100.0, 4.0, 76),
              (2.88, (1.66, 5.12, A + 1.55), 172.0, -14.0, 72)]
@@ -1008,7 +1023,7 @@ def door_angle(t):
         return REST_OPEN
     if t < HOOK_END:
         u = c01((t - DOOR_HOOK[0]) / (DOOR_HOOK[1] - DOOR_HOOK[0]))
-        a = 64.0 + (OPEN_A - 64.0) * eoc(u)
+        a = 40.0 + (OPEN_A - 40.0) * eoc(u)
         return a
     if TEST_T[0] <= t < TEST_T[3] + 0.2:
         o0, o1, c0, c1 = TEST_T
@@ -1401,7 +1416,8 @@ def timeline():
 
 # ------------------------------------------------------------------------------------------- the person
 RELAX = dict(fg.POSES['stand'], elbow_l=26, elbow_r=22, sh_l=10, sh_r=8, sh_l_out=7, sh_r_out=6, hip_l=4, knee_l=8, spine_side=2)
-PRESS = dict(fg.POSES['crouch'], sh_r=58, sh_r_out=-6, elbow_r=8, sh_l=20, sh_l_out=14, elbow_l=40, spine=30, neck=6)
+PRESS = dict(hip_l=88, knee_l=92, ankle_l=6, hip_r=-4, knee_r=92, ankle_r=-40, spine=16, neck=4, sh_r=52, sh_r_out=-4, elbow_r=10,
+             sh_l=24, sh_l_out=10, elbow_l=60)
 WATCH = dict(RELAX, neck=-4, neck_turn=-14, sh_l=16, elbow_l=70, sh_r=16, elbow_r=72, sh_l_rot=-10)
 
 
@@ -1464,7 +1480,7 @@ def woman_state(t):
         at = (2.62, 2.10, -55.0)
         if t < 12.40:
             u = smooth(c01((t - (PRESS_T[0] - 0.27)) / 0.25)) * (1 - 0.35 * smooth(c01((t - PRESS_T[2]) / 0.3)))
-            q = fg.lerp_pose(dict(fg.POSES['crouch'], sh_r=30, elbow_r=30), PRESS, u)
+            q = fg.lerp_pose(dict(PRESS, sh_r=20, elbow_r=40), PRESS, u)
             push = 0.012 * smooth(c01((t - PRESS_T[0]) / 0.2)) * (1 - smooth(c01((t - PRESS_T[1]) / 0.2)))
             q['sh_r'] = q['sh_r'] + 60 * push
             return q, W_.root(q, at), True
