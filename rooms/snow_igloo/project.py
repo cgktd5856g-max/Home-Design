@@ -234,9 +234,9 @@ def section_x0(name, prof_yz, y0, y1, m_sec='snow_sec', m_line='snow_line', x=0.
 def materials():
     mat('snow', col=srgb(246, 249, 252), rough=0.65)
     mat('powder', col=srgb(248, 250, 253), rough=0.85)
-    mat('snow_pack', col=srgb(236, 242, 250), rough=0.35, f0=0.03, glossy=True)
-    mat('snow_sec', col=srgb(184, 206, 236), rough=0.75)
-    mat('snow_line', col=srgb(128, 158, 204), rough=0.8)
+    mat('snow_pack', col=srgb(222, 234, 250), rough=0.30, f0=0.04, glossy=True)
+    mat('snow_sec', col=srgb(152, 182, 226), rough=0.75)
+    mat('snow_line', col=srgb(112, 144, 198), rough=0.8)
     mat('base', col=srgb(244, 247, 251), rough=0.7)
     mat('blk', col=srgb(246, 249, 253), rough=0.6)
     mat('blk_in', col=srgb(246, 248, 252), rough=0.7)
@@ -256,9 +256,9 @@ def materials():
     mat('flake', col=srgb(250, 252, 255), rough=0.9, emis=(0.3, 0.32, 0.35))
     mat('cold', col=srgb(150, 196, 246), rough=0.9, emis=(0.3, 0.45, 0.7))
     mat('warm', col=srgb(246, 170, 140), rough=0.9, emis=(0.7, 0.4, 0.3))
-    mat('fprint', col=srgb(200, 214, 236), rough=0.8)
+    mat('fprint', col=srgb(168, 190, 224), rough=0.8)
     mat('trench', col=srgb(214, 226, 244), rough=0.75)
-    mat('xedge', col=srgb(92, 124, 168), rough=0.5, emis=(0.08, 0.12, 0.2))
+    mat('xedge', col=srgb(70, 100, 150), rough=0.5, emis=(0.04, 0.06, 0.1))
     mat('metal', col=srgb(150, 156, 164), rough=0.35, f0=0.3, glossy=True)
     mat('dark_metal', col=srgb(70, 74, 80), rough=0.4, f0=0.2, glossy=True)
     mat('oak', col=srgb(218, 192, 156), rough=0.55)
@@ -282,10 +282,10 @@ def materials():
 def kit_looks():
     if ph is None or not KIT:
         return
-    for m, c, d in (('snow', (248, 250, 253), 0.14), ('powder', (250, 251, 254), 0.30), ('snow_sec', (184, 206, 236), 0.30),
+    for m, c, d in (('snow', (248, 250, 253), 0.14), ('powder', (250, 251, 254), 0.30), ('snow_sec', (152, 182, 226), 0.30),
                     ('base', (246, 248, 252), 0.12), ('blk', (248, 250, 254), 0.22), ('blk_in', (248, 250, 253), 0.22),
                     ('blk_side', (234, 242, 251), 0.25), ('blk_sec', (232, 240, 251), 0.28), ('cap', (246, 248, 252), 0.15),
-                    ('snow_pack', (238, 244, 251), 0.10), ('trench', (214, 226, 244), 0.25)):
+                    ('snow_pack', (222, 234, 250), 0.10), ('trench', (214, 226, 244), 0.25)):
         ph.texture(m, 'snow_02', tile=1.6, tint=srgb(*c), tint_amount=0.9, detail=d, rough=0.7)
     ph.texture('bark', 'bark_brown_02', tile=0.8, tint=srgb(120, 96, 76), tint_amount=0.8, detail=0.8)
     ph.texture('rock', 'aerial_rocks_02', tile=60.0, tint=srgb(176, 184, 196), tint_amount=0.97, detail=0.15)
@@ -708,7 +708,17 @@ def build_pad():
         NG[np.linalg.norm(NG, axis=2) < 1e-9] = (0, 0, 1)
         NG /= np.linalg.norm(NG, axis=2, keepdims=True)
         NG[NG[..., 2] < 0] *= -1
-        add(f'pw{k}', gridtris(G, NG), 'powder' if k < N_PK - 1 else 'snow_pack')
+        if k == N_PK - 1:
+            add(f'pw{k}', gridtris(G, NG), 'snow_pack')
+            continue
+        Mk = np.array([[pack_mask(x, y, frac) for (x, y, _) in row] for row in G])
+        Pt, Nt = gridtris(G, NG)
+        cen = Pt.mean(1)
+        mk = np.array([pack_mask(c[0], c[1], frac) for c in cen]) > 0.5
+        if mk.any():
+            add(f'pw{k}', (Pt[mk], Nt[mk]), 'snow_pack')
+        if (~mk).any():
+            add(f'pw{k}', (Pt[~mk], Nt[~mk]), 'powder')
     # the quarry: a packed patch, the brick lines, the hole left by the first block
     rect_z('quarry', QX0, QX1, QY0, QY1, 0.003, 'snow_pack')
     for x in np.arange(QX0 + 0.24, QX1 - 0.05, 0.26):
@@ -966,7 +976,7 @@ N_FLAKE = 150
 N_PUFF = 24
 N_FP = 14
 N_COLD = 42
-N_WARM = 30
+N_WARM = 14
 N_GUIDE = 12
 
 
@@ -992,7 +1002,7 @@ def build_fx():
         else:
             add(f'wrm{k}', ellipsoid((0, 0, 0), (0.06, 0.06, 0.06), 6), 'warm')
     for k in range(N_FP):
-        disc_z(f'fp{k}', 0.0, 0.0, 0.0, 0.08, 0.16, 'fprint', 14)
+        disc_z(f'fp{k}', 0.0, 0.0, 0.0, 0.10, 0.19, 'fprint', 14)
     # lean guides: at each course crossing of the section plane (north and south), a slim line along the block's tilt
     GUIDES.clear()
     for thc in (PI / 2, 3 * PI / 2):
@@ -1076,7 +1086,7 @@ LAMP = 29.80
 T_SHELF = (31.64, 32.50)
 T_DUFFEL = 33.45
 T_BASKET = 33.72
-T_STOVE = 34.28
+T_STOVE = 34.20
 PAYOFF = 35.33
 GUST = (35.33, DUR)
 
@@ -1110,9 +1120,9 @@ ST = [
     (1.00, 2.20, (look(5.6, -2.9, 2.55, -0.55, 0.15, 0.78, 46), look(4.5, -2.2, 2.15, -0.6, 0.2, 0.82, 46)), True),     # 1 the cut: the glowing packed interior
     (2.20, 3.40, (look(2.0, -1.35, 1.30, -0.75, 0.45, 0.82, 50), look(1.6, -1.0, 1.22, -0.75, 0.45, 0.84, 50)), True),  # 2 closer: wrapped up with a mug
     (3.40, 5.30, (look(4.6, -4.2, 1.25, 0.2, -0.6, 0.35, 46), look(4.0, -4.6, 1.15, -0.1, -0.5, 0.35, 46)), False),     # 3 rewind: powder, stomping
-    (5.30, 7.40, (look(2.6, -4.6, 3.9, 1.5, -0.2, 0.0, 58), look(2.3, -4.1, 4.3, 1.7, 0.0, 0.0, 58)), False),          # 4 high: the pad flattens, bricks
+    (5.30, 7.40, (look(3.0, -3.9, 2.5, 0.9, -0.5, 0.0, 54), look(4.6, -2.9, 2.3, 2.7, 0.0, 0.0, 54)), False),          # 4 high: the pad flattens, bricks
     (7.40, 8.60, (look(4.35, -2.75, 1.55, 3.25, 0.05, 0.25, 46), look(4.10, -2.45, 1.40, 3.25, 0.05, 0.25, 46)), False),  # 5 sawing
-    (8.60, 9.90, (look(3.40, -3.50, 1.30, 2.40, 0.20, 0.30, 52), look(3.00, -3.30, 1.25, 2.10, 0.20, 0.30, 52)), False),      # 6 the block lifts and lands
+    (8.60, 9.90, (look(3.05, -2.05, 0.85, 2.45, 0.15, 0.40, 56), look(2.70, -1.95, 0.85, 2.05, 0.20, 0.40, 56)), False),      # 6 the block lifts and lands
     (9.90, 11.80, (look(4.6, -2.7, 3.2, 0.0, 0.0, 0.35, 48), look(1.4, -5.1, 3.3, 0.0, 0.0, 0.45, 48)), False),         # 7 the spiral rises (orbit)
     (11.80, 13.80, (look(3.7, 1.15, 1.10, 0.0, 0.95, 0.85, 50), look(3.3, 0.95, 1.20, 0.0, 0.95, 0.90, 50)), True),       # 8 section: each row leans in
     (13.80, 15.85, (look(3.3, -0.9, 1.75, 0.0, -0.55, 1.45, 50), look(2.9, -0.7, 1.95, 0.0, -0.45, 1.60, 50)), True),        # 9 ... until they meet at the top
@@ -1125,14 +1135,15 @@ ST = [
     (27.30, 29.25, (look(1.75, -0.75, 1.30, -0.15, 0.05, 1.72, 52), look(1.45, -0.55, 1.38, -0.15, 0.05, 1.78, 52)), True),  # 16 the vent
     (29.25, 31.60, (look(1.85, -1.25, 1.10, -0.9, 0.7, 0.70, 52), look(1.55, -0.95, 1.05, -0.9, 0.7, 0.72, 52)), True),  # 17 the lamp
     (31.60, 32.45, (look(0.20, -0.45, 1.20, -1.32, -0.62, 1.04, 46), look(0.05, -0.50, 1.16, -1.32, -0.62, 1.04, 46)), True),  # 18 shelf A
-    (32.45, 33.30, (look(0.30, 0.95, 1.36, -0.86, 1.08, 1.16, 46), look(0.15, 1.00, 1.32, -0.86, 1.08, 1.16, 46)), True),    # 19 shelf B
+    (32.45, 33.30, (look(1.10, 0.35, 1.55, -0.86, 1.08, 1.12, 42), look(0.95, 0.45, 1.50, -0.86, 1.08, 1.12, 42)), True),    # 19 shelf B
     (33.30, 34.15, (look(0.95, -0.55, 1.55, -0.70, 0.90, 0.50, 50), look(0.75, -0.40, 1.48, -0.70, 0.90, 0.50, 50)), True),    # 20 duffel, basket
     (34.15, 35.33, (look(1.35, -2.25, 0.62, -0.30, -1.05, -0.45, 50), look(1.12, -1.95, 0.52, -0.30, -1.05, -0.45, 50)), True),  # 21 the pit: stove, boots
     (35.33, 37.45, (look(4.4, -2.7, 1.85, -0.5, 0.15, 0.80, 46), look(3.8, -2.2, 1.70, -0.5, 0.15, 0.80, 46)), True),     # 22 payoff: outside vs inside
     (37.45, 39.45, (look(2.45, -1.55, 1.30, -0.8, 0.45, 0.82, 48), look(2.55, -0.35, 1.38, -0.8, 0.45, 0.82, 48)), True),  # 23 inside, warm
     (39.45, DUR, (look(5.0, -4.4, 2.9, -0.4, 0.1, 0.55, 46), look(5.9, -2.2, 3.0, -0.4, 0.1, 0.55, 46)), True),         # 24 final wide
 ]
-PAN = 6.0
+PAN = 10.0
+TRAVEL = 1.45                                     # each glide covers this much more ground than its two poses
 SHAKES = []
 
 
@@ -1185,7 +1196,9 @@ def camera(t):
                 s = 0.15 * u + 0.85 * smooth(c01((u - 0.12) / 0.88))
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
-            c = _pose(a, b, s)
+            tr = 1.0 if i in (0, 11) else TRAVEL
+            c = _pose(a, b, 0.5 + (s - 0.5) * tr)
+            c['vfov'] = a['vf']
             c['yaw'] += pan_of(i) * (s - 0.5)
             return shake(c, t)
     return _pose(*ST[-1][2], 1.0)
@@ -1244,7 +1257,7 @@ def lights(mats4, vis):
 
 
 BLENDER = dict(
-    exposure=-0.40,
+    exposure=-0.75,
     persistent=False,
     look='AgX - Medium High Contrast',
     separate=[],
@@ -1704,7 +1717,7 @@ def timeline():
             e = smooth(u)
             p = cold_start[k] * (1 - e) + cold_end[k] * e
             p = p + np.array([0, 0, 0.35 * math.sin(PI * e) * (1 - e)]) + 0.025 * np.array([0, math.sin(1.3 * t + cph[k]), math.cos(1.1 * t + cph[k])])
-            g = 0.30 * (0.6 + 0.4 * smooth(c01(u * 4)))
+            g = 0.19 * (0.6 + 0.4 * smooth(c01(u * 4)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_COLD):
@@ -1712,7 +1725,7 @@ def timeline():
     evd(COLD_T[0] + 0.1, 'cold_whoosh', 0.45, 'tr_wind', dur=1.3)
     evd(COLD_T[0] + 0.3, 'cold_swish', 0.35, 'swish')
 
-    warm_end = np.stack([rg.uniform(-1.25, -0.12, N_WARM), rg.uniform(-0.35, 1.25, N_WARM), rg.uniform(0.95, 1.62, N_WARM)], 1)
+    warm_end = np.stack([rg.uniform(-1.20, -0.35, N_WARM), rg.uniform(0.35, 1.30, N_WARM), rg.uniform(1.30, 1.70, N_WARM)], 1)
     for k in range(N_WARM):
         rr = math.hypot(warm_end[k, 0], warm_end[k, 1])
         lim = r_in(warm_end[k, 2]) - 0.15
@@ -1721,7 +1734,7 @@ def timeline():
     warm_start = warm_end * np.array([1, 1, 0]) + np.array([0, 0, Z_PL + 0.15])
     warm_t = rg.uniform(0, 0.45, N_WARM)
     wph = rg.uniform(0, 2 * PI, N_WARM)
-    vent_k = set(range(0, N_WARM, 4))
+    vent_k = set(range(0, N_WARM, 3))
 
     def warm_fn(k):
         def f(t):
@@ -1736,7 +1749,7 @@ def timeline():
                 v = ((t - VENT - 0.15) * 0.55 + k * 0.13) % 1.0
                 p = np.array([0.0, 0.0, 1.55]) * (1 - v) + np.array([0.0, 0.0, 2.55]) * v + np.array([-0.05 * math.sin(6 * v + k), 0.0, 0.0])
                 p = warm_end[k] * (1 - smooth(c01((t - VENT - 0.15) / 0.5))) + p * smooth(c01((t - VENT - 0.15) / 0.5))
-            g = 0.22 * (0.5 + 0.5 * smooth(c01(u * 3)))
+            g = 0.11 * (0.5 + 0.5 * smooth(c01(u * 3)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_WARM):
@@ -1766,7 +1779,7 @@ def timeline():
                 return I4, False
             if BLENDER_RUN:
                 dcam = float(np.linalg.norm(np.array(camera(t)['pos']) - c))
-                return billboard(t, c, 0.06 * (1.0 + 0.08 * dcam), 0.7), True
+                return billboard(t, c, 0.085 * (1.0 + 0.08 * dcam), 0.7), True
             return T(*c), True
         return f
     for k in range(N_FLAKE):
@@ -1980,7 +1993,7 @@ def world_hook(bpy, sc, world):
     if m is not None:
         _add_emission(m, (1.0, 0.92, 0.80), lambda t: 14.0 * lamp_level(t), nfr, fps)
     for nm, col, em, ka, nz in (('flake', (0.97, 0.98, 1.0), 0.7, 1.2, 8.0), ('puff', (0.97, 0.98, 1.0), 0.45, 0.85, 3.0),
-                                ('cold', (0.30, 0.58, 1.0), 1.6, 1.25, 3.0), ('warm', (1.0, 0.55, 0.40), 1.5, 1.1, 3.0)):
+                                ('cold', (0.45, 0.70, 1.0), 1.1, 1.1, 3.0), ('warm', (1.0, 0.60, 0.45), 1.2, 0.9, 3.0)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _card_shader(m, col, em, ka, noise=nz)
@@ -1992,7 +2005,7 @@ def world_hook(bpy, sc, world):
 
 
 OUT_EXPO = -0.30                                  # exteriors (snow) a touch darker
-CUT_EXPO = 0.10                                   # the section shots
+CUT_EXPO = -0.10                                   # the section shots
 SHOT_EXPO = {}                                    # per-shot tweaks from the look tests
 
 
