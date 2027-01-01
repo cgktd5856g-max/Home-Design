@@ -49,7 +49,10 @@ Outputs on this branch:
 | 35.30-39.20 | Wide shot and a final drift that loops to the opening | |
 
 ## Final hh_metrics (from `final_metrics.txt`)
-`dmed 10.0 ok, s10 0.5 ok, calm 0.4 ok, camera 9.5 ok, fb 0.8 OFF, lum 169 ok, sat 0.21 ok, warm 24.9 ok, len 39.2 ok`
+`dmed 10.0 ok, s10 0.5 ok, calm 0.4 ok, camera 9.52 ok, fb 0.2 ok, lum 169 ok, sat 0.21 ok, warm 24.8 ok, len 39.2 ok`
+
+(After the fb fix: the first full render measured fb 0.8 OFF, so frames 0-20 were re-rendered with a wider start pose and
+a sharper ease-out, about 25 min including the re-encode.)
 
 - Every second is at brightness 145 or more (the lowest is 145, at 4 s).
 - 6 frames have small black patches over 0.5% of the frame; the worst is 1.30%.
@@ -64,11 +67,11 @@ Outputs on this branch:
 - The average was about 47 s a frame. The first frames took about 24 s; the room and particle shots were slower.
 
 ## Honest notes
-- **fb fails (0.8 against a target of 0.4 or less).** A 25 fps test of the first 2 s measured 0.2 before the
-  coordinator's fixes, but the final measures 0.8. The opening ease-out front-loads the move, yet hh_metrics still
-  reads less than 10 per 0.2 s until the cut at 0.8 s. I have not confirmed the cause; the shorter shutter (0.25, one
-  of the fixes) may be a factor. The fix would be to re-render frames 0-20 with a faster or larger opening move (about
-  20 min) and re-encode (about 12 min). I did not do this without a go-ahead.
+- **fb fixed after the final.** The first full render measured fb 0.8, against 0.2 in a low-res 25 fps test before the
+  coordinator's fixes. Low-sample noise inflated that test's score: at final settings, frames 0->5 differed by 11.1 per
+  pixel on the raw PNGs and scored 8.5 once encoded. I widened the start pose (vf 72 to 80, from further out and higher)
+  and the ease-out (power 3 to 4). The first step then rose to 23.7 on the raw frames, and the final measures fb 0.2.
+  The new frame 0 shows the whole house and pipe system.
 - **Review gates.** Gate 1 scored 5, 6 and 6, so it reached its 3-round cap below the 8 target. The fixes from the
   last round were applied and checked in stills, not re-scored. Gate 2 scored 6.5; its fixes were applied, and then
   the coordinator's five fixes.
@@ -80,8 +83,9 @@ Outputs on this branch:
   shorter shutter instead.
 
 ## Lessons for next time
-- Re-run the 25 fps fb test after any late change to the camera or shutter. Here it passed at 0.2 before the fixes and
-  the final measured 0.8.
+- Measure fb at final samples and size (render frames 1 and 6, then diff them at 45x80), not at 270x480 with 8 spp:
+  noise at low samples doubled the score, so a 0.2 pass became a 0.8 fail in the final. Re-rendering only the hook
+  frames and re-encoding fixes it in about 25 min.
 - The warmth held this time: the final measured warm 24.9 against 27.5 in the preview, about 2.6 cooler, with the
   same grade of 1.25,0.08,1.0. V7's loss of about 10 points is not universal, so check the encode rather than
   pre-warming.
