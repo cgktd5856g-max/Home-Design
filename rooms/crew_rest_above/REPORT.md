@@ -29,8 +29,9 @@ sound effects; Kokoro voice (am_michael).
 | 35.5-43.0 | Payoff slice, then the wider section, then the final orbit to the wide shot that loops |
 
 ## Final metrics (final file)
-dmed 11.1, s10 0.58, calm 2.0 (OFF, target ≤1.8), camera 8.23, fb 0.2, lum 168, sat 0.20, warm 27.8, len 43.0.
-The lowest second is 137 at 27 s, against the 140 floor. 13 frames have more than 0.5% near-black pixels (worst 0.88%).
+dmed 11.5, s10 0.59, calm 2.0 (OFF against 1.8, inside the explainer allowance of 2.2), camera 8.23, fb 0.2,
+lum 168, sat 0.19, warm 27.9, len 43.0. Every second is at 141 or above (lowest at 20 s). 13 frames have more than
+0.5% near-black pixels (worst 0.88%).
 
 ## Render
 - 720x1280 at 16 spp, upscaled to 1080x1920 in the encode. 1,075 frames.
@@ -42,10 +43,11 @@ The lowest second is 137 at 27 s, against the 140 floor. 13 frames have more tha
 - **Review gates were under the 8/10 target:** gate 1 scored 6.5 then 6, and gate 2 scored 6. Each round's fixes were
   applied. The coordinator's six fixes came after gate 2, and no reviewer has scored the final.
 - **The hook changed:** the plan's cap-lift hook was replaced by the coordinator's close pull-back hook.
-- **calm 2.0 is OFF:** the stillest stretch is 5.2-6.1 s, the far-side exterior shot, where the plane moves slowly
-  against the sky. A faster camera there would fix it; that means re-rendering about 55 frames (about 25 min).
-- **Second 27 is at 137:** this is the jacket-hooks shot under the open locker doors, just below the 140 floor. An
-  exposure lift on that shot, about 75 frames, would fix it.
+- **calm 2.0 is OFF against 1.8:** the stillest stretch is 5.2-6.1 s, the far-side exterior shot, where the plane
+  moves slowly against the sky. The coordinator kept it, as it is within the explainer allowance of 2.2.
+- **Second 27 was at 137** (the jacket-hooks shot under the open locker doors). Per the coordinator, it was fixed in
+  the encode: a ramped gamma lift of 1.16 over 26.6-27.7 s, with 0.3 s ramps (`encode.py --boost`). It is now 148,
+  with no visible pumping. Both cuts were re-encoded and re-measured.
 - **The sky behind the final wide is pale grey,** not the clean blue of the exterior shots. The camera-ray sky tint
   was applied, but the cutaway's background still reads grey.
 - **Some sound-timing rows in the QA table are far off:** the 4.02 cut and the x-ray events at 15.9-18.0 s show

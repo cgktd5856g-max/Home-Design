@@ -2,7 +2,7 @@
 """Encode the Blender frames: a ramped gamma lift on any dim stretch, then mkvideo_png.py (grade, punch, sharpen), then a
 re-encode at a chosen crf with the audio copied.
 
-usage: encode.py <frames_dir> <fps> <frames.json> <audio.wav> <out.mp4> [--grade S,W,G] [--crf 20] [--target 148]
+usage: encode.py <frames_dir> <fps> <frames.json> <audio.wav> <out.mp4> [--grade S,W,G] [--crf 20] [--target 148] [--boost t0,t1,gamma,ramp]
 """
 import glob
 import os
@@ -40,6 +40,12 @@ def main():
         if m < target:
             lift[i] = min(1.28, 1.0 + (target - m) / 120.0)
     lift = np.convolve(np.pad(lift, k, mode='edge'), np.ones(2 * k + 1) / (2 * k + 1), 'valid')
+    if '--boost' in sys.argv:  # extra ramped gamma on one stretch: t0,t1,gamma,ramp_seconds
+        t0, t1, g, r = (float(v) for v in opt('--boost', '').split(','))
+        for i in range(len(files)):
+            t = i / float(fps)
+            w = min(1.0, max(0.0, min(t - t0, t1 - t) / r + 1.0)) if t0 - r < t < t1 + r else 0.0
+            lift[i] *= 1.0 + (g - 1.0) * w
     ldir = fdir.rstrip('/') + '_lift'
     os.makedirs(ldir, exist_ok=True)
     n_l = 0

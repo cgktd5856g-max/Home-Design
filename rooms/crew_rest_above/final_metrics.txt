@@ -1,17 +1,17 @@
 == hh_metrics (long)
 out/crew_rest_above_long.mp4
-  ok  dmed    11.1  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
-  ok  s10     0.58  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  dmed    11.5  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.59  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
   OFF calm     2.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
   ok  camera   8.23  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
   ok  fb       0.2  target -0.4       first clear movement in seconds
   ok  lum      168  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
-  ok  sat      0.2  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
-  ok  warm    27.8  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  sat     0.19  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    27.9  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   ok  len     43.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
 == brightness / stills / black patches
-per-second brightness: 0:173 1:171 2:177 3:175 4:190 5:191 6:155 7:147 8:148 9:155 10:184 11:171 12:174 13:171 14:154 15:154 16:155 17:146 18:159 19:167 20:141 21:147 22:153 23:159 24:148 25:161 26:170 27:138 28:162 29:168 30:177 31:174 32:166 33:175 34:176 35:180 36:180 37:178 38:175 39:176 40:178 41:182 42:185
-min second: 137 at 27 s
+per-second brightness: 0:173 1:171 2:177 3:175 4:190 5:191 6:155 7:147 8:148 9:155 10:184 11:171 12:174 13:171 14:154 15:154 16:155 17:146 18:159 19:167 20:141 21:147 22:153 23:159 24:148 25:161 26:175 27:148 28:162 29:168 30:177 31:174 32:166 33:175 34:176 35:180 36:180 37:178 38:175 39:176 40:178 41:182 42:185
+min second: 141 at 20 s
 near-still stretches (>= 0.8 s): 5.2-6.1
 frames with luma<12 over 0.5%: 13 (worst 0.88%)
 == qa
@@ -122,7 +122,7 @@ payoff_ding   35.76   35.504     -256 ms
 cut37.45      37.43   39.206    +1776 ms
 cut39.55      39.53   39.595      +65 ms
 final_hit     39.60   39.595       -5 ms
-== grade 1.65,0.080,0.88
--rw-r--r-- 1 root root 28908451 Jan  1 06:07 out/crew_rest_above_long.mp4
--rw-r--r-- 1 root root 28836612 Jan  1 06:12 out/crew_rest_above_long_voice_sfx.mp4
--rw-r--r-- 1 root root   132488 Jan  1 06:12 out/crew_rest_above_still.jpg
+== grade 1.65,0.080,0.88, boost 26.6-27.7 s gamma 1.16 (ramp 0.3 s)
+-rw-r--r-- 1 root root 28962398 Jan  1 06:19 out/crew_rest_above_long.mp4
+-rw-r--r-- 1 root root 28890559 Jan  1 06:23 out/crew_rest_above_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   132488 Jan  1 06:23 out/crew_rest_above_still.jpg
