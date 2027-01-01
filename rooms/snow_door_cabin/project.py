@@ -171,11 +171,12 @@ def materials():
     mat('earth', tex=3, col=srgb(214, 206, 192), p=(0.12,))
     mat('base', tex=3, col=srgb(168, 196, 130), p=(0.08,))
     mat('snow', col=srgb(246, 249, 252), rough=0.65)
-    mat('snow_sec', col=srgb(238, 244, 250), rough=0.75)
-    mat('snow_line', col=srgb(146, 172, 204), rough=0.8)
-    mat('snowx_sec', col=srgb(238, 244, 250), rough=0.75)   # the x-ray chunk (fades in Blender)
+    mat('snow_sec', col=srgb(222, 232, 246), rough=0.75)
+    mat('snow_line', col=srgb(112, 146, 190), rough=0.8)
+    mat('snowx_sec', col=srgb(222, 232, 246), rough=0.75)   # the x-ray chunk (fades in Blender)
     mat('snowx_top', col=srgb(246, 249, 252), rough=0.65)
-    mat('snowx_line', col=srgb(146, 172, 204), rough=0.8)
+    mat('snowx_line', col=srgb(112, 146, 190), rough=0.8)
+    mat('xedge', col=srgb(70, 104, 156), rough=0.5, emis=(0.10, 0.16, 0.28))
     mat('snow_in', col=srgb(232, 240, 250), rough=0.8, emis=(0.55, 0.60, 0.68))   # snow packed against glass, seen from inside
     mat('wall_ext', col=srgb(246, 246, 244), rough=0.7)
     mat('wall_in', col=srgb(247, 247, 245), rough=0.8)
@@ -216,7 +217,7 @@ def materials():
                   ('c_teal', (88, 150, 150)), ('c_grey', (176, 180, 186)), ('c_navy', (70, 86, 118)), ('c_oat', (222, 208, 184))):
         mat(nm, col=srgb(*c), rough=0.8)
     mat('basket', col=srgb(206, 174, 126), rough=0.95)
-    mat('ski_base', col=srgb(60, 66, 76), rough=0.4)
+    mat('ski_base', col=srgb(118, 122, 130), rough=0.45)
     mat('sled', col=srgb(206, 176, 136), rough=0.6)
 
 
@@ -227,8 +228,8 @@ def kit_looks():
     ph.texture('base', 'grass_ground', tile=9.0, tint=srgb(150, 192, 110), tint_amount=0.7, detail=0.5, rough=0.95)
     ph.texture('soil', 'brown_mud_dry', tile=1.4, tint=srgb(190, 168, 140), tint_amount=0.85, detail=0.55, rough=0.95)
     ph.texture('earth', 'excavated_soil_wall', tile=2.4, tint=srgb(216, 208, 194), tint_amount=0.85, detail=0.55, rough=0.95)
-    for m, c, d in (('snow', (248, 250, 253), 0.35), ('snowx_top', (248, 250, 253), 0.35), ('snow_sec', (240, 245, 251), 0.25),
-                    ('snowx_sec', (240, 245, 251), 0.25)):
+    for m, c, d in (('snow', (248, 250, 253), 0.14), ('snowx_top', (248, 250, 253), 0.14), ('snow_sec', (222, 232, 246), 0.25),
+                    ('snowx_sec', (222, 232, 246), 0.25)):
         ph.texture(m, 'snow_02', tile=2.0, tint=srgb(*c), tint_amount=0.9, detail=d, rough=0.7)
     for m, c in (('wall_ext', (246, 246, 244)), ('wall_in', (247, 247, 245))):
         ph.texture(m, 'white_plaster_02', tile=2.0, tint=srgb(*c), tint_amount=0.95, detail=0.18)
@@ -240,7 +241,7 @@ def kit_looks():
     ph.texture('roof', 'corrugated_iron_02', tile=1.4, tint=srgb(206, 212, 218), tint_amount=0.9, detail=0.5, rough=0.5)
     ph.texture('stone', 'marble_01', tile=1.2, tint=srgb(230, 230, 228), tint_amount=0.9, detail=0.6)
     ph.texture('bark', 'bark_brown_02', tile=0.8, tint=srgb(120, 96, 76), tint_amount=0.8, detail=0.8)
-    ph.texture('rock', 'aerial_rocks_02', tile=30.0, tint=srgb(170, 178, 190), tint_amount=0.95, detail=0.35)
+    ph.texture('rock', 'aerial_rocks_02', tile=60.0, tint=srgb(176, 184, 196), tint_amount=0.97, detail=0.15)
     ph.texture('sofa', 'rough_linen', tile=0.3, tint=srgb(232, 230, 226), tint_amount=0.9, detail=0.5)
     ph.shade('sofa', sheen=0.35)
     ph.texture('throw', 'knitted_fleece', tile=0.2, tint=srgb(*DUSTY), tint_amount=0.9, detail=0.6)
@@ -284,7 +285,7 @@ def build_snow():
         for (x0, x1, y0, y1) in ((BX0, -XC, BY0, ys), (XC, BX1, BY0, ys), (BX0, -hx, ys, yn), (hx, BX1, ys, yn), (BX0, BX1, yn, BY1)):
             if x1 - x0 > 1e-4 and y1 - y0 > 1e-4:
                 rect_z(nm, x0, x1, y0, y1, zb, 'snow')
-        lz = za + 0.055 if k > 0 else za
+        lz = za + 0.085 if k > 0 else za
         for (z0, z1, m) in ((za, lz, 'snow_line'), (lz, zb, 'snow_sec')):
             if z1 - z0 < 1e-4:
                 continue
@@ -313,6 +314,13 @@ def build_snow():
             x0 = hwi(lo) - 0.02
             x1 = hwi(hi) - 0.02
             add(f'snn{k}', quads([[(-x0, CY1 - 0.04, lo), (x0, CY1 - 0.04, lo), (x1, CY1 - 0.04, hi), (-x1, CY1 - 0.04, hi)]], (0, -1, 0)), 'snow_in')
+    # the x-ray cut's outline (dark blue edges of the chunk, shown with the x-ray)
+    for P in ([(-2.35, BY0 - 0.02, 0.0), (-2.35, BY0 - 0.02, 2.45)], [(2.35, BY0 - 0.02, 0.0), (2.35, BY0 - 0.02, 2.45)],
+              [(-2.35, BY0 - 0.02, 2.45), (2.35, BY0 - 0.02, 2.45)]):
+        add('xedge', tube(P, 0.03, n=8), 'xedge')
+    for x, n in ((-2.35, 1), (2.35, -1)):              # the cut window's side walls and its ceiling, inside the chunk
+        add('xcut', quad((x, BY0, 0.0), (x, CY0, 0.0), (x, CY0, 2.45), (x, BY0, 2.45), (n, 0, 0)), 'snow_sec')
+    add('xcut', quad((-2.35, BY0, 2.45), (2.35, BY0, 2.45), (2.35, CY0, 2.45), (-2.35, CY0, 2.45), (0, 0, -1)), 'snow_sec')
     # snow on the roof (winter), above the snow line
     t = 0.16
     for sg in (1, -1):
@@ -518,10 +526,11 @@ def build_interior():
     add('bench_w', box(bx0, yw, FLOOR, bx1, by1, FLOOR + 0.04), 'oak_d')
     add('bench_w', box(bx0, yw, bz1 - 0.04, bx1 + 0.03, by1 + 0.03, bz1), 'oak')
     xs = np.linspace(bx0, bx1, 5)
-    for x in xs:
-        add('bench_w', box(x - 0.012, yw, FLOOR + 0.04, x + 0.012, by1, bz1 - 0.04), 'oak')
     zm = FLOOR + 0.42
-    add('bench_w', box(bx0, yw, zm - 0.012, bx1, by1, zm + 0.012), 'oak')
+    for x in xs:
+        add('bench_w', box(x - 0.012, yw + 0.014, FLOOR + 0.04, x + 0.012, by1, zm - 0.014), 'oak')
+        add('bench_w', box(x - 0.012, yw + 0.014, zm + 0.014, x + 0.012, by1, bz1 - 0.04), 'oak')
+    add('bench_w', box(bx0 + 0.013, yw + 0.014, zm - 0.012, bx1 - 0.013, by1, zm + 0.012), 'oak')
     add('bench_w', box(bx0, yw, FLOOR, bx1, yw + 0.012, bz1), 'oak')
     # --- east of the door: the hat and glove bench under the east window
     ex0, ex1 = 0.66, 2.72
@@ -529,8 +538,9 @@ def build_interior():
     add('bench_e', box(ex0 - 0.03, yw, bz1 - 0.04, ex1, by1 + 0.03, bz1), 'oak')
     exs = np.linspace(ex0, ex1, 5)
     for x in exs:
-        add('bench_e', box(x - 0.012, yw, FLOOR + 0.04, x + 0.012, by1, bz1 - 0.04), 'oak')
-    add('bench_e', box(ex0, yw, zm - 0.012, ex1, by1, zm + 0.012), 'oak')
+        add('bench_e', box(x - 0.012, yw + 0.014, FLOOR + 0.04, x + 0.012, by1, zm - 0.014), 'oak')
+        add('bench_e', box(x - 0.012, yw + 0.014, zm + 0.014, x + 0.012, by1, bz1 - 0.04), 'oak')
+    add('bench_e', box(ex0 + 0.013, yw + 0.014, zm - 0.012, ex1 - 0.013, by1, zm + 0.012), 'oak')
     add('bench_e', box(ex0, yw, FLOOR, ex1, yw + 0.012, bz1), 'oak')
     # hooks between the windows and the door
     for x in (-0.95, 0.95):
@@ -590,8 +600,8 @@ def build_interior():
     add('loftcub', box(-1.56, CY0 + GW + 0.02, dz1 - 0.03, -1.02, LY1 - 0.08, dz1), 'oak')
     add('loftcub', box(-1.56, CY0 + GW + 0.02, dz0, -1.50, LY1 - 0.08, dz1), 'oak')
     for y in np.linspace(CY0 + GW + 0.02, LY1 - 0.08, 4):
-        add('loftdr', box(1.02, y - 0.012, dz0, 1.56, y + 0.012, dz1), 'oak')
-        add('loftcub', box(-1.56, y - 0.012, dz0, -1.02, y + 0.012, dz1), 'oak')
+        add('loftdr', box(1.02, y - 0.012, dz0 + 0.031, 1.499, y + 0.012, dz1 - 0.031), 'oak')
+        add('loftcub', box(-1.499, y - 0.012, dz0 + 0.031, -1.02, y + 0.012, dz1 - 0.031), 'oak')
     # a pendant lamp over the rug and a lantern glow by the sofa (soft, near-white)
     add('lamp', tube([(-0.35, 1.6, z_at_inner(0.35) - 0.02), (-0.35, 1.6, 2.35)], 0.006, n=6), 'metal')
     add('lamp', lathe([(0.02, 2.35), (0.20, 2.18), (0.21, 2.17)], n=20, c=(-0.35, 1.6)), 'oak')
@@ -650,11 +660,11 @@ def build_storage():
     STORE.append(('jacket0', None, 'jacket', 0)); STORE.append(('jacket1', None, 'jacket', 1))
     # skis on the east slope (three pairs), along the slope
     th = math.atan2(ZR, HW0)
-    ski_cols = [('c_sage', 'c_white'), ('c_white', 'c_blue'), ('c_butter', 'c_white')]
-    for i, y in enumerate((-2.60, -2.00, -1.40)):
+    ski_cols = [('c_sage', 'c_white'), ('c_white', 'c_blue'), ('c_butter', 'c_white'), ('c_blue', 'c_white'), ('c_coral', 'c_white')]
+    for i, y in enumerate((-2.78, -2.38, -1.98, -1.58, -1.18)):
         nm = f'ski{i}'
         a, b = ski_cols[i]
-        for dy, m in ((-0.06, a), (0.06, a)):
+        for dy, m in ((-0.05, a), (0.05, a)):
             z0, z1 = 0.42, 2.18
             x0, x1 = hwi(z0) - 0.075, hwi(z1) - 0.075
             L = math.hypot(x1 - x0, z1 - z0)
@@ -717,7 +727,8 @@ def build_storage():
         cols = [[SAGE, WHITE, CORAL, DUSTY], [BUTTER, (222, 208, 184), SAGE, WHITE], [DUSTY, WHITE, BUTTER, (176, 180, 186)]][i]
         if kp is not None:
             for j in range(2):
-                kp.folded(nm, 1.15 + 0.20 * j, 0.5 * (ya + yb), dz0 + 0.025, (0.18, yb - ya - 0.08, 0.06), cols[j::2] + cols[::-1], 6, rng, axis='y')
+                kp.folded(nm, 1.15 + 0.20 * j, 0.5 * (ya + yb), dz0 + 0.025, (0.18, yb - ya - 0.08, 0.06), cols[j::2] + cols[::-1], 6, rng, axis='y',
+                          prints=['stripes', None, 'dots', None, 'check', None][j::1] if (i + j) % 2 == 0 else [None, 'stripes', None, 'dots', None, 'check'])
         else:
             add(nm, box(1.08, ya + 0.04, dz0 + 0.03, 1.46, yb - 0.04, dz0 + 0.24), 'c_sage')
         STORE.append((nm, None, 'drawer', i))
@@ -741,7 +752,7 @@ def build_storage():
 # ------------------------------------------------------------------------------------------- fx pieces
 N_FLAKE = 170
 N_PUFF = 26
-N_FP = 18                                         # footprints per walk
+N_FP = 26                                         # footprints per walk
 N_CRUMB = 10
 
 
@@ -824,7 +835,7 @@ FLAKES = (10.95, 17.90)
 LAYER_T = [None, 13.72, 14.32, 14.92, 15.70, 16.95]   # each storm layer lands (layer 0 rises with the flip)
 XRAY = (17.95, 18.55)                             # the chunk in front of the south gable fades
 XRAY_OFF = (21.35, 21.55)
-XRAY2 = (34.55, 35.10)                            # ... and again for the final wide
+XRAY2 = (30.62, 31.00)                            # ... and on again from the payoff to the end (door below, door above)
 PUSH_T = (19.82, 20.92)                           # he pushes the buried door (two shoves)
 CLIMB = (22.35, 24.95)
 HDOOR_OPEN = (27.25, 27.95)                       # he opens the high door from inside
@@ -834,9 +845,9 @@ WALK_OUT = (30.95, 34.40)
 
 def store_time(kind, i):
     """When each storage piece pops in (in the order the narration names them)."""
-    base = dict(boots=23.45, hats=23.62, bask=22.25, ski=23.92, sled=24.22, jacket=22.00, log=0.0, knee=22.70,
+    base = dict(boots=23.40, hats=23.55, bask=21.56, ski=24.00, sled=24.30, jacket=22.05, log=0.0, knee=22.20,
                 drawer=24.85, cub=26.45)
-    step = dict(boots=0.09, hats=0.08, bask=0.05, ski=0.11, sled=0.0, jacket=0.14, log=0.045, knee=0.15, drawer=0.24, cub=0.14)
+    step = dict(boots=0.07, hats=0.07, bask=0.045, ski=0.09, sled=0.0, jacket=0.14, log=0.045, knee=0.12, drawer=0.24, cub=0.14)
     if kind in ('boots', 'hats'):                  # from the door outward: the nearest cubbies pop first
         i = 3 - i
     return base[kind] + step[kind] * i
@@ -854,29 +865,33 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 1.10, (look(-0.55, -5.55, 3.95, 0.05, CY0, 4.05, 74), look(-0.75, -6.55, 4.15, 0.05, CY0, 4.00, 64)), False),     # 0 hook: the door bursts open
-    (1.10, 2.05, (look(-2.05, -4.65, 4.80, 0.40, -5.45, 3.55, 58), look(-2.45, -4.85, 5.00, 0.60, -5.85, 3.5, 58)), True),             # 1 he steps out onto the snow
+    (0.00, 1.10, (look(-1.25, -7.15, 2.45, 0.05, CY0, 3.05, 70), look(-2.05, -8.95, 2.65, 0.05, CY0, 2.80, 60)), False),    # 0 hook: outside, low on the snow, door bursts at the lens
+    (1.10, 2.05, (look(-2.05, -4.65, 4.80, 0.40, -5.45, 3.55, 58), look(-2.45, -4.85, 5.00, 0.60, -5.85, 3.5, 58)), True),  # 1 behind him on the snow
     (2.05, 3.52, (look(5.2, -11.0, 5.4, 0.0, -2.6, 2.5, 52), look(7.4, -14.6, 7.2, 0.0, -2.2, 2.2, 52)), True),             # 2 pull back: buried, in section
-    (3.52, 5.25, (look(-2.4, -8.6, 0.75, 0.0, CY0, 3.6, 58), look(-1.9, -7.6, 0.70, 0.0, CY0, 3.7, 56)), True),             # 3 summer: the door opens onto air
+    (3.52, 4.45, (look(-2.4, -8.6, 0.75, 0.0, CY0, 3.6, 58), look(-2.0, -7.9, 0.72, 0.0, CY0, 3.7, 56)), True),             # 3 summer: the door opens onto air
+    (4.45, 5.25, (look(2.6, -9.6, 1.6, 0.0, CY0, 3.2, 54), look(2.2, -9.0, 1.5, 0.0, CY0, 3.4, 52)), True),                 # 3b he looks out, 3 m up
     (5.25, 6.05, (look(4.6, -9.8, 2.2, 0.0, -5.2, 1.7, 54), look(4.0, -9.4, 2.0, 0.0, -5.2, 1.6, 54)), True),               # 4 the ghost stair fails
     (6.05, 7.05, (look(-4.4, -9.2, 2.6, 0.0, -4.6, 2.6, 52), look(-3.8, -9.6, 2.4, 0.0, -4.6, 2.6, 52)), True),             # 5 the ghost balcony fails
-    (7.05, 8.80, (look(1.3, -5.6, 0.65, 0.0, CY0, 4.2, 62), look(0.9, -5.1, 0.55, 0.0, CY0, 4.3, 60)), True),               # 6 thin air: up at the open door
+    (7.05, 8.80, (look(1.3, -5.6, 0.65, 0.0, CY0, 4.2, 62), look(0.6, -5.3, 0.9, 0.0, CY0, 4.3, 56)), True),                # 6 thin air: up at the open door
     (8.80, 11.15, (look(3.0, -11.5, 3.0, 0.0, -1.0, 3.0, 50), look(16.0, -36.0, 17.0, 0.0, 20.0, 8.0, 50)), True),          # 7 crane up and out: the valley
-    (11.15, 13.40, (look(-17.0, -24.0, 9.5, 0.0, 0.0, 1.5, 44), look(-13.0, -25.5, 8.0, 0.5, 0.0, 1.6, 44)), True),         # 8 winter comes
-    (13.40, 15.30, (look(10.8, -13.6, 4.4, 2.2, -4.4, 1.5, 50), look(9.8, -12.6, 4.0, 2.0, -4.4, 1.6, 50)), True),          # 9 storm layers in section
-    (15.30, 17.80, (look(1.6, -13.6, 2.6, 0.0, -4.2, 1.9, 52), look(1.1, -12.0, 3.0, 0.0, -4.2, 2.3, 52)), True),          # 10 past the windows, to the sill
-    (17.80, 19.55, (look(-1.0, -11.4, 1.9, 0.0, CY0, 1.1, 52), look(-0.6, -9.6, 1.4, 0.0, CY0, 1.0, 52)), True),            # 11 x-ray: the buried front door
+    (11.15, 12.30, (look(-17.0, -24.0, 9.5, 0.0, 0.0, 1.5, 44), look(-15.0, -25.0, 8.6, 0.3, 0.0, 1.6, 44)), True),         # 8 winter comes
+    (12.30, 13.40, (look(6.5, -9.5, 2.2, 0.0, -2.0, 3.6, 56), look(5.6, -9.9, 2.6, 0.0, -2.0, 3.8, 56)), True),             # 8b snow on the roof and pines, low
+    (13.40, 15.30, (look(15.5, -17.5, 7.6, 0.0, -1.0, 1.4, 46), look(13.5, -15.8, 6.6, 0.0, -1.0, 1.5, 46)), True),          # 9 storm: the whole block, SE 3/4
+    (15.30, 17.80, (look(-11.5, -17.5, 5.2, 0.0, -1.5, 1.7, 46), look(-6.6, -12.0, 3.6, 0.0, -3.0, 2.0, 46)), True),        # 10 storm: SW 3/4, to the sill
+    (17.80, 19.55, (look(-2.6, -13.6, 3.0, 0.0, CY0, 2.2, 46), look(-1.8, -12.0, 2.6, 0.0, CY0, 2.0, 46)), True),            # 11 x-ray: the buried front door
     (19.55, 20.15, (look(-1.35, -1.55, 1.55, 0.05, CY0, 1.15, 60), look(-1.20, -1.80, 1.50, 0.05, CY0, 1.15, 60)), True),   # 12 inside: push
-    (20.15, 21.55, (look(1.2, -8.6, 1.3, 0.0, CY0, 1.05, 50), look(0.9, -8.0, 1.2, 0.0, CY0, 1.05, 50)), True),             # 13 it won't move (x-ray)
-    (21.55, 23.35, (look(0.45, 2.45, 1.65, -0.9, -1.8, 1.5, 64), look(0.30, 2.05, 1.95, -0.9, -1.2, 2.3, 64)), True),       # 14 to the ladder, climbing
-    (23.35, 24.55, (look(0.25, -0.45, 1.25, -1.5, -3.8, 0.75, 62), look(0.45, -0.75, 1.35, 2.6, -2.2, 1.2, 62)), True),       # 15 boots, then the skis (pan)
-    (24.55, 26.35, (look(-0.85, -3.30, 4.75, 1.00, -2.50, 2.95, 64), look(-0.80, -3.10, 4.85, 1.00, -2.30, 2.90, 64)), True),          # 16 the top of the ladder, the loft
-    (26.35, 28.70, (look(0.55, -0.95, 4.70, -0.1, CY0, 3.9, 62), look(0.45, -1.35, 4.60, -0.1, CY0, 3.8, 62)), True),       # 17 he opens the high door
-    (28.70, 30.59, (look(0.38, -1.95, 3.26, -0.15, -6.0, 2.98, 60), look(0.32, -2.30, 3.20, -0.15, -6.0, 2.98, 60)), True),  # 18 the snow level with the sill
-    (30.59, 32.00, (look(-2.5, -6.7, 3.65, 0.1, -4.4, 3.75, 56), look(-2.9, -7.3, 3.85, -0.2, -4.8, 3.65, 56)), True),          # 19 payoff: he steps out
-    (32.00, 34.45, (look(-3.6, -10.6, 5.2, 1.4, -5.0, 3.3, 52), look(-5.8, -14.6, 8.0, 1.2, -4.0, 2.6, 52)), True),         # 20 walks away, pull back
-    (34.45, 37.20, (look(10.2, -14.0, 5.6, 0.0, -2.4, 1.6, 50), look(8.2, -15.6, 6.2, 0.0, -2.4, 1.6, 50)), True),          # 21 the cut block, x-ray on
-    (37.20, DUR, (look(-7.5, -15.5, 6.8, 0.0, -1.5, 2.0, 50), look(-4.6, -16.6, 7.4, 0.0, -1.5, 2.0, 50)), True),           # 22 final drift
+    (20.15, 21.55, (look(3.2, -12.4, 2.4, 0.0, CY0, 2.0, 46), look(2.6, -11.2, 2.2, 0.0, CY0, 1.9, 46)), True),               # 13 it won't move (x-ray)
+    (21.55, 22.45, (look(0.2, -1.6, 1.35, 1.7, -3.8, 0.75, 58), look(0.35, -1.95, 1.25, 1.7, -3.8, 0.7, 58)), True),        # 14 baskets and jackets pop
+    (22.45, 23.35, (look(0.45, 2.45, 1.65, -0.9, -1.8, 1.5, 62), look(0.30, 2.05, 1.95, -0.9, -1.2, 2.3, 62)), True),       # 14b to the ladder, climbing
+    (23.35, 23.95, (look(-0.4, -1.45, 1.30, -1.8, -3.8, 0.55, 58), look(-0.55, -1.75, 1.20, -1.8, -3.8, 0.55, 58)), True),  # 15 the boots and hats pop
+    (23.95, 24.55, (look(-0.3, -1.6, 1.45, 2.6, -2.2, 1.3, 58), look(-0.1, -1.7, 1.40, 2.6, -2.0, 1.3, 58)), True),         # 15b the skis (and the sled opposite)
+    (24.55, 26.35, (look(-0.85, -3.30, 4.75, 1.00, -2.50, 2.95, 64), look(-0.80, -3.10, 4.85, 1.00, -2.30, 2.90, 64)), True),  # 16 the loft drawers
+    (26.35, 28.70, (look(0.75, -1.15, 4.65, -1.3, -2.7, 3.25, 62), look(0.40, -1.75, 4.45, -0.1, CY0, 3.8, 62)), True),       # 17 he opens the high door
+    (28.70, 30.59, (look(1.05, -1.25, 4.35, -0.25, -5.6, 3.00, 56), look(0.85, -1.70, 4.22, -0.25, -5.6, 3.00, 56)), True),  # 18 outside: his boots at the sill, level with the snow
+    (30.59, 32.00, (look(-2.8, -11.0, 3.0, 0.0, -4.0, 2.5, 50), look(-2.4, -10.0, 3.2, 0.0, -4.0, 2.6, 50)), True),         # 19 payoff in x-ray: buried door below, he steps out above
+    (32.00, 34.45, (look(-3.6, -10.6, 5.2, 1.4, -5.0, 3.3, 52), look(-5.8, -14.6, 8.0, 1.6, -4.0, 2.6, 52)), True),         # 20 walks away, pull back
+    (34.45, 36.20, (look(7.0, -9.4, 3.6, 3.6, -4.6, 3.4, 52), look(6.6, -10.2, 3.9, 3.8, -4.4, 3.3, 52)), True),           # 21 east side: he walks on, footprints
+    (36.20, DUR, (look(-8.5, -15.0, 6.8, 0.0, -1.5, 2.0, 50), look(3.8, -17.2, 7.4, 0.0, -1.5, 2.0, 50)), True),            # 22 final orbit
 ]
 PAN = 8.0
 SHAKES = []
@@ -900,7 +915,7 @@ def shake(c, t):
 
 
 def pan_of(i):
-    if i in (0, 7, 15):
+    if i in (0, 8, 24):
         return 0.0
     return PAN * (1 if i % 2 else -1)
 
@@ -925,10 +940,8 @@ def camera(t):
                 s = 1 - (1 - u) ** 3.0
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
-            elif i == 7:
+            elif i == 8:
                 s = smooth(u) * 0.6 + 0.4 * (1 - (1 - u) ** 3)
-            elif i == 15:
-                s = smooth(u)
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
@@ -937,7 +950,7 @@ def camera(t):
     return _pose(*ST[-1][2], 1.0)
 
 
-INSIDE_SHOTS = (12, 14, 15, 16, 17, 18)
+INSIDE_SHOTS = (14, 16, 17, 18, 19, 20, 21, 22)
 
 
 def inside(t):
@@ -972,7 +985,7 @@ def tl_t(mats4):
 def lights(mats4, vis):
     t = tl_t(mats4)
     pv = 0.0 if BLENDER_RUN else 1.0
-    ins = 1.0 if (REST or inside(t)) else 0.3
+    ins = 1.0 if (REST or inside(t) or t < REWIND) else 0.65
     Ls = []
     Ls.append(rect_light((-800.0, -800.0, 390.0), (0.0, 1600.0, 0.0), (1600.0, 0.0, 0.0), kk(LSKY, pv), always=1))     # 0 sky
     sc = np.array([0.0, 0.0, 0.0]) - SUN_DIR * 80.0
@@ -984,6 +997,8 @@ def lights(mats4, vis):
     dl = c01(hdoor_angle(t) / 60.0) * (1.0 if (REST or inside(t)) else 0.0)
     Ls.append(facing((0.0, CY0 - 0.35, 4.0), (0, 1, -0.25), 0.9, 1.9, kk((6.0, 6.2, 6.6), dl)))                # 6 snow light through the open high door
     Ls.append(facing((-0.3, -2.6, 4.4), (1, 0, -0.9), 0.8, 1.6, kk(LFILL, 1.6 if (REST or inside(t)) else 0.0)))  # 7 onto the loft drawers
+    xr = 0.0 if (REST or inside(t)) else c01(xray(t) * 3)
+    Ls.append(facing((0.0, CY0 - 1.6, 1.3), (0, 1, 0.1), 3.6, 1.6, kk((3.2, 3.6, 4.4), xr)))                  # 8 lights the buried gable in the x-ray
     return Ls
 
 
@@ -994,7 +1009,7 @@ BLENDER = dict(
     separate=[],
     glass=[],
     translucent={'blind': 0.3},
-    fill_lights=[2, 3, 4, 5, 6, 7],
+    fill_lights=[2, 3, 4, 5, 6, 7, 8],
     bake_px={},
     shutter=0.25,
     geo_bevel=0.004,
@@ -1003,7 +1018,7 @@ BLENDER = dict(
                     'apple', 'vase', 'stool', 'wbask', 'ladder', 'jacket', 'log', 'hats', 'boots', 'bask', 'knee', 'cub', 'dr',
                     'ski', 'sled', 'lamp', 'stove', 'sofa', 'hooks', 'blind', 'fdoor', 'hdoor'),
     transparent_bounces=4,
-    sun=dict(strength=4.2, color=(1.0, 0.93, 0.82), dir=tuple(SUN_DIR), angle=1.2),
+    sun=dict(strength=4.0, color=(1.0, 0.975, 0.94), dir=tuple(SUN_DIR), angle=1.2),
 )
 
 
@@ -1057,6 +1072,8 @@ def xray(t):
     """0..1: how far the chunk in front of the south gable has faded (1 = 25 % left)."""
     if REST:
         return 0.0
+    if t < REWIND:                                  # the hook: the buried door below, the high door bursting open above
+        return 1.0
     if XRAY[0] <= t < XRAY_OFF[1]:
         return ramp(t, *XRAY) * (1 - ramp(t, *XRAY_OFF))
     if t >= XRAY2[0]:
@@ -1069,7 +1086,7 @@ def hdoor_angle(t):
     if REST:
         return 0.0 if not REST_END else 100.0
     if t < REWIND:                                  # hook: bursting open from 28 degrees
-        return 28.0 + 74.0 * eob(c01(t / 0.42), 1.25)
+        return 52.0 + 50.0 * eob(c01(t / 0.30), 1.25)
     if t < HDOOR_SUMMER[0]:
         return 0.0
     if t < WINTER[0] - 0.3:
@@ -1155,7 +1172,7 @@ def shrug(t, t0):
 HOOK_WALK = [(0.55, (0.0, CY0 + 0.15, 180.0)), (1.55, (0.15, CY0 - 1.15, 180.0)), (2.75, (0.75, CY0 - 2.05, 165.0))]
 LOFT_WALK = [(25.55, (LAD_X, ladder_y(LZ) - 0.42, 180.0)), (26.05, (LAD_X + 0.15, -2.35, 165.0)), (27.10, (-0.12, CY0 + 0.60, 180.0))]
 OUT_WALK = [(31.0, (-0.10, CY0 + 0.50, 180.0)), (32.0, (0.12, CY0 - 0.85, 175.0)), (33.2, (1.45, CY0 - 1.65, 125.0)),
-            (34.40, (2.95, CY0 - 1.85, 105.0))]
+            (34.40, (2.95, CY0 - 1.85, 105.0)), (37.9, (5.2, CY0 - 1.35, 80.0))]
 DOOR_WALK = [(21.45, (-0.15, -2.45, 340.0)), (22.05, (-0.62, -0.92, 330.0)), (22.30, (LAD_X, LAD_Y0 + 0.50, 180.0))]
 
 
@@ -1173,7 +1190,7 @@ def man_state(t):
     w = MAN
     if REST:
         q = idle(t, 10)
-        return q, w.root(q, (2.95, CY0 - 1.85, -35.0), floor=SNOW_TOP), True
+        return q, w.root(q, (5.2, CY0 - 1.35, -30.0), floor=SNOW_TOP), True
     if t < REWIND:                                              # hook: out of the door and onto the snow
         if t < HOOK_WALK[0][0]:
             q = fg.walk_pose(0.15 + 0.6 * t)
@@ -1241,7 +1258,7 @@ def man_state(t):
         fl = LZ + (SNOW_TOP - LZ) * smooth(c01((CY0 + 0.1 - at[1]) / 0.3))
         return pf(t), w.root(pf(t), at, floor=fl), True
     q = fg.lerp_pose(fg.walk_pose(0.0), idle(t, 0), smooth(c01((t - OUT_WALK[-1][0]) / 0.4)))
-    yaw = 105.0 + (-35.0 - 105.0) * smooth(c01((t - OUT_WALK[-1][0] - 0.2) / 1.2))
+    yaw = 80.0 + (-30.0 - 80.0) * smooth(c01((t - OUT_WALK[-1][0] - 0.2) / 1.4))
     return q, w.root(q, (OUT_WALK[-1][1][0], OUT_WALK[-1][1][1], yaw), floor=SNOW_TOP), True
 
 
@@ -1307,7 +1324,7 @@ def timeline():
 
     # ================= snow layers
     for k in range(len(LAY) - 1):
-        dur = 0.24 if k < len(LAY) - 2 else 0.50
+        dur = 0.26 if k < len(LAY) - 2 else 0.46
 
         def lay(t, k=k, dur=dur):
             if REST or t < REWIND:
@@ -1319,7 +1336,7 @@ def timeline():
             t1 = LAYER_T[k]
             if t < t1 - dur:
                 return I4, False
-            return T(0, 0, land_z(t, t1, dur, 0.9 if k < len(LAY) - 2 else 1.1, 0.02)), True
+            return T(0, 0, land_z(t, t1, dur, 1.6 if k < len(LAY) - 2 else 1.8, 0.025)), True
         tl.custom(f'sn{k}', lay)
         tl.custom(f'snxs{k}', lay)
         tl.custom(f'snxt{k}', lambda t, k=k, lay=lay: (lay(t)[0], lay(t)[1] and (xray(t) < 0.01 or k == top_layer(t))))
@@ -1354,6 +1371,8 @@ def timeline():
     for g in range(4):
         tl.custom(f'fpinesn{g}', lambda t, g=g: (I4, REST or t < REWIND or t >= WINTER[0] + 0.2 + 0.12 * g))
 
+    tl.custom('xedge', lambda t: (I4, xray(t) > 0.3))
+    tl.custom('xcut', lambda t: (I4, xray(t) > 0.02 and not inside(t)))
     # ================= the doors
     tl.custom('hdoor', lambda t: (about((HD[1], CY0 + 0.03, 0.0), R('z', math.radians(hdoor_angle(t)))), True))
     tl.custom('fdoor', lambda t: (about((FD[1], CY0 + 0.03, 0.0), R('z', math.radians(fdoor_shake(t)))), True))
@@ -1372,7 +1391,7 @@ def timeline():
         if not (a <= t < b + 0.35):
             return I4, False
         on = True
-        if a + 0.18 < t < a + 0.42:                    # flicker
+        if a + 0.32 < t < a + 0.46:                    # flicker (after a solid, readable beat)
             on = math.sin(2 * math.pi * 14 * t) > -0.35
         if t >= b:                                      # fails: sags and falls away
             u = c01((t - b) / 0.35)
@@ -1416,9 +1435,9 @@ def timeline():
         tl.custom(f'flk{k}', flake_fn(k))
 
     # puff events: the hook burst at the lens, footsteps out of the door, the payoff step
-    PUFF_EVENTS.append((0.0, (-0.1, CY0 - 0.25, 3.35), (-0.25, -2.6, 0.45), 0.55, 8, 1.1))
-    PUFF_EVENTS.append((0.62, (0.0, CY0 - 0.4, 3.05), (0.2, -0.6, 0.25), 0.40, 3, 0.7))
-    PUFF_EVENTS.append((OUT_WALK[0][0] + 0.35, (0.05, CY0 - 0.4, 3.05), (0.3, -0.7, 0.25), 0.45, 4, 0.8))
+    PUFF_EVENTS.append((0.0, (-0.1, CY0 - 0.25, 3.35), (-0.6, -2.8, -0.2), 0.30, 6, 0.8))
+    PUFF_EVENTS.append((0.62, (0.0, CY0 - 0.4, 3.05), (0.2, -0.6, 0.15), 0.22, 3, 0.6))
+    PUFF_EVENTS.append((OUT_WALK[0][0] + 0.35, (0.05, CY0 - 0.4, 3.05), (0.3, -0.7, 0.15), 0.24, 4, 0.6))
     PUFF_EVENTS.append((HDOOR_OPEN[0] + 0.25, (0.0, CY0 - 0.5, 3.2), (0.0, -0.6, 0.35), 0.5, 3, 0.9))
     rngp = np.random.default_rng(5)
     slots = []
@@ -1530,14 +1549,14 @@ def timeline():
     evd(WINTER[0] + 0.02, 'winter_swish', 0.55, 'swish')
     evd(WINTER[0] + 0.30, 'winter_chime', 0.5, 'chime2')
     evd(LAYER_T[1], 'storm_riser', 0.55, 'riser', len=1.3)
-    evd(LAYER_T[5] + 0.03, 'storm_hit', 0.9, 'hit')
+    evd(LAYER_T[5] + 0.03, 'storm_hit', 0.5, 'hit')
     evd(XRAY[0] + 0.05, 'xray_in', 0.5, 'swish')
     evd(XRAY2[0] + 0.05, 'xray2', 0.45, 'swish')
     ev(PAYOFF, 'payoff_hit', 1.0, 'hit')
     evd(PAYOFF + 0.06, 'payoff_swish', 0.5, 'swish')
-    evd(36.40, 'final_chime', 0.45, 'chime2')
+    evd(36.30, 'final_chime', 0.45, 'chime2')
     for i, (t0, t1, st, cut) in enumerate(ST):
-        if cut and i != 3:
+        if cut and i != 3 and i != 24:
             evd(t0, f'cut{i}', 0.5, 'cut', len=0.22)
     people(tl)
     return tl
@@ -1579,6 +1598,46 @@ def _fade(m, alpha_fn, nfr, fps):
     tr = N.new('ShaderNodeBsdfTransparent')
     mx = N.new('ShaderNodeMixShader')
     L.new(val.outputs[0], mx.inputs['Fac']); L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(src, mx.inputs[2])
+    L.new(mx.outputs['Shader'], out.inputs['Surface'])
+
+
+def _xtint(m, nfr, fps):
+    """In the x-ray the chunk's snow turns a cool blue-grey, so it reads as a solid mass in front of the door."""
+    nt, N, L, out, src = _surface(m)
+    if src is None:
+        return
+    val = N.new('ShaderNodeValue'); _key_series(val.outputs[0], lambda t: c01(xray(t) * 2), nfr, fps)
+    bl = N.new('ShaderNodeBsdfPrincipled'); bl.inputs['Base Color'].default_value = (0.22, 0.40, 0.72, 1); bl.inputs['Roughness'].default_value = 0.6
+    bl.inputs['Emission Color'].default_value = (0.22, 0.40, 0.72, 1); bl.inputs['Emission Strength'].default_value = 0.0
+    mx = N.new('ShaderNodeMixShader')
+    L.new(val.outputs[0], mx.inputs['Fac']); L.new(src, mx.inputs[1]); L.new(bl.outputs['BSDF'], mx.inputs[2])
+    L.new(mx.outputs['Shader'], out.inputs['Surface'])
+
+
+XW, ZW = 2.35, 2.45                               # the clear cut window in the x-ray (|x| < XW, z < ZW on the section face)
+
+
+def _xwin(m, k, nfr, fps, window=True):
+    """X-ray opacity: inside the cut window the snow goes fully clear; elsewhere it keeps 1 - k of its opacity."""
+    nt, N, L, out, src = _surface(m)
+    if src is None:
+        return
+    val = N.new('ShaderNodeValue'); _key_series(val.outputs[0], xray, nfr, fps)
+    geo = N.new('ShaderNodeNewGeometry'); sep = N.new('ShaderNodeSeparateXYZ')
+    L.new(geo.outputs['Position'], sep.inputs['Vector'])
+    ax = N.new('ShaderNodeMath'); ax.operation = 'ABSOLUTE'; L.new(sep.outputs['X'], ax.inputs[0])
+    lx = N.new('ShaderNodeMath'); lx.operation = 'LESS_THAN'; lx.inputs[1].default_value = XW if window else -1.0
+    L.new(ax.outputs[0], lx.inputs[0])
+    lz = N.new('ShaderNodeMath'); lz.operation = 'LESS_THAN'; lz.inputs[1].default_value = ZW
+    L.new(sep.outputs['Z'], lz.inputs[0])
+    mk = N.new('ShaderNodeMath'); mk.operation = 'MULTIPLY'; L.new(lx.outputs[0], mk.inputs[0]); L.new(lz.outputs[0], mk.inputs[1])
+    # transparency = v * (k + (1 - k) * mask)
+    a1 = N.new('ShaderNodeMath'); a1.operation = 'MULTIPLY_ADD'; a1.inputs[1].default_value = 1.0 - k; a1.inputs[2].default_value = k
+    L.new(mk.outputs[0], a1.inputs[0])
+    a2 = N.new('ShaderNodeMath'); a2.operation = 'MULTIPLY'; L.new(a1.outputs[0], a2.inputs[0]); L.new(val.outputs[0], a2.inputs[1])
+    tr = N.new('ShaderNodeBsdfTransparent')
+    mx = N.new('ShaderNodeMixShader')
+    L.new(a2.outputs[0], mx.inputs['Fac']); L.new(src, mx.inputs[1]); L.new(tr.outputs['BSDF'], mx.inputs[2])
     L.new(mx.outputs['Shader'], out.inputs['Surface'])
 
 
@@ -1671,13 +1730,13 @@ def world_hook(bpy, sc, world):
         nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
         lp = nt.nodes.new('ShaderNodeLightPath')
         sky = nt.nodes.new('ShaderNodeMix'); sky.data_type = 'RGBA'; sky.blend_type = 'MULTIPLY'
-        sky.inputs['Factor'].default_value = 1.0; sky.inputs[7].default_value = (0.62, 0.74, 0.95, 1.0)
+        sky.inputs['Factor'].default_value = 1.0; sky.inputs[7].default_value = (0.74, 0.82, 0.96, 1.0)
         nt.links.new(env.outputs['Color'], sky.inputs[6])
         cam = nt.nodes.new('ShaderNodeMix'); cam.data_type = 'RGBA'
         nt.links.new(lp.outputs['Is Camera Ray'], cam.inputs['Factor'])
         nt.links.new(env.outputs['Color'], cam.inputs[6]); nt.links.new(sky.outputs[2], cam.inputs[7])
         wm = nt.nodes.new('ShaderNodeMix'); wm.data_type = 'RGBA'; wm.blend_type = 'MULTIPLY'
-        wm.inputs['Factor'].default_value = 1.0; wm.inputs[7].default_value = (1.10, 1.0, 0.86, 1.0)
+        wm.inputs['Factor'].default_value = 1.0; wm.inputs[7].default_value = (1.03, 1.0, 0.97, 1.0)
         nt.links.new(cam.outputs[2], wm.inputs[6])
         dm = nt.nodes.new('ShaderNodeMix'); dm.data_type = 'RGBA'
         nt.links.new(lp.outputs['Is Diffuse Ray'], dm.inputs['Factor'])
@@ -1692,15 +1751,15 @@ def world_hook(bpy, sc, world):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _snow_grass(m, nfr, fps)
-    for nm, k in (('snowx_sec', 0.87), ('snowx_top', 0.87), ('snowx_line', 0.40)):
+    for nm, k in (('snowx_sec', 0.0), ('snowx_top', 0.0), ('snowx_line', 0.0)):
         m = bpy.data.materials.get(nm)
         if m is not None:
-            _fade(m, lambda t, k=k: 1.0 - k * xray(t), nfr, fps)
+            _xwin(m, k, nfr, fps, window=(nm != 'snowx_top'))
 
     def g_alpha(t):
         for a, b in (GSTAIR, GBALC):
             if a <= t < b + 0.35:
-                return 0.55 * smooth(c01((t - a) / 0.1)) * (1 - smooth(c01((t - b - 0.1) / 0.25)))
+                return 0.78 * smooth(c01((t - a) / 0.1)) * (1 - smooth(c01((t - b - 0.1) / 0.25)))
         return 0.0
 
     def g_fail(t):

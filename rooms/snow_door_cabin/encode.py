@@ -2,7 +2,7 @@
 """Encode the Blender frames: a ramped gamma lift on any dim stretch, then mkvideo_png.py (grade, punch, sharpen), then a
 re-encode at a chosen crf with the audio copied.
 
-usage: encode.py <frames_dir> <fps> <frames.json> <audio.wav> <out.mp4> [--grade S,W,G] [--crf 20] [--target 148]
+usage: encode.py <frames_dir> <fps> <frames.json> <audio.wav> <out.mp4> [--grade S,W,G] [--crf 20] [--target 148] [--vf FILTER]
 """
 import glob
 import os
@@ -25,6 +25,7 @@ def main():
     grade = opt('--grade', '1.30,0.0,1.10')
     crf = opt('--crf', '20')
     target = float(opt('--target', '148'))
+    vf = opt('--vf', None)
     files = sorted(glob.glob(os.path.join(fdir, 'f_*.png')))
     sat, warm, gam = (float(v) for v in grade.split(','))
     means = []
@@ -58,7 +59,7 @@ def main():
     tmp = out[:-4] + '_q.mp4'
     subprocess.run([sys.executable, os.path.join(PIPE, 'mkvideo_png.py'), ldir, fps, fj, tmp, '1080', '1920', audio,
                     '--grade', grade], check=True)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-c:v', 'libx264', '-crf', crf, '-preset', 'medium',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp] + (['-vf', vf] if vf else []) + ['-c:v', 'libx264', '-crf', crf, '-preset', 'medium',
                     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-c:a', 'copy', out], check=True)
     os.remove(tmp)
     print('wrote', out, os.path.getsize(out) // 1000000, 'MB')

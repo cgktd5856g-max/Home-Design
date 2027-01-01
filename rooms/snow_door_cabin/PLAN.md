@@ -80,3 +80,14 @@ Lines 2, 3, 4, 6, 7, 8, 9 were lengthened a little so the voice runs 38.95 s (th
 - Logs in the log store are static (the store is off camera in every reveal shot); the other 9 storage kinds pop in.
 - Payoff walk heads east-south-east, filmed from the south-west, so he is seen 3/4 from behind, never a frontal close-up.
 - Snow colour: a warm sun (1.0, 0.93, 0.82) and a warm diffuse HDRI keep the snow white-warm, with blue-grey lines only between storms.
+
+### Review gate 1 (three rounds: 4.5, 6, 6 out of 10; capped at 3 rounds)
+Changes made from the reviews (the shot list above is from before them; `ST` in project.py is the source of truth):
+- Hook re-framed outside and low, in x-ray: frame 0 shows the high door bursting open above the solid snow, with the buried front door in a cut-out pocket below. The x-ray stays on through the hook, the payoff and the ending.
+- X-ray is now a clean cutaway: the snow stays opaque white except a clear, dark-blue-outlined pocket (|x| < 2.35 m, z < 2.45 m) onto the front door and windows, lit by its own fill. The semi-see-through veil read as glass or fog.
+- Storm filmed as two wide 3/4 views of the whole block (SE, then SW with a push-in); the layers drop from 1.6 m so each thud reads; section faces cool pale blue with stronger blue-grey lines.
+- Warm sun and warm grade removed (cream cast); the snow reads cool white. The warm metric misses on purpose.
+- The whip pan between the boots and the skis is split into two readable shots; a baskets-and-jackets shot opens the interior; five pairs of skis; printed folds in the drawers; the loft shot pans across the cubbies before the door.
+- Summer adds a second angle (he looks out, 3 m up); ghosts hold solid 0.3 s before they flicker and fail.
+- Sill shot: 3/4 behind him at the open high door, the snow flat and level with the sill.
+- The second walk-away is shortened; the ending is a 37-degree orbit of the cut block, 4.8 s.
