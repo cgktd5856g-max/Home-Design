@@ -75,7 +75,7 @@ MOTOR_A = -135.0                                 # the motor sits under the ledg
 ROOMS = {'bed': 0.0, 'study': 90.0, 'kitchen': 180.0, 'living': -90.0}
 GLASS_HALF = 26.0                                # each room's glass wedge spans its centre +- this (degrees)
 PANEL_DIR = -47.4                                # the solar panels tilt toward this local angle (noon: faces the sun)
-PANEL_TILT = 12.0
+PANEL_TILT = 20.0
 DUSTY = (112, 140, 168)
 HDRI = 'kloofendal_48d_partly_cloudy_puresky'
 
@@ -228,12 +228,14 @@ def materials():
     mat('topsoil', tex=3, col=srgb(188, 168, 140), p=(0.06,))
     mat('clay', tex=3, col=srgb(222, 206, 180), p=(0.05,))
     mat('gravel', tex=3, col=srgb(212, 206, 196), p=(0.18,))
-    mat('gravel_bed', tex=3, col=srgb(206, 204, 198), p=(0.2,))
-    mat('base', col=srgb(222, 230, 216), rough=0.9)
+    mat('gravel_bed', tex=3, col=srgb(228, 226, 222), p=(0.2,))
+    mat('base', col=srgb(214, 224, 212), rough=0.9)
     mat('concrete', tex=3, col=srgb(214, 214, 210), p=(0.05,))
     mat('steel', col=srgb(170, 176, 182), rough=0.32, f0=0.5, metal=1, glossy=True)
     mat('steel_d', col=srgb(150, 156, 164), rough=0.4, f0=0.4, metal=1, glossy=True)
     mat('railhead', col=srgb(206, 210, 214), rough=0.22, f0=0.6, metal=1, glossy=True)
+    mat('gearm', col=srgb(196, 200, 204), rough=0.42)
+    mat('walkway', col=srgb(214, 216, 218), rough=0.7)
     mat('bogie', col=srgb(124, 146, 178), rough=0.45)
     mat('motor', col=srgb(*DUSTY), rough=0.4)
     mat('motor_w', col=srgb(236, 238, 240), rough=0.4)
@@ -251,9 +253,10 @@ def materials():
     mat('trim', col=srgb(232, 232, 230), rough=0.45)
     mat('alu', col=srgb(200, 204, 208), rough=0.3, f0=0.3, glossy=True)
     mat('glass', col=srgb(206, 222, 228), rough=0.05, f0=0.06, glossy=True)
-    mat('panel', col=srgb(54, 66, 86), rough=0.18, f0=0.08, glossy=True)
+    mat('panel', col=srgb(54, 66, 86), rough=0.24, f0=0.06, glossy=True)
     mat('panel_f', col=srgb(214, 218, 222), rough=0.35)
     mat('glint', col=srgb(255, 255, 255), rough=0.5, emis=(0.0, 0.0, 0.0))        # Blender: keyed flash card
+    mat('sunglow', col=srgb(255, 250, 240), rough=0.5, emis=(0.0, 0.0, 0.0))     # Blender: a soft halo with rays round the sun
     mat('sundisc', col=(0, 0, 0), emis=(34.0, 32.5, 30.0))
     mat('sofa', col=srgb(*DUSTY), rough=0.9)
     mat('throw', col=srgb(*DUSTY), rough=0.95)
@@ -293,9 +296,9 @@ def kit_looks():
     ph.texture('topsoil', 'brown_mud_dry', tile=1.4, tint=srgb(190, 170, 142), tint_amount=0.85, detail=0.55, rough=0.95)
     ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(226, 210, 184), tint_amount=0.85, detail=0.55, rough=0.95)
     ph.texture('gravel', 'gravel_stones', tile=0.9, tint=srgb(200, 190, 172), tint_amount=0.8, detail=1.0)
-    ph.texture('gravel_bed', 'gravel_stones', tile=0.7, tint=srgb(206, 204, 198), tint_amount=0.85, detail=0.9)
+    ph.texture('gravel_bed', 'gravel_stones', tile=0.7, tint=srgb(228, 226, 222), tint_amount=0.9, detail=0.7)
     ph.texture('concrete', 'concrete_floor_02', tile=1.6, tint=srgb(216, 216, 212), tint_amount=0.92, detail=0.6, normal=0.9)
-    ph.texture('base', 'grass_ground', tile=6.0, tint=srgb(206, 222, 196), tint_amount=0.92, detail=0.35, rough=0.95)
+    ph.texture('base', 'grass_ground', tile=6.0, tint=srgb(196, 214, 194), tint_amount=0.92, detail=0.35, rough=0.95)
     for m, c in (('wall_w', (246, 246, 244)), ('ceil', (248, 248, 246)), ('wall_out', (244, 245, 246))):
         ph.texture(m, 'white_plaster_02', tile=2.0, tint=srgb(*c), tint_amount=0.95, detail=0.18)
     ph.texture('floor', 'laminate_floor_02', rot=90, tint=srgb(238, 220, 192), tint_amount=0.8, rough=0.9)
@@ -351,20 +354,6 @@ def build_block():
             P = ellipsoid((0, 0, 0), (0.085, 0.030, 0.008), 8)
             add(nm, xform(P, R('z', a) @ T(0.185, 0, 0.012) @ R('y', 0.12 * (j % 2))), 'petal')
         add(nm, lathe([(0.0, -0.01), (0.12, -0.012), (0.04, -0.06), (0.0, -0.07)], n=16), 'stem')
-    # the meadow side (south-west): clumps of small flowers and long grass tufts
-    rng = np.random.default_rng(11)
-    for k in range(70):
-        r = rng.uniform(8.0, RS - 0.6); a = rng.uniform(-200, -120)
-        p = pol(r, a)
-        col = ['petal', 'bx_white', 'bx_blue', 'bx_coral', 'bx_butter'][k % 5] if k % 5 != 3 or k % 10 == 3 else 'bx_white'
-        h = rng.uniform(0.18, 0.42)
-        add('meadow', tube([(p[0], p[1], 0), (p[0] + 0.02, p[1], h)], 0.008, n=5), 'stem')
-        add('meadow', ellipsoid((p[0] + 0.02, p[1], h), (0.045, 0.045, 0.02), 8), col)
-    for k in range(120):
-        r = rng.uniform(7.6, RS - 0.4); a = rng.uniform(-215, -105)
-        p = pol(r, a)
-        h = rng.uniform(0.12, 0.28)
-        add('meadow', lathe([(0.05, 0.0), (0.0, h)], n=6, c=(p[0], p[1])), 'leaf')
 
 
 def build_foundation():
@@ -385,11 +374,11 @@ def build_foundation():
     # a faint glow strip along the rail's inner foot (Blender keys it on for the x-ray moments)
     add('railglow', disc(RAIL_R - 0.09, FNDZ + 0.003, n=360, r_in=RAIL_R - 0.14), 'railglow')
     # the fixed ring gear on the foundation's outer face: a steel band with teeth
-    add('gear', wind(ring_lathe([(GEAR_R0 + 0.006, GEAR_Z0), (GEAR_R0 + 0.006, GEAR_Z1)], n=360)), 'railhead')
+    add('gear', wind(ring_lathe([(GEAR_R0 + 0.006, GEAR_Z0), (GEAR_R0 + 0.006, GEAR_Z1)], n=360)), 'gearm')
     tw = 2 * math.pi * GEAR_R1 / N_TEETH * 0.68
     for k in range(N_TEETH):
         a = 360.0 * k / N_TEETH
-        add('gear', xform(box(GEAR_R0 + 0.003, -tw / 2, GEAR_Z0, GEAR_R1, tw / 2, GEAR_Z1), R('z', a * D2R)), 'railhead')
+        add('gear', xform(box(GEAR_R0 + 0.003, -tw / 2, GEAR_Z0, GEAR_R1, tw / 2, GEAR_Z1), R('z', a * D2R)), 'gearm')
     # the central pivot pier and its bearing (seen when the house lifts off)
     add('pier', lathe([(0, FNDZ + 0.30), (0.55, FNDZ + 0.30), (0.55, -0.3), (0, -0.3)][::-1], n=40), 'concrete')
     add('pier', lathe([(0, 0.62), (0.26, 0.62), (0.30, 0.56), (0.30, FNDZ + 0.30), (0, FNDZ + 0.30)][::-1], n=40), 'steel')
@@ -397,7 +386,7 @@ def build_foundation():
     for k in range(N_CHEV):
         nm = f'chev{k}'
         for sg in (1, -1):
-            add(nm, xform(rbox((0.0, 0.70, 0.010), (0.30, 1.40, 0.02), 0.009), T(0, 0, FNDZ + 0.004) @ R('z', sg * 0.72)), 'glow')
+            add(nm, xform(rbox((0.0, 1.15, 0.012), (0.50, 2.30, 0.024), 0.011), T(0, 0, FNDZ + 0.004) @ R('z', sg * 0.72)), 'glow')
 
 
 # ------------------------------------------------------------------------------------------- the house shell (house frame)
@@ -471,7 +460,7 @@ def build_solar():
             add('roof', xform(box(-pd / 2 + 0.018, -pw / 2 + 0.018, 0.0255, pd / 2 - 0.018, pw / 2 - 0.018, 0.03), M), 'panel')
             for sx in (-pd / 2 + 0.05, pd / 2 - 0.05):        # the low legs
                 add('roof', xform(box(sx - 0.02, -0.02, -0.16 - 0.08 * sx, sx + 0.02, 0.02, 0.0), M), 'panel_f')
-    add('roof', xform(box(-(ROOFR - 0.45), -0.40, ROOF1 + 0.001, ROOFR - 0.45, 0.40, ROOF1 + 0.02), R('z', math.atan2(u[1], u[0]))), 'bx_butter')
+    add('roof', xform(box(-(ROOFR - 0.45), -0.40, ROOF1 + 0.001, ROOFR - 0.45, 0.40, ROOF1 + 0.02), R('z', math.atan2(u[1], u[0]))), 'walkway')
     # the glint card: a soft flash above the panels, facing the sun at noon (keyed in Blender)
     card('glintc', 'glint', 1.0)
 
@@ -515,7 +504,7 @@ def build_undercarriage():
     tw = 2 * math.pi * PIN_R / PIN_N * 0.5
     for j in range(PIN_N):
         b = 2 * math.pi * j / PIN_N
-        add('pinion', xform(box(PIN_R - 0.035, -tw / 2, GEAR_Z0 + 0.008, PIN_R + 0.004, tw / 2, GEAR_Z1 - 0.008), R('z', b)), 'railhead')
+        add('pinion', xform(box(PIN_R - 0.035, -tw / 2, GEAR_Z0 + 0.008, PIN_R + 0.004, tw / 2, GEAR_Z1 - 0.008), R('z', b)), 'gearm')
     add('pinion', lathe([(0.0, GEAR_Z1 - 0.004), (0.045, GEAR_Z1 - 0.004), (0.045, GEAR_Z1 + 0.03), (0.0, GEAR_Z1 + 0.03)], n=16), 'motor')
     PIN_LOCAL[:] = [PIN_C * math.cos(MOTOR_A * D2R), PIN_C * math.sin(MOTOR_A * D2R)]
 
@@ -929,7 +918,7 @@ def sun(t):
     """(azimuth as a math angle in degrees, elevation in degrees, colour, strength factor)."""
     if REST:
         return DAY['a'], DAY['e'], DAY['col'], 1.0
-    soft = (1.0, 0.85, 0.74)
+    soft = (1.0, 0.82, 0.70)
     if t < MORNING[0]:
         return DAY['a'], DAY['e'], DAY['col'], 1.0
     if t < NOON[0]:
@@ -1049,7 +1038,8 @@ def build():
         for k, (x, y, h) in enumerate(TREES):
             add(f'tree{k}', lathe([(0.0, 0.3 * h), (0.32 * h, 0.55 * h), (0.0, h)], n=10, c=(x, y)), 'leaf')
     # fx: the sun disc far away, travelling glow chevrons (built with the foundation), the noon glint
-    add('sundisc', ellipsoid((0, 0, 0), (21.0, 21.0, 21.0), 14), 'sundisc')
+    add('sundisc', ellipsoid((0, 0, 0), (26.0, 26.0, 26.0), 14), 'sundisc')
+    card('sunhalo', 'sunglow', 1.0)
     if not BLENDER_RUN:
         for bb in (box(-900, 900, -40, 900, 902, 600), box(-900, -902, -40, 900, -900, 600), box(-902, -900, -40, -900, 900, 600),
                    box(900, -900, -40, 902, 900, 600), box(-900, -900, 598, 900, 900, 600)):
@@ -1157,8 +1147,8 @@ def wm_state(t):
         b = 64.0 * (1 - ramp(t, *WAKE)) if t < NOON[0] else 0.0
         up = 1 - b / 64.0
         w = math.sin(2 * math.pi * 0.3 * t)
-        q = dict(spine=4 * up, neck=10 - 18 * (1 - up), neck_turn=-10 * up + 3 * w, sh_l=10 + 24 * up, sh_r=10 + 26 * up,
-                 sh_l_out=10 - 4 * up, sh_r_out=10 - 4 * up, elbow_l=18 + 34 * up, elbow_r=18 + 36 * up)
+        q = dict(spine=4 * up, neck=10 - 18 * (1 - up), neck_turn=-10 * up + 3 * w, sh_l=6 + 14 * up, sh_r=6 + 16 * up,
+                 sh_l_out=10 - 2 * up, sh_r_out=10 - 2 * up, elbow_l=14 + 22 * up, elbow_r=14 + 24 * up)
         for s_ in 'lr':
             q[f'hip_{s_}'] = 90.0 - b - 4; q[f'knee_{s_}'] = 6 + (4 if s_ == 'l' else 0); q[f'ankle_{s_}'] = 10
         return q, bed_M(q, b), True
@@ -1235,32 +1225,32 @@ def lcl(room, p, tgt, vf=60.0):
 
 # (t0, t1, (start, end), frame 'W' world or 'H' house, ease)
 ST = [
-    (0.00, 2.43, (lc(6.95, -52.0, 1.02, 5.3, -41.0, 0.72, 68), lc(15.2, -47.0, 3.9, 0.0, 0.0, 1.35, 54)), 'W', 'hook'),      # 0 wheel at the lens -> the whole house
+    (0.00, 2.43, (lc(6.95, -52.0, 1.02, 5.3, -41.0, 0.72, 68), lc(11.8, -34.0, 1.75, 0.0, 0.0, 1.25, 58)), 'W', 'hook'),      # 0 wheel at the lens -> the whole house
     (2.43, 4.02, (lc(12.0, -74.0, 15.5, 0.0, 0.0, 1.6, 52), lc(11.6, -52.0, 14.8, 0.0, 0.0, 1.6, 52)), 'W', 'glide'),     # 1 "it's round": high over the roof
     (4.02, 6.27, (lc(15.2, -32.0, 8.6, 0.0, 0.0, 1.4, 54), lc(14.6, -16.0, 7.8, 0.0, 0.0, 1.2, 54)), 'W', 'glide'),      # 2 the lift, the ring of wheels
-    (6.27, 8.10, (lc(9.6, 152.0, 2.5, 5.3, 122.0, 0.30, 54), lc(9.1, 138.0, 2.1, 5.3, 108.0, 0.30, 54)), 'W', 'glide'),  # 3 along the rail
+    (6.27, 8.10, (lc(9.6, -2.0, 2.5, 5.3, 28.0, 0.30, 54), lc(9.1, 12.0, 2.1, 5.3, 42.0, 0.30, 54)), 'W', 'glide'),  # 3 along the rail
     (8.10, 9.87, (lc(7.5, -126.0, 1.45, 5.3, -113.0, 0.35, 52), lc(7.1, -121.0, 1.02, 5.3, -111.0, 0.45, 52)), 'W', 'glide'),  # 4 set in concrete
     (9.87, 11.85, (lc(7.2, -128.0, 0.62, PIN_C, MOTOR_A, 0.22, 42), lc(6.75, -131.0, 0.42, PIN_C, MOTOR_A, 0.14, 40)), 'H', 'glide'),  # 5 the motor and pinion
     (11.85, 13.75, (lc(15.5, -72.0, 8.5, 0.0, 0.0, 0.2, 54), lc(14.8, -56.0, 8.0, 0.0, 0.0, 0.2, 54)), 'W', 'glide'),     # 6 "very slowly": the wide, chevrons
-    (13.75, 15.35, (lc(16.5, 26.0, 5.2, 0.0, 0.0, 1.5, 50), lc(15.0, 18.0, 4.4, 0.0, 0.0, 1.6, 50)), 'W', 'glide'),       # 7 morning: the bedroom swings to the sun
-    (15.35, 16.96, (lcl('bed', (1.30, -0.35, 2.55), (6.5, 0.25, 1.15), 62), lcl('bed', (1.42, -0.42, 2.48), (6.5, 0.15, 1.18), 62)), 'H', 'glide'),  # 8 she wakes
-    (16.96, 18.45, (lc(10.0, -128.0, 11.5, 0.0, 0.0, 3.2, 52), lc(9.2, -108.0, 12.2, 0.0, 0.0, 3.4, 52)), 'W', 'glide'),   # 9 noon: sun climbs
+    (13.75, 15.35, (lc(17.0, -160.0, 2.3, 0.0, 0.0, 3.6, 54), lc(15.6, -166.0, 2.1, 0.0, 0.0, 3.7, 54)), 'W', 'glide'),       # 7 morning: the bedroom swings to the sun
+    (15.35, 16.96, (lcl('bed', (1.36, 0.30, 2.85), (5.0, 0.10, 1.35), 76), lcl('bed', (1.44, 0.22, 2.80), (5.0, 0.02, 1.37), 76)), 'H', 'glide'),  # 8 she wakes
+    (16.96, 18.45, (look(tuple(pol(6.9, 128.0, 4.95)), tuple(pol(20.0, -44.0, 7.6)), 64), look(tuple(pol(6.7, 120.0, 4.90)), tuple(pol(20.0, -52.0, 8.4)), 64)), 'W', 'glide'),   # 9 noon: sun climbs
     (18.45, 20.47, (lc(8.6, -96.0, 11.0, 0.0, 0.0, 4.2, 50), lc(8.0, -82.0, 10.0, 0.0, 0.0, 4.2, 50)), 'W', 'glide'),     # 10 the glint
-    (20.47, 22.05, (lc(16.5, -160.0, 5.0, 0.0, 0.0, 1.5, 50), lc(15.0, -170.0, 4.2, 0.0, 0.0, 1.6, 50)), 'W', 'glide'),   # 11 evening swing
-    (22.05, 23.86, (lcl('living', (1.30, -0.15, 2.50), (6.5, 0.45, 1.15), 62), lcl('living', (1.42, -0.22, 2.44), (6.5, 0.35, 1.18), 62)), 'H', 'glide'),  # 12 sofa, sunset
-    (23.86, 26.30, (P_(0.6, -0.8, 24.0, 0.0, -87.0, 54), P_(0.6, -0.8, 21.5, 10.0, -87.0, 54)), 'W', 'money'),          # 13 money: top-down day
+    (20.47, 22.05, (lc(17.0, 8.0, 2.3, 0.0, 0.0, 3.5, 54), lc(15.6, 2.0, 2.1, 0.0, 0.0, 3.6, 54)), 'W', 'glide'),   # 11 evening swing
+    (22.05, 23.86, (lcl('living', (1.36, 0.48, 2.85), (5.0, 0.28, 1.35), 76), lcl('living', (1.44, 0.40, 2.80), (5.0, 0.20, 1.37), 76)), 'H', 'glide'),  # 12 sofa, sunset
+    (23.86, 26.30, (P_(0.6, -0.9, 27.5, 0.0, -87.5, 56), P_(0.6, -0.9, 25.0, 8.0, -87.5, 56)), 'W', 'money'),          # 13 money: top-down day
     (26.30, 27.72, (lc(13.9, -131.0, 1.40, 0.0, 0.0, 2.3, 48), lc(13.3, -129.0, 1.32, 0.0, 0.0, 2.2, 48)), 'W', 'glide'),  # 14 "like a sunflower"
     (27.72, 29.30, (lc(12.0, -62.0, 12.5, 0.0, 0.0, 0.8, 52), lc(11.2, -44.0, 11.5, 0.0, 0.0, 0.9, 52)), 'W', 'glide'),   # 15 the roof flies off: dollhouse
     (29.30, 30.90, (lc(4.15, 8.0, 1.70, 5.35, 38.0, 1.55, 60), lc(4.05, 13.0, 1.62, 5.35, 39.0, 1.50, 60)), 'H', 'glide'),  # 16 wardrobe drawers
     (30.90, 32.02, (lc(3.05, -60.0, 1.75, 5.6, -54.5, 2.05, 60), lc(3.15, -51.0, 1.70, 5.6, -54.5, 2.05, 60)), 'H', 'glide'),  # 17 books
     (32.02, 32.92, (lc(3.05, 120.0, 1.60, 5.6, 125.5, 1.85, 60), lc(3.15, 129.0, 1.60, 5.6, 125.5, 1.85, 60)), 'H', 'glide'),  # 18 baskets
-    (32.92, 33.90, (lc(4.35, -116.0, 1.62, 5.45, -125.5, 0.90, 54), lc(4.25, -120.0, 1.58, 5.45, -125.5, 0.88, 54)), 'H', 'glide'),  # 19 blankets
-    (33.90, 35.62, (lc(4.55, 192.0, 1.72, 5.5, 214.0, 1.35, 58), lc(4.35, 197.0, 1.66, 5.5, 214.0, 1.35, 58)), 'H', 'glide'),  # 20 the kitchen curves
-    (35.62, 37.32, (lc(4.15, 152.0, 2.05, 5.6, 144.5, 2.15, 56), lc(4.05, 147.0, 2.00, 5.6, 144.5, 2.15, 56)), 'H', 'glide'),  # 21 dishes
+    (32.92, 33.90, (lc(4.55, -120.0, 2.0, 5.45, -125.5, 0.85, 48), lc(4.45, -123.0, 2.05, 5.45, -125.5, 0.82, 48)), 'H', 'glide'),  # 19 blankets
+    (33.90, 35.62, (lc(3.9, 178.0, 2.05, 5.5, 212.0, 1.05, 64), lc(4.1, 190.0, 1.95, 5.5, 214.0, 1.05, 60)), 'H', 'glide'),  # 20 the kitchen curves
+    (35.62, 37.32, (lc(4.15, 152.0, 2.30, 5.6, 144.5, 2.55, 56), lc(4.05, 147.0, 2.26, 5.6, 144.5, 2.55, 56)), 'H', 'glide'),  # 21 dishes
     (37.32, 38.62, (lc(5.35, -79.0, 1.80, 3.05, -51.0, 1.42, 54), lc(5.15, -75.0, 1.74, 3.05, -51.0, 1.42, 54)), 'H', 'glide'),  # 22 the switch
-    (38.62, 39.58, (lc(15.5, -112.0, 7.2, 0.0, 0.0, 1.2, 52), lc(14.6, -100.0, 6.6, 0.0, 0.0, 1.2, 52)), 'W', 'glide'),     # 23 the half turn, seen whole
-    (39.58, 40.45, (look((-2.30, -2.90, 1.45), tuple(pol(9.0, -100.0, 0.55)), 60), look((-2.10, -3.20, 1.42), tuple(pol(9.0, -100.0, 0.55)), 60)), 'H', 'glide'),  # 24 the meadow arrives in the glass
-    (40.45, DUR, (lc(21.0, -44.0, 6.8, 0.0, 0.0, 0.6, 54), lc(20.0, -30.0, 6.0, 0.0, 0.0, 0.6, 54)), 'W', 'final'),       # 25 final wide
+    (38.62, 39.70, (lc(15.0, -108.0, 4.8, 0.0, 0.0, 1.7, 54), lc(14.2, -98.0, 4.4, 0.0, 0.0, 1.7, 54)), 'W', 'glide'),     # 23 the half turn, seen whole
+    (39.70, 40.45, (lc(9.2, -118.0, 0.95, 5.3, -96.0, 0.65, 54), lc(8.8, -108.0, 0.90, 5.3, -88.0, 0.65, 54)), 'W', 'glide'),  # 24 the wheels roll, the meadow behind
+    (40.45, DUR, (lc(17.5, -72.0, 8.0, 0.0, 0.0, 0.8, 56), lc(15.0, -86.0, 3.2, 0.0, 0.0, 1.2, 58)), 'W', 'final'),       # 25 final wide
 ]
 CUTS = [s[0] for s in ST[1:]]
 PAN = 7.0
@@ -1297,7 +1287,8 @@ def camera(t):
     t0, t1, (a, b), fr, ease = ST[i]
     u = c01((t - t0) / (t1 - t0))
     if ease == 'hook':
-        s = 1 - (1 - u) ** 4.2
+        v = u * u / 0.06 if u < 0.03 else u - 0.015              # a 0.07 s ease-in keeps frame 0 sharp
+        s = 1 - (1 - v / 0.985) ** 4.2
     elif ease == 'final':
         s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
     elif ease == 'money':
@@ -1366,6 +1357,14 @@ def timeline():
         evd(t_pop + 0.05, f'wheel{k}', 0.5, 'pop', f0=300 + 18 * k)
     # the sun disc (far away), the sunflowers, the travelling chevrons, the rail glow piece (keyed in Blender)
     tl.custom('sundisc', lambda t: (T(*(sun_dir(t) * 900.0)), True))
+
+    def halo(t):
+        c = sun_dir(t) * 880.0
+        cp = np.array(camera(t)['pos'])
+        d = cp - c; d /= np.linalg.norm(d) + 1e-9
+        yaw = math.atan2(d[0], -d[1]); pitch = math.atan2(d[2], math.hypot(d[0], d[1]))
+        return T(*c) @ R('z', yaw) @ R('x', pitch) @ S(420.0, 420.0, 420.0), True
+    tl.custom('sunhalo', halo)
     for k, (x, y, h) in enumerate(SUNFLOWERS):
         def sf(t, x=x, y=y, h=h, k=k):
             a, e, _, _ = sun(t)
@@ -1378,7 +1377,7 @@ def timeline():
                 return I4, False
             a = -20.0 - 26.0 * (t - 11.85) - 60.0 * k
             ap = a * D2R
-            p = pol(7.6, a, 0.03)
+            p = pol(8.2, a, 0.03)
             # the chevron's apex points along the turn (clockwise); built at z = FNDZ about the origin, opening +y
             return T(p[0], p[1], p[2] - FNDZ) @ R('z', ap), True
         tl.custom(f'chev{k}', cf)
@@ -1482,11 +1481,11 @@ def tl_t(mats4):
 
 
 # per station: (ceiling fill in that room or None, its strength, camera fill strength, under-platform fill strength)
-FILL = {0: (None, 0, 0.35, 1.6), 4: (None, 0, 0.3, 1.2), 5: (None, 0, 1.2, 2.4), 6: (None, 0, 0.0, 1.4), 7: (None, 0, 0.0, 1.4),
+FILL = {0: (None, 0, 0.45, 2.6), 4: (None, 0, 0.3, 1.2), 5: (None, 0, 1.2, 2.4), 6: (None, 0, 0.0, 1.4), 7: (None, 0, 0.0, 1.4),
         11: (None, 0, 0.0, 1.4), 14: (None, 0, 0.3, 2.0), 25: (None, 0, 0.0, 1.2),
         8: ('bed', 1.3, 0.45, 0), 12: ('living', 1.3, 0.45, 0), 16: ('bed', 1.8, 0.9, 0), 17: ('living', 1.8, 0.9, 0),
         18: ('study', 1.8, 0.9, 0), 19: ('living', 1.8, 0.9, 0), 20: ('kitchen', 1.8, 0.9, 0), 21: ('kitchen', 1.8, 0.9, 0),
-        22: ('living', 1.5, 0.55, 0), 23: (None, 0, 0.0, 1.4), 24: ('living', 1.1, 0.35, 0)}
+        22: ('living', 1.5, 0.55, 0), 23: (None, 0, 0.0, 1.4), 24: (None, 0, 0.3, 1.8)}
 
 
 def lights(mats4, vis):
@@ -1522,7 +1521,7 @@ BLENDER = dict(
     exposure=-0.2,
     persistent=False,
     look='AgX - Medium High Contrast',
-    separate=['sundisc'],
+    separate=['sundisc', 'sunglow'],
     glass=[],
     translucent={'blind': 0.25},
     fill_lights=[2, 3, 4],
@@ -1531,9 +1530,9 @@ BLENDER = dict(
     mp_cuts=CUTS,
     geo_bevel=0.004,
     geo_bevel_skip=('lawn', 'block', 'base', 'path', 'step', 'sf', 'meadow', 'fnd', 'rail', 'gear', 'pier', 'chev', 'house', 'glass',
-                    'roof', 'glintc', 'bogies', 'wheel', 'motor', 'pinion', 'wm', 'tree', 'shrub', 'sundisc', 'skybox', '_t', 'book',
+                    'roof', 'glintc', 'sunhalo', 'bogies', 'wheel', 'motor', 'pinion', 'wm', 'tree', 'shrub', 'sundisc', 'skybox', '_t', 'book',
                     'blind', 'lrug', 'bed', 'duvet', 'sofa', 'lplant', 'splant', 'bvase', 'kfruit'),
-    transparent_bounces=8,
+    transparent_bounces=int(os.environ.get('RH_TB', '4')),
 )
 
 
@@ -1591,7 +1590,7 @@ def _star_shader(m, fn, nfr, fps):
     nt, N, L = _nodes(m); N.clear()
     o = N.new('ShaderNodeOutputMaterial'); tr = N.new('ShaderNodeBsdfTransparent')
     em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (1.0, 0.99, 0.96, 1.0)
-    em.inputs['Strength'].default_value = 6.0
+    _key_series(em.inputs['Strength'], fn, nfr, fps)
     tc = N.new('ShaderNodeTexCoord'); sep = N.new('ShaderNodeSeparateXYZ')
     L.new(tc.outputs['Object'], sep.inputs['Vector'])
     ax = N.new('ShaderNodeMath'); ax.operation = 'ABSOLUTE'; L.new(sep.outputs['X'], ax.inputs[0])
@@ -1709,6 +1708,9 @@ def world_hook(bpy, sc, world):
     m = bpy.data.materials.get('glint')
     if m is not None:
         _star_shader(m, glint_k, nfr, fps)
+    m = bpy.data.materials.get('sunglow')
+    if m is not None:
+        _star_shader(m, lambda t: 2.2, nfr, fps)
     base = BLENDER['exposure']
     for f in range(nfr):
         t = f / fps
@@ -1725,8 +1727,8 @@ def sky_tint(t):
     return tuple(d + (c - d) * w * 0.95 for d, c in zip(day, warm))
 
 
-EXPO_ST = {0: 0.15, 5: 0.95, 8: 0.25, 9: 0.12, 11: 0.12, 12: 0.30, 13: 0.18, 16: 0.70, 17: 0.95, 18: 0.85, 19: 0.55, 20: 0.60,
-           21: 0.65, 22: 0.35, 24: 0.35}   # tuned on look tests
+EXPO_ST = {0: 0.35, 5: 0.95, 7: 0.60, 8: 0.25, 9: 0.12, 11: 0.70, 12: 0.30, 13: 0.35, 16: 0.95, 17: 1.10, 18: 0.85, 19: 0.55, 20: 0.60,
+           21: 0.65, 22: 0.35, 23: 0.45, 24: 0.40}   # tuned on look tests
 
 
 def exposure_extra(t):

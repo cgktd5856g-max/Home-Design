@@ -73,13 +73,13 @@ storage tour, which also needed room for 8-12 reveals). A 0.25 s planned stop si
 | 4 | 8.10-9.87 | W crane down | the concrete ring foundation and the rail clips | cut |
 | 5 | 9.87-11.85 | H motor close-up | the dusty-blue motor under the ledge; its pinion meshes with the fixed ring gear as the house turns | tick per tooth run |
 | 6 | 11.85-13.75 | W wide | "very slowly": glowing chevrons travel round the house on the lawn, showing the turn | riser |
-| 7 | 13.75-15.35 | W morning | low soft pink-gold sun; the house swings until the bedroom glass faces the sunrise | swish |
-| 8 | 15.35-16.96 | H bedroom | 3/4 rear over her shoulder: she sits up in bed in the sunrise | ding |
-| 9 | 16.96-18.95 | W high | noon time-lapse: the sun climbs, the shadows shorten, the house tracks | cut |
-| 10 | 18.95-20.47 | W roof | the panels line up with the sun: a soft sparkle glint | hit + ding |
-| 11 | 20.47-22.05 | W evening | the sun low in the west; the living room swings round to it | swish |
-| 12 | 22.05-23.86 | H living room | she reads on the dusty-blue sofa in the sunset | |
-| 13 | 23.86-26.30 | W top-down money shot | a whole day: the sun arc and shadows sweep, the house turns with it, trees and path fixed | |
+| 7 | 13.75-15.35 | W morning | looking into the low soft sunrise (sun disc and rays just over the roof); the house swings its bedroom to the sun | swish |
+| 8 | 15.35-16.96 | H bedroom | high over her shoulder: she sits up in bed, the glass and the morning light beyond | ding |
+| 9 | 16.96-18.45 | W low across the roof edge | noon: the sun climbs in frame above the solar disc | cut |
+| 10 | 18.45-20.47 | W roof | the panels line up with the sun: a soft sparkle glint | hit + ding |
+| 11 | 20.47-22.05 | W evening | looking into the low sunset sun over the roof; the living room swings round to it | swish |
+| 12 | 22.05-23.86 | H living room | high over her shoulder on the dusty-blue sofa; the low sun in the glass | |
+| 13 | 23.86-26.30 | W top-down money shot | a whole day: the shadows sweep, the house turns about 107 deg (a butter-yellow roof walkway marks the turn), trees and path fixed | |
 | 14 | 26.30-27.72 | W sunflowers | "like a sunflower": sunflower heads in the meadow turn with the sun, the house behind | riser |
 | 15 | 27.72-29.30 | W dollhouse | the roof flies off: every curved wall packed | hit, swish |
 | 16 | 29.30-30.90 | H bedroom wardrobe | 9 drawers slide open in a cascade, folded clothes, hanging tees | click each |
@@ -89,8 +89,9 @@ storage tour, which also needed room for 8-12 reveals). A 0.25 s planned stop si
 | 20 | 33.90-35.62 | H kitchen | the curved kitchen and island; drawers of dishes and jars open | click |
 | 21 | 35.62-37.32 | H kitchen shelves | "a shelf for every dish": plates, bowls and cups pop in | tink each |
 | 22 | 37.32-38.62 | H living room | 0.25 s mute, then hit; "Tired of the view?": she taps the blank wall switch | hit, click |
-| 23 | 38.62-40.45 | H through the glass | the house swings a half turn: the trees sweep away, the meadow arrives | swish, rumble, clunk |
-| 24 | 40.45-42.40 | W final wide | high 3/4 of the cut block; the house keeps turning; the rail glows faintly | |
+| 23 | 38.62-39.70 | W fixed, past a tree | the house swings a half turn against the fixed tree | swish |
+| 24 | 39.70-40.45 | W low | the wheels roll under the turning house, the meadow behind | rumble, clunk |
+| 25 | 40.45-42.40 | W final | from a high 3/4 of the cut block the camera drifts down toward the wheels (a loop back to the hook); the rail glows faintly | |
 
 ### Changes from the plan (and why)
 - Beat 2 uses an exploded view (the house lifts off its wheels, then settles back) instead of an x-ray of a deck
@@ -99,3 +100,14 @@ storage tour, which also needed room for 8-12 reveals). A 0.25 s planned stop si
 - The sunflowers are literal: a small clump in the meadow whose heads follow the sun, for line 8.
 - The house follows the sun at about half the sun's rate (bedroom east at sunrise, panels south at noon, living room
   west at sunset), which matches the narration.
+- Gate 1 round 1 (5.5/10) fixes: the half turn is shown from outside, then low at the wheels; the sunrise and sunset
+  shots look over her shoulder at the low sun in the glass; a butter-yellow walkway across the solar disc makes the turn
+  read from above; the storage shots start about half full and fill up; closer kitchen and window-seat framing;
+  packed drawers; a brighter motor close-up; bigger glowing chevrons; a pale sage ground outside the block.
+
+### Review gates
+- Gate 1 (preview): 5.5, 6, 5.5 over the 3 allowed rounds, below the 8 target. Every hh_metrics target passes on the
+  final preview. Applied from the last rounds: the sun disc and rays in the sunrise, noon and sunset shots, a wider
+  top-down shot with a walkway marker for the turn, a clear half turn, packed storage shots, a brighter motor shot.
+- Gate 2 (Blender stills): 6. Applied: a paler track bed and more fill under the house, satin-grey gear teeth, less
+  panel glare, the toy-like meadow pins removed, the ending turned to face the glazed living room.

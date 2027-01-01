@@ -1,0 +1,14 @@
+.render/rotating_house/rh_prev5_preview.mp4
+  ok  dmed    11.5  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.56  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.4  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   7.33  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      155  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.26  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    26.1  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     42.4  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second brightness: 0:127 1:129 2:141 3:160 4:161 5:161 6:144 7:132 8:155 9:149 10:146 11:145 12:166 13:164 14:132 15:156 16:167 17:188 18:178 19:167 20:150 21:115 22:145 23:151 24:153 25:177 26:154 27:156 28:181 29:158 30:142 31:140 32:141 33:171 34:166 35:165 36:170 37:168 38:149 39:112 40:145 41:161 42:176
+min second: 112 at 39 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 62 (worst 2.78%)
