@@ -1,0 +1,128 @@
+== hh_metrics (long)
+out/crew_rest_above_long.mp4
+  ok  dmed    11.5  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.59  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  OFF calm     2.0  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   8.23  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      168  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.19  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    27.9  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     43.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:173 1:171 2:177 3:175 4:190 5:191 6:155 7:147 8:148 9:155 10:184 11:171 12:174 13:171 14:154 15:154 16:155 17:146 18:159 19:167 20:141 21:147 22:153 23:159 24:148 25:161 26:175 27:148 28:162 29:168 30:177 31:174 32:166 33:175 34:176 35:180 36:180 37:178 38:175 39:176 40:178 41:182 42:185
+min second: 141 at 20 s
+near-still stretches (>= 0.8 s): 5.2-6.1
+frames with luma<12 over 0.5%: 13 (worst 0.88%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 43.000000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/crew_rest_above/work
+landing        time   nearest sound   offset
+hook_hit       0.05    0.045       -5 ms
+hook_blanket   0.14    0.145       +5 ms
+hook_pop       0.20    0.185      -15 ms
+hook_pull      1.05    1.078      +28 ms
+reveal_ding    1.22    1.217       -3 ms
+cut2.09        2.07    2.245     +175 ms
+jet            2.20    2.245      +45 ms
+cut4.02        4.00    3.093     -907 ms
+cut6.20        6.18    6.056     -124 ms
+pax0           6.38    6.376       -4 ms
+pax1           6.49    6.485       -5 ms
+pax2           6.60    6.595       -5 ms
+pax3           6.71    6.705       -5 ms
+pax4           6.82    6.815       -5 ms
+pax5           6.93    6.924       -6 ms
+pax6           7.04    7.034       -6 ms
+pax7           7.15    7.144       -6 ms
+cut7.78        7.76    7.628     -132 ms
+cut9.53        9.51    9.344     -166 ms
+cut10.78      10.76   10.531     -229 ms
+closet_open   10.85   11.095     +245 ms
+closet_pop    11.10   11.095       -5 ms
+closet_shut   11.80   11.793       -7 ms
+cut12.10      12.08   11.878     -202 ms
+key0          12.42   12.417       -3 ms
+key1          12.58   12.546      -34 ms
+key2          12.74   12.706      -34 ms
+key3          12.90   12.866      -34 ms
+unlock        13.25   13.245       -5 ms
+cut13.62      13.60   13.310     -290 ms
+door_open     13.74   13.310     -430 ms
+door_stop     14.32   14.312       -8 ms
+stair_reveal  14.47   14.467       -3 ms
+cut15.94      15.92   16.717     +797 ms
+xray_lo       15.94   16.717     +777 ms
+cut17.95      17.93   16.717    -1213 ms
+xray_riser    17.93   16.717    -1213 ms
+xray_hi       17.98   16.717    -1263 ms
+cut19.88      19.86   19.895      +35 ms
+crown_hit     19.90   19.895       -5 ms
+crown_ding    19.95   19.950       -0 ms
+glow0         20.17   19.950     -220 ms
+blk0          20.37   20.508     +138 ms
+pw0           20.51   20.508       -2 ms
+glow1         20.77   20.768       -2 ms
+blk1          20.97   21.107     +137 ms
+pw1           21.11   21.107       -3 ms
+glow2         21.37   21.366       -4 ms
+blk2          21.57   21.706     +136 ms
+pw2           21.71   21.706       -4 ms
+cut21.80      21.78   21.706      -74 ms
+glow5         21.97   21.965       -5 ms
+blk5          22.17   22.304     +134 ms
+pw5           22.31   22.304       -6 ms
+glow4         22.37   22.364       -6 ms
+blk4          22.57   22.703     +133 ms
+pw4           22.71   22.703       -7 ms
+glow3         22.97   22.963       -7 ms
+blk3          23.17   23.307     +137 ms
+pw3           23.31   23.307       -3 ms
+cut23.83      23.81   24.265     +455 ms
+lock_open     24.00   24.265     +265 ms
+lock_stop     24.27   24.265       -5 ms
+lf0           24.29   24.295       +5 ms
+lf1           24.35   24.345       -5 ms
+lf2           24.41   24.405       -5 ms
+cut25.32      25.30   25.507     +207 ms
+drawer_out    25.45   25.507      +57 ms
+cut26.75      26.73   26.734       +4 ms
+drawer_in     26.74   26.734       -6 ms
+jk0           26.90   26.899       -1 ms
+jk1           27.05   27.044       -6 ms
+jk2           27.20   27.193       -7 ms
+jk3           27.35   27.343       -7 ms
+jk4           27.50   27.498       -2 ms
+sl0           27.55   27.498      -52 ms
+sl1           27.75   27.742       -8 ms
+cut28.27      28.25   28.615     +365 ms
+mattress      28.62   28.615       -5 ms
+cut29.15      29.13   28.964     -166 ms
+curtain_shut  29.23   28.964     -266 ms
+curtain_open  30.00   29.852     -148 ms
+cut30.50      30.48   30.710     +230 ms
+reading_ligh  30.72   30.710      -10 ms
+cut31.25      31.23   31.254      +24 ms
+vent_twist    31.35   31.344       -6 ms
+breeze        31.45   31.344     -106 ms
+net_fill      31.97   31.967       -3 ms
+cut32.00      31.98   31.967      -13 ms
+cubby         32.42   32.411       -9 ms
+tour_ding     32.50   32.496       -4 ms
+cut32.87      32.85   32.496     -354 ms
+strap_swish   33.55   33.943     +393 ms
+strap_click   33.95   33.943       -7 ms
+strap_tink    34.01   34.003       -7 ms
+cut34.10      34.08   34.003      -77 ms
+cut35.51      35.49   35.504      +14 ms
+payoff_hit    35.51   35.504       -6 ms
+payoff_ding   35.76   35.504     -256 ms
+cut37.45      37.43   39.206    +1776 ms
+cut39.55      39.53   39.595      +65 ms
+final_hit     39.60   39.595       -5 ms
+== grade 1.65,0.080,0.88, boost 26.6-27.7 s gamma 1.16 (ramp 0.3 s)
+-rw-r--r-- 1 root root 28962398 Jan  1 06:19 out/crew_rest_above_long.mp4
+-rw-r--r-- 1 root root 28890559 Jan  1 06:23 out/crew_rest_above_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   132488 Jan  1 06:23 out/crew_rest_above_still.jpg
