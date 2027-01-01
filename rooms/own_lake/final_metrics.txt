@@ -1,0 +1,233 @@
+== hh_metrics (long)
+out/own_lake_long.mp4
+  ok  dmed     9.4  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.47  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   7.48  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      164  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.24  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm     3.6  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.2  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:165 1:160 2:156 3:155 4:152 5:156 6:152 7:155 8:165 9:173 10:169 11:161 12:161 13:158 14:158 15:173 16:172 17:166 18:163 19:178 20:163 21:143 22:173 23:176 24:180 25:188 26:176 27:176 28:177 29:163 30:147 31:148 32:170 33:168 34:150 35:145 36:150 37:146 38:150 39:151 40:151
+min second: 143 at 21 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 22 (worst 1.42%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 40.200000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/own_lake/work
+landing        time   nearest sound   offset
+hook_roar      0.02    0.030      +10 ms
+hook_hit       0.05    0.045       -5 ms
+hook_whoosh    0.30    0.045     -255 ms
+rewind_r       2.10    2.195      +95 ms
+rewind         2.12    2.195      +75 ms
+cut2.48        2.48    2.604     +124 ms
+pinepop0       2.61    2.604       -6 ms
+pinepop1       2.65    2.654       -0 ms
+pinepop2       2.70    2.694       -4 ms
+pinepop3       2.74    2.694      -48 ms
+pinepop4       2.79    2.694      -91 ms
+pinepop5       2.83    2.918      +89 ms
+pinepop6       2.87    2.918      +45 ms
+pinepop7       2.92    2.918       +1 ms
+pinepop8       2.96    2.918      -43 ms
+pinepop9       3.00    2.918      -87 ms
+pinepop10      3.05    2.918     -130 ms
+pinepop11      3.09    3.178      +86 ms
+pinepop12      3.14    3.178      +42 ms
+pinepop13      3.18    3.178       -2 ms
+pinepop14      3.22    3.178      -46 ms
+pinepop15      3.27    3.178      -90 ms
+pinepop16      3.31    3.442     +130 ms
+pinepop17      3.35    3.442      +87 ms
+pinepop18      3.40    3.442      +43 ms
+pinepop19      3.44    3.442       -1 ms
+pinepop20      3.49    3.482       -5 ms
+pinepop21      3.53    3.482      -49 ms
+pinepop22      3.58    3.482      -93 ms
+pinepop23      3.62    3.722     +104 ms
+pinepop24      3.66    3.722      +60 ms
+pinepop25      3.71    3.722      +16 ms
+pinepop26      3.75    3.722      -28 ms
+housepop0      3.76    3.722      -38 ms
+housepop2      3.92    3.911       -5 ms
+housepop4      4.07    4.066       -6 ms
+housepop6      4.23    4.225       -3 ms
+housepop8      4.38    4.380       -4 ms
+housepop10     4.54    4.380     -160 ms
+cut4.56        4.56    4.380     -180 ms
+ghost_pop      5.60    5.592       -8 ms
+ghost_ding     5.65    5.647       -3 ms
+cut6.90        6.90    7.353     +453 ms
+portal_pop     7.36    7.353       -7 ms
+bore0          7.40    7.398       -2 ms
+bore1          7.55    7.568      +18 ms
+bore2          7.70    7.707       +7 ms
+bore3          7.85    7.847       -3 ms
+bore4          8.00    8.002       +2 ms
+bore5          8.15    8.146       -4 ms
+bore6          8.30    8.261      -39 ms
+bore7          8.45    8.446       -4 ms
+cut8.70        8.70    8.576     -124 ms
+divert_swish   8.80    8.576     -224 ms
+divert_rush    8.82    8.576     -244 ms
+drain          9.30    8.576     -724 ms
+cut10.62      10.62   10.776     +156 ms
+land_db5_0    10.78   10.776       -4 ms
+land_db3_0    10.87   10.870       +0 ms
+land_db7_0    10.96   10.955       -5 ms
+land_db1_0    11.05   11.045       -5 ms
+land_db4_0    11.14   11.135       -5 ms
+land_db6_0    11.23   11.224       -6 ms
+land_db2_0    11.32   11.314       -6 ms
+land_db8_0    11.41   11.404       -6 ms
+land_db0_0    11.50   11.494       -6 ms
+land_db5_1    11.62   11.614       -6 ms
+land_db3_1    11.70   11.703       +1 ms
+land_db7_1    11.78   11.703      -81 ms
+land_db1_1    11.87   12.013     +147 ms
+land_db9_1    11.95   12.013      +65 ms
+land_db4_1    12.03   12.013      -17 ms
+land_db6_1    12.11   12.093      -19 ms
+land_db2_1    12.19   12.262      +68 ms
+land_db8_1    12.28   12.262      -14 ms
+land_db0_1    12.36   12.357       -1 ms
+land_db10_1   12.44   12.427      -13 ms
+land_db5_2    12.56   12.551       -9 ms
+land_db3_2    12.65   12.646       +0 ms
+land_db7_2    12.73   12.736       +4 ms
+land_db1_2    12.82   12.826       +8 ms
+land_db9_2    12.90   12.911       +7 ms
+land_db4_2    12.99   12.995       +5 ms
+land_db6_2    13.08   13.085       +9 ms
+land_db2_2    13.16   13.085      -77 ms
+land_db8_2    13.25   13.260      +12 ms
+land_db0_2    13.33   13.330       -4 ms
+land_db10_2   13.42   13.415       -5 ms
+land_db5_3    13.54   13.504      -36 ms
+land_db3_3    13.63   13.639       +5 ms
+land_db7_3    13.73   13.739      +11 ms
+land_db1_3    13.82   13.834      +12 ms
+land_db9_3    13.92   13.928      +12 ms
+land_db4_3    14.01   14.028      +18 ms
+land_db6_3    14.10   14.123      +19 ms
+land_db2_3    14.20   14.203       +5 ms
+land_db8_3    14.29   14.288       -4 ms
+land_db0_3    14.39   14.382       -4 ms
+land_db10_3   14.48   14.477       -3 ms
+land_db4_4    14.65   14.647       -3 ms
+land_db6_4    14.77   14.771       +1 ms
+cut14.91      14.91   14.811      -99 ms
+land_db5_4    14.93   14.811     -119 ms
+fresh_pour    14.96   15.056      +96 ms
+steam_hiss    15.28   15.230      -50 ms
+land_db3_4    15.75   15.744       -6 ms
+cut15.85      15.85   15.744     -106 ms
+land_db7_4    15.86   15.744     -120 ms
+land_db1_4    15.98   16.103     +124 ms
+land_db9_4    16.09   16.103      +10 ms
+land_db2_4    16.21   16.218      +11 ms
+land_db8_4    16.32   16.333      +12 ms
+land_db0_4    16.44   16.453      +17 ms
+land_db10_4   16.55   16.567      +17 ms
+cut16.80      16.80   16.567     -233 ms
+land_db5_5    17.45   17.445       -5 ms
+next_ding     17.47   17.445      -25 ms
+land_db3_5    17.80   17.914     +114 ms
+land_db7_5    17.91   17.914       +7 ms
+land_db1_5    18.01   18.019       +5 ms
+land_db9_5    18.12   18.129       +8 ms
+land_db2_5    18.23   18.244      +15 ms
+land_db8_5    18.34   18.348      +12 ms
+land_db0_5    18.44   18.458      +15 ms
+land_db10_5   18.55   18.568      +18 ms
+cut18.75      18.75   18.862     +112 ms
+land_db4_5    18.85   18.862      +12 ms
+cool_swish    18.85   18.862      +12 ms
+land_db6_5    18.97   18.997      +27 ms
+cool_ding     19.12   19.102      -18 ms
+cut20.62      20.62   20.693      +73 ms
+land_db5_6    20.70   20.693       -7 ms
+land_db3_6    20.75   20.758      +13 ms
+land_db7_6    20.79   20.798       +8 ms
+land_db1_6    20.84   20.848      +13 ms
+land_db9_6    20.88   20.848      -32 ms
+land_db4_6    20.93   20.937      +12 ms
+land_db6_6    20.97   20.982      +12 ms
+land_db2_6    21.02   21.027      +12 ms
+land_db8_6    21.06   21.072      +12 ms
+land_db0_6    21.11   21.122      +17 ms
+land_db10_6   21.15   21.167      +17 ms
+land_db3_7    21.24   21.257      +17 ms
+land_db7_7    21.29   21.307      +13 ms
+land_db1_7    21.35   21.307      -42 ms
+land_db9_7    21.40   21.431      +28 ms
+land_db2_7    21.46   21.431      -26 ms
+land_db8_7    21.51   21.486      -25 ms
+land_db0_7    21.57   21.541      -25 ms
+piers_land    21.57   21.541      -29 ms
+land_db10_7   21.62   21.606      -14 ms
+bridge_land   21.70   21.661      -39 ms
+gate_land0    21.84   21.925      +85 ms
+ph_pop        21.93   21.925       -5 ms
+gate_land1    21.94   21.940       +0 ms
+gate_land2    22.04   22.075      +35 ms
+rails_land    22.12   22.115       -5 ms
+dam_done      22.22   22.220       -0 ms
+cut22.30      22.30   22.220      -80 ms
+slw_swish     22.45   22.220     -230 ms
+arw_pop0      23.48   23.472       -8 ms
+arw_pop1      23.78   23.776       -4 ms
+arw_pop2      24.08   24.075       -5 ms
+cut24.10      24.10   24.075      -25 ms
+arw_pop3      24.38   24.375       -5 ms
+arw_pop4      24.68   24.674       -6 ms
+push_riser    25.00   25.008       +8 ms
+push_hit      25.01   25.008       -2 ms
+cut25.98      25.98   25.717     -263 ms
+gate_clunk    26.35   26.345       -5 ms
+gate_hit      26.36   26.345      -15 ms
+cut27.25      27.25   27.323      +73 ms
+fill_rush     27.35   27.323      -27 ms
+spark0        27.70   27.388     -312 ms
+spark3        28.09   27.388     -702 ms
+cut28.40      28.40   27.388    -1012 ms
+spark6        28.48   27.388    -1092 ms
+spark9        28.87   27.388    -1482 ms
+spark12       29.26   27.388    -1872 ms
+fill_riser    29.30   27.388    -1912 ms
+cut29.59      29.59   31.349    +1759 ms
+xray2_swish   29.67   31.349    +1679 ms
+pen_rush      30.00   31.349    +1349 ms
+turbine_hum   30.30   31.349    +1049 ms
+tail_gush     30.60   31.349     +749 ms
+turbine_rise  31.80   31.429     -371 ms
+turbine_ding  31.82   31.429     -391 ms
+cut32.12      32.12   31.429     -691 ms
+glow_swish    32.30   33.110     +810 ms
+pylon_tink0   32.76   33.110     +354 ms
+pylon_tink1   33.12   33.110       -6 ms
+pylon_tink2   33.51   33.509       -5 ms
+pylon_tink3   33.91   33.903       -9 ms
+cut34.80      34.80   34.796       -4 ms
+payoff_hit    34.80   34.796       -4 ms
+win_pop0      34.87   34.871       +1 ms
+win_pop1      34.99   34.871     -123 ms
+win_pop2      35.12   34.871     -247 ms
+win_pop3      35.24   35.489     +247 ms
+win_pop4      35.37   35.489     +123 ms
+win_pop5      35.49   35.489       -1 ms
+win_pop6      35.61   35.609       -5 ms
+win_pop7      35.74   35.734       -4 ms
+win_pop8      35.86   35.859       -3 ms
+win_pop9      35.99   35.983       -3 ms
+win_pop10     36.11   36.108       -2 ms
+cut36.62      36.62   36.108     -512 ms
+cut38.20      38.20   38.059     -141 ms
+-rw-r--r-- 1 root root 40417646 Jan  1 23:11 out/own_lake_long.mp4
+-rw-r--r-- 1 root root 40357828 Jan  1 23:17 out/own_lake_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   244112 Jan  1 23:17 out/own_lake_still.jpg
