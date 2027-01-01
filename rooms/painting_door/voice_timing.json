@@ -1,0 +1,62 @@
+[
+ {
+  "i": 0,
+  "text": "Why is this painting... hiding a staircase?",
+  "t0": 0.06,
+  "t1": 2.663
+ },
+ {
+  "i": 1,
+  "text": "It looks like an ordinary picture, on an ordinary landing.",
+  "t0": 2.883,
+  "t1": 6.403
+ },
+ {
+  "i": 2,
+  "text": "But the frame is really a door, on hinges hidden inside the wall.",
+  "t0": 6.623,
+  "t1": 10.612
+ },
+ {
+  "i": 3,
+  "text": "Press one corner, and a magnetic latch lets it swing open.",
+  "t0": 10.832,
+  "t1": 14.459
+ },
+ {
+  "i": 4,
+  "text": "The thick frame covers the gap, so you never see an edge.",
+  "t0": 14.679,
+  "t1": 17.921
+ },
+ {
+  "i": 5,
+  "text": "Behind it, a narrow staircase climbs up into the roof.",
+  "t0": 18.141,
+  "t1": 21.256
+ },
+ {
+  "i": 6,
+  "text": "The empty attic gets a floor, warm insulation, and a window in the roof.",
+  "t0": 21.476,
+  "t1": 25.977
+ },
+ {
+  "i": 7,
+  "text": "The low walls under the roof become deep drawers and cubbies.",
+  "t0": 26.197,
+  "t1": 29.803
+ },
+ {
+  "i": 8,
+  "text": "Then a window seat, a desk, and soft lights along the ridge.",
+  "t0": 30.023,
+  "t1": 33.415
+ },
+ {
+  "i": 9,
+  "text": "A whole secret room... behind one painting. Would you want one?",
+  "t0": 33.88,
+  "t1": 37.635
+ }
+]
