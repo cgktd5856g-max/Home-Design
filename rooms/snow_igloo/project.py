@@ -807,7 +807,7 @@ def wall_pt(az_deg, z, inset=0.0):
     return np.array([r * math.cos(a), r * math.sin(a), z])
 
 
-NICHES = dict(A=(204.0, 0.95, 19.0), B=(131.0, 1.05, 17.0))   # (azimuth of the centre, ledge top z, half span degrees)
+NICHES = dict(A=(204.0, 0.95, 19.0), B=(131.0, 1.05, 17.0), C=(233.0, 0.45, 14.0))   # (azimuth of the centre, ledge top z, half span degrees)
 
 
 def niche(name, az, z, span):
@@ -866,7 +866,36 @@ def build_storage():
     rng = np.random.default_rng(11)
     niche('nicheA', *NICHES['A'])
     niche('nicheB', *NICHES['B'])
+    niche('nicheC', *NICHES['C'])
     STORE.append(('nicheA', T_SHELF[0], 'niche', 0)); STORE.append(('nicheB', T_SHELF[1], 'niche', 1))
+    STORE.append(('nicheC', T_NICHEC, 'niche', 2))
+    # niche C: food packets, tins and jars, packed two deep
+    az, z, sp = NICHES['C']
+    pal = [[(120, 150, 176), (240, 240, 236), (134, 170, 138)], [(238, 208, 122), (250, 246, 236), (110, 138, 166)],
+           [(134, 170, 138), (244, 242, 236), (238, 208, 122)], [(226, 128, 106), (250, 246, 236), (238, 208, 122)]]
+    for i in range(7):
+        nm = f'foodC{i}'
+        p = wall_pt(az - sp + 3 + i * (2 * sp - 6) / 6, z, inset=0.08 + 0.08 * (i % 2))
+        if kp is None:
+            add(nm, rbox(tuple(p + np.array([0, 0, 0.08])), (0.1, 0.06, 0.16), 0.02), 'c_butter')
+        elif i % 3 == 0:
+            kp.packet(nm, tuple(p), (0.13, 0.05, 0.19), 'confetti', pal[i % 4], 100 + i, yaw=az + 90)
+        elif i % 3 == 1:
+            kp.jar(nm, tuple(p), 0.042, 0.15, ['beans', 'lentils', 'rice'][i % 3])
+        else:
+            kp.can(nm, tuple(p), 0.036, 0.11, 'waves', pal[(i + 1) % 4], 200 + i)
+        STORE.append((nm, T_NICHEC + 0.08 + 0.05 * i, 'item', 480 + 40 * i))
+    # a second row on top of shelf A: bowls and a folded cloth stack
+    az, z, sp = NICHES['A']
+    ztop = z + 0.34 + 0.05
+    for i, (nm, m) in enumerate((('bowlA0', 'mugw'), ('bowlA1', 'mugs'), ('bowlA2', 'c_blue'))):
+        p = wall_pt(az - sp + 5 + i * 7, ztop, inset=0.12)
+        add(nm, lathe([(0.0, ztop), (0.05, ztop), (0.085, ztop + 0.05), (0.08, ztop + 0.055), (0.0, ztop + 0.01)], n=18, c=(p[0], p[1])), m)
+        STORE.append((nm, T_SHELF[0] + 0.40 + 0.05 * i, 'item', 760 + 40 * i))
+    if kp is not None:
+        p = wall_pt(az + sp - 9, ztop, inset=0.12)
+        kp.folded('clothA', p[0], p[1], ztop, (0.26, 0.18, 0.045), [SAGE, WHITE, DUSTY, BUTTER], 4, rng, axis='x')
+        STORE.append(('clothA', T_SHELF[0] + 0.55, 'item', 880))
     # shelf A: a flask, three mugs, a jar of coffee, a tin
     az, z, sp = NICHES['A']
     items = [('flaskA', 'flask'), ('mugA0', 'mugs'), ('mugA1', 'mugw'), ('jarA', 'jar'), ('mugA2', 'mugc'), ('canA', 'can'), ('jarA2', 'jar2'),
@@ -972,10 +1001,10 @@ BLANKETS = []
 
 
 # ------------------------------------------------------------------------------------------- fx pieces
-N_FLAKE = 150
-N_PUFF = 24
+N_FLAKE = 230
+N_PUFF = 30
 N_FP = 14
-N_COLD = 42
+N_COLD = 64
 N_WARM = 14
 N_GUIDE = 12
 
@@ -1070,7 +1099,7 @@ PACK_END = 6.35                                   # the smooth sheet (swish)
 BRICKS = 6.95                                     # the brick lines appear on the quarry
 SAW = (7.45, 8.55)
 LIFT = (8.70, 9.62)                               # the first block lifts out and lands on the ring
-CASC = (10.00, 15.35)                             # the spiral cascade (blocks 1 .. NB-1)
+CASC = (9.80, 14.80)                             # the spiral cascade (blocks 1 .. NB-1)
 KEY_T = (15.90, 17.20, 17.78)                     # held at the chest, pushed up through the hole, lands
 SHIM = (18.15, 19.25)                             # the shimmer down the joints
 DIG_T = [19.85, 20.22, 20.60]
@@ -1083,10 +1112,11 @@ T_RUG = 26.62
 POLE_T = (27.55, 27.92, 28.35)                    # lift, poke through, back down
 VENT = 27.92
 LAMP = 29.80
-T_SHELF = (31.64, 32.50)
-T_DUFFEL = 33.45
-T_BASKET = 33.72
-T_STOVE = 34.20
+T_SHELF = (31.62, 32.33)
+T_NICHEC = 32.98
+T_DUFFEL = 33.68
+T_BASKET = 33.90
+T_STOVE = 34.36
 PAYOFF = 35.33
 GUST = (35.33, DUR)
 
@@ -1096,7 +1126,7 @@ def block_land(j):
         return LIFT[1]
     u = (j - 1) / max(1, NB - 2)
     # slower at first (each block reads), then quicker as the courses shrink
-    w = 0.42 * u + 0.58 * (1 - (1 - u) ** 1.6)
+    w = u ** 1.5
     return CASC[0] + (CASC[1] - CASC[0]) * w
 
 
@@ -1116,31 +1146,32 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 # (t0, t1, (start, end), cut mode)
 ST = [
-    (0.00, 1.00, (look(0.85, -1.15, 2.62, 0.0, 0.0, 2.02, 62), look(2.9, -4.2, 3.55, 0.0, 0.0, 1.05, 54)), False),     # 0 hook: the key block slams in at the lens
+    (0.00, 1.00, (look(1.30, -0.80, 2.02, -0.25, 0.10, 1.80, 60), look(3.6, -2.2, 1.95, -0.45, 0.15, 1.05, 52)), True),     # 0 hook: the key block slams in at the lens, glowing section below
     (1.00, 2.20, (look(5.6, -2.9, 2.55, -0.55, 0.15, 0.78, 46), look(4.5, -2.2, 2.15, -0.6, 0.2, 0.82, 46)), True),     # 1 the cut: the glowing packed interior
     (2.20, 3.40, (look(2.0, -1.35, 1.30, -0.75, 0.45, 0.82, 50), look(1.6, -1.0, 1.22, -0.75, 0.45, 0.84, 50)), True),  # 2 closer: wrapped up with a mug
-    (3.40, 5.30, (look(4.6, -4.2, 1.25, 0.2, -0.6, 0.35, 46), look(4.0, -4.6, 1.15, -0.1, -0.5, 0.35, 46)), False),     # 3 rewind: powder, stomping
+    (3.40, 5.30, (look(1.2, -3.6, 0.75, -1.0, -0.5, 0.25, 50), look(2.0, -3.7, 0.80, 0.0, -1.3, 0.25, 50)), False),     # 3 rewind: powder, stomping (low, at the feet)
     (5.30, 7.40, (look(3.0, -3.9, 2.5, 0.9, -0.5, 0.0, 54), look(4.6, -2.9, 2.3, 2.7, 0.0, 0.0, 54)), False),          # 4 high: the pad flattens, bricks
     (7.40, 8.60, (look(4.35, -2.75, 1.55, 3.25, 0.05, 0.25, 46), look(4.10, -2.45, 1.40, 3.25, 0.05, 0.25, 46)), False),  # 5 sawing
-    (8.60, 9.90, (look(3.05, -2.05, 0.85, 2.45, 0.15, 0.40, 56), look(2.70, -1.95, 0.85, 2.05, 0.20, 0.40, 56)), False),      # 6 the block lifts and lands
-    (9.90, 11.80, (look(4.6, -2.7, 3.2, 0.0, 0.0, 0.35, 48), look(1.4, -5.1, 3.3, 0.0, 0.0, 0.45, 48)), False),         # 7 the spiral rises (orbit)
+    (8.60, 9.90, (look(3.25, -2.45, 0.35, 2.45, 0.15, 0.75, 54), look(2.95, -2.35, 0.38, 2.10, 0.20, 0.70, 54)), False),  # 6 the block lifts and lands
+    (9.90, 11.80, (look(3.4, -2.2, 2.7, 0.0, 0.0, 0.45, 50), look(1.1, -3.7, 2.8, 0.0, 0.0, 0.55, 50)), False),         # 7 the spiral rises (orbit)
     (11.80, 13.80, (look(3.7, 1.15, 1.10, 0.0, 0.95, 0.85, 50), look(3.3, 0.95, 1.20, 0.0, 0.95, 0.90, 50)), True),       # 8 section: each row leans in
     (13.80, 15.85, (look(3.3, -0.9, 1.75, 0.0, -0.55, 1.45, 50), look(2.9, -0.7, 1.95, 0.0, -0.45, 1.60, 50)), True),        # 9 ... until they meet at the top
-    (15.85, 17.55, (look(3.1, -1.7, 1.25, -0.2, 0.0, 1.30, 52), look(2.6, -1.35, 1.45, -0.15, 0.0, 1.58, 52)), True),   # 10 the key block, lifted from inside
+    (15.85, 17.55, (look(2.3, -1.0, 0.55, -0.15, 0.0, 1.70, 58), look(2.0, -0.8, 0.65, -0.15, 0.0, 1.80, 58)), True),   # 10 the key block, pushed up from inside (low, looking up)
     (17.55, 19.55, (look(1.0, -1.3, 2.72, 0.0, 0.0, 1.98, 56), look(4.6, -5.2, 3.9, 0.0, 0.0, 0.95, 50)), False),       # 11 it drops in; the shimmer
-    (19.55, 21.60, (look(4.6, -3.9, 0.70, -0.2, -2.6, -0.30, 50), look(4.0, -3.3, 0.60, -0.2, -2.4, -0.30, 50)), True),  # 12 the tunnel digs in
-    (21.60, 23.75, (look(3.4, -4.3, 0.15, -0.3, -2.7, -0.40, 52), look(3.0, -3.7, 0.05, -0.3, -2.5, -0.45, 52)), True),  # 13 cold air pools
+    (19.55, 21.60, (look(3.9, -5.9, 1.55, -0.2, -1.8, -0.35, 50), look(3.5, -5.3, 1.35, -0.2, -1.7, -0.35, 50)), True),  # 12 the tunnel digs in: tunnel, pit, platform in one 3/4
+    (21.60, 23.75, (look(3.1, -4.9, 0.55, -0.2, -2.2, -0.50, 52), look(2.7, -4.3, 0.45, -0.2, -2.0, -0.45, 52)), True),  # 13 cold air slides down and pools
     (23.75, 25.45, (look(4.1, -1.0, 1.65, -0.6, 0.4, 0.45, 48), look(3.5, -0.7, 2.00, -0.6, 0.4, 0.60, 48)), True),     # 14 the platform rises, warm air
     (25.45, 27.30, (look(1.7, -1.0, 2.15, -0.7, 0.5, 0.45, 54), look(1.35, -0.6, 2.28, -0.7, 0.6, 0.45, 54)), True),    # 15 blankets and the rug
     (27.30, 29.25, (look(1.75, -0.75, 1.30, -0.15, 0.05, 1.72, 52), look(1.45, -0.55, 1.38, -0.15, 0.05, 1.78, 52)), True),  # 16 the vent
-    (29.25, 31.60, (look(1.85, -1.25, 1.10, -0.9, 0.7, 0.70, 52), look(1.55, -0.95, 1.05, -0.9, 0.7, 0.72, 52)), True),  # 17 the lamp
-    (31.60, 32.45, (look(0.20, -0.45, 1.20, -1.32, -0.62, 1.04, 46), look(0.05, -0.50, 1.16, -1.32, -0.62, 1.04, 46)), True),  # 18 shelf A
-    (32.45, 33.30, (look(1.10, 0.35, 1.55, -0.86, 1.08, 1.12, 42), look(0.95, 0.45, 1.50, -0.86, 1.08, 1.12, 42)), True),    # 19 shelf B
-    (33.30, 34.15, (look(0.95, -0.55, 1.55, -0.70, 0.90, 0.50, 50), look(0.75, -0.40, 1.48, -0.70, 0.90, 0.50, 50)), True),    # 20 duffel, basket
-    (34.15, 35.33, (look(1.35, -2.25, 0.62, -0.30, -1.05, -0.45, 50), look(1.12, -1.95, 0.52, -0.30, -1.05, -0.45, 50)), True),  # 21 the pit: stove, boots
-    (35.33, 37.45, (look(4.4, -2.7, 1.85, -0.5, 0.15, 0.80, 46), look(3.8, -2.2, 1.70, -0.5, 0.15, 0.80, 46)), True),     # 22 payoff: outside vs inside
-    (37.45, 39.45, (look(2.45, -1.55, 1.30, -0.8, 0.45, 0.82, 48), look(2.55, -0.35, 1.38, -0.8, 0.45, 0.82, 48)), True),  # 23 inside, warm
-    (39.45, DUR, (look(5.0, -4.4, 2.9, -0.4, 0.1, 0.55, 46), look(5.9, -2.2, 3.0, -0.4, 0.1, 0.55, 46)), True),         # 24 final wide
+    (29.25, 31.60, (look(0.35, 1.25, 1.22, -0.95, 0.82, 0.72, 46), look(0.15, 1.18, 1.16, -0.95, 0.82, 0.72, 46)), True),  # 17 the lamp, big
+    (31.60, 32.30, (look(0.40, -0.30, 1.28, -1.30, -0.62, 1.12, 44), look(0.28, -0.36, 1.25, -1.30, -0.62, 1.12, 44)), True),  # 18 shelf A
+    (32.30, 32.95, (look(1.10, 0.35, 1.55, -0.86, 1.08, 1.12, 42), look(0.95, 0.45, 1.50, -0.86, 1.08, 1.12, 42)), True),    # 19 shelf B
+    (32.95, 33.60, (look(0.15, -0.95, 0.75, -1.08, -1.20, 0.62, 48), look(0.00, -0.98, 0.72, -1.08, -1.20, 0.62, 48)), True),  # 20 niche C: food
+    (33.60, 34.30, (look(0.95, -0.55, 1.55, -0.70, 0.90, 0.50, 50), look(0.75, -0.40, 1.48, -0.70, 0.90, 0.50, 50)), True),    # 21 duffel, basket
+    (34.30, 35.33, (look(1.35, -2.25, 0.62, -0.30, -1.05, -0.45, 50), look(1.12, -1.95, 0.52, -0.30, -1.05, -0.45, 50)), True),  # 22 the pit: stove, boots
+    (35.33, 37.45, (look(3.6, 3.0, 1.75, -0.5, 0.1, 0.80, 48), look(3.1, 2.5, 1.65, -0.5, 0.1, 0.80, 48)), True),       # 23 payoff: gust outside, warm inside (from the north-east)
+    (37.45, 39.45, (look(0.60, 1.95, 1.45, -0.8, 0.35, 0.80, 50), look(0.95, 1.65, 1.45, -0.8, 0.35, 0.80, 50)), True),   # 24 inside, warm, with the lantern
+    (39.45, DUR, (look(5.0, -4.4, 2.9, -0.4, 0.1, 0.55, 46), look(5.9, -2.2, 3.0, -0.4, 0.1, 0.55, 46)), True),         # 25 final wide
 ]
 PAN = 10.0
 TRAVEL = 1.45                                     # each glide covers this much more ground than its two poses
@@ -1360,9 +1391,30 @@ def poke_pose(t):
     a, b, c = POLE_T
     u = smooth(c01((t - a) / (b - a))) * (1 - smooth(c01((t - c) / 0.4)))
     q = dict(fg.POSES['sit_knees'])
-    q.update(sh_l=60 + 70 * u, sh_r=62 + 72 * u, sh_l_out=-4, sh_r_out=-8, elbow_l=80 - 50 * u, elbow_r=60 - 38 * u, spine=10 - 8 * u,
-             neck=10 - 34 * u, neck_turn=10)
+    q.update(sh_l=52, sh_r=70 + 80 * u, sh_l_out=6, sh_r_out=-4, elbow_l=46, elbow_r=70 - 50 * u, spine=10 - 6 * u,
+             neck=10 - 30 * u, neck_turn=10)
     return q
+
+
+def build_pose(t):
+    """Facing the block that is landing now, reaching both hands toward it as it sets (elbows bent, never straight)."""
+    lands = _LANDS
+    i = int(np.searchsorted(lands, t))
+    j = min(max(i, 1), NB - 1)
+    th = block_centre(j)[1]
+    th_prev = block_centre(max(1, j - 1))[1]
+    t0 = lands[j - 1] if j >= 1 else lands[0]
+    u = smooth(c01((t - t0) / max(0.05, lands[j] - t0))) if j < NB else 1.0
+    tht = th_prev + (th - th_prev) * u
+    yaw = math.degrees(math.atan2(math.cos(tht), math.sin(tht)))
+    g = max([math.exp(-((t - tl_) / 0.16) ** 2) for tl_ in lands[max(0, i - 2):i + 2]] + [0.0])
+    q = dict(fg.POSES['stand'])
+    q.update(sh_l=16 + 34 * g, sh_r=20 + 34 * g, sh_l_out=12, sh_r_out=12, elbow_l=38 + 42 * g, elbow_r=36 + 42 * g, spine=4 + 12 * g,
+             neck=2 + 4 * g, hip_l=4, knee_l=6 + 6 * g, knee_r=4 * g)
+    return q, yaw
+
+
+_LANDS = None
 
 
 SEAT_AT = (-0.78, 0.30, 70.0)                    # on the platform, facing east-south-east (3/4 to the cut cameras)
@@ -1394,9 +1446,9 @@ def man_state(t):
         if t > SAW[1]:
             q = fg.lerp_pose(q, dict(q, spine=20, neck=-10, sh_l=30, sh_r=30, elbow_l=40, elbow_r=40), smooth(c01((t - SAW[1]) / 0.4)))
         return q, w.root(q, SAW_AT, floor=0.0), True
-    if t < KEY_T[0]:                                           # inside the ring while the spiral rises
-        q = idle(t, turn=30 * math.sin(2 * PI * 0.12 * t))
-        return q, w.root(q, STAND_IN, floor=0.0), True
+    if t < KEY_T[0]:                                           # inside the ring, turning to guide each block as it lands
+        q, yaw = build_pose(t)
+        return q, w.root(q, (STAND_IN[0], STAND_IN[1], yaw), floor=0.0), True
     if t < KEY_T[2] + 0.35:                                    # the key block
         q = lift_pose(t)
         if t > KEY_T[1]:
@@ -1468,8 +1520,7 @@ def people(tl):
         if not (POLE_T[0] - 0.3 <= t < POLE_T[2] + 0.5) or finished(t):
             return I4, False
         _, _, vis, Ms = man_fk(t)
-        hl_, hr_ = hand(Ms, 'l'), hand(Ms, 'r')
-        mid = 0.5 * (hl_ + hr_)
+        mid = hand(Ms, 'r')
         tip = np.array([0.0, 0.0, 2.2])
         d = tip - mid
         return frame_from(np.cross(d, [0, 0, 1.0]) + np.array([1e-3, 0, 0]), d, mid), vis
@@ -1504,7 +1555,7 @@ def keyh_pos(t):
 def key_fn_state(t):
     """(M, which) for the key block: which = 'none', 'held', 'seat'."""
     if finished(t):
-        return T(0, 0, land_z(t, HOOK_LAND, 0.22, 0.75, 0.02)) if t < HOOK_LAND + 0.3 and not REST else I4, 'seat'
+        return T(0, 0, land_z(t, HOOK_LAND, 0.22, 0.50, 0.02)) if t < HOOK_LAND + 0.3 and not REST else I4, 'seat'
     if t < KEY_T[0] - 0.05:
         return I4, 'none'
     if t < KEY_T[1]:
@@ -1592,7 +1643,7 @@ def timeline():
                 u = c01((t - LIFT[0]) / (t1 - LIFT[0]))
                 up = smooth(c01(u / 0.35))
                 e = smooth(c01((u - 0.25) / 0.75))
-                p = q_off * (1 - e) + np.array([0, 0, 0.55 * up * (1 - e) + 0.35 * math.sin(PI * e)]) + np.array([0, 0, -q_off[2]]) * up * (1 - e)
+                p = q_off * (1 - e) + np.array([0, 0, 0.75 * up * (1 - e) + 0.45 * math.sin(PI * e)]) + np.array([0, 0, -q_off[2]]) * up * (1 - e)
                 return T(*p), True
         else:
             off = outward * 0.75 + np.array([0, 0, 0.55])
@@ -1717,7 +1768,7 @@ def timeline():
             e = smooth(u)
             p = cold_start[k] * (1 - e) + cold_end[k] * e
             p = p + np.array([0, 0, 0.35 * math.sin(PI * e) * (1 - e)]) + 0.025 * np.array([0, math.sin(1.3 * t + cph[k]), math.cos(1.1 * t + cph[k])])
-            g = 0.19 * (0.6 + 0.4 * smooth(c01(u * 4)))
+            g = 0.26 * (0.6 + 0.4 * smooth(c01(u * 4)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_COLD):
@@ -1725,7 +1776,11 @@ def timeline():
     evd(COLD_T[0] + 0.1, 'cold_whoosh', 0.45, 'tr_wind', dur=1.3)
     evd(COLD_T[0] + 0.3, 'cold_swish', 0.35, 'swish')
 
-    warm_end = np.stack([rg.uniform(-1.20, -0.35, N_WARM), rg.uniform(0.35, 1.30, N_WARM), rg.uniform(1.30, 1.70, N_WARM)], 1)
+    warm_end = np.stack([rg.uniform(-1.20, -0.35, N_WARM), rg.uniform(0.35, 1.30, N_WARM), rg.uniform(1.50, 1.82, N_WARM)], 1)
+    for k in range(N_WARM):                         # keep clear of the person's head
+        d = warm_end[k, :2] - np.array(SEAT_AT[:2])
+        if np.linalg.norm(d) < 0.5:
+            warm_end[k, :2] = np.array(SEAT_AT[:2]) + d / (np.linalg.norm(d) + 1e-6) * 0.5
     for k in range(N_WARM):
         rr = math.hypot(warm_end[k, 0], warm_end[k, 1])
         lim = r_in(warm_end[k, 2]) - 0.15
@@ -1749,7 +1804,7 @@ def timeline():
                 v = ((t - VENT - 0.15) * 0.55 + k * 0.13) % 1.0
                 p = np.array([0.0, 0.0, 1.55]) * (1 - v) + np.array([0.0, 0.0, 2.55]) * v + np.array([-0.05 * math.sin(6 * v + k), 0.0, 0.0])
                 p = warm_end[k] * (1 - smooth(c01((t - VENT - 0.15) / 0.5))) + p * smooth(c01((t - VENT - 0.15) / 0.5))
-            g = 0.11 * (0.5 + 0.5 * smooth(c01(u * 3)))
+            g = 0.15 * (0.5 + 0.5 * smooth(c01(u * 3)))
             return (billboard(t, p, g) if BLENDER_RUN else T(*p)), True
         return f
     for k in range(N_WARM):
@@ -1772,20 +1827,45 @@ def timeline():
                 return I4, False
             u = ((t - GUST[0]) * 0.32 + f_ph[k]) % 1.0
             x = -7.0 + 14.0 * u
-            c = np.array([x, f_c[k, 1] + 0.3 * math.sin(3 * u + k), f_c[k, 2] - 1.2 * u + 0.15 * math.sin(5 * u + k)])
+            c = np.array([x, f_c[k, 1] + 0.3 * math.sin(3 * u + k), f_c[k, 2] + 1.0 - 2.6 * u + 0.15 * math.sin(5 * u + k)])
             if math.hypot(c[0], c[1]) < A_M + 0.35 and c[2] < 2.4:
                 return I4, False
-            if c[2] < 0.0 or (cut_on(t) and 0.0 < c[0] < 2.6 and abs(c[1]) < 2.2 and c[2] < 2.3):
+            if c[2] < 0.0 or (cut_on(t) and 0.0 < c[0] < 2.2 and abs(c[1]) < 2.0 and c[2] < 2.2):
                 return I4, False
             if BLENDER_RUN:
                 dcam = float(np.linalg.norm(np.array(camera(t)['pos']) - c))
-                return billboard(t, c, 0.085 * (1.0 + 0.08 * dcam), 0.7), True
+                return billboard(t, c, 0.11 * (1.0 + 0.07 * dcam), 0.7), True
             return T(*c), True
         return f
     for k in range(N_FLAKE):
         tl.custom(f'flk{k}', flake_fn(k))
     evd(GUST[0] + 0.05, 'gust', 0.55, 'tr_wind', dur=3.0)
     evd(GUST[0] + 3.2, 'gust2', 0.4, 'tr_wind', dur=2.5)
+
+    # ================= footprints and crunches on the pad
+    pf, af = fg.walk(STOMP, MAN, ease=lin)
+    ts = np.linspace(STOMP[0][0], PACK[1], 200)
+    P = np.array([af(t)[:2] for t in ts])
+    seg = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    d, side, pts = 0.15, 1, []
+    while d < seg[-1] and len(pts) < N_FP:
+        i = min(int(np.searchsorted(seg, d)), len(P) - 2)
+        dv = P[i + 1] - P[i]; dv /= np.linalg.norm(dv) + 1e-9
+        q = P[i] + np.array([-dv[1], dv[0]]) * 0.10 * side
+        pts.append((q[0], q[1], math.degrees(math.atan2(dv[0], dv[1])), float(ts[i]) + 0.10))
+        side = -side
+        d += 0.34
+    for k in range(N_FP):
+        if k < len(pts):
+            x, y, yaw, ta = pts[k]
+            tl.custom(f'fp{k}', lambda t, x=x, y=y, yaw=yaw, ta=ta: (T(x, y, 0.006) @ R('z', -math.radians(yaw)),
+                                                                        (not finished(t)) and ta <= t < PACK_END and not cut_on(t)))
+            evd(ta - 0.08, f'crunch{k}', 0.5, 'sd_crunch')
+            PUFF_EVENTS.append((ta - 0.06, (x, y, 0.08), (0.0, 0.0, 0.18), 0.22, 2, 0.5))
+        else:
+            tl.custom(f'fp{k}', lambda t: (I4, False))
+    for k in range(N_PK - 1):
+        evd(PACK[0] + (k + 0.5) * (PACK[1] - PACK[0]) / (N_PK - 1), f'pack{k}', 0.25, 'swish')
 
     # ================= puffs
     rngp = np.random.default_rng(5)
@@ -1816,30 +1896,6 @@ def timeline():
     for k in range(N_PUFF):
         tl.custom(f'puf{k}', puff_fn(k))
 
-    # ================= footprints and crunches on the pad
-    pf, af = fg.walk(STOMP, MAN, ease=lin)
-    ts = np.linspace(STOMP[0][0], PACK[1], 200)
-    P = np.array([af(t)[:2] for t in ts])
-    seg = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
-    d, side, pts = 0.15, 1, []
-    while d < seg[-1] and len(pts) < N_FP:
-        i = min(int(np.searchsorted(seg, d)), len(P) - 2)
-        dv = P[i + 1] - P[i]; dv /= np.linalg.norm(dv) + 1e-9
-        q = P[i] + np.array([-dv[1], dv[0]]) * 0.10 * side
-        pts.append((q[0], q[1], math.degrees(math.atan2(dv[0], dv[1])), float(ts[i]) + 0.10))
-        side = -side
-        d += 0.34
-    for k in range(N_FP):
-        if k < len(pts):
-            x, y, yaw, ta = pts[k]
-            tl.custom(f'fp{k}', lambda t, x=x, y=y, yaw=yaw, ta=ta: (T(x, y, 0.006) @ R('z', -math.radians(yaw)),
-                                                                        (not finished(t)) and ta <= t < PACK_END and not cut_on(t)))
-            evd(ta - 0.08, f'crunch{k}', 0.5, 'sd_crunch')
-        else:
-            tl.custom(f'fp{k}', lambda t: (I4, False))
-    for k in range(N_PK - 1):
-        evd(PACK[0] + (k + 0.5) * (PACK[1] - PACK[0]) / (N_PK - 1), f'pack{k}', 0.25, 'swish')
-
     # ================= the saw, lift
     for i in range(3):
         evd(SAW[0] + 0.08 + 0.37 * i, f'rasp{i}', 0.6, 'ig_rasp', dur=0.30)
@@ -1857,7 +1913,7 @@ def timeline():
     evd(PAYOFF + 0.06, 'payoff_swish', 0.45, 'swish')
     evd(39.55, 'final_chime', 0.45, 'chime2')
     for i, (t0, t1, st, cut) in enumerate(ST):
-        if i in (0, 3, 22):
+        if i in (0, 3, 23):
             continue
         evd(t0, f'cut{i}', 0.5, 'cut', len=0.22)
     people(tl)
@@ -1978,7 +2034,7 @@ def world_hook(bpy, sc, world):
         nt.links.new(lp.outputs['Is Camera Ray'], cam.inputs['Factor'])
         nt.links.new(env.outputs['Color'], cam.inputs[6]); nt.links.new(sky.outputs[2], cam.inputs[7])
         nt.links.new(cam.outputs[2], bg.inputs['Color'])
-        bg.inputs['Strength'].default_value = float(os.environ.get('IG_HDRI', '1.2'))
+        bg.inputs['Strength'].default_value = float(os.environ.get('IG_HDRI', '1.5'))
         print(f'world_hook: {HDRI}', flush=True)
     m = bpy.data.materials.get('joint')
     if m is not None:
@@ -1993,7 +2049,7 @@ def world_hook(bpy, sc, world):
     if m is not None:
         _add_emission(m, (1.0, 0.92, 0.80), lambda t: 14.0 * lamp_level(t), nfr, fps)
     for nm, col, em, ka, nz in (('flake', (0.97, 0.98, 1.0), 0.7, 1.2, 8.0), ('puff', (0.97, 0.98, 1.0), 0.45, 0.85, 3.0),
-                                ('cold', (0.45, 0.70, 1.0), 1.1, 1.1, 3.0), ('warm', (1.0, 0.60, 0.45), 1.2, 0.9, 3.0)):
+                                ('cold', (0.45, 0.70, 1.0), 2.6, 1.25, 3.0), ('warm', (1.0, 0.64, 0.50), 1.8, 0.7, 3.0)):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _card_shader(m, col, em, ka, noise=nz)
@@ -2006,7 +2062,7 @@ def world_hook(bpy, sc, world):
 
 OUT_EXPO = -0.30                                  # exteriors (snow) a touch darker
 CUT_EXPO = -0.10                                   # the section shots
-SHOT_EXPO = {}                                    # per-shot tweaks from the look tests
+SHOT_EXPO = {16: 0.45, 17: 0.15}                                    # per-shot tweaks from the look tests
 
 
 def exposure_extra(t):
@@ -2015,6 +2071,8 @@ def exposure_extra(t):
 
 
 def build():
+    global _LANDS
+    _LANDS = np.array([block_land(j) for j in range(NB)])
     materials()
     build_ground()
     build_tunnel()
