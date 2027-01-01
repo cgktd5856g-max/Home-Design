@@ -175,7 +175,7 @@ def tri_sel(P, N, keep):
 
 # ------------------------------------------------------------------------------------------- materials
 DUSTY = (112, 140, 168)
-PINE = (60, 104, 56)
+PINE = (68, 120, 58)
 
 
 def materials():
@@ -188,7 +188,7 @@ def materials():
     mat('soil', tex=3, col=srgb(178, 164, 140), p=(0.06,))          # the thin topsoil band of the cut faces
     mat('rock_g', tex=3, col=srgb(196, 198, 196), p=(0.08,))        # light grey strata
     mat('rock_s', tex=3, col=srgb(222, 210, 184), p=(0.06,))        # pale sand strata
-    mat('base', col=srgb(236, 236, 234), rough=0.9)
+    mat('base', col=srgb(212, 224, 234), rough=0.9)
     mat('conc', tex=3, col=srgb(222, 222, 218), p=(0.04,))          # the dam blocks
     mat('conc_c', tex=3, col=srgb(222, 222, 218), p=(0.04,))        # the cooling block (x-ray)
     mat('conc_p', tex=3, col=srgb(222, 222, 218), p=(0.04,))        # the penstock columns (x-ray)
@@ -208,7 +208,7 @@ def materials():
     mat('hedge', col=srgb(72, 118, 58), rough=0.85)
     mat('ph_x', col=srgb(244, 244, 242), rough=0.7)                 # the powerhouse shell (x-ray)
     mat('pine', col=srgb(*PINE), rough=0.75)
-    mat('pine2', col=srgb(52, 94, 52), rough=0.75)
+    mat('pine2', col=srgb(60, 110, 56), rough=0.75)
     mat('trunk', col=srgb(120, 100, 84), rough=0.8)
     mat('water', col=srgb(70, 190, 200), rough=0.04, f0=0.03, glossy=True)
     mat('river', col=srgb(70, 180, 196), rough=0.04, f0=0.03, glossy=True)
@@ -247,7 +247,7 @@ def kit_looks():
     ph.texture('rock_s', 'coast_sand_03', tile=3.0, tint=srgb(224, 212, 188), tint_amount=0.85, detail=0.55)
     ph.texture('soil', 'brown_mud_dry', tile=2.0, tint=srgb(178, 164, 142), tint_amount=0.85, detail=0.5)
     for m in ('conc', 'conc_c', 'conc_p', 'conc_s'):
-        ph.texture(m, 'concrete_wall_008', tile=3.0, tint=srgb(226, 226, 222), tint_amount=0.9, detail=0.45, normal=0.8)
+        ph.texture(m, 'concrete_layers_02', tile=2.4, tint=srgb(228, 228, 224), tint_amount=0.88, detail=0.75, normal=1.2)
     ph.texture('fresh', 'concrete_floor_02', tile=2.0, tint=srgb(188, 190, 192), tint_amount=0.9, detail=0.5)
     ph.texture('road', 'concrete_pavement', tile=2.0, tint=srgb(226, 222, 212), tint_amount=0.9, detail=0.35)
     ph.texture('wall_w', 'white_plaster_02', tile=2.0, tint=srgb(244, 244, 242), tint_amount=0.95, detail=0.18)
@@ -699,7 +699,7 @@ def build_power():
         add('cables', tube([tuple(p) for p in c], 0.03, n=5), 'cable')
     for k in range(2):
         for j in range(5):
-            r = 0.42 * (1 - 0.15 * j)
+            r = 0.24 * (1 - 0.15 * j)
             add(f'glw{k}_{j}', ellipsoid((0, 0, 0), (r, r, r), 10), 'glow')
     for k in range(len(PYLONS)):
         add(f'pflash{k}', ellipsoid((0, 0, 0), (0.35, 0.35, 0.35), 8), 'glow')
@@ -770,9 +770,9 @@ def build_town():
             for wx in (-w * 0.3, w * 0.3):
                 if sy < 0 and abs(wx) < 0.7:
                     continue
-                wins.append(((wx - 0.38, sy * (d / 2 + 0.012), 0.95), (wx + 0.38, sy * (d / 2 + 0.012), 1.75), sy))
+                wins.append(((wx - 0.46, sy * (d / 2 + 0.012), 0.85), (wx + 0.46, sy * (d / 2 + 0.012), 1.85), sy))
         for sx in (-1, 1):
-            wins.append(((sx * (w / 2 + 0.012), -0.38, 0.95), (sx * (w / 2 + 0.012), 0.38, 1.75), 0))
+            wins.append(((sx * (w / 2 + 0.012), -0.46, 0.85), (sx * (w / 2 + 0.012), 0.46, 1.85), 0))
         for (ax, ay, az), (bx, by, bz), sy in wins:
             if sy == 0:
                 Pw = quad((ax, ay, az), (ax, by, az), (ax, by, bz), (ax, ay, bz), (np.sign(ax), 0, 0))
@@ -808,7 +808,7 @@ PINE_CL = []                                             # dict(name, x, y, z)
 def pine_mesh(x, y, z, h, rng):
     parts = [tube([(x, y, z - 0.2), (x, y, z + h * 0.3)], 0.08 * h / 3, n=5, caps=False)]
     cones = []
-    for q, (zb, rr, zt) in enumerate(((0.18, 0.34, 0.62), (0.40, 0.27, 0.82), (0.60, 0.19, 1.0))):
+    for q, (zb, rr, zt) in enumerate(((0.14, 0.22, 0.48), (0.32, 0.19, 0.66), (0.50, 0.15, 0.84), (0.68, 0.10, 1.0))):
         cones.append(lathe([(0.0, z + h * zb - 0.02), (rr * h, z + h * zb), (0.0, z + h * zt)], n=7, c=(x, y),
                            a0=rng.uniform(0, 1)))
     return cat(parts), cat(cones)
@@ -852,7 +852,7 @@ def build_pines():
         nm = f'pine{k}'
         tr_p, cn_p = [], []
         for x, y, z in lst:
-            h = rng.uniform(2.6, 4.4)
+            h = rng.uniform(3.6, 6.2)
             tr, cn = pine_mesh(x, y, z, h, rng)
             tr_p.append(tr); cn_p.append(cn)
         add(nm, cat(tr_p), 'trunk')
@@ -1104,31 +1104,31 @@ def look(x, y, z, tx, ty, tz, vf=55.0):
     return P_(x, y, z, math.degrees(math.atan2(dx, dy)), math.degrees(math.atan2(dz, math.hypot(dx, dy))), vf)
 
 
-WIDE_A = look(16.0, -80.0, 52.0, 0.0, -1.0, 2.0, 46)
-WIDE_B = look(5.0, -82.0, 54.0, 0.0, -1.0, 2.0, 46)
+WIDE_A = look(14.0, -66.0, 70.0, 0.0, 4.0, 0.0, 48)
+WIDE_B = look(4.0, -68.0, 72.0, 0.0, 4.0, 0.0, 48)
 
 # (t0, t1, (start, end), hard cut into this station)
 ST_ = [
     (0.00, 0.85, (look(1.8, -14.2, 1.6, 0.0, -9.5, -0.8, 66), look(2.6, -18.0, 2.0, 0.0, -5.0, 8.0, 62)), False),    # 0 hook: the surge
     (0.85, 2.46, (look(2.6, -18.0, 2.0, 0.0, -5.0, 8.0, 62), WIDE_A), False),                                       # 1 pull back and up
     (2.48, 4.56, (look(-14.0, -62.0, 32.0, 4.0, -10.0, 2.0, 52), look(-10.0, -53.0, 29.0, 5.0, -4.0, 3.0, 52)), True),       # 2 along the river
-    (4.56, 6.86, (look(-6.0, -48.0, 27.0, 0.0, 0.0, 5.0, 50), look(-3.0, -40.0, 24.0, 0.0, 0.0, 6.0, 50)), True),     # 3 the narrowest spot
+    (4.56, 6.86, (look(-8.0, -60.0, 34.0, 0.0, 0.0, 5.0, 46), look(-4.5, -52.0, 30.0, 0.0, 0.0, 6.0, 46)), True),     # 3 the narrowest spot
     (6.90, 8.70, (look(18.0, -16.0, 36.0, XT, -1.5, 4.0, 52), look(16.0, -9.5, 37.5, XT, 0.5, 4.0, 52)), True),        # 4 x-ray: the tunnel bores
     (8.70, 10.56, (look(3.0, -20.0, 30.0, 6.5, 0.0, 0.0, 54), look(1.0, -13.5, 31.5, 6.5, 1.5, 0.0, 54)), True),     # 5 the river swings in
-    (10.62, 14.84, (look(-16.0, -36.0, 25.0, 0.0, -1.0, 5.0, 52), look(-3.0, -39.0, 26.0, 0.0, -1.0, 6.0, 52)), True),  # 6 money shot
+    (10.62, 14.84, (look(-13.0, -50.0, 24.0, 0.0, -2.0, 4.0, 50), look(-2.0, -47.0, 29.0, 0.0, -2.0, 7.0, 50)), True),  # 6 money shot
     (14.91, 15.85, (look(2.6, -14.0, 14.4, 0.0, -1.4, 8.8, 56), look(1.6, -12.9, 13.8, 0.0, -1.4, 8.8, 56)), True),
     (15.85, 16.80, (look(-6.6, -6.8, 10.8, 0.5, -1.6, 9.6, 54), look(-5.4, -7.8, 10.5, 0.5, -1.6, 9.6, 54)), True),   # 7b side: steam     # 7 the fresh block
     (16.80, 18.75, (look(-8.5, -14.0, 12.5, 0.0, -1.2, 9.0, 52), look(-6.0, -13.0, 14.0, 0.0, -1.2, 9.6, 52)), True),  # 8 next block on top
     (18.75, 20.62, (look(4.2, -7.4, 12.6, 0.0, -1.0, 9.6, 48), look(3.0, -6.2, 11.8, 0.0, -1.0, 9.6, 48)), True),     # 9 x-ray: cooling pipes
     (20.62, 22.22, (look(-20.0, -33.0, 12.0, 0.0, -2.0, 8.0, 52), look(-15.0, -35.0, 22.0, 0.0, -2.0, 7.0, 52)), True),  # 10 the dam completes
     (22.30, 24.10, (look(SX - 29.0, 6.0, 10.0, SX, 1.4, 5.8, 58), look(SX - 25.0, 2.0, 7.0, SX, 1.0, 5.6, 58)), True),
-    (24.10, 25.90, (look(SX - 13.0, 3.5, 1.2, SX, -2.0, 2.6, 56), look(SX - 11.5, 0.5, 4.4, SX, -2.5, 3.8, 56)), True),  # 11b the base  # 11 the section
+    (24.10, 25.90, (look(SX - 20.0, 7.0, 2.2, SX, -1.5, 3.6, 56), look(SX - 17.5, 3.5, 4.6, SX, -2.0, 4.2, 56)), True),  # 11b the base  # 11 the section
     (25.98, 27.25, (look(3.0, Y_IN + 14.0, 7.5, XT, Y_IN + 0.5, 1.2, 56), look(5.5, Y_IN + 10.0, 5.0, XT, Y_IN + 0.5, 1.2, 56)), True),  # 12 gate
-    (27.25, 28.40, (look(-17.0, 34.0, 23.0, 0.0, 0.0, 6.0, 54), look(-13.0, 31.0, 21.0, 0.0, 0.0, 6.0, 54)), True),   # 13 the fill
+    (27.25, 28.40, (look(-30.0, 56.0, 38.0, 0.0, 10.0, 2.0, 50), look(-24.0, 51.0, 34.0, 0.0, 8.0, 3.0, 50)), True),   # 13 the fill
     (28.40, 29.52, (look(-7.0, 11.0, 11.2, 1.0, -1.0, 8.0, 58), look(-5.5, 8.5, 14.6, 1.0, -1.0, 10.0, 58)), True),   # 13b up the dam face
     (29.59, 32.12, (look(3.5, -21.5, 6.0, -9.9, -14.0, 2.2, 54), look(1.8, -19.8, 4.8, -9.9, -14.5, 1.8, 54)), True),  # 14 x-ray: turbines
     (32.12, 34.50, (look(3.0, -41.0, 16.0, -11.0, -22.0, 3.0, 54), look(0.5, -37.0, 14.5, -11.0, -22.0, 3.0, 54)), True),  # 15 the power lines
-    (34.80, 36.62, (look(-1.0, -42.0, 10.0, -10.0, -27.0, 1.2, 52), look(-3.5, -38.5, 8.2, -10.0, -27.0, 1.2, 52)), True),  # 16 windows
+    (34.80, 36.62, (look(-3.0, -39.0, 7.5, -11.0, -27.5, 1.5, 54), look(-5.0, -36.5, 6.2, -11.0, -27.5, 1.5, 54)), True),  # 16 windows
     (36.62, FINAL_T, (look(JX0 - 3.0, JY + 3.0, float(terrain(JX0 - 3.0, JY + 3.0)) + 4.2, JX0 + 6.0, JY - 1.5, LAKE + 0.6, 56),
                       look(JX0 - 1.8, JY + 2.4, float(terrain(JX0 - 1.8, JY + 2.4)) + 3.6, JX0 + 6.0, JY - 1.5, LAKE + 0.6, 56)), True),  # 17 the family
     (FINAL_T, DUR, (WIDE_A, WIDE_B), True),                                                                         # 18 final wide
@@ -1405,7 +1405,7 @@ def timeline():
     rng = np.random.default_rng(4)
     for k in range(N_SPRAY):
         x = rng.uniform(-4.0, 4.0)
-        spray_specs.append((rng.uniform(-0.5, 1.6), x, rng.uniform(0.5, 1.2), rng.uniform(0, 2 * math.pi)))
+        spray_specs.append((rng.uniform(-0.5, 1.6), x, rng.uniform(0.3, 0.75), rng.uniform(0, 2 * math.pi)))
 
     def spray_fn(k):
         t0, x, g, ph_ = spray_specs[k]
@@ -1878,13 +1878,13 @@ def _water_shader(m, nfr, fps, col=(0.0, 0.30, 0.38), tcol=(0.24, 0.72, 0.80), m
         if nm_ in pr.inputs:
             pr.inputs[nm_].default_value = v
     tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping')
-    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.9; nz.inputs['Detail'].default_value = 3.0
-    nz2 = N.new('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 3.0; nz2.inputs['Detail'].default_value = 2.0
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.35; nz.inputs['Detail'].default_value = 5.0
+    nz2 = N.new('ShaderNodeTexNoise'); nz2.inputs['Scale'].default_value = 1.7; nz2.inputs['Detail'].default_value = 2.0
     L.new(tc.outputs['Object'], mp.inputs['Vector']); L.new(mp.outputs['Vector'], nz.inputs['Vector'])
     L.new(mp.outputs['Vector'], nz2.inputs['Vector'])
     ad = N.new('ShaderNodeMath'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = 0.4
     L.new(nz2.outputs['Fac'], ad.inputs[0]); L.new(nz.outputs['Fac'], ad.inputs[2])
-    bu = N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = 0.30; bu.inputs['Distance'].default_value = 0.06
+    bu = N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = 0.14; bu.inputs['Distance'].default_value = 0.04
     L.new(ad.outputs['Value'], bu.inputs['Height']); L.new(bu.outputs['Normal'], pr.inputs['Normal'])
     for f in (0, nfr - 1):                            # the ripples drift gently
         t = f / fps
@@ -2082,7 +2082,7 @@ def world_hook(bpy, sc, world):
         _ghost_shader(m)
     m = bpy.data.materials.get('gwater')
     if m is not None:
-        _ghost_shader(m, col=(0.30, 0.70, 0.82), alpha=0.55, emis=0.45)
+        _ghost_shader(m, col=(0.20, 0.62, 0.78), alpha=0.80, emis=0.55)
     for nm, fn in (('hillx', xray1), ('conc_c', xray_cool), ('conc_p', xray2), ('ph_x', xray2)):
         m = bpy.data.materials.get(nm)
         if m is not None:
@@ -2099,7 +2099,7 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0), (29.55, 0.0), (29.6, 0.35), (32.08, 0.35), (32.12, 0.0)]                                     # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (29.55, 0.0), (29.6, 0.35), (32.08, 0.35), (32.12, 0.30), (34.5, 0.30), (34.55, -0.20), (36.6, -0.20), (36.65, 0.0)]                                     # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
