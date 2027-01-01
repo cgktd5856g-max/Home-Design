@@ -204,7 +204,7 @@ def materials():
     mat('ghost_fail', col=srgb(246, 170, 150), rough=0.4, emis=(0.6, 0.3, 0.25))
     mat('puff', col=srgb(250, 252, 255), rough=0.9, emis=(0.25, 0.27, 0.3))
     mat('flake', col=srgb(250, 252, 255), rough=0.9, emis=(0.3, 0.32, 0.35))
-    mat('fprint', col=srgb(196, 212, 230), rough=0.8)
+    mat('fprint', col=srgb(140, 164, 198), rough=0.8)
     mat('sofa', col=srgb(232, 230, 226), rough=0.9)
     mat('throw', col=srgb(*DUSTY), rough=0.95)
     mat('cush_s', col=srgb(*SAGE), rough=0.9)
@@ -233,9 +233,9 @@ def kit_looks():
         ph.texture(m, 'snow_02', tile=2.0, tint=srgb(*c), tint_amount=0.9, detail=d, rough=0.7)
     for m, c in (('wall_ext', (246, 246, 244)), ('wall_in', (247, 247, 245))):
         ph.texture(m, 'white_plaster_02', tile=2.0, tint=srgb(*c), tint_amount=0.95, detail=0.18)
-    ph.texture('oak_in', 'laminate_floor_02', tile=2.0, rot=90, tint=srgb(236, 224, 204), tint_amount=0.86, rough=0.85)
-    ph.texture('floor', 'laminate_floor_02', rot=90, tint=srgb(232, 216, 190), tint_amount=0.82, rough=0.9)
-    ph.texture('oak', 'oak_veneer_01', tile=0.9, tint=srgb(230, 212, 184), tint_amount=0.88, rough=0.85, normal=0.6)
+    ph.texture('oak_in', 'laminate_floor_02', tile=2.0, rot=90, tint=srgb(238, 218, 186), tint_amount=0.86, rough=0.85)
+    ph.texture('floor', 'laminate_floor_02', rot=90, tint=srgb(234, 212, 178), tint_amount=0.82, rough=0.9)
+    ph.texture('oak', 'oak_veneer_01', tile=0.9, tint=srgb(232, 206, 168), tint_amount=0.88, rough=0.85, normal=0.6)
     ph.texture('oak_d', 'oak_veneer_01', tile=0.9, rot=90, tint=srgb(202, 176, 140), tint_amount=0.85, rough=0.85, normal=0.6)
     ph.texture('sled', 'oak_veneer_01', tile=0.9, tint=srgb(210, 180, 140), tint_amount=0.85, rough=0.8, normal=0.6)
     ph.texture('roof', 'corrugated_iron_02', tile=1.4, tint=srgb(206, 212, 218), tint_amount=0.9, detail=0.5, rough=0.5)
@@ -645,8 +645,8 @@ def build_storage():
         for row, z0 in ((0, FLOOR + 0.045), (1, zu)):
             nm = f'bask{i}_{row}'
             cx = 0.5 * (exs[i] + exs[i + 1])
-            add(nm, rbox((cx, yw + 0.19, z0 + 0.15), (0.42, 0.32, 0.30), 0.03), 'basket')
-            cols = [['c_sage', 'c_butter', 'c_white'], ['c_blue', 'c_oat', 'c_sage'], ['c_white', 'c_coral', 'c_blue'], ['c_butter', 'c_grey', 'c_sage']][(i + row) % 4]
+            add(nm, rbox((cx, yw + 0.19, z0 + 0.15), (0.42, 0.32, 0.30), 0.03), ['c_sage', 'c_blue', 'c_butter', 'c_white', 'c_blue', 'c_sage', 'c_white', 'c_butter'][i + 4 * row])
+            cols = [['c_white', 'c_butter', 'c_blue'], ['c_butter', 'c_white', 'c_sage'], ['c_blue', 'c_coral', 'c_white'], ['c_sage', 'c_white', 'c_blue']][(i + row) % 4]
             for j, m in enumerate(cols):                   # rolled scarves and gloves peeking over the rim
                 add(nm, tube([(cx - 0.15 + 0.15 * j, yw + 0.10, z0 + 0.31), (cx - 0.15 + 0.15 * j, yw + 0.28, z0 + 0.31)], 0.055, n=10), m)
             STORE.append((nm, None, 'bask', i + 4 * row))
@@ -709,7 +709,7 @@ def build_storage():
     for i, (y0, y1) in enumerate(((-3.35, -2.17), (-2.17, -1.0))):
         nm = f'knee{i}'
         cy = 0.5 * (y0 + y1)
-        add(nm, rbox((-2.62, cy, FLOOR + 0.20), (0.34, 1.0, 0.36), 0.04), 'basket')
+        add(nm, rbox((-2.62, cy, FLOOR + 0.20), (0.34, 1.0, 0.36), 0.04), 'c_blue' if i == 0 else 'c_sage')
         if kp is not None:
             kp.folded(nm, -2.62, cy, FLOOR + 0.30, (0.30, 0.90, 0.07), [SAGE, WHITE, DUSTY] if i == 0 else [BUTTER, (222, 208, 184), SAGE], 3, rng, axis='y')
         STORE.append((nm, None, 'knee', i))
@@ -724,7 +724,8 @@ def build_storage():
         add(nm, box(1.055, yb - 0.025, dz0 + 0.01, 1.49, yb - 0.01, dz1 - 0.12), 'wall_in')
         add(nm, box(1.055, ya + 0.01, dz0 + 0.01, 1.49, yb - 0.01, dz0 + 0.025), 'wall_in')
         add(nm, box(1.03 - 0.025, 0.5 * (ya + yb) - 0.10, dz1 - 0.13, 1.03, 0.5 * (ya + yb) + 0.10, dz1 - 0.10), 'oak_d')   # pull
-        cols = [[SAGE, WHITE, CORAL, DUSTY], [BUTTER, (222, 208, 184), SAGE, WHITE], [DUSTY, WHITE, BUTTER, (176, 180, 186)]][i]
+        cols = [[(108, 156, 118), WHITE, (86, 126, 176), (232, 196, 92)], [(232, 196, 92), (86, 126, 176), WHITE, (108, 156, 118)],
+                [(86, 126, 176), (232, 196, 92), (108, 156, 118), (226, 124, 100)]][i]
         if kp is not None:
             for j in range(2):
                 kp.folded(nm, 1.15 + 0.20 * j, 0.5 * (ya + yb), dz0 + 0.025, (0.18, yb - ya - 0.08, 0.06), cols[j::2] + cols[::-1], 6, rng, axis='y',
@@ -742,10 +743,12 @@ def build_storage():
                 kp.boxed(nm, (-1.28, cy, LZ + 0.03 + 0.065 * j), (0.40, yb - ya - 0.10, 0.06), pr, pal, j)
         elif i == 1 and kp is not None:
             kp.folded(nm, -1.28, cy, LZ + 0.03, (0.40, yb - ya - 0.12, 0.08), [DUSTY, WHITE, SAGE, BUTTER], 5, rng, axis='x')
+        elif kp is not None:
+            fills = ['pasta', 'beans', 'candy', 'lentils', 'rice', 'coffee']
+            for j in range(6):
+                kp.jar(nm, (-1.44 + 0.16 * (j % 3), ya + 0.12 + 0.25 * (j // 3), LZ + 0.03), 0.055, 0.20, fills[j])
         else:
-            add(nm, rbox((-1.28, cy, LZ + 0.18), (0.40, yb - ya - 0.10, 0.30), 0.03), 'basket')
-            for j, m in enumerate(('c_white', 'c_sage', 'c_butter', 'c_blue')):
-                add(nm, ellipsoid((-1.40 + 0.08 * j, cy + 0.06 * (j % 2), LZ + 0.35), (0.05, 0.06, 0.045), 8), m)
+            add(nm, rbox((-1.28, cy, LZ + 0.18), (0.40, yb - ya - 0.10, 0.30), 0.03), 'c_sage')
         STORE.append((nm, None, 'cub', i))
 
 
@@ -769,7 +772,7 @@ def build_fx():
             add(f'puf{k}', ellipsoid((0, 0, 0), (0.5, 0.05, 0.5), 8), 'puff')
     for w in ('a', 'b'):
         for k in range(N_FP):
-            disc_z(f'fp{w}{k}', 0.0, 0.0, 0.0, 0.065, 0.14, 'fprint', 14)
+            disc_z(f'fp{w}{k}', 0.0, 0.0, 0.0, 0.085, 0.17, 'fprint', 14)
     for k in range(N_CRUMB):
         add(f'crm{k}', ellipsoid((0, 0, 0), (0.05, 0.05, 0.04), 7), 'snow')
     # the ghost stair (summer, the wrong way) and the ghost balcony
@@ -845,9 +848,9 @@ WALK_OUT = (30.95, 34.40)
 
 def store_time(kind, i):
     """When each storage piece pops in (in the order the narration names them)."""
-    base = dict(boots=23.40, hats=23.55, bask=21.56, ski=24.00, sled=24.30, jacket=22.05, log=0.0, knee=22.20,
+    base = dict(boots=23.40, hats=23.55, bask=22.88, ski=24.00, sled=24.30, jacket=22.95, log=0.0, knee=23.05,
                 drawer=24.85, cub=26.45)
-    step = dict(boots=0.07, hats=0.07, bask=0.045, ski=0.09, sled=0.0, jacket=0.14, log=0.045, knee=0.12, drawer=0.24, cub=0.14)
+    step = dict(boots=0.07, hats=0.07, bask=0.035, ski=0.09, sled=0.0, jacket=0.10, log=0.045, knee=0.10, drawer=0.24, cub=0.14)
     if kind in ('boots', 'hats'):                  # from the door outward: the nearest cubbies pop first
         i = 3 - i
     return base[kind] + step[kind] * i
@@ -881,8 +884,8 @@ ST = [
     (17.80, 19.55, (look(-2.6, -13.6, 3.0, 0.0, CY0, 2.2, 46), look(-1.8, -12.0, 2.6, 0.0, CY0, 2.0, 46)), True),            # 11 x-ray: the buried front door
     (19.55, 20.15, (look(-1.35, -1.55, 1.55, 0.05, CY0, 1.15, 60), look(-1.20, -1.80, 1.50, 0.05, CY0, 1.15, 60)), True),   # 12 inside: push
     (20.15, 21.55, (look(3.2, -12.4, 2.4, 0.0, CY0, 2.0, 46), look(2.6, -11.2, 2.2, 0.0, CY0, 1.9, 46)), True),               # 13 it won't move (x-ray)
-    (21.55, 22.45, (look(0.2, -1.6, 1.35, 1.7, -3.8, 0.75, 58), look(0.35, -1.95, 1.25, 1.7, -3.8, 0.7, 58)), True),        # 14 baskets and jackets pop
-    (22.45, 23.35, (look(0.45, 2.45, 1.65, -0.9, -1.8, 1.5, 62), look(0.30, 2.05, 1.95, -0.9, -1.2, 2.3, 62)), True),       # 14b to the ladder, climbing
+    (21.55, 22.85, (look(0.35, -1.30, 3.85, -0.2, 3.4, 0.7, 82), look(0.05, -1.40, 3.70, -0.4, 3.4, 0.6, 80)), True),       # 14 the whole room: glass gable, stove, sofa
+    (22.85, 23.35, (look(0.45, 2.45, 1.75, -0.9, -1.8, 1.5, 62), look(0.35, 2.15, 1.95, -0.9, -1.4, 2.1, 62)), True),       # 14b climbing; the packed south wall pops
     (23.35, 23.95, (look(-0.4, -1.45, 1.30, -1.8, -3.8, 0.55, 58), look(-0.55, -1.75, 1.20, -1.8, -3.8, 0.55, 58)), True),  # 15 the boots and hats pop
     (23.95, 24.55, (look(-0.3, -1.6, 1.45, 2.6, -2.2, 1.3, 58), look(-0.1, -1.7, 1.40, 2.6, -2.0, 1.3, 58)), True),         # 15b the skis (and the sled opposite)
     (24.55, 26.35, (look(-0.85, -3.30, 4.75, 1.00, -2.50, 2.95, 64), look(-0.80, -3.10, 4.85, 1.00, -2.30, 2.90, 64)), True),  # 16 the loft drawers
@@ -1647,7 +1650,7 @@ def _ghost_shader(m, alpha_fn, fail_fn, nfr, fps):
     pr = N.new('ShaderNodeBsdfPrincipled'); pr.inputs['Roughness'].default_value = 0.35
     fv = N.new('ShaderNodeValue'); _key_series(fv.outputs[0], fail_fn, nfr, fps)
     mc = N.new('ShaderNodeMix'); mc.data_type = 'RGBA'
-    mc.inputs[6].default_value = (0.62, 0.80, 1.0, 1.0); mc.inputs[7].default_value = (1.0, 0.50, 0.40, 1.0)
+    mc.inputs[6].default_value = (0.62, 0.80, 1.0, 1.0); mc.inputs[7].default_value = (0.90, 0.95, 1.0, 1.0)
     L.new(fv.outputs[0], mc.inputs['Factor'])
     L.new(mc.outputs[2], pr.inputs['Base Color']); L.new(mc.outputs[2], pr.inputs['Emission Color'])
     pr.inputs['Emission Strength'].default_value = 0.55
@@ -1693,6 +1696,18 @@ def _glass_shader(m):
     mx = N.new('ShaderNodeMixShader')
     L.new(fr.outputs['Fac'], mx.inputs['Fac']); L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(gl.outputs['BSDF'], mx.inputs[2])
     L.new(mx.outputs['Shader'], o.inputs['Surface'])
+
+
+def _no_bounce(m):
+    """The lawn looks green to the camera, but bounces neutral light, so the white walls stay white."""
+    nt, N, L, out, src = _surface(m)
+    if src is None:
+        return
+    lp = N.new('ShaderNodeLightPath')
+    gr = N.new('ShaderNodeBsdfDiffuse'); gr.inputs['Color'].default_value = (0.42, 0.44, 0.44, 1)
+    mx = N.new('ShaderNodeMixShader')
+    L.new(lp.outputs['Is Camera Ray'], mx.inputs['Fac']); L.new(gr.outputs['BSDF'], mx.inputs[1]); L.new(src, mx.inputs[2])
+    L.new(mx.outputs['Shader'], out.inputs['Surface'])
 
 
 def _snow_grass(m, nfr, fps):
@@ -1751,6 +1766,7 @@ def world_hook(bpy, sc, world):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _snow_grass(m, nfr, fps)
+            _no_bounce(m)
     for nm, k in (('snowx_sec', 0.0), ('snowx_top', 0.0), ('snowx_line', 0.0)):
         m = bpy.data.materials.get(nm)
         if m is not None:
