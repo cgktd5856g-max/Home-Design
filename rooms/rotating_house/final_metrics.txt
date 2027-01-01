@@ -1,0 +1,132 @@
+== hh_metrics (long)
+out/rotating_house_long.mp4
+  ok  dmed    10.9  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.54  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   8.29  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      161  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.25  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    26.1  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     42.4  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:142 1:154 2:162 3:165 4:167 5:166 6:147 7:141 8:161 9:151 10:152 11:154 12:169 13:167 14:147 15:166 16:175 17:183 18:179 19:173 20:161 21:142 22:153 23:151 24:144 25:164 26:150 27:160 28:184 29:162 30:152 31:144 32:146 33:172 34:167 35:168 36:171 37:172 38:164 39:163 40:151 41:158 42:155
+min second: 140 at 7 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 33 (worst 1.24%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 42.400000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/rotating_house/work
+landing        time   nearest sound   offset
+hook           0.05    0.045       -5 ms
+rumble         2.43    2.499      +69 ms
+cut            2.43    2.499      +69 ms
+cut            4.02    3.826     -194 ms
+house          4.24    3.826     -414 ms
+wheel0         4.77    4.764       -6 ms
+wheel1         4.84    4.834       -3 ms
+wheel2         4.90    4.919      +16 ms
+wheel3         4.97    4.919      -51 ms
+wheel4         5.04    5.034       -3 ms
+wheel5         5.10    5.103       +0 ms
+wheel6         5.17    5.173       +3 ms
+wheel7         5.24    5.253      +16 ms
+wheel8         5.30    5.298       -5 ms
+wheel9         5.37    5.368       -2 ms
+wheel10        5.44    5.433       -4 ms
+wheel11        5.50    5.498       -5 ms
+wheel12        5.57    5.567       -3 ms
+wheel13        5.64    5.632       -5 ms
+wheel14        5.70    5.702       -1 ms
+wheel15        5.77    5.767       -3 ms
+cut            6.27    6.420     +150 ms
+rumble         8.00    7.817     -183 ms
+cut            8.10    7.817     -283 ms
+house          9.74    9.733       -7 ms
+house          9.76    9.733      -27 ms
+cut            9.87    9.873       +3 ms
+pinion        10.05   10.047       -3 ms
+pinion        10.27   10.262       -8 ms
+pinion        10.49   10.481       -9 ms
+pinion        10.71   10.701       -9 ms
+pinion        10.93   10.925       -5 ms
+pinion        11.15   11.145       -5 ms
+pinion        11.37   11.364       -6 ms
+pinion        11.59   11.584       -6 ms
+cut           11.85   11.584     -266 ms
+riser         13.75   14.856    +1106 ms
+cut           13.75   14.856    +1106 ms
+house         15.12   14.891     -229 ms
+cut           15.35   14.891     -459 ms
+wm            16.18   16.173       -7 ms
+cut           16.96   16.173     -787 ms
+cut           18.45   19.441     +991 ms
+glint         19.45   19.441       -9 ms
+glint         19.47   19.441      -29 ms
+cut           20.47   20.878     +408 ms
+house         21.92   21.985      +65 ms
+cut           22.05   22.090      +40 ms
+rumble        23.00   23.003       +3 ms
+cut           23.86   23.661     -199 ms
+cut           26.30   26.126     -174 ms
+riser         27.70   27.732      +32 ms
+cut           27.72   27.732      +12 ms
+roof          27.74   27.732       -8 ms
+roof          28.24   27.732     -508 ms
+cut           29.30   29.693     +393 ms
+bw_d0_0       29.70   29.693       -7 ms
+bw_d0_1       29.79   29.777       -8 ms
+bw_d0_2       29.87   29.862       -8 ms
+bw_d1_0       29.95   29.947       -8 ms
+bw_d1_1       30.04   30.032       -8 ms
+bw_d1_2       30.12   30.117       -8 ms
+bw_d2_0       30.21   30.201       -9 ms
+bw_d2_1       30.30   30.286       -9 ms
+bw_d2_2       30.38   30.371       -9 ms
+cut           30.90   31.234     +334 ms
+lb_r1_2       31.24   31.234       -6 ms
+lb_r1_4       31.33   31.324       -6 ms
+lb_r2_0       31.42   31.414       -6 ms
+lb_r2_2       31.51   31.503       -7 ms
+lb_r2_4       31.60   31.598       -2 ms
+cut           32.02   32.267     +247 ms
+sk_r1_1       32.27   32.267       -3 ms
+sk_r1_3       32.37   32.366       -4 ms
+sk_r2_0       32.47   32.466       -4 ms
+sk_r2_2       32.57   32.566       -4 ms
+sk_r2_4       32.67   32.666       -4 ms
+cut           32.92   33.135     +215 ms
+ls_r1_2       33.14   33.135       -5 ms
+ls_r2_0       33.24   33.234       -6 ms
+ls_lid0       33.31   33.304       -6 ms
+ls_r2_1       33.34   33.304      -36 ms
+ls_lid1       33.41   33.404       -6 ms
+ls_r2_2       33.44   33.434       -6 ms
+ls_lid2       33.51   33.504       -6 ms
+cut           33.90   33.504     -396 ms
+k2_sh2_2      34.61   34.601       -9 ms
+k2_d0_0       34.73   34.721       -9 ms
+k2_d0_1       34.85   34.841       -9 ms
+k2_d0_2       34.97   34.961       -9 ms
+k2_d1_0       35.09   35.085       -5 ms
+k2_d1_1       35.21   35.205       -5 ms
+k2_d1_2       35.33   35.325       -5 ms
+k2_d2_0       35.45   35.444       -6 ms
+k2_d2_1       35.57   35.564       -6 ms
+cut           35.62   35.564      -56 ms
+k2_d2_2       35.69   35.684       -6 ms
+k1_sh2_2      35.86   35.854       -6 ms
+cut           37.32   37.141     -179 ms
+payoff        37.57   37.565       -5 ms
+switch        38.45   38.443       -7 ms
+cut           38.62   38.443     -177 ms
+house         38.72   38.877     +157 ms
+cut           39.70   39.705       +5 ms
+rumble        40.45   40.463      +13 ms
+cut           40.45   40.463      +13 ms
+house         40.47   40.463       -7 ms
+-rw-r--r-- 1 root root 42021695 Jan  1 23:17 out/rotating_house_long.mp4
+-rw-r--r-- 1 root root 41983645 Jan  1 23:23 out/rotating_house_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   191731 Jan  1 23:23 out/rotating_house_still.jpg
