@@ -659,6 +659,14 @@ def build(cfg, sfx_only=False):
             if s.get('muffle'):
                 x = lp(x, 900) * 2.0
             add(sfx, x, t, g)
+        elif k == 'sd_crunch':                 # snow-door cabin: a footstep in deep snow, a soft packed crunch
+            n = int(0.16 * SR)
+            x = np.zeros(n)
+            for dt_, gg in ((0.0, 0.6), (0.025, 1.0), (0.06, 0.7), (0.10, 0.35)):
+                m_ = int(0.05 * SR); i0 = int(dt_ * SR)
+                x[i0:i0 + m_] += gg * bp(rng.standard_normal(m_), 700, 3200) * np.exp(-t_arr(m_) / 0.018)
+            x += 0.5 * lp(rng.standard_normal(n), 320) * np.exp(-t_arr(n) / 0.05)
+            add(sfx, x, t, g)
         elif k == 'cut':                       # explainer: a whoosh ending on a hard camera cut at t
             w, L = ex_cut(s.get('len', 0.22)); add(sfx, w, t - L, g)
         elif k == 'hit':                       # explainer: the hook or reveal boom at t
@@ -803,6 +811,8 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='tr_wind', gain=0.30 + 0.4 * a, dur=e.get('dur', 1.8))
         elif k == 'fr_crunch':
             sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
+        elif k == 'sd_crunch':
+            sfx = dict(kind='sd_crunch', gain=0.30 + 0.3 * a)
         elif k == 'kr_chalk':
             sfx = dict(kind='kr_chalk', gain=0.30 + 0.3 * a, dur=e.get('dur', 0.22))
         elif k in ('bp_splash', 'bp_clang'):
