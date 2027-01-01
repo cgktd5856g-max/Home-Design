@@ -254,7 +254,7 @@ def materials():
     mat('clay', tex=3, col=srgb(214, 210, 200), p=(0.05,))
     mat('sand', tex=3, col=srgb(226, 224, 216), p=(0.05,))
     mat('gravel', tex=3, col=srgb(210, 206, 196), p=(0.16,))
-    mat('dirt_in', tex=3, col=srgb(210, 196, 172), p=(0.05,))
+    mat('dirt_in', tex=3, col=srgb(212, 210, 204), p=(0.05,))
     mat('base', col=srgb(236, 236, 234), rough=0.9)
     mat('concrete', tex=3, col=srgb(222, 222, 218), p=(0.04,))
     mat('conc_cut', tex=3, col=srgb(206, 208, 206), p=(0.05,))
@@ -274,7 +274,7 @@ def materials():
     mat('acr_cut', col=srgb(150, 196, 236), rough=0.1, f0=0.05, glossy=True, emis=(0.10, 0.18, 0.24))
     mat('acr_edge', col=srgb(*DUSTY), rough=0.3, emis=(0.35, 0.55, 0.95))
     mat('steel', col=srgb(150, 158, 166), rough=0.25, f0=0.35, glossy=True)
-    mat('rebar', col=srgb(*DUSTY), rough=0.35, emis=(0.30, 0.50, 0.95))
+    mat('rebar', col=srgb(70, 96, 132), rough=0.35, f0=0.2, glossy=True, emis=(0.10, 0.20, 0.45))
     mat('ghost', col=srgb(170, 210, 240), rough=0.5, emis=(0.30, 0.50, 0.80))
     mat('ghost_e', col=srgb(150, 200, 245), rough=0.5, emis=(0.6, 1.0, 1.6))
     mat('arrow', col=srgb(190, 225, 250), rough=0.5, emis=(0.7, 1.1, 1.6))
@@ -321,7 +321,7 @@ def kit_looks():
     ph.texture('topsoil', 'brown_mud_dry', tile=1.4, tint=srgb(200, 180, 150), tint_amount=0.92, detail=0.3, rough=0.95)
     ph.texture('clay', 'excavated_soil_wall', tile=2.4, tint=srgb(218, 214, 204), tint_amount=0.95, detail=0.18, rough=0.95)
     ph.texture('sand', 'excavated_soil_wall', tile=1.8, tint=srgb(230, 228, 220), tint_amount=0.95, detail=0.16, rough=0.95)
-    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(214, 208, 196), tint_amount=0.94, detail=0.24, rough=0.95)
+    ph.texture('dirt_in', 'excavated_soil_wall', tile=2.0, tint=srgb(214, 212, 206), tint_amount=0.95, detail=0.22, rough=0.95)
     ph.texture('gravel', 'sandy_gravel', tile=1.1, tint=srgb(222, 216, 204), tint_amount=0.9, detail=0.5)
     ph.texture('concrete', 'concrete_floor_02', tile=1.2, tint=srgb(224, 224, 220), tint_amount=0.92, detail=0.5, normal=0.8)
     ph.texture('conc_cut', 'concrete_floor_02', tile=0.9, tint=srgb(210, 212, 210), tint_amount=0.92, detail=0.6, normal=0.8)
@@ -544,7 +544,7 @@ BOX_X0, BOX_X1, BOX_Y0, BOX_Y1 = RX0 - WT, RX1 + WT, RY0 - WT, RY1 + WT
 WALL_STAGES = 3
 
 
-def rebar_grid(inst, pts0, pts1, nu, nv, r=0.012):
+def rebar_grid(inst, pts0, pts1, nu, nv, r=0.020):
     """Bars on the plane spanned by corner points: a grid of nu x nv bars."""
     p00, p10, p01 = (np.array(p, float) for p in (pts0[0], pts0[1], pts1))
     eu, ev = p10 - p00, p01 - p00
@@ -589,9 +589,9 @@ def build_box():
     add('rin', rect_ring(WIN[0], WIN[1], HOLE_R + 0.09, RX0, RY0, RX1, RY1, CZ - e, (0, 0, -1)), 'ceil_in')
     # steel cage inside the walls (glows in x-ray)
     y_w, x_w = (RY1 + BOX_Y1) / 2, None
-    rebar_grid('bcage', ((BOX_X0 + 0.08, y_w, FZ), (BOX_X1 - 0.08, y_w, FZ)), (BOX_X0 + 0.08, y_w, CZ), 22, 9)
+    rebar_grid('bcage', ((BOX_X0 + 0.08, y_w, FZ), (BOX_X1 - 0.08, y_w, FZ)), (BOX_X0 + 0.08, y_w, CZ), 14, 6)
     for xw in ((BOX_X0 + RX0) / 2, (RX1 + BOX_X1) / 2):
-        rebar_grid('bcage', ((xw, 0.0, FZ), (xw, BOX_Y1 - 0.08, FZ)), (xw, 0.0, CZ), 16, 9)
+        rebar_grid('bcage', ((xw, 0.0, FZ), (xw, BOX_Y1 - 0.08, FZ)), (xw, 0.0, CZ), 10, 6)
     rebar_grid('bcage', ((BOX_X0 + 0.08, 0.05, FSZ + 0.15), (BOX_X1 - 0.08, 0.05, FSZ + 0.15)), (BOX_X0 + 0.08, BOX_Y1 - 0.08, FSZ + 0.15), 22, 16, r=0.010)
     # the roof slab (the pool floor above the room) with the round hole
     slab_with_hole('roof', BOX_X0, 0.0, BOX_X1, BOX_Y1, CZ, PFZ, WIN[0], WIN[1], HOLE_R, 'concrete')
@@ -977,6 +977,16 @@ def build_bed():
     for k, px in enumerate((-0.38, 0.38)):
         pillow('pillows', (px, y1 - 0.22, MAT_Z + 0.13), (0.62, 0.15, 0.40), -1.15, 'pillow')
     pillow('pillows', (0.0, y1 - 0.38, MAT_Z + 0.11), (0.42, 0.12, 0.28), -1.05, 'cush_b')
+    # a wide drawer under the bed foot, packed with folded towels
+    za, zb = FZ + 0.07, BED_Z - 0.02
+    bx('bdr', -0.68, y0 - 0.024, za, 0.68, y0 - 0.004, zb, 'oak_x')
+    bx('bdr', -0.64, y0 - 0.004, za, 0.64, y0 + 0.52, za + 0.012, 'oak_x')
+    for xx in (-0.64, 0.625):
+        bx('bdr', xx, y0 - 0.004, za + 0.012, xx + 0.015, y0 + 0.52, zb - 0.04, 'oak_y')
+    add('bdr', tube([(-0.12, y0 - 0.026, zb - 0.05), (-0.12, y0 - 0.05, zb - 0.05), (0.12, y0 - 0.05, zb - 0.05), (0.12, y0 - 0.026, zb - 0.05)], 0.007, 8), 'handle')
+    rng = np.random.default_rng(77)
+    for q, (xc, cols) in enumerate(((-0.42, [SAGE, WHITE]), (0.0, [DUSTY, (184, 204, 224)]), (0.42, [BUTTER, WHITE]))):
+        kp.folded('bdr', xc, y0 + 0.24, za + 0.012, (0.36, 0.40, 0.05), cols, 3, rng)
 
 
 def build_sofa():
@@ -1037,6 +1047,12 @@ def build_cabinet():
                 pal, sd = calm(30 + c * 7 + lv * 3 + g)
                 kp.boxed(nm, (x0 + 0.20, (ya + yb) / 2 + 0.01 * (g - 1), zb + 0.002 + g * 0.078), (0.36, yb - ya - 0.04 - 0.03 * (g % 2), 0.074),
                          print_=['geo', 'stripes', 'dots'][g], palette=pal, seed=sd + 13 * g + c)
+    # two doors over the cubbies (they swing open to show the games)
+    ym = (y0 + y1) / 2
+    bx('cdoor0', x0 - 0.022, y0 + 0.004, FZ + 0.065, x0 - 0.004, ym - 0.004, CAB_Z - 0.035, 'oak_y')
+    bx('cdoor1', x0 - 0.022, ym + 0.004, FZ + 0.065, x0 - 0.004, y1 - 0.004, CAB_Z - 0.035, 'oak_y')
+    for k, yy in ((0, ym - 0.06), (1, ym + 0.06)):
+        add(f'cdoor{k}', tube([(x0 - 0.024, yy, FZ + 0.42), (x0 - 0.05, yy, FZ + 0.42), (x0 - 0.05, yy, FZ + 0.26), (x0 - 0.024, yy, FZ + 0.26)], 0.007, 8), 'handle')
     # the lamp on the stone top (base, stem, shade)
     lx, ly = x0 + 0.20, y1 - 0.22
     add('lamp', lathe(rk.rprof(0.08, CAB_Z, CAB_Z + 0.20, 0.04), 28, (lx, ly)), 'lamp_base')
@@ -1217,7 +1233,9 @@ CAB_T = 32.80
 SOFA_T = 33.30
 DR_T = [(33.70, 34.05), (34.35, 34.70)]
 DR_CLOSE = 36.6
-LAMP_T = 35.98
+LAMP_T = 36.40
+CDOOR_T = (35.86, 36.18)
+BDR_T = (32.86, 33.14)
 PAYOFF = 37.20
 FINAL_T = 40.09
 
@@ -1234,7 +1252,7 @@ def built(t, t0):
 def front_on(t):
     if REST:
         return False
-    return t < CUT_T[1] or (26.25 <= t < 27.40) or (28.93 <= t < 38.60)
+    return t < CUT_T[1] or (26.25 <= t < 27.40) or (28.93 <= t < 38.45)
 
 
 # ------------------------------------------------------------------------------------------- camera
@@ -1265,7 +1283,7 @@ ST = [
     (16.40, 17.56, (look(0.9, -0.9, 6.8, 0.0, 2.2, -1.6, 50), look(0.5, 0.2, 5.6, 0.0, 2.2, -1.6, 50)), True),                           # 11 coping, the empty pool
     (17.56, 18.95, (look(1.75, 0.75, -0.62, WX, WY, -1.45, 60), look(1.40, 1.00, -0.88, WX, WY, -1.45, 60)), True),                       # 12 the dome goes in
     (18.95, 20.15, (look(0.95, 0.65, -1.30, WX, WY, -1.45, 56), look(0.62, 0.95, -1.34, WX, WY, -1.45, 56)), True),                       # 13 x-ray cut: thickness
-    (20.15, 21.45, (look(0.62, 1.98, -1.10, WX + 0.08, WY + 0.04, -1.30, 40), look(0.30, 2.14, -1.20, WX + 0.05, WY + 0.04, -1.30, 40)), True),         # 14 thicker than a hand
+    (20.15, 21.45, (look(0.42, 1.70, -1.27, WX + 0.06, WY, -1.31, 30), look(0.22, 1.86, -1.29, WX + 0.04, WY, -1.31, 30)), True),         # 14 thicker than a hand
     (21.45, 23.05, (look(2.6, -4.2, -0.5, WX, WY, -1.35, 56), look(2.0, -3.8, -0.8, WX, WY, -1.40, 56)), True),                           # 15 the water fills
     (23.05, 24.10, (look(1.6, -2.9, -0.95, WX, WY, -1.35, 56), look(0.9, -2.3, -1.20, WX, WY, -1.40, 56)), True),
     (24.10, 25.13, (look(-1.1, -0.9, -1.05, WX, WY, -1.42, 52), look(-0.7, -0.5, -1.22, WX, WY, -1.42, 52)), True),                         # 16 the pressure arrows
@@ -1279,10 +1297,10 @@ ST = [
     (33.27, 34.60, (look(0.35, 0.25, F + 1.65, -1.70, 1.40, F + 0.20, 60), look(0.05, 0.45, F + 1.50, -1.70, 1.40, F + 0.20, 60)), True),   # 24 the sofa drawers
     (34.60, 35.75, (look(-0.55, 0.55, F + 1.40, -1.55, 0.95, F + 0.20, 56), look(-0.75, 1.05, F + 1.30, -1.55, 1.40, F + 0.20, 56)), True),  # 25 into a drawer
     (35.75, 37.20, (look(0.95, 0.60, F + 1.35, 2.35, 2.30, F + 0.85, 58), look(1.30, 0.85, F + 1.30, 2.35, 2.30, F + 0.85, 58)), True),   # 26 the lamp
-    (37.20, 38.60, (look(1.75, 2.20, F + 0.90, 0.05, 3.20, -2.92, 80), look(1.60, 2.36, F + 0.95, 0.05, 3.20, -2.88, 80)), True),       # 27 payoff: on the bed
-    (38.60, FINAL_T, (look(1.5, -2.9, -2.1, 0.0, 2.4, -2.35, 60), look(1.0, -2.5, -2.2, 0.0, 2.4, -2.35, 60)), True),                       # 28 payoff: the section
-    (FINAL_T, 41.55, (look(8.8, -9.8, 5.2, 1.4, 2.2, -2.0, 50), look(6.4, -11.0, 4.0, 1.0, 2.2, -2.1, 50)), True),
-    (41.55, DUR, (look(-5.8, -8.6, 2.6, 0.2, 2.2, -2.2, 52), look(-3.6, -7.6, 1.6, 0.4, 2.2, -2.4, 52)), True),                         # 29 final wide
+    (37.20, 38.45, (look(0.55, 3.36, F + 0.92, WX, WY - 0.10, -1.10, 74), look(0.48, 3.26, F + 1.00, WX, WY - 0.10, -1.10, 74)), True),       # 27 payoff: on the bed
+    (38.45, FINAL_T, (look(1.1, -1.9, -3.0, 0.0, 2.6, -2.75, 62), look(0.7, -1.5, -3.05, 0.0, 2.6, -2.75, 62)), True),                       # 28 payoff: the section
+    (FINAL_T, 41.55, (look(7.0, -8.6, 2.4, 1.2, 2.2, -2.4, 52), look(5.2, -9.4, 1.5, 0.9, 2.2, -2.5, 52)), True),
+    (41.55, DUR, (look(-5.2, -7.8, 1.2, 0.2, 2.2, -2.5, 54), look(-3.2, -7.0, 0.4, 0.3, 2.2, -2.7, 54)), True),                         # 29 final wide
 ]
 PAN = 5.0
 SHAKES = [(0.05, 0.6), (FLOOR_T, 0.7), (ROOF_T, 0.8)]
@@ -1324,7 +1342,7 @@ def camera(t):
             if i == 0:
                 s = 0.5 * u + 0.5 * (1 - (1 - u) ** 2)
                 c = _pose(a, b, s)
-                c['yaw'] += 35.0 * (1 - (1 - u) ** 2) - 35.0
+                c['yaw'] += 20.0 * (1 - (1 - u) ** 2) - 20.0
                 return shake(c, t)
             elif i == 1:
                 s = smooth(u) * 0.35 + 0.65 * (1 - (1 - u) ** 3)
@@ -1524,9 +1542,9 @@ def swim_pose(ph_):
     return q
 
 
-SWIMS = [(-0.55, 1.75, (-2.5, 2.48), (2.5, 2.74)),     # (t0, t1, start xy, end xy) on the real clock
+SWIMS = [(-1.25, 1.55, (-2.3, 2.48), (2.3, 2.74)),     # (t0, t1, start xy, end xy) on the real clock
          (3.0, 6.0, (-2.4, 3.1), (2.6, 2.2)),
-         (36.8, 39.4, (-2.2, 2.45), (2.0, 2.75)),
+         (36.6, 39.4, (-2.1, 2.45), (2.0, 2.75)),
          (39.4, 43.6, (2.9, 3.3), (-2.2, 1.9))]
 
 
@@ -2001,6 +2019,40 @@ def timeline():
         evd(DR_T[k][0] + 0.02, f'dr{k}', 0.55, 'swish')
         evd(DR_T[k][1], f'drc{k}', 0.6, 'clunk', f0=84)
     ev(LAMP_T, 'lamp', 0.7, 'click')
+    x0c, x1c, y0c, y1c = CAB
+
+    def cdoor_f(k):
+        hy = y0c + 0.004 if k == 0 else y1c - 0.004
+        sg = 1 if k == 0 else -1
+
+        def f(t):
+            tt = remap(t)
+            if not REST and tt < CAB_T - 0.24:
+                return I4, False
+            M0 = T(0, 0, land_z(tt, CAB_T, 0.24, 0.9, 0.03)) if not REST else I4
+            a = 0.0
+            if (not REST) and CDOOR_T[0] <= tt < 36.95:
+                u = c01((tt - CDOOR_T[0]) / (CDOOR_T[1] - CDOOR_T[0]))
+                a = 100.0 * eob(u, 0.5)
+            return M0 @ about((x0c - 0.013, hy, 0), R('z', math.radians(sg * a))), True
+        return f
+    for k in range(2):
+        tl.custom(f'cdoor{k}', cdoor_f(k))
+    evd(CDOOR_T[0] + 0.02, 'cdoor', 0.5, 'swish')
+    ev(CDOOR_T[1], 'cdoor_clack', 0.5, 'clack')
+
+    def bdr_f(t):
+        tt = remap(t)
+        if not REST and tt < BED_T - 0.26:
+            return I4, False
+        M0 = T(0, 0, land_z(tt, BED_T, 0.26, 1.2, 0.03)) if not REST else I4
+        o = 0.0
+        if (not REST) and BDR_T[0] <= tt < 36.9:
+            o = 0.46 * eob(c01((tt - BDR_T[0]) / (BDR_T[1] - BDR_T[0])), 0.5)
+        return M0 @ T(0, -o, 0), True
+    tl.custom('bdr', bdr_f)
+    evd(BDR_T[0] + 0.02, 'bdr', 0.45, 'swish')
+    evd(BDR_T[1], 'bdr_c', 0.5, 'clunk', f0=90)
     evd(LAMP_T + 0.04, 'lamp_ding', 0.4, 'chime2')
     # the payoff and the cuts
     ev(PAYOFF, 'payoff', 1.0, 'hit')
@@ -2426,7 +2478,7 @@ def world_hook(bpy, sc, world):
             sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, -0.28), (1.20, -0.28), (1.60, 0.0), (26.20, 0.0), (26.30, 0.15), (27.35, 0.15), (27.45, 0.0), (28.88, 0.0), (28.98, 0.28), (38.55, 0.28), (38.65, 0.0), (43.0, 0.0)]                  # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, -0.28), (1.20, -0.28), (1.60, 0.0), (26.20, 0.0), (26.30, 0.15), (27.35, 0.15), (27.45, 0.0), (28.88, 0.0), (28.98, 0.28), (38.40, 0.28), (38.45, 0.0), (43.0, 0.0)]                  # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
