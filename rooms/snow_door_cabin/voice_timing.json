@@ -1,0 +1,56 @@
+[
+ {
+  "i": 0,
+  "text": "Why does this cabin have a door... three metres up the wall?",
+  "t0": 0.08,
+  "t1": 3.429
+ },
+ {
+  "i": 1,
+  "text": "In summer, it looks useless. No stairs, no balcony. Just a door to thin air.",
+  "t0": 3.649,
+  "t1": 8.684
+ },
+ {
+  "i": 2,
+  "text": "But this cabin sits high in the mountains, where winter brings metres of snow.",
+  "t0": 8.904,
+  "t1": 13.256
+ },
+ {
+  "i": 3,
+  "text": "One big storm after another, and the snow piles up past the windows.",
+  "t0": 13.476,
+  "t1": 17.679
+ },
+ {
+  "i": 4,
+  "text": "Now the front door is buried. Push it, and it won't even move.",
+  "t0": 17.899,
+  "t1": 21.44
+ },
+ {
+  "i": 5,
+  "text": "So you climb the ladder to the loft, past the boots, the skis and the winter gear.",
+  "t0": 21.66,
+  "t1": 26.225
+ },
+ {
+  "i": 6,
+  "text": "Open the high door, and the snow is right there, level with your feet.",
+  "t0": 26.445,
+  "t1": 30.371
+ },
+ {
+  "i": 7,
+  "text": "You just step out... and walk away, right on top of the snow.",
+  "t0": 30.84,
+  "t1": 34.296
+ },
+ {
+  "i": 8,
+  "text": "A door to nowhere in summer. The only way out in winter. Smart, right?",
+  "t0": 34.516,
+  "t1": 38.953
+ }
+]

@@ -1,0 +1,14 @@
+.render/snow_door_cabin/snow_preview.mp4
+  ok  dmed     9.3  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.47  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     1.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.02  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      173  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.23  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    25.8  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     41.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second brightness: 0:145 1:181 2:201 3:183 4:142 5:153 6:152 7:148 8:145 9:152 10:157 11:160 12:176 13:189 14:200 15:190 16:185 17:194 18:197 19:168 20:184 21:177 22:141 23:149 24:155 25:169 26:152 27:165 28:174 29:167 30:167 31:160 32:186 33:186 34:194 35:201 36:200 37:185 38:183 39:186 40:186
+min second: 141 at 22 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 6 (worst 1.12%)

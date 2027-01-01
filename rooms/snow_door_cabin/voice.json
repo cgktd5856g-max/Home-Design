@@ -1,0 +1,38 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "Why does this cabin have a door... three metres up the wall?",
+   "gain": 1.5
+  },
+  {
+   "text": "In summer, it looks useless. No stairs, no balcony. Just a door to thin air."
+  },
+  {
+   "text": "But this cabin sits high in the mountains, where winter brings metres of snow."
+  },
+  {
+   "text": "One big storm after another, and the snow piles up past the windows."
+  },
+  {
+   "text": "Now the front door is buried. Push it, and it won't even move."
+  },
+  {
+   "text": "So you climb the ladder to the loft, past the boots, the skis and the winter gear."
+  },
+  {
+   "text": "Open the high door, and the snow is right there, level with your feet."
+  },
+  {
+   "text": "You just step out... and walk away, right on top of the snow.",
+   "t": 30.84
+  },
+  {
+   "text": "A door to nowhere in summer. The only way out in winter. Smart, right?"
+  }
+ ]
+}
