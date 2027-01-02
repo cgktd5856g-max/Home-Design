@@ -777,7 +777,7 @@ def build_bedwall():
             for j, (pr, pl) in enumerate((('geo', 'pastel'), ('dots', 'fresh'), ('stripes', 'pastel'))):
                 kp.boxed(nm, (cx, yw - 0.17, z + 0.075 * j), (cw - 0.10, 0.28, 0.07), pr, pl, 20 + j + 3 * i)
         elif kp is not None:
-            kp.books(nm, cx - cw / 2 + 0.03, yw - 0.32, z, 9, rng, along='x', depth=0.26, h=(0.19, 0.24), pal=pal)
+            kp.books(nm, cx - cw / 2 + 0.02, yw - 0.32, z, 14, rng, along='x', depth=0.26, h=(0.20, 0.25), pal=pal)
         else:
             add(nm, box(cx - 0.2, yw - 0.3, z, cx + 0.2, yw - 0.05, z + 0.2), 'c_sage')
         STORE.append((nm, 'cubby', i))
@@ -999,7 +999,7 @@ BEDWALL_T = 28.26
 BED_FOLD = (28.95, 29.72)
 BEDDING_T = 29.76
 BOOK_T0 = 28.40
-CUBBY_T0 = 29.93
+CUBBY_T0 = 28.32
 BDR_T = (31.02, 31.28)
 KBASE_T, KTOP_T, SINK_T, TAP_T, HOB_T = 32.52, 32.62, 33.20, 33.30, 33.40
 KSH_T = [32.68, 32.73, 32.78]
@@ -1704,7 +1704,7 @@ def timeline():
         if kind in ('bdrawer', 'kdrawer'):
             continue
         cb = base_c(nm)
-        t1 = dict(bedding=BEDDING_T + 0.03 * i, books=BOOK_T0 + 0.09 * i, cubby=CUBBY_T0 + 0.045 * i, pegs=PEG_T + 0.10 * i,
+        t1 = dict(bedding=BEDDING_T + 0.03 * i, books=BOOK_T0 + 0.09 * i, cubby=CUBBY_T0 + 0.03 * i, pegs=PEG_T + 0.10 * i,
                   jar=JAR_T0 + 0.03 * i, mug=MUG_T0 + 0.03 * i, pack=PACK_T0 + 0.035 * i, kitem=PACK_T0 + 0.30, logs=LOGS_T + 0.08)[kind]
         if kind == 'logs':
             continue
