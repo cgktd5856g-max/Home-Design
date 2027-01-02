@@ -670,13 +670,18 @@ def build_pantograph():
         if j < 4:
             parts.append(box(hx - gw, hy - 0.035, zb, hx + gw, hy + 0.035, zt - dep))
         add(f'groove{j}', cat(parts), 'carbon')
+        zf = zt - dep if j < 4 else zb
+        ol = [box(hx - gw - 0.004, hy + 0.036, zf, hx - gw + 0.002, hy + 0.040, zt),
+              box(hx + gw - 0.002, hy + 0.036, zf, hx + gw + 0.004, hy + 0.040, zt),
+              box(hx - gw, hy + 0.036, zf - 0.003, hx + gw, hy + 0.040, zf + 0.002)]
+        add(f'groove{j}', cat(ol), 'outline')
     # the glows and bands (all riding the head)
     sh = []
     for (xa, xb, ya, yb, za, zb_) in ((-0.83, 0.83, -0.062, -0.052, zb - 0.005, zt + 0.012), (-0.83, 0.83, 0.052, 0.062, zb - 0.005, zt + 0.012),
                                        (-0.83, -0.82, -0.062, 0.062, zb - 0.005, zt + 0.012), (0.82, 0.83, -0.062, 0.062, zb - 0.005, zt + 0.012)):
         sh.append(box(hx + xa, hy + ya, za, hx + xb, hy + yb, zb_))
     add('outline', cat(sh), 'outline')
-    add('arc', ellipsoid((hx, hy, zt + 0.02), (0.16, 0.06, 0.07), 10), 'spark')
+    add('arc', ellipsoid((hx, hy, zt + 0.02), (0.045, 0.03, 0.03), 10), 'cglow')
     add('cglow', ellipsoid((hx, hy, zt + 0.004), (0.07, 0.05, 0.022), 10), 'cglow')
     add('gspot', ellipsoid((hx, hy, zt + 0.002), (0.05, 0.04, 0.004), 12), 'gspot')
     add('wear', box(hx - 0.5, hy - 0.036, zt - 0.004, hx + 0.5, hy + 0.036, zt + 0.0035), 'wear')
@@ -931,7 +936,7 @@ def _vel(t):
     if CATCH_T <= t < 18.4:
         return 5.0 * (1 - smooth((t - CATCH_T) / 1.6))
     if RUN2 <= t < 29.3:
-        return 6.0
+        return 3.6
     if t >= PAY_T - 0.5:
         return 9.0
     return 0.0
@@ -1045,6 +1050,18 @@ def contact_x(t):
     return wire_x(0, y, stagger_a(t)) - TX[0]
 
 
+def groove_stage_t(t):
+    if REST or not (GROOVE_T[0] <= t < REWIND2[1]):
+        return 0
+    return sum(1 for g in GROOVE_T if t >= g)
+
+
+def groove_dep(t):
+    """As the strip wears, the springy arm pushes the head up: the wire sinks into the notch (stages 1-3)."""
+    j = min(groove_stage_t(t), 3)
+    return 0.045 * j / 4.0 * 0.9 if t < CATCH_T + 0.05 else 0.0
+
+
 def weight_dz(t):
     """The weight stack's height change (m): summer drops it, winter lifts it."""
     if REST:
@@ -1094,7 +1111,7 @@ ST_ = [
     (8.30, 10.45, (look(t0x + 1.50, 0.42, 6.42, t0x - 0.4, -0.02, 6.31, 44), look(t0x + 1.30, 0.30, 6.40, t0x - 0.4, 0.0, 6.31, 44)), True, True),  # 5 grazing
     (10.51, 12.30, (look(t0x + 3.0, 26.0, 4.2, t0x, 60.0, 7.0, 50), look(t0x + 2.2, 32.0, 5.0, t0x, 64.0, 7.0, 48)), True, False),  # 6 the snap
     (12.30, 14.27, (look(t0x - 1.35, 1.05, 6.88, t0x - 0.05, -0.05, 6.29, 44), look(t0x - 0.85, 0.65, 6.66, t0x - 0.05, -0.05, 6.29, 42)), True, True),  # 7 one spot
-    (14.31, 16.56, (look(t0x + 0.42, 0.62, 6.56, t0x, 0.0, 6.29, 34), look(t0x + 0.30, 0.46, 6.50, t0x, 0.0, 6.29, 34)), True, True),  # 8 the groove
+    (14.31, 16.56, (look(t0x + 0.34, 0.60, 6.335, t0x, 0.0, 6.312, 26), look(t0x + 0.26, 0.46, 6.330, t0x, 0.0, 6.312, 26)), True, True),  # 8 the groove
     (16.62, 18.82, (look(t0x + 6.5, 6.5, 9.2, t0x, -1.0, 5.6, 52), look(t0x + 3.4, 3.0, 7.6, t0x, -0.5, 5.9, 50)), True, True),  # 9 the catch
     (18.87, 20.75, (look(t0x - 6.5, -64.0, 16.0, t0x, -40.0, 4.0, 52), look(t0x - 6.5, -44.0, 16.8, t0x, -20.0, 4.0, 52)), True, False),  # 10 money
     (20.75, 22.62, (look(t0x - 6.5, -44.0, 16.8, t0x, -20.0, 4.0, 52), look(t0x - 6.5, -24.0, 17.6, t0x, 0.0, 4.0, 52)), False, False),  # 11 the cascade
@@ -1237,7 +1254,7 @@ BLENDER = dict(
     translucent={},
     fill_lights=[2, 3],
     bake_px={},
-    shutter=0.25,
+    shutter=0.2,
     geo_bevel=0.004,
     geo_bevel_skip=('terr', 'cut', 'base', 'track', 'span', 'sag', 'trace', 'ctr', 'sa', 'mast', 'amast', 'wheel', 'weights', 'rope', 'train',
                     'pl', 'pu', 'ph', 'strip', 'groove', 'outline', 'arc', 'cglow', 'gspot', 'wear', 'tree', 'hedge', 'village', 'vplat',
@@ -1346,7 +1363,7 @@ def timeline():
         if M is None:
             return None
         a = math.radians(arm_angle(t))
-        lift = 2 * ARM_L * math.sin(a)
+        lift = 2 * ARM_L * math.sin(a) + groove_dep(t)
         piv = (hx, hy, hz + HEAD_OFF)
         return M @ T(0, 0, lift) @ about(piv, R('x', math.radians(head_tilt(t))))
 
@@ -1388,16 +1405,14 @@ def timeline():
             return I4, False
         x = contact_x(t)
         pul = 1.0 + 0.18 * math.sin(2 * math.pi * 7.0 * t)
-        if t < 0.6:
-            pul *= 3.0 + 1.5 * math.sin(2 * math.pi * 11.0 * t)
         return M @ T(x, 0, 0) @ about((hx, hy, hz + HEAD_OFF + STRIP_TOP), S(pul, 1.0, 1.0)), True
     tl.custom('cglow', cglow_fn)
 
     def arc_fn(t):
         M = head_M(t)
-        if M is None or REST or t >= 0.42:
+        if M is None or REST or t >= 0.17:
             return I4, False
-        g = (1.0 - t / 0.42) * (1.0 + 0.5 * math.sin(2 * math.pi * 13 * t)) + 0.3
+        g = 1.0 + 0.3 * math.sin(2 * math.pi * 17 * t)
         return M @ T(contact_x(t), 0, 0) @ about((hx, hy, hz + HEAD_OFF + STRIP_TOP), S(g, g, g)), True
     tl.custom('arc', arc_fn)
 
@@ -1528,7 +1543,7 @@ def timeline():
     # ---------------- sparks: the hook arc, the first touch, the catch
     rng = np.random.default_rng(3)
     specs = [(rng.uniform(0, 2 * math.pi), rng.uniform(0.6, 1.4), rng.uniform(-0.3, 0.3)) for _ in range(N_SPARK)]
-    BURSTS = [(-0.12, 0.62, 1.2), (RAISE[1], 0.22, 0.5), (CATCH_T, 0.55, 1.8), (CRACK_T, 0.20, 0.7)] + [(g, 0.14, 0.35) for g in GROOVE_T] + [(12.55 + 0.33 * q, 0.16, 0.3) for q in range(6)]
+    BURSTS = [(0.30, 0.25, 0.6), (RAISE[1], 0.22, 0.5), (CATCH_T, 0.55, 1.8), (CRACK_T, 0.20, 0.7)] + [(g, 0.14, 0.35) for g in GROOVE_T] + [(12.55 + 0.33 * q, 0.16, 0.3) for q in range(6)]
 
     def spk_fn(k):
         ang, sp, dt0 = specs[k]
@@ -1536,6 +1551,18 @@ def timeline():
         def f(t):
             if REST:
                 return I4, False
+            if t < 0.17:                                      # the hook: a crisp 6-point spark star, 4 frames
+                M = head_M(t)
+                if M is None or k >= 6:
+                    return I4, False
+                th = 2 * math.pi * k / 6 + 0.4
+                d = np.array([math.cos(th), 0.0, math.sin(th)])
+                base = np.array([hx + contact_x(t), hy, hz + HEAD_OFF + STRIP_TOP + 0.02])
+                fl = 1.0 + 0.35 * math.sin(2 * math.pi * 23 * t + k)
+                L = (1.3 if k % 2 else 0.8) * fl
+                p = base + d * 0.07 * L
+                yaw = math.atan2(-d[0], d[1]); pit = math.asin(d[2])
+                return M @ T(*p) @ R('z', yaw) @ R('x', pit) @ S(0.6, 1.5 * L, 0.6), True
             for tb, du, amp in BURSTS:
                 tt = t - tb - (0.02 * (k % 4) if tb > 1 else 0.0)
                 per = 0.16
@@ -1752,7 +1779,7 @@ def tint(t):
         return a, (0.90, 0.98, 1.10), (0.02, 0.04, 0.07), 0.62
     if SUMMER[0] <= t < SUMMER[1]:
         a = smooth(c01((t - SUMMER[0]) / 0.15)) * (1 - smooth(c01((t - (SUMMER[1] - 0.15)) / 0.15)))
-        return 0.9 * a, (1.06, 1.0, 0.90), (0.02, 0.01, 0.0), 1.02
+        return 0.25 * a, (1.02, 1.0, 0.97), (0.0, 0.0, 0.0), 1.0
     if WINTER[0] <= t < WINTER[1]:
         a = smooth(c01((t - WINTER[0]) / 0.15))
         if t > WINTER[1] - 0.06:
@@ -1840,6 +1867,21 @@ def world_hook(bpy, sc, world):
         mx = N.new('ShaderNodeMixShader')
         L.new(pw.outputs[0], mx.inputs['Fac']); L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(em.outputs['Emission'], mx.inputs[2])
         L.new(mx.outputs['Shader'], o.inputs['Surface'])
+    m = bpy.data.materials.get('win')
+    if m is not None:
+        b = _find_bsdf(m)
+        if b is not None:
+            def wglow(t):
+                if CATCH_T + 0.1 <= t < REWIND2[1]:
+                    tau = t - CATCH_T - 0.1
+                    if tau < 0.5:
+                        return 0.9 if int(tau / 0.09) % 2 else 0.0
+                    return 0.0
+                return 0.9
+            nt, N, L = _nodes(m)
+            v = N.new('ShaderNodeValue'); _key_series(v.outputs[0], wglow, nfr, fps)
+            b.inputs['Emission Color'].default_value = (1.0, 0.95, 0.85, 1.0)
+            L.new(v.outputs[0], b.inputs['Emission Strength'])
     # the wires: a soft warm glow in the summer heat, a pale frost glow in the winter cold
     m = bpy.data.materials.get('cw')
     if m is not None:
@@ -1847,7 +1889,7 @@ def world_hook(bpy, sc, world):
         if b is not None:
             def heat(t):
                 if SUMMER[0] + 0.05 <= t < SUMMER[1]:
-                    return 1.0
+                    return 0.75 + 0.25 * math.sin(2 * math.pi * 7.0 * t)
                 return 0.0
 
             def cold(t):
