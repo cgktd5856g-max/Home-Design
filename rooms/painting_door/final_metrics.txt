@@ -1,0 +1,194 @@
+== hh_metrics (long)
+out/painting_door_long.mp4
+  ok  dmed     8.0  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  OFF s10     0.33  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   7.54  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      169  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.18  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    28.9  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     40.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:162 1:157 2:142 3:192 4:188 5:185 6:180 7:176 8:177 9:178 10:177 11:188 12:184 13:167 14:153 15:179 16:176 17:171 18:180 19:175 20:163 21:166 22:195 23:158 24:146 25:163 26:162 27:142 28:142 29:151 30:148 31:145 32:163 33:189 34:146 35:135 36:162 37:184 38:182 39:181
+min second: 135 at 35 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 4 (worst 0.56%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 40.000000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/painting_door/work
+landing        time   nearest sound   offset
+hook_creak     0.02    0.020       -0 ms
+hook_swish     0.03    0.035       +5 ms
+hook_hit       0.04    0.035       -5 ms
+hook_stop      0.70    0.703       +3 ms
+hook_riser     2.62    2.654      +34 ms
+hook_chime     2.66    2.654       -6 ms
+cut_2.88       2.88    3.028     +153 ms
+rewind         2.88    3.028     +148 ms
+rug            3.08    3.028      -52 ms
+plant          3.40    3.028     -372 ms
+console        4.10    4.091       -9 ms
+lamp           4.34    4.300      -40 ms
+vase           4.48    4.475       -5 ms
+cut_4.50       4.50    4.475      -20 ms
+apples         4.58    4.575       -5 ms
+eart           4.78    4.774       -6 ms
+plight         5.34    5.333       -7 ms
+plight_on      5.40    5.393       -7 ms
+cut_6.62       6.62    6.455     -160 ms
+xr_in          6.83    6.455     -375 ms
+xr_full        7.30    7.293       -7 ms
+outline        7.40    7.293     -107 ms
+cut_8.00       8.00    8.146     +151 ms
+hinge_tink0    8.15    8.146       -4 ms
+hinge_pop0     8.16    8.146      -14 ms
+hinge_tink1    8.45    8.446       -4 ms
+hinge_pop1     8.46    8.446      -14 ms
+test_sw        9.44    9.254     -186 ms
+test_shut     10.58   10.571       -9 ms
+cut_10.83     10.82   10.571     -254 ms
+xl_in         11.32   11.374      +54 ms
+press_click   11.38   11.374       -6 ms
+latch_ding    11.70   11.693       -7 ms
+cut_12.40     12.39   11.693     -702 ms
+swing_sw      12.64   11.693     -947 ms
+swing_creak   12.64   11.693     -947 ms
+cut_13.75     13.74   14.477     +732 ms
+cut_14.68     14.68   14.477     -198 ms
+gap_pop       15.45   15.445       -5 ms
+flush_click   15.95   15.944       -6 ms
+flush_ding    16.00   15.994       -6 ms
+cut_16.50     16.50   15.994     -501 ms
+stair_riser   17.85   18.214     +364 ms
+cut_18.14     18.14   18.214      +79 ms
+open6         18.17   18.214      +44 ms
+s_str_w       18.22   18.214       -6 ms
+s_str_e       18.26   18.263       +3 ms
+tread1        18.40   18.403       +3 ms
+tread2        18.55   18.543       -7 ms
+tread3        18.70   18.698       -2 ms
+tread_pop3    18.71   18.717       +7 ms
+tread4        18.85   18.872      +22 ms
+tread5        19.00   19.027      +27 ms
+tread6        19.15   19.186      +36 ms
+tread_pop6    19.16   19.186      +26 ms
+tread7        19.30   19.336      +36 ms
+tread8        19.45   19.451       +1 ms
+tread9        19.60   19.595       -5 ms
+tread_pop9    19.61   19.595      -15 ms
+tread10       19.75   19.745       -5 ms
+tread11       19.90   19.905       +5 ms
+tread12       20.05   20.044       -6 ms
+tread_pop12   20.06   20.044      -16 ms
+tread13       20.20   20.199       -1 ms
+cut_20.40     20.39   20.414      +19 ms
+s_rail        20.42   20.414       -6 ms
+step0         20.57   20.563       -7 ms
+step1         20.87   20.863       -7 ms
+step2         21.17   21.162       -8 ms
+step3         21.47   21.696     +226 ms
+cut_21.48     21.48   21.696     +221 ms
+fb_clunk0     21.70   21.696       -4 ms
+step4         21.77   21.766       -4 ms
+fb_clunk1     21.94   21.935       -5 ms
+step5         22.07   22.040      -30 ms
+fb_clunk2     22.18   22.175       -5 ms
+step6         22.37   22.359      -11 ms
+fb_clunk3     22.42   22.419       -1 ms
+fb_clunk4     22.66   22.654       -6 ms
+cut_22.95     22.95   23.078     +133 ms
+ins_pop0      23.08   23.078       -2 ms
+ins_pop2      23.16   23.157       -3 ms
+ins_pop4      23.24   23.237       -3 ms
+ins_pop6      23.32   23.317       -3 ms
+ins_pop8      23.40   23.397       -3 ms
+ins_pop10     23.48   23.477       -3 ms
+ins_pop12     23.56   23.556       -4 ms
+ins_pop14     23.64   23.636       -4 ms
+ins_pop16     23.72   23.716       -4 ms
+ins_pop18     23.80   23.796       -4 ms
+ins_pop20     23.88   23.876       -4 ms
+ins_pop22     23.96   23.956       -4 ms
+cut_24.25     24.25   24.110     -135 ms
+plaster_sw    24.57   24.973     +403 ms
+plaster_chim  24.98   24.973       -7 ms
+cut_25.15     25.14   24.973     -172 ms
+rwin          25.35   25.347       -3 ms
+rwin_ding     25.39   25.347      -43 ms
+cut_26.20     26.20   26.255      +60 ms
+wdrw_c        26.26   26.255       -5 ms
+drw01_sw      26.49   26.255     -235 ms
+drw10_sw      26.54   26.255     -285 ms
+drw11_sw      26.59   26.844     +254 ms
+drw01_pop     26.65   26.844     +194 ms
+drw21_sw      26.69   26.844     +154 ms
+drw10_pop     26.70   26.844     +144 ms
+drw30_sw      26.74   26.844     +104 ms
+drw11_pop     26.75   26.844      +94 ms
+drw31_sw      26.79   26.844      +54 ms
+drw21_pop     26.85   26.844       -6 ms
+drw30_pop     26.90   26.899       -1 ms
+drw31_pop     26.95   26.949       -1 ms
+wtop          27.10   27.098       -2 ms
+cut_27.40     27.39   27.453      +58 ms
+ecub1_c       27.46   27.453       -7 ms
+ecub2_c       27.50   27.537      +37 ms
+ce1_0_pop     27.62   27.622       +2 ms
+ce1_1_pop     27.70   27.692       -3 ms
+ce1_2_pop     27.77   27.842      +72 ms
+ce1_3_pop     27.84   27.842       -3 ms
+ce2_0_pop     27.92   27.917       -3 ms
+ce2_1_pop     28.00   28.006      +11 ms
+a_bask        28.26   28.256       -4 ms
+cut_28.60     28.59   28.655      +60 ms
+ecub3_c       28.66   28.655       -5 ms
+wcub_c        28.72   28.655      -65 ms
+cw0_pop       28.74   28.655      -85 ms
+cw1_pop       28.79   28.655     -135 ms
+cw2_pop       28.84   28.655     -185 ms
+cw3_pop       28.89   28.655     -235 ms
+ce3_0_pop     28.94   29.189     +249 ms
+ce3_1_pop     28.99   29.189     +199 ms
+ce3_2_pop     29.04   29.189     +149 ms
+ce3_3_pop     29.09   29.189      +99 ms
+ce3_4_pop     29.14   29.189      +49 ms
+ce3_5_pop     29.19   29.189       -1 ms
+etop          29.58   29.513      -67 ms
+cut_30.02     30.02   30.132     +117 ms
+seat          30.14   30.132       -8 ms
+seat_cu       30.36   30.356       -4 ms
+seat_p0       30.46   30.511      +51 ms
+seat_p1       30.56   30.511      -49 ms
+seat_p2       30.66   30.511     -149 ms
+sdrw_sw0      30.73   30.865     +135 ms
+a_rug         30.80   30.865      +65 ms
+sdrw_sw1      30.83   30.865      +35 ms
+sdrw_pop0     30.87   30.865       -5 ms
+sdrw_pop1     30.97   30.865     -105 ms
+seat_thr      30.98   31.089     +109 ms
+pouf          31.09   31.089       -1 ms
+cut_31.20     31.20   31.154      -41 ms
+desk          31.30   31.299       -1 ms
+stool         31.59   31.583       -7 ms
+desk_it       31.74   31.733       -7 ms
+a_plant       31.88   31.878       -2 ms
+a_lampd       31.98   31.972       -8 ms
+rlamp         32.16   32.157       -3 ms
+cut_32.30     32.30   32.157     -138 ms
+light_click   32.75   32.741       -9 ms
+light_ding    32.80   32.795       -5 ms
+light_chime   32.88   32.795      -85 ms
+cut_33.88     33.88   33.873       -2 ms
+pay_hit       33.88   33.883       +3 ms
+pay_chime     33.90   33.883      -17 ms
+cut_35.45     35.45   35.564     +119 ms
+shut_sw       36.58   36.347     -233 ms
+shut_clunk    37.10   37.091       -9 ms
+cut_37.45     37.45   37.340     -105 ms
+final_chime   37.85   37.844       -6 ms
+-rw-r--r-- 1 root root 31230893 Jan  2 07:07 out/painting_door_long.mp4
+-rw-r--r-- 1 root root 31211122 Jan  2 07:08 out/painting_door_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   174624 Jan  2 07:08 out/painting_door_still.jpg
