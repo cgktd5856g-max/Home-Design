@@ -1277,13 +1277,13 @@ ST = [
     (7.55, 9.44, (look(5.0, -10.2, 0.4, 0.0, 2.0, -2.6, 54), look(3.6, -9.6, -0.8, 0.0, 2.0, -2.8, 54)), True),                           # 5 deeper: twice a pool
     (9.44, 11.00, (look(6.4, -6.6, 1.2, 0.0, 2.0, -3.5, 56), look(5.4, -6.0, 0.5, 0.0, 2.0, -3.5, 56)), True),                            # 6 floor slab, cage
     (11.00, 12.40, (look(-3.6, -4.6, -2.0, 0.0, 2.2, -3.3, 60), look(-2.9, -4.2, -2.5, 0.0, 2.2, -3.3, 60)), True),                       # 7 walls rise (x-ray)
-    (12.40, 13.85, (look(4.6, -8.0, 0.4, 0.0, 2.0, -3.0, 54), look(3.8, -7.4, -0.3, 0.0, 2.0, -3.1, 54)), True),                          # 8 roof slab, the dry room
+    (12.40, 13.85, (look(5.2, -8.4, 1.6, 0.0, 2.0, -2.8, 54), look(2.4, -6.4, -1.4, 0.0, 2.0, -3.1, 56)), True),                          # 8 roof slab, the dry room
     (13.85, 15.30, (look(-6.2, -6.2, 3.2, 0.0, 2.2, -1.3, 56), look(-5.2, -5.6, 2.5, 0.0, 2.2, -1.3, 56)), True),                         # 9 pool cage, walls
     (15.30, 16.40, (look(3.0, 0.55, -0.95, -1.4, 3.3, -1.55, 64), look(2.3, 0.85, -1.05, -1.6, 3.3, -1.55, 64)), True),                   # 10 tiles wave
     (16.40, 17.56, (look(0.9, -0.9, 6.8, 0.0, 2.2, -1.6, 50), look(0.5, 0.2, 5.6, 0.0, 2.2, -1.6, 50)), True),                           # 11 coping, the empty pool
     (17.56, 18.95, (look(1.75, 0.75, -0.62, WX, WY, -1.45, 60), look(1.40, 1.00, -0.88, WX, WY, -1.45, 60)), True),                       # 12 the dome goes in
     (18.95, 20.15, (look(0.95, 0.65, -1.30, WX, WY, -1.45, 56), look(0.62, 0.95, -1.34, WX, WY, -1.45, 56)), True),                       # 13 x-ray cut: thickness
-    (20.15, 21.45, (look(0.42, 1.70, -1.27, WX + 0.06, WY, -1.31, 30), look(0.22, 1.86, -1.29, WX + 0.04, WY, -1.31, 30)), True),         # 14 thicker than a hand
+    (20.15, 21.45, (look(0.66, 1.45, -1.22, WX + 0.08, WY, -1.31, 32), look(0.18, 1.92, -1.29, WX + 0.03, WY, -1.31, 30)), True),         # 14 thicker than a hand
     (21.45, 23.05, (look(2.6, -4.2, -0.5, WX, WY, -1.35, 56), look(2.0, -3.8, -0.8, WX, WY, -1.40, 56)), True),                           # 15 the water fills
     (23.05, 24.10, (look(1.6, -2.9, -0.95, WX, WY, -1.35, 56), look(0.9, -2.3, -1.20, WX, WY, -1.40, 56)), True),
     (24.10, 25.13, (look(-1.1, -0.9, -1.05, WX, WY, -1.42, 52), look(-0.7, -0.5, -1.22, WX, WY, -1.42, 52)), True),                         # 16 the pressure arrows
@@ -1297,8 +1297,9 @@ ST = [
     (33.27, 34.60, (look(0.35, 0.25, F + 1.65, -1.70, 1.40, F + 0.20, 60), look(0.05, 0.45, F + 1.50, -1.70, 1.40, F + 0.20, 60)), True),   # 24 the sofa drawers
     (34.60, 35.75, (look(-0.55, 0.55, F + 1.40, -1.55, 0.95, F + 0.20, 56), look(-0.75, 1.05, F + 1.30, -1.55, 1.40, F + 0.20, 56)), True),  # 25 into a drawer
     (35.75, 37.20, (look(0.95, 0.60, F + 1.35, 2.35, 2.30, F + 0.85, 58), look(1.30, 0.85, F + 1.30, 2.35, 2.30, F + 0.85, 58)), True),   # 26 the lamp
-    (37.20, 38.45, (look(0.55, 3.36, F + 0.92, WX, WY - 0.10, -1.10, 74), look(0.48, 3.26, F + 1.00, WX, WY - 0.10, -1.10, 74)), True),       # 27 payoff: on the bed
-    (38.45, FINAL_T, (look(1.1, -1.9, -3.0, 0.0, 2.6, -2.75, 62), look(0.7, -1.5, -3.05, 0.0, 2.6, -2.75, 62)), True),                       # 28 payoff: the section
+    (37.20, 37.85, (look(1.75, 2.20, F + 0.90, 0.05, 3.20, -2.92, 80), look(1.62, 2.34, F + 0.95, 0.05, 3.20, -2.88, 80)), True),
+    (37.85, 38.45, (look(0.55, 3.36, F + 0.92, WX, WY - 0.10, -1.10, 74), look(0.48, 3.26, F + 1.00, WX, WY - 0.10, -1.10, 74)), True),       # 27 payoff: on the bed
+    (38.45, FINAL_T, (look(1.3, -2.6, -2.5, 0.0, 2.6, -2.25, 66), look(0.9, -2.2, -2.6, 0.0, 2.6, -2.25, 66)), True),                       # 28 payoff: the section
     (FINAL_T, 41.55, (look(7.0, -8.6, 2.4, 1.2, 2.2, -2.4, 52), look(5.2, -9.4, 1.5, 0.9, 2.2, -2.5, 52)), True),
     (41.55, DUR, (look(-5.2, -7.8, 1.2, 0.2, 2.2, -2.5, 54), look(-3.2, -7.0, 0.4, 0.3, 2.2, -2.7, 54)), True),                         # 29 final wide
 ]
@@ -1447,7 +1448,7 @@ BLENDER = dict(
                     'bfill', 'pslab', 'pw', 'pcage', 'tl', 'coping', 'wtop', 'wsec', 'ring', 'dome', 'hand', 'step', 'tun', 'rail',
                     'tled', 'shed', 'door', 'duvet', 'pillows', 'sofa_c', 'dr', 'cg', 'cab_top', 'lamp', 'rug', 'house', 'patio',
                     'fence', 'lng', 'wm', 'sw', 'bub', 'arw', 'dst', 'tree', 'shrub', 'pplant', 'fplant', 'bas', 'sc', 'skybox', '_t'),
-    transparent_bounces=16,
+    transparent_bounces=int(os.environ.get('PH_TB', '16')),
     mp_cuts=CUTS,
 )
 
@@ -2254,12 +2255,27 @@ def _caustic_net(N, L, nfr, fps, proj=None, scale=2.4, width=0.06, speed=0.32):
     vec = geo.outputs['Position']
     if proj is not None:
         vec = proj(N, L, vec)
-    vo = N.new('ShaderNodeTexVoronoi'); vo.voronoi_dimensions = '4D'; vo.feature = 'DISTANCE_TO_EDGE'
+    vo = N.new('ShaderNodeTexVoronoi'); vo.voronoi_dimensions = '3D'; vo.feature = 'DISTANCE_TO_EDGE'
     vo.inputs['Scale'].default_value = scale
+    if proj is not None:                           # a 2D projection: time slides the third coordinate
+        cb = N.new('ShaderNodeCombineXYZ')
+        for f in (0, nfr - 1):
+            cb.inputs['Z'].default_value = speed * f / fps
+            cb.inputs['Z'].keyframe_insert('default_value', frame=f + 1)
+        ad = N.new('ShaderNodeVectorMath'); ad.operation = 'ADD'
+        L.new(vec, ad.inputs[0]); L.new(cb.outputs['Vector'], ad.inputs[1])
+        vec = ad.outputs['Vector']
+    else:                                          # world position: drift the pattern sideways and in z
+        cb = N.new('ShaderNodeCombineXYZ')
+        for f in (0, nfr - 1):
+            cb.inputs['X'].default_value = 0.25 * speed * f / fps
+            cb.inputs['Z'].default_value = 0.9 * speed * f / fps
+            cb.inputs['X'].keyframe_insert('default_value', frame=f + 1)
+            cb.inputs['Z'].keyframe_insert('default_value', frame=f + 1)
+        ad = N.new('ShaderNodeVectorMath'); ad.operation = 'ADD'
+        L.new(vec, ad.inputs[0]); L.new(cb.outputs['Vector'], ad.inputs[1])
+        vec = ad.outputs['Vector']
     L.new(vec, vo.inputs['Vector'])
-    for f in (0, nfr - 1):
-        vo.inputs['W'].default_value = speed * f / fps
-        vo.inputs['W'].keyframe_insert('default_value', frame=f + 1)
     mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = width
     mr.inputs['To Min'].default_value = 1.0; mr.inputs['To Max'].default_value = 0.0
     L.new(vo.outputs['Distance'], mr.inputs['Value'])
@@ -2411,10 +2427,14 @@ def world_hook(bpy, sc, world):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _pool_caustics(m, nfr, fps, 0.45)
-    for nm, g in (('wall_in', 0.30), ('ceil_in', 0.30), ('oakfloor', 0.22)):
+            if hasattr(m, 'emission_sampling'):
+                m.emission_sampling = 'NONE'
+    for nm, g in (() if os.environ.get('PH_NOCAUST') else (('wall_in', 0.30), ('ceil_in', 0.30), ('oakfloor', 0.22))):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _room_caustics(m, nfr, fps, g)
+            if hasattr(m, 'emission_sampling'):
+                m.emission_sampling = 'NONE'           # seen, not sampled as a light (it halved the render time)
     for nm in ('glass',):
         m = bpy.data.materials.get(nm)
         if m is not None:
@@ -2478,7 +2498,7 @@ def world_hook(bpy, sc, world):
             sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, -0.28), (1.20, -0.28), (1.60, 0.0), (26.20, 0.0), (26.30, 0.15), (27.35, 0.15), (27.45, 0.0), (28.88, 0.0), (28.98, 0.28), (38.40, 0.28), (38.45, 0.0), (43.0, 0.0)]                  # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, -0.28), (1.20, -0.28), (1.60, 0.0), (26.20, 0.0), (26.30, 0.15), (27.35, 0.15), (27.45, 0.0), (28.88, 0.0), (28.98, 0.38), (31.0, 0.38), (31.2, 0.28), (38.40, 0.28), (38.45, 0.0), (43.0, 0.0)]                  # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
