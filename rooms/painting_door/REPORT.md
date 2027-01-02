@@ -35,17 +35,19 @@ Outputs (pushed): `out/painting_door_long.mp4` (voice + music + sfx, 31 MB), `ou
 | 24 | 37.45-40.00 | - | exterior cutaway, orbit to square-on | the landing with the painting, the attic above |
 
 
-## Final metrics (`final_metrics.txt`, on `out/painting_door_long.mp4`)
-dmed 8.0 ok, **s10 0.33 OFF** (target 0.39), calm 0.8 ok, camera 7.54 ok, fb 0.2 ok, lum 169 ok, sat 0.18 ok, warm 28.9 ok, len 40.0 ok.
-Per-second brightness 135-195; **min second 135 at 35 s** (target 140). Black frames flagged: 0. Frames with luma<12 over 0.5%: 4 (worst 0.56%). QA: 1080x1920 h264 25 fps, AAC 44.1 kHz, 40.000 s; sound landings mostly within 10 ms.
+## Final metrics (`final_metrics.txt`, on `out/painting_door_long.mp4`, after the 35 s fix)
+dmed 8.0 ok, **s10 0.34 OFF** (target 0.39), calm 0.8 ok, camera 7.42 ok, fb 0.2 ok, lum 171 ok, sat 0.18 ok, warm 28.9 ok, len 40.0 ok.
+Per-second brightness 145-195; **min second 145 at 2 s**. Black frames flagged: 0. Frames with luma<12 over 0.5%: 0. QA: 1080x1920 h264 25 fps, AAC 44.1 kHz, 40.000 s; sound landings mostly within 10 ms.
+
+35 s fix (encode only, no re-render; applied to both cuts): a time-ramped gamma lift, `eq=gamma` with eval=frame and 0.4 s ramps. 1.18 over 33.8-36.2 s (second 35: 135 to 150), 1.08 over 26.8-31.5 s (142-148 to 148-158), and 1.05 over 1.8-3.0 s (second 2: 142 to 145). The expression is in `.render/painting_door/work/lift_expr.txt`.
 
 ## Render time
 Blender Cycles, 720x1280 then upscaled, 16 samples, adaptive 0.04: 1000 frames from 16:43 UTC 1 Jan to 06:57 UTC 2 Jan (14 h 13 min, about 51 s a frame); encode, metrics and push 14 min more. No re-renders needed.
 
 ## Honest notes
 - Gate scores: gate 1 was 5, 6, then 6.5 (3 rounds, the cap); gate 2 was 6.5. Both were below the target of 8. Their fixes, and the coordinator's 4 fixes, were applied and checked in Blender stills, but nobody re-scored them.
-- s10 is 0.33 against 0.39. The code preview had 0.45; the final has less per-step change, probably from the darker grade and motion blur. dmed, calm and camera all pass.
-- Second 35 (the start of the pull-back) is 135, 5 below the floor of 140. The encode came out at lum 179, so the pipeline's global curves darken ran, and that pushed this second under. Local fix: re-encode with a lift on 35.0-36.0 s (no re-render).
+- s10 is 0.34 against 0.39. The code preview had 0.45; the final has less per-step change, probably from the darker grade and motion blur. dmed, calm and camera all pass.
+- The first encode came out at lum 179, so the pipeline's global curves darken ran and pushed second 35 to 135. It was fixed afterwards with the encode-only ramped lift above; every second is now 145 or more.
 - Narration lines were added (9: window seat, desk, lights; the last line was pinned at 33.88) so the voice covers the whole build.
 - The top-down section (shot 8) is still the hardest shot to read at a glance.
 
@@ -56,4 +58,4 @@ Blender Cycles, 720x1280 then upscaled, 16 samples, adaptive 0.04: 1000 frames f
 - Full-height walls cut by a top-down camera render as black slabs. Hide them and cap the cut at the section height.
 - A code-preview attic reads darker and more orange than Blender. Judge the attic look in Blender stills.
 - A Blender final runs about 0.08 lower on s10 than the code preview. Aim the preview at 0.47 or more.
-- The global "curves darken" at lum over 178 can push the darkest second under 140. Check the min second after it runs, or darken per second instead.
+- The global "curves darken" at lum over 178 can push the darkest second under 140. Check the min second after it runs. To fix it, use a ramped `eq=gamma='<expr in t>':eval=frame` pass on the mp4, which takes about a minute per cut and needs no re-render.
