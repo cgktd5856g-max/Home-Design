@@ -1525,7 +1525,7 @@ def lights(mats4, vis):
 
 BLENDER = dict(
     exposure=-0.30,
-    persistent=True,
+    persistent=False,
     look='AgX - Medium High Contrast',
     separate=[],
     glass=[],
