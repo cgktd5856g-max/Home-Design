@@ -1,0 +1,44 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "Why does this billboard... have a chimney?",
+   "gain": 1.5
+  },
+  {
+   "text": "From the road, it's just a giant picture on a pole."
+  },
+  {
+   "text": "But behind the picture, there's a hidden steel box."
+  },
+  {
+   "text": "A ladder climbs up inside the pole, to a hatch in the floor."
+  },
+  {
+   "text": "The walls are packed with thick insulation, so the cold stays out."
+  },
+  {
+   "text": "Then light oak planks cover every wall."
+  },
+  {
+   "text": "A tiny wood stove heats the whole room, through that little chimney."
+  },
+  {
+   "text": "Part of the picture is a fine mesh. You can see out, but nobody sees in."
+  },
+  {
+   "text": "The bed folds down from the wall, with shelves and drawers all around it."
+  },
+  {
+   "text": "There's even a tiny kitchen, with a sink and two hot plates."
+  },
+  {
+   "text": "A secret cabin... up in the sky. Would you live up here?",
+   "t": 36.49
+  }
+ ]
+}

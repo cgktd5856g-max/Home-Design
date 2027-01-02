@@ -1,0 +1,68 @@
+[
+ {
+  "i": 0,
+  "text": "Why does this billboard... have a chimney?",
+  "t0": 0.08,
+  "t1": 2.469
+ },
+ {
+  "i": 1,
+  "text": "From the road, it's just a giant picture on a pole.",
+  "t0": 2.689,
+  "t1": 5.633
+ },
+ {
+  "i": 2,
+  "text": "But behind the picture, there's a hidden steel box.",
+  "t0": 5.853,
+  "t1": 8.776
+ },
+ {
+  "i": 3,
+  "text": "A ladder climbs up inside the pole, to a hatch in the floor.",
+  "t0": 8.996,
+  "t1": 12.623
+ },
+ {
+  "i": 4,
+  "text": "The walls are packed with thick insulation, so the cold stays out.",
+  "t0": 12.843,
+  "t1": 16.533
+ },
+ {
+  "i": 5,
+  "text": "Then light oak planks cover every wall.",
+  "t0": 16.753,
+  "t1": 19.057
+ },
+ {
+  "i": 6,
+  "text": "A tiny wood stove heats the whole room, through that little chimney.",
+  "t0": 19.277,
+  "t1": 23.288
+ },
+ {
+  "i": 7,
+  "text": "Part of the picture is a fine mesh. You can see out, but nobody sees in.",
+  "t0": 23.508,
+  "t1": 27.945
+ },
+ {
+  "i": 8,
+  "text": "The bed folds down from the wall, with shelves and drawers all around it.",
+  "t0": 28.165,
+  "t1": 32.261
+ },
+ {
+  "i": 9,
+  "text": "There's even a tiny kitchen, with a sink and two hot plates.",
+  "t0": 32.481,
+  "t1": 36.001
+ },
+ {
+  "i": 10,
+  "text": "A secret cabin... up in the sky. Would you live up here?",
+  "t0": 36.49,
+  "t1": 39.69
+ }
+]

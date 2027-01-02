@@ -20,6 +20,7 @@ the tree video's 'tr_rewind' (a tape rewind; 'dur'), 'tr_drill' (a screw pile sp
 splash into a river), 'bp_clang' (a steel sheet pile ringing as it bites), 'bp_pour' (concrete pouring; 'dur'), 'bp_drain'
 (a cofferdam draining, a deep gurgle; 'dur') and 'bp_rush' (water rushing back in; 'dur').
 The igloo video's 'ig_rasp' (a snow saw stroke; 'dur').
+The billboard video's 'bb_crackle' (a wood fire catching; 'dur') and 'bb_car' (a car passing, centred on t; 'dur').
 Explainer kinds (voiced videos): 'cut' (a whoosh ending on a hard camera cut; 'len'), 'hit' (a sub boom for the hook
 and reveals), 'riser' (ends at t; 'len'), 'pop' (something appearing; 'f0') and 'ding' (an aha moment; 'note').
 MUSIC "pluck_bars": "all" plays the bright plucked arp on every bar after the drop (a livelier explainer bed).
@@ -675,6 +676,20 @@ def build(cfg, sfx_only=False):
             x = bp(rng.standard_normal(n), 1100, 5200) * teeth * np.sin(np.pi * np.clip(tt_ / (n / SR), 0, 1)) ** 0.8
             x += 0.35 * lp(rng.standard_normal(n), 400) * np.sin(np.pi * np.clip(tt_ / (n / SR), 0, 1))
             add(sfx, x, t, g)
+        elif k == 'bb_crackle':                # billboard cabin: a wood fire catching, soft pops and crackles ('dur')
+            L = s.get('dur', 1.2); n = int(L * SR)
+            x = 0.10 * lp(rng.standard_normal(n), 700) * np.clip(t_arr(n) / 0.25, 0, 1) * np.clip((L - t_arr(n)) / 0.4, 0, 1)
+            for i0 in np.sort(rng.integers(0, max(1, n - 800), int(L * 26))):
+                m_ = int(rng.integers(120, 420))
+                x[i0:i0 + m_] += rng.uniform(0.2, 0.8) * bp(rng.standard_normal(m_), 1200, 6000) * np.exp(-np.arange(m_) / (m_ / 5))
+            add(sfx, x, t, g)
+        elif k == 'bb_car':                    # billboard cabin: a car passing, a swelling tyre hiss and engine hum centred on t ('dur')
+            L = s.get('dur', 1.2); n = int(L * SR); tt_ = t_arr(n)
+            env = np.exp(-((tt_ - L / 2) / (L / 4.5)) ** 2)
+            f = 95 * (1.06 - 0.12 * np.tanh((tt_ - L / 2) / (L / 6)))
+            hum_ = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(4 * np.pi * np.cumsum(f) / SR)
+            x = (0.7 * bp(rng.standard_normal(n), 300, 3200) + 0.25 * lp(hum_, 600)) * env
+            add(sfx, x, t - L / 2, g)
         elif k == 'cut':                       # explainer: a whoosh ending on a hard camera cut at t
             w, L = ex_cut(s.get('len', 0.22)); add(sfx, w, t - L, g)
         elif k == 'hit':                       # explainer: the hook or reveal boom at t
@@ -821,6 +836,8 @@ def load_cfg(workdir, bpm=None):
             sfx = dict(kind='fr_crunch', gain=0.35 + 0.3 * a, muffle=e.get('muffle', False))
         elif k == 'sd_crunch':
             sfx = dict(kind='sd_crunch', gain=0.30 + 0.3 * a)
+        elif k in ('bb_crackle', 'bb_car'):
+            sfx = dict(kind=k, gain=0.25 + 0.35 * a, dur=e.get('dur', 1.2))
         elif k == 'ig_rasp':
             sfx = dict(kind='ig_rasp', gain=0.30 + 0.35 * a, dur=e.get('dur', 0.3))
         elif k == 'kr_chalk':
