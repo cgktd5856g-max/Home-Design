@@ -233,6 +233,11 @@ looks better.
 - In an x-ray cut, fade the cut in while the camera is above the water, then hard-cut to the low station. A camera below the waterline during the fade renders a dark frame. (V3)
 - Under transparent water, a surface coplanar with another renders as a dark disc, and an open-ended lathe segment shows a black square at the x-ray cut. Offset surfaces by 6 cm and cap the ends. (V3)
 
+- A Blender final runs about 0.08 lower on s10 than the code preview: aim the preview at 0.47 or more. (V15)
+- A global "curves darken" at lum over 178 can push the darkest second under 140: re-check the min second after it, and fix locally with a ramped `eq=gamma='<expr in t>':eval=frame` pass on the mp4 (about a minute per cut, no re-render). (V15)
+- Overlapping folded stacks inside drawers, and coplanar overlapping boards, render as black bars: use one fill helper that never overlaps. (V15)
+- Full-height walls cut by a top-down camera render as black slabs: hide them and cap the cut at the section height. (V15)
+
 - The shared 5-hour account limit is real: 4 sessions building plus 2 rendering hit it at 03:33 on 2 Jan and stalled 3 sessions for about 50 min. Count strictly: at most 2 sessions building at once, plus any number idling on renders. Waiters must re-arm before the 2 h background limit (loop them at 100 min or less), or the session goes idle mid-render. (coordinator, V17-V20)
 
 - Interior rooms seen through glass need always-on room glow lights, or they read dark grey from outside. (V12)
@@ -329,6 +334,7 @@ Fill in the views after posting (7 days).
 | N9 A Shipping Container Becomes a Tiny Home (original, 27 Dec trend, 40.0 s, realism kit, first outdoor video) | 9.2 / 1.0 s / 6.36 / 0.2 s / 167 / 0.20 / 23.9: all in range; s10 0.45; every second 151 or brighter; 12.1 h render | 7 / 6 | | |
 | E1 They Couldn't Cut the Tree Down, So They Built Around It (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 11.6 / 0.4 s / 6.67 / 0.2 s / 160 / 0.21 / 26.3: all in range; s10 0.59; every second 140 or brighter; about 7.5 h render | 6.5 / 6 | | |
 | E2 How Do You Build a House on a Slope This Steep? (explainer without words, 28 Dec trend, 40.0 s, realism kit, outdoors) | 7.9 / 1.6 s / 6.3 / 0.2 s / 164 / 0.23 / 26.0: misses only clear changes (0.37); every second 141 or brighter; 7.65 h render | 6 / 6 | | |
+| V15 How a Painting Becomes a Secret Door (voiced explainer, 16M-view format replica, 40.0 s, Kokoro voice, pro chain, a whole attic room) | 8.0 / 0.8 s / 7.42 / 0.2 s / 171 / 0.18 / 28.9: s10 0.34 misses (final 0.08 under the preview); every second 145 or brighter after an encode lift; 14 h 13 min render | 6.5 / 6.5 | | |
 | V12 Why Is This House Sitting on Wheels? (voiced explainer, fast-rising replica, 42.4 s, Kokoro voice, pro chain, a whole round house) | 10.9 / 1.6 s / 8.29 / 0.2 s / 161 / 0.25 / 26.1: all pass; every second 140 or brighter; contact shadows under the house reach 1.35% dark pixels in the hook | 5.5 / 6 | | |
 | V13 How Do You Build Your Own Lake? (voiced explainer, 10M + 8M dam-topic replica, 40.2 s, Kokoro voice, pro chain, a valley, dam and town) | 9.3 / 0.8 s / 7.43 / 0.2 s / 161 / 0.24 / 3.6: misses warm (kept cool on purpose, no cream); every second 141 or brighter, 0 dark frames after an encode toe lift; 9 h 54 min render | 6.5 / 5 | | |
 | V14 How a Pile of Snow Becomes a Warm Little House (voiced explainer, 27M-view format replica, 41.4 s, Kokoro voice, pro chain, whole igloo room) | 10.3 / 1.0 s / 5.33 / 0.2 s / 172 / 0.18 / 3.2: misses warm (kept cool on snow on purpose); every second 142 or brighter, 0 dark frames | 6 / 6 | | |
