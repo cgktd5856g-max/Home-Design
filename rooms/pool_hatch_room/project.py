@@ -1214,7 +1214,7 @@ RING_T = 17.66
 DOME_T0, DOME_LAND = 17.78, 18.56
 DCUT = (18.95, 21.45)                             # the dome's south half hides (x-ray cut)
 HAND_T = (20.22, 20.80)
-FILL = (21.52, 23.00)                             # the water fills
+FILL = (20.30, 22.70)                             # the water fills (it starts in the hand shot)
 ARW = (23.12, 24.95)
 SEAT_T = 24.40
 SHED_T = 25.22
@@ -1283,7 +1283,7 @@ ST = [
     (16.40, 17.56, (look(0.9, -0.9, 6.8, 0.0, 2.2, -1.6, 50), look(0.5, 0.2, 5.6, 0.0, 2.2, -1.6, 50)), True),                           # 11 coping, the empty pool
     (17.56, 18.95, (look(1.75, 0.75, -0.62, WX, WY, -1.45, 60), look(1.40, 1.00, -0.88, WX, WY, -1.45, 60)), True),                       # 12 the dome goes in
     (18.95, 20.15, (look(0.95, 0.65, -1.30, WX, WY, -1.45, 56), look(0.62, 0.95, -1.34, WX, WY, -1.45, 56)), True),                       # 13 x-ray cut: thickness
-    (20.15, 21.45, (look(0.66, 1.45, -1.22, WX + 0.08, WY, -1.31, 32), look(0.18, 1.92, -1.29, WX + 0.03, WY, -1.31, 30)), True),         # 14 thicker than a hand
+    (20.15, 21.45, (look(0.75, 0.55, -1.50, WX + 0.02, WY, -1.42, 36), look(0.35, 1.25, -1.50, WX + 0.02, WY, -1.42, 34)), True),         # 14 thicker than a hand
     (21.45, 23.05, (look(2.6, -4.2, -0.5, WX, WY, -1.35, 56), look(2.0, -3.8, -0.8, WX, WY, -1.40, 56)), True),                           # 15 the water fills
     (23.05, 24.10, (look(1.6, -2.9, -0.95, WX, WY, -1.35, 56), look(0.9, -2.3, -1.20, WX, WY, -1.40, 56)), True),
     (24.10, 25.13, (look(-1.1, -0.9, -1.05, WX, WY, -1.42, 52), look(-0.7, -0.5, -1.22, WX, WY, -1.42, 52)), True),                         # 16 the pressure arrows
@@ -1442,7 +1442,7 @@ BLENDER = dict(
     translucent={},
     fill_lights=[2, 4, 5, 6, 7, 8, 10, 11],
     bake_px={},
-    shutter=0.25,
+    shutter=0.20,
     geo_bevel=0.004,
     geo_bevel_skip=('lawn', 'sec', 'blk', 'base', 'front', 'pitw', 'dig', 'ghost', 'floor', 'gbed', 'bw', 'rin', 'bcage', 'roof',
                     'bfill', 'pslab', 'pw', 'pcage', 'tl', 'coping', 'wtop', 'wsec', 'ring', 'dome', 'hand', 'step', 'tun', 'rail',
@@ -1533,13 +1533,11 @@ SW_Z = -0.78                                        # the swimmer's body line (w
 def swim_pose(ph_):
     """A calm breaststroke: arms sweep out and back in front of the head, a frog kick, then a long glide."""
     c = ph_ % 1.0
-    arm = math.sin(math.pi * c01(c / 0.45))                  # 0 = extended, 1 = pulled back in
-    kick = math.sin(math.pi * c01((c - 0.30) / 0.40))        # the legs fold and kick
-    q = dict(sh_l=168 - 70 * arm, sh_r=168 - 70 * arm, sh_l_out=8 + 24 * arm, sh_r_out=8 + 24 * arm,
-             elbow_l=10 + 70 * arm, elbow_r=10 + 70 * arm,
-             hip_l=10 + 40 * kick, hip_r=10 + 40 * kick, hip_l_out=6 + 16 * kick, hip_r_out=6 + 16 * kick,
-             knee_l=10 + 95 * kick, knee_r=10 + 95 * kick, ankle_l=-40 + 30 * kick, ankle_r=-40 + 30 * kick,
-             spine=-6, neck=-22 - 8 * arm, neck_turn=0)
+    kick = 0.5 - 0.5 * math.cos(2 * math.pi * c)             # a slow, small flutter of the lower legs
+    q = dict(sh_l=172, sh_r=172, sh_l_out=-2, sh_r_out=-2, elbow_l=6, elbow_r=6,
+             hip_l=4 + 6 * kick, hip_r=4 + 6 * (1 - kick), hip_l_out=1, hip_r_out=1,
+             knee_l=8 + 22 * kick, knee_r=8 + 22 * (1 - kick), ankle_l=-55, ankle_r=-55,
+             spine=-4, neck=-18, neck_turn=0)
     return q
 
 
@@ -1566,7 +1564,7 @@ def sw_state(t):
 def _swim_M(x, y, yaw, bob=0.0):
     """Prone, heading yaw (east of north): the figure's up axis points along the heading, its front faces down."""
     h = math.radians(yaw)
-    return T(x, y, SW_Z + bob) @ R('z', -h) @ R('x', math.radians(-92)) @ T(0, 0, -0.55)
+    return T(x, y, SW_Z + bob) @ R('z', -h) @ R('x', math.radians(-96)) @ R('z', math.radians(18)) @ T(0, 0, -0.55)
 
 
 def _swim_z(t):
@@ -1806,15 +1804,20 @@ def timeline():
     ev(DOME_LAND + 0.01, 'dome_hit', 0.6, 'hit')
     evd(DCUT[0] + 0.02, 'xray', 0.5, 'swish')
     evd(DCUT[0] + 0.10, 'xray_pop', 0.45, 'pop', f0=380)
-    HR = np.eye(4); HR[:3, :3] = np.array([[0, 0, -1], [-1, 0, 0], [0, 1, 0]], float)
-    hx, hy, hz = WX + 0.13, WY + 0.055, PFZ + DOME_H + 0.016
+    HR = np.eye(4); HR[:3, :3] = np.array([[0, -1, 0], [0, 0, -1], [1, 0, 0]], float).T    # palm up, fingers east
+    HR[:3, :3] = np.array([[0, 0, 1], [-1, 0, 0], [0, -1, 0]], float)
+    z_in = DOME_CZ + DOME_RS - DOME_T                  # the dome's inner crown
+    tilt = math.radians(36)
+    fd = np.array([math.cos(tilt), 0.0, math.sin(tilt)])
+    wrist = np.array([WX + 0.02, WY + 0.045, z_in - 0.012]) - 0.185 * fd
 
     def hand_f(t):
         if REST or t < HAND_T[0] or t >= DCUT[1]:
             return I4, False
         u = c01((t - HAND_T[0]) / (HAND_T[1] - HAND_T[0]))
         k = 1 - eoc(u)
-        return T(hx + 0.45 * k, hy, hz + 0.06 * k + dome_dz(t)) @ HR @ R('x', math.radians(-4)), True
+        p = wrist - fd * 0.40 * k + np.array([0, 0, dome_dz(t)])
+        return T(*p) @ R('y', -tilt) @ HR, True
     tl.custom('hand', hand_f)
     evd(HAND_T[0] + 0.02, 'hand_in', 0.35, 'swish')
     evd(HAND_T[1] + 0.02, 'hand_ding', 0.7, 'ding', note=86)
@@ -2282,6 +2285,30 @@ def _caustic_net(N, L, nfr, fps, proj=None, scale=2.4, width=0.06, speed=0.32):
     return mr.outputs['Result'], geo
 
 
+def _ripple_net(N, L, nfr, fps, proj, scale=2.2, width=0.055, speed=0.22):
+    """Soft ripple bands (light only): thin contours of a warped, slowly moving noise, 0 between the bands."""
+    geo = N.new('ShaderNodeNewGeometry')
+    vec = proj(N, L, geo.outputs['Position'])
+    cb = N.new('ShaderNodeCombineXYZ')
+    for f in (0, nfr - 1):
+        cb.inputs['Z'].default_value = speed * f / fps
+        cb.inputs['Z'].keyframe_insert('default_value', frame=f + 1)
+    ad = N.new('ShaderNodeVectorMath'); ad.operation = 'ADD'
+    L.new(vec, ad.inputs[0]); L.new(cb.outputs['Vector'], ad.inputs[1])
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = 1.5
+    if 'Distortion' in nz.inputs:
+        nz.inputs['Distortion'].default_value = 0.9
+    L.new(ad.outputs['Vector'], nz.inputs['Vector'])
+    sb = N.new('ShaderNodeMath'); sb.operation = 'SUBTRACT'; sb.inputs[1].default_value = 0.5
+    L.new(nz.outputs['Fac'], sb.inputs[0])
+    ab = N.new('ShaderNodeMath'); ab.operation = 'ABSOLUTE'; L.new(sb.outputs['Value'], ab.inputs[0])
+    mr = N.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'
+    mr.inputs['From Min'].default_value = 0.0; mr.inputs['From Max'].default_value = width
+    mr.inputs['To Min'].default_value = 1.0; mr.inputs['To Max'].default_value = 0.0
+    L.new(ab.outputs['Value'], mr.inputs['Value'])
+    return mr.outputs['Result'], geo
+
+
 def _window_proj(N, L, pos):
     """Project a world position from a point above the window: (p.xy - w.xy) / (wz - p.z), so the net spreads in a cone."""
     sep = N.new('ShaderNodeSeparateXYZ'); L.new(pos, sep.inputs['Vector'])
@@ -2303,7 +2330,7 @@ def _window_proj(N, L, pos):
 def _room_caustics(m, nfr, fps, gain):
     """The rippling pool light on the room's walls, ceiling and floor: a projected net, brightest under the window."""
     def sock(N, L):
-        net, geo = _caustic_net(N, L, nfr, fps, proj=_window_proj, scale=3.2, width=0.16, speed=0.30)
+        net, geo = _ripple_net(N, L, nfr, fps, _window_proj)
         # cone falloff: r = |p.xy - w.xy| / (wz - p.z)
         sep = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Position'], sep.inputs['Vector'])
         dx = N.new('ShaderNodeMath'); dx.operation = 'SUBTRACT'; dx.inputs[1].default_value = WIN[0]
@@ -2331,7 +2358,7 @@ def _room_caustics(m, nfr, fps, gain):
         _key_series(val.outputs[0], lambda t: gain * c01((water_level(t) - PFZ) / (WTOP - PFZ)) * room_on(t), nfr, fps)
         m4 = N.new('ShaderNodeMath'); m4.operation = 'MULTIPLY'; L.new(m3.outputs['Value'], m4.inputs[0]); L.new(val.outputs[0], m4.inputs[1])
         return m4.outputs['Value']
-    _add_emission(m, sock, (0.70, 0.90, 1.0))
+    _add_emission(m, sock, (0.78, 0.92, 1.0))
 
 
 def _pool_caustics(m, nfr, fps, gain=0.5):
@@ -2367,8 +2394,18 @@ def _pool_caustics(m, nfr, fps, gain=0.5):
     L.new(tint.outputs[2], pr.inputs['Base Color'])
 
 
+def xr_roof(t):
+    """The roof slab goes see-through for the hand shot, so the forearm shows rising through the ring."""
+    if REST:
+        return 0.0
+    a, b = 20.12, 21.45
+    if a <= t < b:
+        return max(xr_box(t), 0.82 * smooth(c01((t - a) / 0.12)))
+    return xr_box(t)
+
+
 def xr_pieces():
-    box_ = [f'bw{s}' for s in range(WALL_STAGES)] + ['floor', 'roof']
+    box_ = [f'bw{s}' for s in range(WALL_STAGES)] + ['floor']
     pool_ = ['pw0', 'pw1', 'pslab']
     return box_, pool_
 
@@ -2457,6 +2494,7 @@ def world_hook(bpy, sc, world):
     box_, pool_ = xr_pieces()
     fade = {n: xr_box for n in box_}
     fade.update({n: xr_pool for n in pool_})
+    fade.update({'roof': xr_box, 'roof_f': xr_box})
     mats = set()
     for o in bpy.data.objects:
         if o.name in fade and o.type == 'MESH':
