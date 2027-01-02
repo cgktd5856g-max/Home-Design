@@ -233,6 +233,8 @@ looks better.
 - In an x-ray cut, fade the cut in while the camera is above the water, then hard-cut to the low station. A camera below the waterline during the fade renders a dark frame. (V3)
 - Under transparent water, a surface coplanar with another renders as a dark disc, and an open-ended lathe segment shows a black square at the x-ray cut. Offset surfaces by 6 cm and cap the ends. (V3)
 
+- The shared 5-hour account limit is real: 4 sessions building plus 2 rendering hit it at 03:33 on 2 Jan and stalled 3 sessions for about 50 min. Count strictly: at most 2 sessions building at once, plus any number idling on renders. Waiters must re-arm before the 2 h background limit (loop them at 100 min or less), or the session goes idle mid-render. (coordinator, V17-V20)
+
 - Interior rooms seen through glass need always-on room glow lights, or they read dark grey from outside. (V12)
 - Use a per-shot exposure table and per-shot fills: they fix dim seconds fastest, because one fixed light rig can't brighten both the interiors and the exteriors. (V12)
 - A camera riding a turning object needs its pose converted from the object's frame to the world frame on every frame: build that helper before writing any shots. (V12)
