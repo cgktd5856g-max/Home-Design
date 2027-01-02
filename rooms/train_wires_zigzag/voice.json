@@ -1,0 +1,44 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "Why do train wires... zigzag?",
+   "gain": 1.5
+  },
+  {
+   "text": "The train touches the wire with this: a springy arm on the roof."
+  },
+  {
+   "text": "On top is a strip of soft carbon that slides along the wire."
+  },
+  {
+   "text": "If the wire ran dead straight, it would rub one single spot..."
+  },
+  {
+   "text": "...and cut a groove right through the strip."
+  },
+  {
+   "text": "Then the train would lose its power."
+  },
+  {
+   "text": "So each pole pulls the wire a little left... then a little right."
+  },
+  {
+   "text": "Now the contact point sweeps across the whole strip, and it wears evenly."
+  },
+  {
+   "text": "Engineers call it the stagger."
+  },
+  {
+   "text": "And these heavy weights keep the wire tight, in summer heat and winter cold."
+  },
+  {
+   "text": "Just a wiggle in the wire... keeping the trains running. Did you ever notice it?",
+   "t": 34.15
+  }
+ ]
+}
