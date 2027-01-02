@@ -12,7 +12,9 @@ Every asset below is from Poly Haven (https://polyhaven.com) under CC0 (public d
 | food_apple_01 | model | Oliver Harries | https://polyhaven.com/a/food_apple_01 |
 | forest_ground_04 | texture | Rob Tuytel, Rico Cilliers | https://polyhaven.com/a/forest_ground_04 |
 | grass_ground | texture | Charlotte Baglioni | https://polyhaven.com/a/grass_ground |
+| island_tree_01 | model | Rob Tuytel, Rico Cilliers | https://polyhaven.com/a/island_tree_01 |
 | island_tree_02 | model | Rob Tuytel, Rico Cilliers | https://polyhaven.com/a/island_tree_02 |
+| island_tree_03 | model | Rob Tuytel, Rico Cilliers | https://polyhaven.com/a/island_tree_03 |
 | laminate_floor_02 | texture | Dario Barresi, Charlotte Baglioni | https://polyhaven.com/a/laminate_floor_02 |
 | marble_01 | texture | Rob Tuytel | https://polyhaven.com/a/marble_01 |
 | oak_veneer_01 | texture | Jenelle van Heerden | https://polyhaven.com/a/oak_veneer_01 |
