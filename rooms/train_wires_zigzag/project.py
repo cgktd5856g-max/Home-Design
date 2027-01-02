@@ -59,7 +59,7 @@ SPAN = 12.0
 MAST_Y = [-60.0 + SPAN * k for k in range(11)]
 A_ST = 0.55                                      # the stagger (exaggerated about 2x)
 Z_CW = 6.35                                      # contact wire
-R_CW = 0.032
+R_CW = 0.022
 Z_MW = 7.55                                      # messenger at the masts
 MW_SAG = 0.42
 Z_REG = 6.78                                     # registration tube
@@ -171,7 +171,7 @@ def materials():
     mat('mast', col=srgb(206, 210, 214), rough=0.45, f0=0.05, glossy=True)
     mat('mastd', col=srgb(170, 176, 182), rough=0.45, f0=0.08, glossy=True)
     mat('insul', col=srgb(232, 234, 236), rough=0.25, f0=0.05, glossy=True)
-    mat('cw', col=srgb(70, 74, 80), rough=0.22, f0=0.5, glossy=True)          # contact and messenger wires
+    mat('cw', col=srgb(92, 88, 84), rough=0.38, f0=0.35, glossy=True)          # contact and messenger wires
     mat('drop', col=srgb(96, 100, 106), rough=0.3, f0=0.4, glossy=True)
     mat('trace', col=srgb(170, 214, 250), rough=0.5, emis=(1.1, 2.2, 3.6))    # the zigzag's pale-blue x-ray line
     mat('train_w', col=srgb(246, 246, 246), rough=0.18, f0=0.05, glossy=True)
@@ -187,7 +187,8 @@ def materials():
     mat('carbon', col=srgb(58, 60, 64), rough=0.6)
     mat('outline', col=srgb(170, 220, 255), rough=0.5, emis=(1.4, 2.8, 4.4))
     mat('cglow', col=srgb(236, 246, 255), rough=0.5, emis=(4.0, 4.8, 6.0))
-    mat('gspot', col=srgb(255, 236, 190), rough=0.5, emis=(3.4, 2.6, 1.2))
+    mat('gspot', col=srgb(250, 214, 140), rough=0.5, emis=(1.5, 1.0, 0.3))
+    mat('ctrl', col=srgb(250, 246, 236), rough=0.5, emis=(1.4, 1.35, 1.2))
     mat('wear', col=srgb(170, 214, 250), rough=0.5, emis=(0.9, 1.8, 3.0))
     mat('spark', col=srgb(236, 246, 255), rough=0.5, emis=(14.0, 16.0, 20.0))
     mat('weight', col=srgb(212, 212, 208), rough=0.7)
@@ -195,6 +196,7 @@ def materials():
     mat('trunk', col=srgb(118, 100, 84), rough=0.85)
     mat('leaf', col=srgb(*LEAF), rough=0.8)
     mat('leaf2', col=srgb(74, 124, 56), rough=0.8)
+    mat('leaf3', col=srgb(84, 130, 60), rough=0.8)
     mat('hedge', col=srgb(70, 118, 56), rough=0.85)
     mat('fence', col=srgb(206, 184, 150), rough=0.7)
     mat('wall_w', col=srgb(244, 244, 242), rough=0.7)
@@ -203,7 +205,7 @@ def materials():
     mat('winoff', col=srgb(150, 170, 184), rough=0.08, f0=0.06, glossy=True)
     mat('hill', col=srgb(120, 160, 100), rough=0.9, emis=(0.05, 0.09, 0.04))
     mat('hill2', col=srgb(134, 168, 130), rough=0.9, emis=(0.06, 0.10, 0.06))
-    mat('hill3', col=srgb(150, 170, 190), rough=0.9, emis=(0.09, 0.12, 0.17))
+    mat('hill3', col=srgb(150, 172, 170), rough=0.9, emis=(0.08, 0.11, 0.11))
     mat('plateau', col=srgb(128, 170, 96), rough=0.9, emis=(0.04, 0.08, 0.03))
     mat('sky', col=(0, 0, 0), emis=(0.78, 0.86, 0.98))
     mat('vest', col=srgb(214, 226, 92), rough=0.7)
@@ -260,6 +262,7 @@ def kit_looks():
     ph.texture('weight', 'concrete_floor_02', tile=0.8, tint=srgb(212, 212, 208), tint_amount=0.9, detail=0.6, normal=0.9)
     ph.texture('fence', 'oak_veneer_01', tile=0.9, tint=srgb(206, 184, 150), tint_amount=0.85, rough=0.85, normal=0.6, grain=2)
     ph.texture('wall_w', 'white_plaster_02', tile=2.0, tint=srgb(244, 244, 242), tint_amount=0.95, detail=0.18)
+    ph.texture('carbon', 'concrete_floor_02', tile=0.5, tint=srgb(58, 60, 64), tint_amount=0.9, detail=0.35, normal=0.7)
     ph.shade('train_w', coat=0.6)
     ph.shade('train_b', coat=0.6)
 
@@ -273,7 +276,7 @@ def build_ground():
     xs = np.arange(BX0, BX1 + 1e-6, g); ys = np.arange(BY0, BY1 + 1e-6, g)
     X, Y = np.meshgrid(xs, ys, indexing='ij')
     Z = terrain(X, Y)
-    emb = (np.abs(X) < 7.2)                                      # the track bed is its own mesh
+    emb = (np.abs(X) < 7.6)                                      # the track bed is its own mesh
     Z = np.where(emb, 0.0, Z)
     V = np.stack([X, Y, Z], -1)
     gx, gy = np.gradient(Z, g, g)
@@ -281,13 +284,13 @@ def build_ground():
     P, N = gtri(V, Nn)
     cx = 0.5 * (X[:-1, :-1] + X[1:, 1:]).reshape(-1); cy = 0.5 * (Y[:-1, :-1] + Y[1:, 1:]).reshape(-1)
     cx2, cy2 = np.concatenate([cx, cx]), np.concatenate([cy, cy])
-    keep = np.abs(cx2) > 7.2
+    keep = np.abs(cx2) > 7.55
     pathm = (np.abs(cx2 - 10.6) < 0.9)
     g2 = (np.sin(cx2 / 3.2 + 0.5) + 0.35 * np.sin(cy2 / 7.0)) > 0.55
     for sel, m in ((keep & pathm, 'path'), (keep & ~pathm & ~g2, 'grass'), (keep & ~pathm & g2, 'grass2')):
         add('terr', (P[sel], N[sel]), m)
     # the track bed: grass verge strips, the ballast shoulders
-    for x0, x1 in ((-7.2, -5.9), (5.9, 7.2)):
+    for x0, x1 in ((-7.5, -5.9), (5.9, 7.5)):
         add('terr', quad((x0, BY0, 0), (x1, BY0, 0), (x1, BY1, 0), (x0, BY1, 0), (0, 0, 1)), 'grass2')
     prof = [(-5.9, 0.0), (-4.7, ZB), (4.7, ZB), (5.9, 0.0)]
     for (xa, za), (xb, zb) in zip(prof, prof[1:]):
@@ -298,7 +301,7 @@ def build_ground():
         (xa, ya), (xb, yb) = line
         n = int(round(max(abs(xb - xa), abs(yb - ya)) / g)) + 1
         lx = np.linspace(xa, xb, n); ly = np.linspace(ya, yb, n)
-        zt = np.where(np.abs(lx) < 7.2, 0.0, terrain(lx, ly))
+        zt = np.where(np.abs(lx) < 7.6, 0.0, terrain(lx, ly))
         if abs(normal[1]) > 0.5:                                  # the ballast shoulder on the north and south faces
             zt = np.maximum(zt, np.interp(lx, [-5.9, -4.7, 4.7, 5.9], [0.0, ZB, ZB, 0.0]))
         top_soil = zt - 0.45
@@ -431,13 +434,20 @@ def build_wires():
             add(nm, cw, 'cw'); add(nm, mw, 'cw')
             if dr is not None:
                 add(nm, dr, 'drop')
-            add(f'trace{trk}_{k}', tube([(0.0, 0.0, Z_CW), (0.0, 1.0, Z_CW)], 0.075, n=8), 'trace')
+            add(f'trace{trk}_{k}', tube([(0.0, 0.0, Z_CW), (0.0, 1.0, Z_CW)], 0.11, n=8), 'trace')
+    for yy in np.arange(BY0 + 0.5, BY1 - 0.5, 1.6):
+        add('ctr', tube([(TX[0], yy, Z_CW - 0.6), (TX[0], yy + 0.8, Z_CW - 0.6)], 0.05, n=6), 'ctrl')
     # summer sag stages for the last span of the train track and the anchor run
-    for j, s in enumerate((0.16, 0.32, 0.48)):
+    for j, s in enumerate((0.25, 0.50, 0.80)):
         cw, mw, dr = span_geo(sag=s)
         add(f'sag9_{j}', cw, 'cw'); add(f'sag9_{j}', mw, 'cw'); add(f'sag9_{j}', dr, 'drop')
-        cw, mw, dr = span_geo(to_yoke=True, sag=s)
-        add(f'sagy_{j}', cw, 'cw'); add(f'sagy_{j}', mw, 'cw'); add(f'sagy_{j}', dr, 'drop')
+        (x0, y0), (x1, y1), _ = span_ends(0, 10)
+        u = np.linspace(0.0, 1.0, 20)
+        xs = x0 + (x1 - x0) * u; ys = y0 + (y1 - y0) * u
+        zc = Z_CW + (YOKE[2] - Z_CW) * sst(u * 1.2 - 0.2) - s * 0.45 * np.sin(np.pi * u)
+        zm = Z_MW + (YOKE[2] + 0.05 - Z_MW) * sst(u * 1.2 - 0.2) - 0.6 * s * np.sin(np.pi * u)
+        add(f'sagy_{j}', tube(list(zip(xs, ys, zc)), R_CW, n=8, caps=False), 'cw')
+        add(f'sagy_{j}', tube(list(zip(xs, ys, zm)), 0.022, n=7, caps=False), 'cw')
 
 
 def build_anchor():
@@ -666,8 +676,9 @@ def build_pantograph():
                                        (-0.83, -0.82, -0.062, 0.062, zb - 0.005, zt + 0.012), (0.82, 0.83, -0.062, 0.062, zb - 0.005, zt + 0.012)):
         sh.append(box(hx + xa, hy + ya, za, hx + xb, hy + yb, zb_))
     add('outline', cat(sh), 'outline')
+    add('arc', ellipsoid((hx, hy, zt + 0.02), (0.16, 0.06, 0.07), 10), 'spark')
     add('cglow', ellipsoid((hx, hy, zt + 0.004), (0.07, 0.05, 0.022), 10), 'cglow')
-    add('gspot', ellipsoid((hx, hy, zt + 0.002), (0.04, 0.045, 0.012), 10), 'gspot')
+    add('gspot', ellipsoid((hx, hy, zt + 0.002), (0.05, 0.04, 0.004), 12), 'gspot')
     add('wear', box(hx - 0.5, hy - 0.036, zt - 0.004, hx + 0.5, hy + 0.036, zt + 0.0035), 'wear')
 
 
@@ -682,8 +693,10 @@ def tree_mesh(x, y, z, h, rng):
         cx = x + rng.uniform(-0.35, 0.35) * h * 0.3; cy = y + rng.uniform(-0.35, 0.35) * h * 0.3
         cz = z + h * (0.55 + 0.15 * q)
         r = h * (0.30 - 0.05 * q) * rng.uniform(0.9, 1.1)
-        P, N = ellipsoid((cx, cy, cz), (r, r, r * 0.85), 4)
-        blobs.append(flat(P))
+        P, N = ellipsoid((cx, cy, cz), (r, r, r * 0.85), 9)
+        d = P - np.array([cx, cy, cz])
+        nz = 1.0 + 0.10 * np.sin(d[..., 0] * 7.1 / r + q) * np.sin(d[..., 1] * 6.3 / r) * np.cos(d[..., 2] * 5.7 / r)
+        blobs.append((np.array([cx, cy, cz]) + d * nz[..., None], N))
     return tr, cat(blobs)
 
 
@@ -710,7 +723,7 @@ def build_trees():
             tr, bl = tree_mesh(x, y, z, h, rng)
             trs.append(tr); bls.append(bl)
         add(nm, cat(trs), 'trunk')
-        add(nm, cat(bls), 'leaf' if k % 2 else 'leaf2')
+        add(nm, cat(bls), ('leaf', 'leaf2', 'leaf3')[k % 3])
         TREES.append(nm)
     # a low hedge along the east path
     hp = []
@@ -827,7 +840,7 @@ N_SPARK = 10
 
 def build_fx():
     for k in range(N_SPARK):
-        add(f'spk{k}', ellipsoid((0, 0, 0), (0.012, 0.11, 0.012), 5), 'spark')
+        add(f'spk{k}', ellipsoid((0, 0, 0), (0.006, 0.07, 0.006), 5), 'spark')
 
 
 WORKER = dict(skin=(206, 160, 128), top=(214, 226, 92), bottom=(64, 78, 104), shoes=(70, 64, 58), sole=(60, 58, 56),
@@ -889,7 +902,7 @@ GROOVE_T = [14.52, 14.92, 15.32, 15.72]          # the groove deepens in steps
 CRACK_T = 16.05
 CATCH_T = 16.62
 REWIND2 = (18.45, 18.87)
-MAST_T = [19.05 + 0.40 * k for k in range(5)] + [20.90 + 0.29 * k for k in range(6)]
+MAST_T = [18.95] + [19.0 + 3.1 * ((k - 1) / 9.0) ** 0.8 for k in range(1, 11)]
 RUN2 = 22.6                                      # the train runs again
 WEAR0 = 22.78
 DING_T = 26.35
@@ -1009,18 +1022,18 @@ def arm_angle(t):
     if tau < 0.5:                                              # a springy press: a little bounce as it meets the wire
         a = up - 0.9 * math.exp(-tau / 0.09) * abs(math.sin(2 * math.pi * tau / 0.16))
     if CATCH_T <= t < REWIND2[0]:                              # the catch: it is yanked down and back
-        k = smooth((t - CATCH_T) / 0.18)
-        a = up - 6.0 * k + 1.5 * math.exp(-(t - CATCH_T) / 0.2) * math.sin(2 * math.pi * (t - CATCH_T) / 0.13)
+        k = smooth((t - CATCH_T) / 0.18) + 1.2 * smooth((t - CATCH_T - 0.3) / 0.6)
+        a = up - 6.0 * k + 2.0 * math.exp(-(t - CATCH_T) / 0.2) * math.sin(2 * math.pi * (t - CATCH_T) / 0.13)
     if REWIND2[0] <= t < REWIND2[1]:
-        a = up - 6.0 * (1 - smooth((t - REWIND2[0]) / (REWIND2[1] - REWIND2[0])))
+        a = up - 13.2 * (1 - smooth((t - REWIND2[0]) / (REWIND2[1] - REWIND2[0])))
     return a
 
 
 def head_tilt(t):
     if CATCH_T <= t < REWIND2[0]:
-        return -7.0 * smooth((t - CATCH_T) / 0.12) + 3.0 * math.exp(-(t - CATCH_T) / 0.15) * math.sin(2 * math.pi * (t - CATCH_T) / 0.1)
+        return -14.0 * smooth((t - CATCH_T) / 0.12) + 4.0 * math.exp(-(t - CATCH_T) / 0.15) * math.sin(2 * math.pi * (t - CATCH_T) / 0.1)
     if REWIND2[0] <= t < REWIND2[1]:
-        return -7.0 * (1 - smooth((t - REWIND2[0]) / (REWIND2[1] - REWIND2[0])))
+        return -14.0 * (1 - smooth((t - REWIND2[0]) / (REWIND2[1] - REWIND2[0])))
     return 0.0
 
 
@@ -1038,9 +1051,9 @@ def weight_dz(t):
         return 0.0
     d = 0.0
     if t >= DROP_T[0]:
-        d -= 0.80 * smooth((t - DROP_T[0]) / (DROP_T[1] - DROP_T[0]))
+        d -= 1.00 * smooth((t - DROP_T[0]) / (DROP_T[1] - DROP_T[0]))
     if t >= RISE_T[0]:
-        d += 1.50 * smooth((t - RISE_T[0]) / (RISE_T[1] - RISE_T[0]))
+        d += 1.80 * smooth((t - RISE_T[0]) / (RISE_T[1] - RISE_T[0]))
     for t0 in (DROP_T[1], RISE_T[1]):                           # a crisp settle
         if t > t0:
             tau = t - t0
@@ -1052,7 +1065,7 @@ def sag_amt(t):
     """The summer sag (m) in the last span: grows in the heat, taken up as the weights drop."""
     if REST or t < SAG_T[0]:
         return 0.0
-    s = 0.48 * smooth((t - SAG_T[0]) / (SAG_T[1] - SAG_T[0]))
+    s = 0.80 * smooth((t - SAG_T[0]) / (SAG_T[1] - SAG_T[0]))
     if t >= DROP_T[0]:
         s *= 1 - smooth((t - DROP_T[0]) / (DROP_T[1] - DROP_T[0]))
     return s
@@ -1079,20 +1092,20 @@ ST_ = [
     (4.30, 6.52, (look(t0x + 2.7, 3.7, 6.15, t0x, 0.5, 5.45, 54), look(t0x + 2.2, 2.9, 6.65, t0x, 0.3, 5.85, 54)), True, True),  # 3 raise
     (6.58, 8.30, (look(t0x + 1.75, 1.45, 6.95, t0x + 0.1, -0.05, 6.29, 46), look(t0x + 1.10, 0.90, 6.70, t0x + 0.1, -0.05, 6.29, 44)), True, True),  # 4 the strip
     (8.30, 10.45, (look(t0x + 1.50, 0.42, 6.42, t0x - 0.4, -0.02, 6.31, 44), look(t0x + 1.30, 0.30, 6.40, t0x - 0.4, 0.0, 6.31, 44)), True, True),  # 5 grazing
-    (10.51, 12.30, (look(t0x + 0.6, 17.0, 16.5, t0x, 31.0, 3.5, 54), look(t0x + 0.9, 21.0, 15.5, t0x, 35.0, 3.5, 54)), True, False),  # 6 the snap
-    (12.30, 14.27, (look(t0x + 1.40, 1.15, 6.90, t0x + 0.05, -0.05, 6.29, 46), look(t0x + 1.15, 0.92, 6.80, t0x + 0.05, -0.05, 6.29, 46)), True, True),  # 7 one spot
+    (10.51, 12.30, (look(t0x + 3.0, 26.0, 4.2, t0x, 60.0, 7.0, 50), look(t0x + 2.2, 32.0, 5.0, t0x, 64.0, 7.0, 48)), True, False),  # 6 the snap
+    (12.30, 14.27, (look(t0x - 1.35, 1.05, 6.88, t0x - 0.05, -0.05, 6.29, 44), look(t0x - 0.85, 0.65, 6.66, t0x - 0.05, -0.05, 6.29, 42)), True, True),  # 7 one spot
     (14.31, 16.56, (look(t0x + 0.42, 0.62, 6.56, t0x, 0.0, 6.29, 34), look(t0x + 0.30, 0.46, 6.50, t0x, 0.0, 6.29, 34)), True, True),  # 8 the groove
-    (16.62, 18.82, (look(t0x + 5.5, 5.0, 8.2, t0x, -1.5, 5.6, 52), look(t0x + 4.8, 4.2, 8.6, t0x, -1.5, 5.6, 52)), True, True),  # 9 the catch
-    (18.87, 20.72, (look(t0x + 0.6, -76.0, 16.0, t0x + 0.3, -54.0, 2.0, 56), look(t0x + 0.9, -52.0, 19.0, t0x + 0.3, -29.0, 2.0, 56)), True, False),  # 10 money
-    (20.72, 22.62, (look(9.5, -21.0, 14.0, -0.5, 8.0, 4.0, 50), look(7.5, -9.0, 16.5, -0.5, 20.0, 4.0, 50)), True, False),  # 11 the cascade
-    (22.78, 24.90, (look(t0x - 0.10, 0.0, 16.5, t0x + 0.02, 0.0, 6.30, 14.5), look(t0x - 0.08, 0.0, 15.2, t0x + 0.02, 0.0, 6.30, 14.5)), True, True),  # 12 from above
-    (24.90, 27.25, (look(t0x + 1.70, 1.25, 6.95, t0x, -0.05, 6.30, 44), look(t0x + 1.40, 1.00, 6.85, t0x, -0.05, 6.30, 44)), True, True),  # 13 even wear
-    (27.31, 29.36, (look(t0x + 7.5, -7.0, 12.0, t0x, 22.0, 5.0, 52), look(t0x + 8.5, -9.0, 16.0, t0x, 22.0, 4.0, 52)), True, True),  # 14 the stagger
+    (16.62, 18.82, (look(t0x + 6.5, 6.5, 9.2, t0x, -1.0, 5.6, 52), look(t0x + 3.4, 3.0, 7.6, t0x, -0.5, 5.9, 50)), True, True),  # 9 the catch
+    (18.87, 20.75, (look(t0x - 6.5, -64.0, 16.0, t0x, -40.0, 4.0, 52), look(t0x - 6.5, -44.0, 16.8, t0x, -20.0, 4.0, 52)), True, False),  # 10 money
+    (20.75, 22.62, (look(t0x - 6.5, -44.0, 16.8, t0x, -20.0, 4.0, 52), look(t0x - 6.5, -24.0, 17.6, t0x, 0.0, 4.0, 52)), False, False),  # 11 the cascade
+    (22.78, 24.90, (look(t0x - 1.55, -1.70, 7.55, t0x + 0.05, 0.05, 6.30, 46), look(t0x - 1.20, -1.30, 7.35, t0x + 0.05, 0.05, 6.30, 46)), True, True),  # 12 from above, behind
+    (24.90, 27.25, (look(t0x + 1.5, 1.1, 6.9, t0x, -0.05, 6.3, 44), look(t0x + 9.0, 12.0, 14.0, t0x, -6.0, 5.0, 50)), True, True),  # 13 even wear: crane out
+    (27.31, 29.36, (look(t0x + 0.4, -14.0, 26.0, t0x + 0.2, -4.0, 4.0, 54), look(t0x + 0.4, -10.0, 30.0, t0x + 0.2, 0.0, 4.0, 54)), True, True),  # 14 the stagger (overhead, riding)
     (29.41, 31.50, (look(AX + 4.2, AY - 5.6, 2.2, AX + 0.2, AY + 0.3, 2.9, 50), look(AX + 3.6, AY - 5.2, 5.6, AX + 0.2, AY + 0.3, 6.0, 50)), True, False),  # 15 weights
-    (31.50, 33.84, (look(AX + 6.2, AY - 10.2, 4.3, AX + 0.8, AY - 0.8, 4.9, 42), look(AX + 4.6, AY - 9.0, 4.8, AX + 0.8, AY - 0.8, 4.9, 42)), True, False),  # 16 summer/winter
-    (34.15, 36.30, (look(13.4, -19.0, 2.1, 4.0, -6.0, 2.8, 50), look(13.9, -16.5, 2.3, 4.0, -3.0, 3.0, 50)), True, False),  # 17 payoff
+    (31.50, 33.84, (look(AX + 6.6, AY - 11.5, 2.4, AX + 1.0, AY - 1.5, 3.9, 38), look(AX + 4.6, AY - 9.6, 2.9, AX + 1.0, AY - 1.5, 4.1, 38)), True, False),  # 16 summer/winter
+    (34.15, 36.30, (look(13.4, -19.0, 2.1, 4.0, -6.0, 4.4, 50), look(13.9, -16.5, 2.3, 4.0, -3.0, 4.8, 50)), True, False),  # 17 payoff
     (36.30, FINAL_T, (look(t0x + 22.0, -20.0, 15.0, t0x, 8.0, 3.0, 50), look(t0x + 23.0, -16.0, 18.0, t0x, 10.0, 3.0, 50)), True, True),  # 18 chase
-    (FINAL_T, DUR, (look(50.0, -74.0, 40.0, 0.0, 8.0, 0.0, 46), look(34.0, -82.0, 43.0, 0.0, 10.0, 0.0, 46)), True, False),  # 19 final wide
+    (FINAL_T, DUR, (look(28.0, -30.0, 22.0, -1.0, 22.0, 2.0, 48), look(16.0, -38.0, 24.0, -1.0, 22.0, 2.0, 48)), True, False),  # 19 final wide
 ]
 SHAKES = [(0.52, 0.8), (CATCH_T, 1.0), (PAY_T, 0.4)]
 
@@ -1115,7 +1128,7 @@ def shake(c, t):
 
 
 PAN = 8.0
-NO_PAN = (0, 1, 12, 19)
+NO_PAN = (0, 1, 10, 11, 12, 19)
 
 
 def pan_of(i):
@@ -1152,7 +1165,7 @@ def camera(t):
                 s = 1 - (1 - u) ** 2.2
             elif i == len(ST_) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
-            elif i == 0:
+            elif i in (0, 10, 11):
                 s = u
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
@@ -1217,7 +1230,7 @@ def lights(mats4, vis):
 
 BLENDER = dict(
     exposure=-0.45,
-    persistent=True,
+    persistent=False,
     look='AgX - Medium High Contrast',
     separate=[],
     glass=[],
@@ -1226,8 +1239,8 @@ BLENDER = dict(
     bake_px={},
     shutter=0.25,
     geo_bevel=0.004,
-    geo_bevel_skip=('terr', 'cut', 'base', 'track', 'span', 'sag', 'trace', 'sa', 'mast', 'amast', 'wheel', 'weights', 'rope', 'train',
-                    'pl', 'pu', 'ph', 'strip', 'groove', 'outline', 'cglow', 'gspot', 'wear', 'tree', 'hedge', 'village', 'vplat',
+    geo_bevel_skip=('terr', 'cut', 'base', 'track', 'span', 'sag', 'trace', 'ctr', 'sa', 'mast', 'amast', 'wheel', 'weights', 'rope', 'train',
+                    'pl', 'pu', 'ph', 'strip', 'groove', 'outline', 'arc', 'cglow', 'gspot', 'wear', 'tree', 'hedge', 'village', 'vplat',
                     'vtrees', 'hills', 'ftrees', 'spk', 'mom', 'kid', 'wk', 'rock', 'picnic', 'shrub', 'skybox', '_t'),
     transparent_bounces=4,
 )
@@ -1277,7 +1290,11 @@ def trace_level(t):
     if 18.87 <= t < 22.75:
         return 1.0
     if 10.51 <= t < 12.30:
-        return 0.8
+        return 0.75
+    if 1.2 <= t < REW[0]:
+        return 0.8 * smooth(c01((t - 1.2) / 0.4))
+    if t >= FINAL_T - 2.0:
+        return 0.7 * smooth(c01((t - (FINAL_T - 2.0)) / 0.5))
     if 27.31 <= t < 29.36:
         return 0.9 * smooth(c01((t - 27.45) / 0.4))
     return 0.0
@@ -1367,12 +1384,22 @@ def timeline():
     def cglow_fn(t):
         """The pale blue-white contact glow (real world, pressed against the wire)."""
         M = head_M(t)
-        if M is None or REST or t < RAISE[1] or (WHATIF[0] <= t < REWIND2[1]):
+        if M is None or REST or (REW[0] <= t < RAISE[1]) or (WHATIF[0] <= t < REWIND2[1]):
             return I4, False
         x = contact_x(t)
         pul = 1.0 + 0.18 * math.sin(2 * math.pi * 7.0 * t)
+        if t < 0.6:
+            pul *= 3.0 + 1.5 * math.sin(2 * math.pi * 11.0 * t)
         return M @ T(x, 0, 0) @ about((hx, hy, hz + HEAD_OFF + STRIP_TOP), S(pul, 1.0, 1.0)), True
     tl.custom('cglow', cglow_fn)
+
+    def arc_fn(t):
+        M = head_M(t)
+        if M is None or REST or t >= 0.42:
+            return I4, False
+        g = (1.0 - t / 0.42) * (1.0 + 0.5 * math.sin(2 * math.pi * 13 * t)) + 0.3
+        return M @ T(contact_x(t), 0, 0) @ about((hx, hy, hz + HEAD_OFF + STRIP_TOP), S(g, g, g)), True
+    tl.custom('arc', arc_fn)
 
     def gspot_fn(t):
         M = head_M(t)
@@ -1383,6 +1410,8 @@ def timeline():
         if t > CATCH_T:
             g *= 1.0 - c01((t - CATCH_T) / 0.6)
         dep = 0.045 * groove_stage(t) / 4.0
+        if groove_stage(t) > 0:
+            g *= 0.45
         return M @ T(0, 0, -dep) @ about((hx, hy, hz + HEAD_OFF + STRIP_TOP), S(g, 1.0, g)), g > 0.05
     tl.custom('gspot', gspot_fn)
 
@@ -1447,6 +1476,8 @@ def timeline():
                 if d < 0.02:
                     return I4, False
                 a = stagger_a(t)
+                if 10.51 <= t < 12.30:
+                    a = 1.0                                   # the ghost of the zigzag beside the straight wire
                 p0, p1, yoke = span_ends(trk, k, a)
                 if yoke:
                     return I4, False
@@ -1454,12 +1485,13 @@ def timeline():
                 th = 0.35 + 0.65 * lv
                 return M @ S(1.0, d, 1.0) @ about((0, 0, Z_CW), S(th, 1.0, th)), True
             tl.custom(f'trace{trk}_{k}', trf)
+    tl.custom('ctr', lambda t: (I4, (not REST) and 18.87 <= t < 22.62))
     for j in range(3):
         def sgf(t, j=j):
             s = sag_amt(t)
             if s <= 0.02:
                 return I4, False
-            jj = 0 if s < 0.24 else (1 if s < 0.40 else 2)
+            jj = 0 if s < 0.37 else (1 if s < 0.65 else 2)
             if jj != j:
                 return I4, False
             p0, p1, _ = span_ends(0, 9)
@@ -1470,11 +1502,10 @@ def timeline():
             s = sag_amt(t)
             if s <= 0.02:
                 return I4, False
-            jj = 0 if s < 0.24 else (1 if s < 0.40 else 2)
+            jj = 0 if s < 0.37 else (1 if s < 0.65 else 2)
             if jj != j:
                 return I4, False
-            p0, p1, _ = span_ends(0, 10)
-            return seg_M(p0, p1), True
+            return I4, True
         tl.custom(f'sagy_{j}', sgy)
 
     # ---------------- the weights
@@ -1497,7 +1528,7 @@ def timeline():
     # ---------------- sparks: the hook arc, the first touch, the catch
     rng = np.random.default_rng(3)
     specs = [(rng.uniform(0, 2 * math.pi), rng.uniform(0.6, 1.4), rng.uniform(-0.3, 0.3)) for _ in range(N_SPARK)]
-    BURSTS = [(0.02, 0.50, 1.0), (RAISE[1], 0.22, 0.5), (CATCH_T, 0.40, 1.3), (CRACK_T, 0.20, 0.7)] + [(g, 0.14, 0.35) for g in GROOVE_T]
+    BURSTS = [(-0.12, 0.62, 1.2), (RAISE[1], 0.22, 0.5), (CATCH_T, 0.55, 1.8), (CRACK_T, 0.20, 0.7)] + [(g, 0.14, 0.35) for g in GROOVE_T] + [(12.55 + 0.33 * q, 0.16, 0.3) for q in range(6)]
 
     def spk_fn(k):
         ang, sp, dt0 = specs[k]
@@ -1586,9 +1617,10 @@ def timeline():
     # money shot
     evd(MAST_T[0] - 0.5, 'money_riser', 0.5, 'riser', len=1.0)
     for k, tm in enumerate(MAST_T):
-        ev(tm, f'mast_thud{k}', 0.55 + 0.03 * k, 'thud')
-        evd(tm + 0.2, f'mast_tink{k}', 0.5, 'tink', f0=900 + 120 * k)
-        evd(tm - 0.02, f'mast_pop{k}', 0.4, 'pop', f0=300 + 40 * k)
+        ev(tm, f'mast_thud{k}', 0.62 - 0.025 * k, 'thud')
+        evd(tm + 0.2, f'mast_tink{k}', 0.5, 'tink', f0=900 + 160 * k)
+        evd(tm + 0.38, f'mast_tink2_{k}', 0.35, 'tink', f0=980 + 160 * k)
+        evd(tm - 0.02, f'mast_pop{k}', 0.4, 'pop', f0=300 + 50 * k)
     # even wear
     evd(22.9, 'run_clack', 0.4, 'none', tw='clack', dur=6.3, rate=5.0)
     for k in range(4):
@@ -1720,12 +1752,12 @@ def tint(t):
         return a, (0.90, 0.98, 1.10), (0.02, 0.04, 0.07), 0.62
     if SUMMER[0] <= t < SUMMER[1]:
         a = smooth(c01((t - SUMMER[0]) / 0.15)) * (1 - smooth(c01((t - (SUMMER[1] - 0.15)) / 0.15)))
-        return 0.45 * a, (1.03, 1.0, 0.95), (0.015, 0.008, 0.0), 1.0
+        return 0.9 * a, (1.06, 1.0, 0.90), (0.02, 0.01, 0.0), 1.02
     if WINTER[0] <= t < WINTER[1]:
         a = smooth(c01((t - WINTER[0]) / 0.15))
         if t > WINTER[1] - 0.06:
             a *= c01((WINTER[1] - t) / 0.06)
-        return 0.75 * a, (0.93, 1.0, 1.08), (0.04, 0.06, 0.08), 0.75
+        return 0.9 * a, (0.92, 1.0, 1.09), (0.05, 0.07, 0.09), 0.72
     return 0.0, mul, addc, sat
 
 
@@ -1777,7 +1809,7 @@ def world_hook(bpy, sc, world):
         mp.inputs['Rotation'].default_value = (0.0, 0.0, rot)
         nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
         nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
-        wt = float(os.environ.get('TW_WARM', '0.6'))
+        wt = float(os.environ.get('TW_WARM', '1.4'))
         lp = nt.nodes.new('ShaderNodeLightPath'); mulc = nt.nodes.new('ShaderNodeMix'); mulc.data_type = 'RGBA'
         mulc.blend_type = 'MULTIPLY'; mulc.inputs['Factor'].default_value = 1.0
         mulc.inputs[7].default_value = (1.0 + 0.14 * wt, 1.0 + 0.01 * wt, 1.0 - 0.16 * wt, 1.0)
@@ -1786,7 +1818,7 @@ def world_hook(bpy, sc, world):
         nt.links.new(lp.outputs['Is Diffuse Ray'], mix.inputs['Factor'])
         nt.links.new(env.outputs['Color'], mix.inputs[6]); nt.links.new(mulc.outputs[2], mix.inputs[7])
         sky = nt.nodes.new('ShaderNodeMix'); sky.data_type = 'RGBA'; sky.blend_type = 'MULTIPLY'
-        sky.inputs['Factor'].default_value = 1.0; sky.inputs[7].default_value = (0.55, 0.62, 0.74, 1.0)
+        sky.inputs['Factor'].default_value = 1.0; sky.inputs[7].default_value = (0.64, 0.68, 0.74, 1.0)
         nt.links.new(mix.outputs[2], sky.inputs[6])
         cam = nt.nodes.new('ShaderNodeMix'); cam.data_type = 'RGBA'
         nt.links.new(lp.outputs['Is Camera Ray'], cam.inputs['Factor'])
@@ -1794,6 +1826,20 @@ def world_hook(bpy, sc, world):
         nt.links.new(cam.outputs[2], bg.inputs['Color'])
         bg.inputs['Strength'].default_value = float(os.environ.get('TW_HDRI', '1.5'))
         print(f'world_hook: {HDRI}, rotation {math.degrees(rot):.1f} deg', flush=True)
+    m = bpy.data.materials.get('trace')
+    if m is not None:
+        nt, N, L = _nodes(m)
+        N.clear()
+        o = N.new('ShaderNodeOutputMaterial'); tr = N.new('ShaderNodeBsdfTransparent')
+        em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.62, 0.82, 1.0, 1.0); em.inputs['Strength'].default_value = 4.0
+        lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+        mr = N.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.0; mr.inputs['To Max'].default_value = 1.0
+        pw = N.new('ShaderNodeMath'); pw.operation = 'POWER'; pw.inputs[1].default_value = 0.6
+        inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+        L.new(lw.outputs['Facing'], inv.inputs[1]); L.new(inv.outputs[0], pw.inputs[0])
+        mx = N.new('ShaderNodeMixShader')
+        L.new(pw.outputs[0], mx.inputs['Fac']); L.new(tr.outputs['BSDF'], mx.inputs[1]); L.new(em.outputs['Emission'], mx.inputs[2])
+        L.new(mx.outputs['Shader'], o.inputs['Surface'])
     # the wires: a soft warm glow in the summer heat, a pale frost glow in the winter cold
     m = bpy.data.materials.get('cw')
     if m is not None:
@@ -1825,7 +1871,7 @@ def world_hook(bpy, sc, world):
         sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0), (38.25, 0.0), (38.3, -0.15)]                              # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (34.10, 0.0), (34.15, 0.18), (36.25, 0.18), (36.3, 0.0), (38.25, 0.0), (38.3, -0.15)]                              # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
