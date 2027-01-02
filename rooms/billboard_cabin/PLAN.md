@@ -38,3 +38,52 @@ Visual style target (never commit it): https://i.ytimg.com/vi/jbM7efqkJxI/oar2.j
 
 ### Caption (in the post, never on screen)
 "Why does this billboard have a chimney? 🪧🏠🔥 Would you live up here? #tinyhouse #secretroom #howitworks #satisfying #3danimation"
+
+---
+
+## Session changes and the shot list (kept up to date by the render session)
+
+**Narration changes** (the first script ran 33.2 s, too short for 38-46 s): two picture-led lines added,
+"Then light oak planks cover every wall." (after line 5) and "There's even a tiny kitchen, with a sink and two hot plates."
+(after line 8); line 7 split into two short sentences. The payoff line is pinned at 36.49 s after a 0.25 s music mute.
+Voice ends 39.69 s; the video is 41.8 s.
+
+**Design decisions**
+- The painted sun IS the mesh window: solid butter sun from the road, a round fine dot-screen window from inside.
+- The cutaway is "roof off" (a hard on/off with a pale-blue outline), not a see-through fade; only line 3 fades the
+  picture (to about 14 %) so the box frame reads behind it.
+- She sits sideways on the window bench (legs along the cushion, back to the stove), because a window seat faces the room.
+- A frosted skylight with a slatted blind over the room (the brief's "blinds" gap); a marble worktop (the stone gap).
+
+| # | Time (s) | Shot | What happens |
+|---|---|---|---|
+| 0 | 0.00-1.35 | hook, at the chimney top | a smoke ring bursts at the lens; fast pull back to the billboard by the road |
+| 1 | 1.35-2.60 | low by the road | a car zips past under the billboard |
+| 2 | 2.60-3.55 | rewind: empty field | the column drops in (thud, dust) |
+| 3 | 3.55-4.35 | closer, low | girder and the bare panel land (clunks) |
+| 4 | 4.35-5.85 | across the road | the picture unrolls (roller wipe, swish); a car passes |
+| 5 | 5.85-7.55 | high west 3/4 | x-ray: the picture fades; the box frame builds (14 clunks rising) |
+| 6 | 7.55-9.00 | high east 3/4 | skins go on (clanks), hit |
+| 7 | 9.00-10.15 | column cut open | ladder rails, 16 rungs pop up (rising plucks) |
+| 8 | 10.15-11.80 | inside the column | she climbs (hands on the rungs) |
+| 9 | 11.80-12.84 | inside the empty box | the hatch flips open; her head and hands come up |
+| 10 | 12.84-14.70 | roof off, from above | money shot: 6 insulation panels drop one by one (thud + pop, rising); cold dots bounce off |
+| 11 | 14.70-16.75 | roof off, other side | end-wall insulation |
+| 12 | 16.75-17.95 | inside | oak plank rows slide along the back wall |
+| 13 | 17.95-19.28 | roof off | floor boards cascade; end walls clad |
+| 14 | 19.28-20.55 | inside | the bench, rug, hearth and stove drop in; log basket |
+| 15 | 20.55-21.85 | outside, up at the top edge | the chimney telescopes up, the cap lands, a puff |
+| 16 | 21.85-23.51 | inside, at the stove | she lights the fire (click, crackle, ding); warm dots |
+| 17 | 23.51-25.00 | from the road | a pale-blue outline traces the sun (ding); a car passes |
+| 18 | 25.00-26.62 | inside behind her | the sun is a see-through mesh: fields, village, a car passing |
+| 19 | 26.62-28.16 | from the road, east | the sun is solid: nobody sees in |
+| 20 | 28.16-29.80 | inside, the bed wall | the bed wall lands; the bed folds down (creak, thud); bedding pops |
+| 21 | 29.80-30.75 | closer | the bookcase fills, row by row |
+| 22 | 30.75-31.55 | up at the cubbies | baskets, blankets, boxes, books pop |
+| 23 | 31.55-32.48 | down at the bench | two drawers slide out full |
+| 24 | 32.48-33.75 | the kitchen | base, marble top, sink, tap, hob, shelves |
+| 25 | 33.75-34.90 | the shelves | jars, mugs, plates, packets pop in a cascade; kettle, bowl, plant |
+| 26 | 34.90-36.49 | the whole room, from the east | a kitchen drawer slides out; jacket, bag and hat on the pegs |
+| 27 | 36.49-38.05 | payoff: roof off from high above | hit; the whole packed cabin with her by the stove |
+| 28 | 38.05-39.75 | inside behind her | cosy by the stove, a mug beside her, looking out of the sun |
+| 29 | 39.75-41.80 | final wide from the road | the billboard, smoke from the chimney, the sun glowing; a car passes |

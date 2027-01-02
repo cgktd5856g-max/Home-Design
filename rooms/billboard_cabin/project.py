@@ -67,7 +67,7 @@ SUN = (-0.55, 6.52, 0.62)                        # the painted sun = the mesh wi
 # the steel box behind the picture (outer), its layers and the inner faces
 XB0, XB1, YB0, YB1, ZB0, ZB1 = -3.50, 3.50, -0.035, 2.56, 5.00, 7.80
 SK = 0.01                                        # skin
-LAYER = 0.10                                     # frame and insulation layer
+LAYER = 0.15                                     # frame and insulation layer (thick insulation)
 PLK = 0.022                                      # planks
 XI0, XI1 = XB0 + SK + LAYER + PLK, XB1 - SK - LAYER - PLK     # -3.368, 3.368
 YI0 = YB0 + LAYER + PLK                          # 0.087 (the front wall has no skin: the picture board is it)
@@ -258,7 +258,7 @@ def materials():
     mat('sunpic', col=srgb(246, 212, 108), rough=0.55)
     mat('panel_back', col=srgb(224, 226, 228), rough=0.6)
     mat('lamp_head', col=srgb(230, 232, 234), rough=0.4)
-    mat('insul', tex=3, col=srgb(242, 228, 176), p=(0.10,), rough=0.95)
+    mat('insul', tex=3, col=srgb(238, 238, 234), p=(0.10,), rough=0.95)
     mat('plank_w', col=srgb(236, 226, 208), rough=0.7)
     mat('floor', tex=1, col=srgb(226, 204, 170), col2=srgb(212, 188, 152), p=(0.168, 1.9), rough=0.6)
     mat('ceil', col=srgb(246, 246, 244), rough=0.8)
@@ -330,7 +330,7 @@ def kit_looks():
     ph.texture('skin', 'corrugated_iron_02', tile=1.4, tint=srgb(208, 212, 216), tint_amount=0.9, detail=0.5, rough=0.5)
     ph.texture('skin_in', 'corrugated_iron_02', tile=1.4, tint=srgb(150, 158, 168), tint_amount=0.9, detail=0.5, rough=0.6)
     ph.texture('concrete', 'brushed_concrete', tile=2.0, tint=srgb(216, 216, 212), tint_amount=0.9, detail=0.4)
-    ph.texture('insul', 'knitted_fleece', tile=0.35, tint=srgb(242, 228, 176), tint_amount=0.9, detail=0.9, normal=1.6)
+    ph.texture('insul', 'knitted_fleece', tile=0.35, tint=srgb(238, 238, 234), tint_amount=0.9, detail=0.9, normal=1.6)
     ph.texture('plank_w', 'laminate_floor_02', tile=1.6, rot=90, tint=srgb(238, 230, 214), tint_amount=0.9, rough=0.8, detail=0.6)
     ph.texture('floor', 'laminate_floor_02', rot=0, tint=srgb(230, 208, 174), tint_amount=0.82, rough=0.9)
     ph.texture('ceil', 'white_plaster_02', tile=2.0, tint=srgb(246, 246, 244), tint_amount=0.95, detail=0.18)
@@ -967,16 +967,16 @@ COL_LAND = 3.12
 GIRDER_LAND = 3.78
 PANEL_LAND = 4.08
 WIPE = (4.48, 5.10)
-CAR_PASSES = [(1.35, 2.45, -7.55, 1), (5.02, 5.90, -7.55, -1), (24.42, 25.12, -9.25, 1), (25.55, 26.45, -7.55, -1),
+CAR_PASSES = [(1.35, 2.45, -7.55, 1), (5.02, 5.90, -7.55, -1), (24.42, 25.12, -9.25, 1), (25.55, 26.45, -7.55, -1), (26.95, 27.85, -7.55, 1),
               (39.9, 41.8, -9.25, 1)]           # (t0, t1, lane y, direction)
 XRAY1 = (5.92, 6.18)
 FRAME_T0, FRAME_DT = 6.28, 0.095
 SKIN_T = dict(sk_back=7.72, sk_bot=7.72, sk_w=7.92, sk_e=8.12, sk_roof=8.36)
 RUNG_T0, RUNG_DT = 9.18, 0.05
-CLIMB = (10.15, 11.80)                            # she climbs rungs 4..10 (her head reaches the hatch)
+CLIMB = (9.85, 11.80)                            # she climbs rungs 4..10 (her head reaches the hatch)
 HATCH_OPEN = (11.92, 12.26)
 EMERGE = (12.28, 12.84)
-INS_T = [13.02 + 0.27 * k for k in range(6)] + [14.95, 15.22, 15.55, 15.82]
+INS_T = [13.02 + 0.27 * k for k in range(6)] + [15.62, 15.90, 15.05, 15.33]
 INS_OTHER = 16.05                                 # front and roof insulation (not in view)
 PLB_T0, PLB_DT = 16.92, 0.11                      # back-wall plank rows
 FLOOR_T0, FLOOR_DT = 18.05, 0.05
@@ -986,15 +986,15 @@ CHIM = (20.78, 21.20)                             # the three sections telescope
 CAP_T = 21.34
 FIRE = 22.10                                      # click; the glow ramps up over 0.45 s
 RING_T = (23.78, 24.46)
-BEDWALL_T = 28.30
-BED_FOLD = (28.62, 29.52)
-BEDDING_T = 29.58
-BOOK_T0 = 29.92
-CUBBY_T0 = 30.86
-BDR_T = (31.72, 31.98)
-KBASE_T, KTOP_T, SINK_T, TAP_T, HOB_T = 32.62, 32.86, 33.04, 33.18, 33.32
-KSH_T = [33.46, 33.56, 33.66]
-JAR_T0, MUG_T0, PACK_T0 = 33.86, 34.22, 34.56
+BEDWALL_T = 28.26
+BED_FOLD = (28.95, 29.72)
+BEDDING_T = 29.76
+BOOK_T0 = 28.40
+CUBBY_T0 = 29.98
+BDR_T = (31.02, 31.28)
+KBASE_T, KTOP_T, SINK_T, TAP_T, HOB_T = 32.52, 32.62, 33.20, 33.30, 33.40
+KSH_T = [32.68, 32.73, 32.78]
+JAR_T0, MUG_T0, PACK_T0 = 32.84, 33.08, 33.40
 KDR_T = 35.02
 PEG_T = 35.42
 PAYOFF = 36.49
@@ -1059,41 +1059,41 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 
 CH = (STOVE[0], STOVE[1], 9.24)                   # the chimney top
 ST = [
-    (0.00, 1.35, (look(1.90, -2.60, 9.90, 0.20, 0.0, 7.90, 70), look(5.0, -20.5, 3.6, 0.2, 0.2, 6.1, 48))),   # 0 hook: smoke ring at the lens, pull back
-    (1.35, 2.60, (look(-4.2, -12.6, 0.85, 0.3, 0.4, 5.9, 58), look(-3.0, -12.0, 0.95, 0.3, 0.4, 6.0, 58))),          # 1 low by the road, a car zips past
+    (0.00, 1.35, (look(3.00, -8.00, 7.60, 0.20, 0.2, 8.10, 60), look(5.0, -20.5, 3.6, 0.2, 0.2, 6.1, 48))),   # 0 hook: smoke ring at the lens, pull back
+    (1.35, 2.60, (look(-9.0, -9.5, 1.0, 0.0, 0.5, 5.5, 56), look(-7.5, -10.0, 1.2, 0.0, 0.5, 5.6, 56))),   # 1 low by the road, a car zips past
     (2.60, 3.55, (look(2.6, -13.2, 1.55, 0.0, 1.0, 3.2, 62), look(1.9, -12.4, 1.75, 0.0, 1.0, 3.6, 62))),           # 2 rewind: empty field, the column drops in
     (3.55, 4.35, (look(-3.4, -9.6, 3.0, 0.0, 0.2, 5.5, 56), look(-2.7, -9.1, 3.4, 0.0, 0.2, 5.8, 56))),             # 3 the girder and the panel land
     (4.35, 5.85, (look(1.6, -14.6, 1.0, 0.0, 0.0, 4.9, 58), look(1.0, -12.6, 1.2, 0.0, 0.0, 5.0, 58))),   # 4 the picture unrolls; a car passes
     (5.85, 7.55, (look(-8.2, -8.6, 9.2, 0.0, 1.2, 6.0, 50), look(-5.2, -10.4, 8.2, 0.0, 1.2, 6.2, 50))),            # 5 x-ray: the box frame builds
     (7.55, 9.00, (look(6.0, -6.6, 9.4, 0.4, 1.3, 6.3, 50), look(5.0, -7.4, 8.8, 0.4, 1.3, 6.3, 50))),               # 6 the skins go on
-    (9.00, 10.15, (look(1.7, -3.2, 0.9, 0.0, 1.5, 1.7, 56), look(1.5, -3.0, 3.9, 0.0, 1.5, 4.0, 56))),             # 7 the column cut open: rungs pop up
-    (10.15, 11.80, (look(-1.30, -1.45, 2.60, 0.0, 1.4, 2.90, 58), look(-1.20, -1.35, 4.30, 0.0, 1.4, 4.50, 58))),   # 8 she climbs
+    (9.00, 9.75, (look(1.7, -3.2, 0.9, 0.0, 1.5, 1.7, 56), look(1.5, -3.0, 3.9, 0.0, 1.5, 4.0, 56))),   # 7 the column cut open: rungs pop up
+    (9.75, 11.80, (look(-1.30, -1.45, 2.40, 0.0, 1.4, 2.70, 58), look(-1.20, -1.35, 4.30, 0.0, 1.4, 4.50, 58))),   # 8 she climbs
     (11.80, 12.84, (look(-1.55, 0.30, 7.25, 0.05, 1.40, 5.55, 64), look(-1.40, 0.38, 7.15, 0.05, 1.40, 5.65, 64))),  # 9 the hatch opens, she comes up
-    (12.84, 14.70, (look(3.2, -2.6, 13.8, -0.3, 1.5, 5.6, 55), look(2.2, -2.9, 13.4, -0.3, 1.5, 5.6, 55))),   # 10 money shot: insulation (back wall)
-    (14.70, 16.75, (look(-3.6, -2.2, 13.4, 0.5, 1.4, 5.6, 55), look(-2.8, -2.6, 13.2, 0.5, 1.4, 5.6, 55))),   # 11 insulation: the end walls, cold bouncing off
+    (12.84, 14.90, (look(2.6, -1.0, 10.3, -0.6, 2.0, 6.0, 60), look(2.1, -1.1, 10.1, -0.6, 2.0, 6.0, 60))),   # 10 money shot: insulation (back wall)
+    (14.90, 16.75, (look(-2.9, 0.55, 6.6, 2.5, 1.6, 6.5, 68), look(-2.7, 0.70, 6.75, 2.5, 1.5, 6.6, 68))),   # 11 insulation: the end walls, cold bouncing off
     (16.75, 17.95, (look(-2.90, 0.60, 6.35, 1.2, 2.43, 6.3, 70), look(-2.75, 0.70, 6.45, 1.4, 2.43, 6.35, 70))),   # 12 inside: oak rows slide in
-    (17.95, 19.28, (look(3.6, -1.8, 13.6, -0.2, 1.3, 5.4, 55), look(2.8, -2.2, 13.3, -0.2, 1.3, 5.4, 55))),   # 13 floor boards and end walls, from above
+    (17.95, 19.28, (look(2.9, 0.45, 6.9, -1.0, 1.6, 5.3, 66), look(2.7, 0.60, 6.85, -1.2, 1.6, 5.3, 66))),   # 13 floor boards and end walls, from above
     (19.28, 20.55, (look(-1.90, 2.05, 6.80, 0.6, 0.45, 5.55, 64), look(-1.75, 1.95, 6.70, 0.7, 0.45, 5.60, 64))),   # 14 the bench and the stove drop in
-    (20.55, 21.85, (look(1.9, -2.6, 7.0, 0.75, 0.5, 8.7, 44), look(1.6, -2.3, 7.2, 0.75, 0.5, 8.9, 44))),   # 15 outside: the chimney telescopes up
+    (20.55, 21.85, (look(2.4, -2.4, 7.9, 0.75, 0.5, 8.8, 48), look(2.1, -2.1, 8.05, 0.75, 0.5, 8.9, 48))),   # 15 outside: the chimney telescopes up
     (21.85, 23.51, (look(1.55, 1.85, 6.45, 0.75, 0.55, 5.72, 56), look(1.45, 1.70, 6.38, 0.75, 0.55, 5.72, 56))),   # 16 she lights the fire
     (23.51, 25.00, (look(-1.8, -9.5, 3.0, -0.55, -0.1, 6.5, 40), look(-1.3, -7.8, 3.6, -0.55, -0.1, 6.5, 38))),   # 17 from the road: the sun outline
     (25.00, 26.62, (look(0.75, 1.55, 6.55, -0.6, 0.0, 6.45, 58), look(0.50, 1.35, 6.50, -0.6, 0.0, 6.45, 58))),      # 18 inside: you can see out
-    (26.62, 28.16, (look(3.5, -8.0, 2.2, -0.55, -0.1, 6.5, 40), look(3.0, -7.2, 2.8, -0.55, -0.1, 6.5, 40))),   # 19 from the road: nobody sees in
-    (28.16, 29.80, (look(1.50, 0.70, 6.65, -2.4, 2.0, 5.85, 66), look(1.25, 0.60, 6.55, -2.4, 2.0, 5.85, 66))),      # 20 the bed folds down
-    (29.80, 30.75, (look(0.40, 0.85, 6.45, -1.2, 2.3, 6.25, 56), look(0.20, 0.95, 6.55, -1.2, 2.3, 6.30, 56))),      # 21 books
-    (30.75, 31.55, (look(-0.55, 0.85, 6.25, -2.2, 2.3, 7.1, 58), look(-0.70, 0.90, 6.20, -2.2, 2.3, 7.15, 58))),     # 22 the cubbies
-    (31.55, 32.48, (look(-1.30, 1.95, 6.90, -1.3, 0.35, 5.45, 60), look(-1.15, 1.90, 6.85, -1.3, 0.35, 5.45, 60))),  # 23 the bench drawers
-    (32.48, 33.75, (look(1.55, 0.35, 6.70, 2.3, 2.2, 6.0, 64), look(1.45, 0.40, 6.62, 2.4, 2.2, 6.0, 64))),          # 24 the kitchen lands
-    (33.75, 34.90, (look(1.20, 0.55, 6.75, 2.3, 2.43, 6.85, 60), look(1.30, 0.65, 6.80, 2.4, 2.43, 6.9, 60))),   # 25 jars and mugs
-    (34.90, 36.49, (look(3.05, 0.45, 7.10, -2.5, 1.6, 5.8, 74), look(2.85, 0.55, 7.00, -2.5, 1.6, 5.8, 74))),        # 26 the whole room; a drawer; the pegs
-    (36.49, 38.05, (look(-2.2, -1.4, 14.4, 0.2, 1.2, 5.4, 52), look(-1.2, -1.8, 14.2, 0.2, 1.2, 5.4, 52))),   # 27 payoff: the cabin from above
+    (26.62, 28.16, (look(5.5, -12.5, 1.1, -0.3, 0.0, 5.8, 52), look(4.5, -12.0, 1.3, -0.3, 0.0, 5.9, 52))),   # 19 from the road: nobody sees in
+    (28.16, 29.90, (look(1.40, 0.90, 6.30, -2.4, 1.85, 5.9, 58), look(1.25, 1.00, 6.25, -2.4, 1.85, 5.9, 58))),   # 20 the bed folds down
+    (29.90, 30.90, (look(-0.60, 0.85, 6.30, -2.2, 2.3, 7.05, 60), look(-0.75, 0.95, 6.25, -2.2, 2.3, 7.10, 60))),   # 21 books
+    (30.90, 31.55, (look(-0.55, 1.95, 6.95, -1.3, 0.6, 5.35, 60), look(-0.70, 1.85, 6.90, -1.3, 0.6, 5.35, 60))),   # 22 the cubbies
+    (31.55, 32.48, (look(-3.00, 1.55, 6.65, -1.6, 0.6, 5.35, 58), look(-2.85, 1.45, 6.60, -1.6, 0.6, 5.35, 58))),   # 23 the bench drawers
+    (32.48, 33.60, (look(1.55, 0.35, 6.70, 2.3, 2.2, 6.0, 64), look(1.45, 0.40, 6.62, 2.4, 2.2, 6.0, 64))),   # 24 the kitchen lands
+    (33.60, 34.90, (look(0.90, 0.50, 6.90, 2.4, 2.43, 6.6, 62), look(1.00, 0.60, 6.95, 2.4, 2.43, 6.6, 62))),   # 25 jars and mugs
+    (34.90, 36.49, (look(3.10, 1.80, 7.40, -2.5, 1.0, 5.8, 74), look(2.90, 1.70, 7.35, -2.5, 1.0, 5.8, 74))),   # 26 the whole room; a drawer; the pegs
+    (36.49, 38.05, (look(-5.6, 0.2, 9.4, 0.3, 1.3, 6.0, 54), look(-5.1, 1.2, 9.3, 0.3, 1.3, 6.0, 54))),   # 27 payoff: the cabin from above
     (38.05, 39.75, (look(1.05, 0.95, 6.55, -0.7, 0.0, 6.30, 56), look(0.95, 0.85, 6.50, -0.7, 0.0, 6.30, 56))),   # 28 her with a mug by the stove
-    (39.75, DUR, (look(-5.5, -12.8, 2.0, 0.2, 0.6, 6.6, 52), look(-2.2, -14.5, 2.9, 0.2, 0.6, 6.8, 52))),   # 29 final wide: smoke from the chimney
+    (39.75, DUR, (look(-6.0, -11.5, 5.0, 0.3, 0.4, 6.8, 50), look(-3.0, -13.0, 5.6, 0.3, 0.4, 6.8, 50))),   # 29 final wide: smoke from the chimney
 ]
-CUT_SHOTS = (10, 11, 13, 27)
+CUT_SHOTS = (10, 11, 27)
 COLCUT_SHOTS = (7, 8)
-INSIDE_SHOTS = (9, 12, 14, 16, 18, 20, 21, 22, 23, 24, 25, 26, 28)
-PAN = 6.0
+INSIDE_SHOTS = (9, 11, 12, 13, 14, 16, 18, 20, 21, 22, 23, 24, 25, 26, 28)
+PAN = 12.0
 SHAKES = []
 
 
@@ -1131,6 +1131,12 @@ def shot_of(t):
     return len(ST) - 1
 
 
+AMP = 2.0                                          # each shot travels this many times its (start, end) span
+AMP_SHOT = {7: 1.15, 8: 1.2, 12: 2.6}                       # the column shots: keep inside the bore and above ground
+ORBIT = {27: 16.0}    # roof-off views orbit the box (degrees over the shot)
+ORBIT_C = (0.0, 1.3)
+
+
 def camera(t):
     if REST:
         st = ST[station(t)][2]
@@ -1142,12 +1148,28 @@ def camera(t):
     u = c01((t - t0) / (t1 - t0))
     if i == 0:
         s = 1 - (1 - u) ** 3.2
-    elif i == len(ST) - 1:
-        s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
+        c = _pose(a, b, s)
     else:
-        s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
-    c = _pose(a, b, s)
-    c['yaw'] += pan_of(i) * (s - 0.5)
+        if i == len(ST) - 1:
+            s = 0.7 * u + 0.3 * math.sin(math.pi * u / 2)
+        else:
+            s = 0.85 * u + 0.15 * (1 - (1 - u) ** 2)
+        k = AMP_SHOT.get(i, AMP)
+        a2 = dict(a); b2 = dict(b)
+        mid = {q: 0.5 * (np.array(a[q] if q == 'pos' else [a[q]]) + np.array(b[q] if q == 'pos' else [b[q]])) for q in ('pos', 'yaw', 'pitch')}
+        for q in ('pos', 'yaw', 'pitch'):
+            va = np.array(a[q] if q == 'pos' else [a[q]], float); vb = np.array(b[q] if q == 'pos' else [b[q]], float)
+            na = mid[q] + (va - mid[q]) * k; nb = mid[q] + (vb - mid[q]) * k
+            a2[q] = tuple(na) if q == 'pos' else float(na[0]); b2[q] = tuple(nb) if q == 'pos' else float(nb[0])
+        c = _pose(a2, b2, s)
+        if i in ORBIT:
+            ang = math.radians(ORBIT[i] * (s - 0.5))
+            px, py, pz = c['pos']
+            dx, dy = px - ORBIT_C[0], py - ORBIT_C[1]
+            c['pos'] = (ORBIT_C[0] + dx * math.cos(ang) - dy * math.sin(ang), ORBIT_C[1] + dx * math.sin(ang) + dy * math.cos(ang), pz)
+            c['yaw'] -= math.degrees(ang)
+        else:
+            c['yaw'] += pan_of(i) * (s - 0.5)
     return shake(c, t)
 
 
@@ -1160,7 +1182,7 @@ def inside(t):
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
 LSKY = (2.4, 2.6, 3.0)
 LSUN = (26000.0, 25000.0, 23000.0)
-LFILL = (1.9, 1.9, 1.9)
+LFILL = (2.0, 1.90, 1.72)
 
 
 def kk(L, f):
@@ -1204,7 +1226,7 @@ def lights(mats4, vis):
     cc = 1.0 if col_cut(t) else 0.0
     Ls.append(facing((0.0, CY - 0.30, 2.6), (0, 1, 0.05), 0.7, 4.6, kk(LFILL, 1.5 * cc)))                          # 7 inside the column
     Ls.append(facing((0.0, 1.30, 7.4), (0, 0, -1), 6.0, 2.2, kk(LFILL, 1.3 * cut)))                                # 8 the roof-off box from above
-    Ls.append(facing((0.0, 1.30, CZ - 0.10), (0, 0, -1), 4.0, 1.4, kk(LFILL, 1.4 * (1.0 if shot_of(t) == 9 else 0.0))))  # 9 the empty box (hatch shot)
+    Ls.append(facing((0.0, 1.30, CZ - 0.10), (0, 0, -1), 4.0, 1.4, kk((3.0, 2.7, 2.3), 1.0 if shot_of(t) == 9 else 0.0)))  # 9 the empty box (hatch shot)
     return Ls
 
 
@@ -1225,7 +1247,7 @@ BLENDER = dict(
                     'vase', 'stove', 'flue', 'chim', 'logs', 'duvet', 'pillow', 'cushion', 'jacket', 'bag', 'hat', 'mug', 'km', 'kj',
                     'kp', 'bk', 'cb', 'ledge', 'plates', 'tap', 'sink', 'hob', 'rug', 'bed', 'bdr', 'kdr'),
     transparent_bounces=4,
-    sun=dict(strength=4.2, color=(1.0, 0.98, 0.95), dir=tuple(SUN_DIR), angle=1.2),
+    sun=dict(strength=4.2, color=(1.0, 0.955, 0.89), dir=tuple(SUN_DIR), angle=1.2),
 )
 
 
@@ -1384,21 +1406,21 @@ def crouch_light(t):
 
 
 def sit_side(t, mugpose=False):
-    """Sitting sideways on the window bench, legs along the cushion, facing west; the head turns to the window."""
-    q = dict(fg.POSES['sit_floor'])
+    """Sitting sideways on the window bench, knees drawn up, facing west; the head turns to the window."""
+    q = dict(fg.POSES['sit_knees'])
     w = math.sin(2 * math.pi * 0.3 * t)
-    q.update(spine=4 + 1.0 * w, neck=4, neck_turn=38 + 3 * w, knee_l=18, knee_r=6, hip_l=84, hip_r=90, ankle_l=-24, ankle_r=-30,
-             hip_l_out=4, hip_r_out=2)
+    q.update(hip_l=118, hip_r=108, knee_l=96, knee_r=84, ankle_l=-14, ankle_r=-12, spine=8 + 1.0 * w, neck=6,
+             neck_turn=36 + 3 * w)
     if mugpose:
-        q.update(sh_r=8, sh_r_out=16, elbow_r=18, sh_l=26, sh_l_out=10, elbow_l=52, neck=8, neck_turn=30 + 3 * w)
+        q.update(sh_r=40, sh_r_out=2, elbow_r=46, sh_l=38, sh_l_out=2, elbow_l=48, neck=10, neck_turn=30 + 3 * w)
     else:
-        q.update(sh_r=24, sh_r_out=10, elbow_r=46, sh_l=20, sh_l_out=12, elbow_l=44)
+        q.update(sh_r=48, sh_r_out=10, elbow_r=40, sh_l=46, sh_l_out=10, elbow_l=42)
     return q
 
 
 SIT_AT = (0.02, 0.33, 270.0)                      # on the bench's east end, facing west, her back to the stove
-SIT_SEAT = BENCH[4] + 0.07
-STAND_AT = (0.20, 1.10, 0.0)                      # in the box while the walls go in, looking north
+SIT_SEAT = BENCH[4] + 0.11
+STAND_AT = (0.60, 1.20, 60.0)                      # in the box while the walls go in, looking north
 WATCH_AT = (0.90, 1.55, 200.0)                    # watching the bench and the stove land
 CROUCH_AT = (0.52, 1.00, 165.0)
 _WALKS = {}
@@ -1431,6 +1453,9 @@ def she_state(t):
         q.update(sh_r=34, sh_l=34, sh_r_out=26, sh_l_out=26, elbow_r=24, elbow_l=24, spine=18, neck=6, neck_turn=-10)
         z = RUNG_Z[10] + (RUNG_Z[12] - RUNG_Z[10]) * smooth(u)
         return q, w.root(q, (0.0, LAD_Y - 0.40, 0.0), floor=z), True
+    if 16.75 <= t < 19.28:                                      # out of the plank shots
+        q = idle(t)
+        return q, w.root(q, STAND_AT, floor=FZ), False
     if t < 19.28:                                               # standing in the box as the walls go in
         turn = 18 * math.sin(2 * math.pi * 0.12 * (t - 12.84))
         q = idle(t, turn)
@@ -1463,8 +1488,12 @@ def people(tl):
             return I4, False
         Ms = SHE.fk(q, M)
         p = SHE.p
-        h = (Ms['farm_r'] @ np.array([0.0, 0.0, -p['fore'] - 0.03, 1.0]))[:3]
-        return T(h[0], h[1], SIT_SEAT + 0.005) @ R('z', math.radians(200.0)), True
+        hr = (Ms['farm_r'] @ np.array([0.0, 0.0, -p['fore'] - 0.03, 1.0]))[:3]
+        hl = (Ms['farm_l'] @ np.array([0.0, 0.0, -p['fore'] - 0.03, 1.0]))[:3]
+        h = 0.5 * (hr + hl)
+        if not (done(t) or t >= PAYOFF):
+            return I4, False
+        return T(h[0], h[1], h[2] - 0.055) @ R('z', math.radians(200.0)), True
     tl.custom('mug', mug_fn)
 
 
@@ -1660,8 +1689,8 @@ def timeline():
         if kind in ('bdrawer', 'kdrawer'):
             continue
         cb = base_c(nm)
-        t1 = dict(bedding=BEDDING_T + 0.07 * i, books=BOOK_T0 + 0.13 * i, cubby=CUBBY_T0 + 0.075 * i, pegs=PEG_T + 0.10 * i,
-                  jar=JAR_T0 + 0.055 * i, mug=MUG_T0 + 0.055 * i, pack=PACK_T0 + 0.055 * i, kitem=PACK_T0 + 0.30, logs=LOGS_T + 0.08)[kind]
+        t1 = dict(bedding=BEDDING_T + 0.03 * i, books=BOOK_T0 + 0.09 * i, cubby=CUBBY_T0 + 0.08 * i, pegs=PEG_T + 0.10 * i,
+                  jar=JAR_T0 + 0.03 * i, mug=MUG_T0 + 0.03 * i, pack=PACK_T0 + 0.035 * i, kitem=PACK_T0 + 0.30, logs=LOGS_T + 0.08)[kind]
         if kind == 'logs':
             continue
         tl.custom(nm, popper(t1, cb))
@@ -2093,8 +2122,8 @@ def world_hook(bpy, sc, world):
             pass
 
 
-SHOT_EXPO = {}                                    # shot index -> extra exposure (tuned on look tests)
-INSIDE_EXPO = 0.55                                # interior shots
+SHOT_EXPO = {10: -0.30, 27: -0.15, 9: 0.15}                                    # shot index -> extra exposure (tuned on look tests)
+INSIDE_EXPO = -0.40                               # interior shots
 
 
 def exposure_extra(t):
