@@ -1,0 +1,44 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.08,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "Why is there a doorway... behind this waterfall?",
+   "gain": 1.5
+  },
+  {
+   "text": "It starts as a plain rock wall, at the end of the garden."
+  },
+  {
+   "text": "A pump pulls water from the pond, and pushes it up a hidden pipe."
+  },
+  {
+   "text": "At the top, a sharp stone lip throws the water forward..."
+  },
+  {
+   "text": "so behind the curtain, there's a dry gap you can walk through."
+  },
+  {
+   "text": "A narrow ledge leads behind the falls, to a door in the rock."
+  },
+  {
+   "text": "Inside, the walls are sealed and drained, so the room stays perfectly dry."
+  },
+  {
+   "text": "Every wall is storage. Shelves, drawers, and a cosy window seat."
+  },
+  {
+   "text": "Books, baskets and blankets fill every shelf, right up to the ceiling."
+  },
+  {
+   "text": "And the only window... looks out through the waterfall.",
+   "t": 35.8
+  },
+  {
+   "text": "Would you hide here?"
+  }
+ ]
+}
