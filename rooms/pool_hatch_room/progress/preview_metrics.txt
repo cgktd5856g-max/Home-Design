@@ -1,13 +1,13 @@
-  ok  dmed     8.4  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
-  ok  s10     0.45  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  dmed     9.0  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.47  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
   ok  calm     1.2  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
-  ok  camera   6.47  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  camera    7.2  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
   ok  fb       0.2  target -0.4       first clear movement in seconds
-  ok  lum      174  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
-  ok  sat     0.25  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
-  ok  warm    32.7  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  lum      171  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.24  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    25.2  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
   ok  len     43.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
-per-second brightness: 0:207 1:207 2:160 3:165 4:162 5:168 6:175 7:175 8:164 9:162 10:167 11:162 12:161 13:166 14:168 15:180 16:181 17:184 18:204 19:198 20:195 21:186 22:179 23:188 24:194 25:186 26:150 27:158 28:187 29:152 30:143 31:156 32:165 33:162 34:152 35:145 36:167 37:176 38:177 39:174 40:173 41:172 42:172
-min second: 143 at 30 s
-near-still stretches (>= 0.8 s): none
-frames with luma<12 over 0.5%: 2 (worst 0.65%)
+per-second brightness: 0:174 1:180 2:155 3:161 4:159 5:166 6:174 7:174 8:169 9:169 10:166 11:157 12:159 13:167 14:167 15:179 16:186 17:188 18:195 19:188 20:187 21:179 22:176 23:186 24:188 25:182 26:148 27:158 28:187 29:150 30:142 31:156 32:162 33:158 34:149 35:148 36:163 37:187 38:185 39:174 40:171 41:170 42:170
+min second: 142 at 30 s
+near-still stretches (>= 0.8 s): 20.6-21.5
+frames with luma<12 over 0.5%: 2 (worst 0.54%)

@@ -273,7 +273,7 @@ def materials():
     mat('acrylic', col=srgb(220, 236, 242), rough=0.03, f0=0.05, glossy=True)
     mat('acr_cut', col=srgb(150, 196, 236), rough=0.1, f0=0.05, glossy=True, emis=(0.10, 0.18, 0.24))
     mat('acr_edge', col=srgb(*DUSTY), rough=0.3, emis=(0.35, 0.55, 0.95))
-    mat('steel', col=srgb(150, 158, 166), rough=0.25, f0=0.35, glossy=True)
+    mat('steel', col=srgb(186, 192, 198), rough=0.22, f0=0.45, glossy=True)
     mat('rebar', col=srgb(70, 96, 132), rough=0.35, f0=0.2, glossy=True, emis=(0.10, 0.20, 0.45))
     mat('ghost', col=srgb(170, 210, 240), rough=0.5, emis=(0.30, 0.50, 0.80))
     mat('ghost_e', col=srgb(150, 200, 245), rough=0.5, emis=(0.6, 1.0, 1.6))
@@ -680,7 +680,7 @@ def build_window():
     P, N = lathe([(HOLE_R - 0.045, PFZ + 0.03), (HOLE_R - 0.045, CZ + 0.02)], 72, (cx, cy))
     add('ring', (P, N), 'steel')
     add('ring', lathe([(HOLE_R - 0.045, PFZ + 0.032), (FLANGE_R, PFZ + 0.032), (FLANGE_R, PFZ + 0.013)], 72, (cx, cy)), 'steel')
-    add('ring', lathe([(HOLE_R + 0.10, CZ - 0.022), (HOLE_R - 0.045, CZ - 0.022), (HOLE_R - 0.045, CZ + 0.02)], 72, (cx, cy)), 'steel')
+    add('ring', lathe([(HOLE_R + 0.035, CZ - 0.012), (HOLE_R - 0.045, CZ - 0.012), (HOLE_R - 0.045, CZ + 0.02)], 72, (cx, cy)), 'steel')
     # the dome: a thick spherical cap, split in a north and a south half (the south half hides in the x-ray cut)
     ro, ri = DOME_RS, DOME_RS - DOME_T
     zb = PFZ + 0.034
@@ -1297,11 +1297,11 @@ ST = [
     (33.27, 34.60, (look(0.35, 0.25, F + 1.65, -1.70, 1.40, F + 0.20, 60), look(0.05, 0.45, F + 1.50, -1.70, 1.40, F + 0.20, 60)), True),   # 24 the sofa drawers
     (34.60, 35.75, (look(-0.55, 0.55, F + 1.40, -1.55, 0.95, F + 0.20, 56), look(-0.75, 1.05, F + 1.30, -1.55, 1.40, F + 0.20, 56)), True),  # 25 into a drawer
     (35.75, 37.20, (look(0.95, 0.60, F + 1.35, 2.35, 2.30, F + 0.85, 58), look(1.30, 0.85, F + 1.30, 2.35, 2.30, F + 0.85, 58)), True),   # 26 the lamp
-    (37.20, 37.85, (look(1.75, 2.20, F + 0.90, 0.05, 3.20, -2.92, 80), look(1.62, 2.34, F + 0.95, 0.05, 3.20, -2.88, 80)), True),
+    (37.20, 37.85, (look(2.25, 1.30, F + 1.45, 0.0, 3.05, -2.45, 74), look(2.10, 1.45, F + 1.45, 0.0, 3.05, -2.45, 74)), True),
     (37.85, 38.45, (look(0.55, 3.36, F + 0.92, WX, WY - 0.10, -1.10, 74), look(0.48, 3.26, F + 1.00, WX, WY - 0.10, -1.10, 74)), True),       # 27 payoff: on the bed
     (38.45, FINAL_T, (look(1.3, -2.6, -2.5, 0.0, 2.6, -2.25, 66), look(0.9, -2.2, -2.6, 0.0, 2.6, -2.25, 66)), True),                       # 28 payoff: the section
-    (FINAL_T, 41.55, (look(7.0, -8.6, 2.4, 1.2, 2.2, -2.4, 52), look(5.2, -9.4, 1.5, 0.9, 2.2, -2.5, 52)), True),
-    (41.55, DUR, (look(-5.2, -7.8, 1.2, 0.2, 2.2, -2.5, 54), look(-3.2, -7.0, 0.4, 0.3, 2.2, -2.7, 54)), True),                         # 29 final wide
+    (FINAL_T, 41.55, (look(7.0, -8.6, 2.4, 1.2, 2.2, -2.9, 50), look(5.2, -9.4, 1.5, 0.9, 2.2, -3.5, 50)), True),
+    (41.55, DUR, (look(-5.2, -7.8, 1.2, 0.2, 2.2, -3.0, 52), look(-3.2, -7.0, 0.4, 0.3, 2.2, -3.6, 52)), True),                         # 29 final wide
 ]
 PAN = 5.0
 SHAKES = [(0.05, 0.6), (FLOOR_T, 0.7), (ROOF_T, 0.8)]
@@ -1535,7 +1535,7 @@ def swim_pose(ph_):
     c = ph_ % 1.0
     arm = math.sin(math.pi * c01(c / 0.45))                  # 0 = extended, 1 = pulled back in
     kick = math.sin(math.pi * c01((c - 0.30) / 0.40))        # the legs fold and kick
-    q = dict(sh_l=168 - 70 * arm, sh_r=168 - 70 * arm, sh_l_out=10 + 38 * arm, sh_r_out=10 + 38 * arm,
+    q = dict(sh_l=168 - 70 * arm, sh_r=168 - 70 * arm, sh_l_out=8 + 24 * arm, sh_r_out=8 + 24 * arm,
              elbow_l=10 + 70 * arm, elbow_r=10 + 70 * arm,
              hip_l=10 + 40 * kick, hip_r=10 + 40 * kick, hip_l_out=6 + 16 * kick, hip_r_out=6 + 16 * kick,
              knee_l=10 + 95 * kick, knee_r=10 + 95 * kick, ankle_l=-40 + 30 * kick, ankle_r=-40 + 30 * kick,
@@ -2209,7 +2209,7 @@ def _water_shader(m, nfr, fps):
     tru = N.new('ShaderNodeBsdfTransparent'); tru.inputs['Color'].default_value = (0.26, 0.72, 0.82, 1.0)
     glu = N.new('ShaderNodeBsdfGlossy'); glu.inputs['Roughness'].default_value = 0.08
     L.new(bu.outputs['Normal'], glu.inputs['Normal'])
-    emu = N.new('ShaderNodeEmission'); emu.inputs['Color'].default_value = (0.08, 0.60, 0.76, 1.0); emu.inputs['Strength'].default_value = 0.70
+    emu = N.new('ShaderNodeEmission'); emu.inputs['Color'].default_value = (0.05, 0.55, 0.74, 1.0); emu.inputs['Strength'].default_value = 0.90
     mu = N.new('ShaderNodeMixShader'); mu.inputs['Fac'].default_value = 0.10
     L.new(tru.outputs['BSDF'], mu.inputs[1]); L.new(glu.outputs['BSDF'], mu.inputs[2])
     au = N.new('ShaderNodeAddShader'); L.new(mu.outputs['Shader'], au.inputs[0]); L.new(emu.outputs['Emission'], au.inputs[1])
@@ -2303,7 +2303,7 @@ def _window_proj(N, L, pos):
 def _room_caustics(m, nfr, fps, gain):
     """The rippling pool light on the room's walls, ceiling and floor: a projected net, brightest under the window."""
     def sock(N, L):
-        net, geo = _caustic_net(N, L, nfr, fps, proj=_window_proj, scale=3.2, width=0.07, speed=0.30)
+        net, geo = _caustic_net(N, L, nfr, fps, proj=_window_proj, scale=3.2, width=0.16, speed=0.30)
         # cone falloff: r = |p.xy - w.xy| / (wz - p.z)
         sep = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Position'], sep.inputs['Vector'])
         dx = N.new('ShaderNodeMath'); dx.operation = 'SUBTRACT'; dx.inputs[1].default_value = WIN[0]
@@ -2429,7 +2429,7 @@ def world_hook(bpy, sc, world):
             _pool_caustics(m, nfr, fps, 0.45)
             if hasattr(m, 'emission_sampling'):
                 m.emission_sampling = 'NONE'
-    for nm, g in (() if os.environ.get('PH_NOCAUST') else (('wall_in', 0.30), ('ceil_in', 0.30), ('oakfloor', 0.22))):
+    for nm, g in (() if os.environ.get('PH_NOCAUST') else (('wall_in', 0.22), ('ceil_in', 0.20), ('oakfloor', 0.18))):
         m = bpy.data.materials.get(nm)
         if m is not None:
             _room_caustics(m, nfr, fps, g)
@@ -2444,7 +2444,7 @@ def world_hook(bpy, sc, world):
         _glass_shader(m, tint=(0.93, 0.97, 0.99), rough=0.02, edge=(0.45, 0.70, 0.95))
     m = bpy.data.materials.get('acr_cut')
     if m is not None:
-        _ghost_shader(m, (0.36, 0.62, 0.98), 1.3, 0.92)
+        _ghost_shader(m, (0.22, 0.46, 0.88), 0.75, 0.97)
     for nm, col, em, a in (('ghost', (0.62, 0.82, 1.0), 0.45, 0.22), ('ghost_e', (0.62, 0.84, 1.0), 2.2, 0.9),
                            ('arrow', (0.70, 0.88, 1.0), 1.5, 0.72)):
         m = bpy.data.materials.get(nm)
