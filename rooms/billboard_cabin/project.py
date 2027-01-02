@@ -331,7 +331,7 @@ def kit_looks():
     ph.texture('skin_in', 'corrugated_iron_02', tile=1.4, tint=srgb(150, 158, 168), tint_amount=0.9, detail=0.5, rough=0.6)
     ph.texture('concrete', 'brushed_concrete', tile=2.0, tint=srgb(216, 216, 212), tint_amount=0.9, detail=0.4)
     ph.texture('insul', 'knitted_fleece', tile=0.35, tint=srgb(238, 238, 234), tint_amount=0.9, detail=0.9, normal=1.6)
-    ph.texture('plank_w', 'laminate_floor_02', tile=1.6, rot=90, tint=srgb(238, 230, 214), tint_amount=0.9, rough=0.8, detail=0.6)
+    ph.texture('plank_w', 'laminate_floor_02', tile=1.6, rot=90, tint=srgb(234, 232, 226), tint_amount=0.9, rough=0.8, detail=0.6)
     ph.texture('floor', 'laminate_floor_02', rot=0, tint=srgb(230, 208, 174), tint_amount=0.82, rough=0.9)
     ph.texture('ceil', 'white_plaster_02', tile=2.0, tint=srgb(246, 246, 244), tint_amount=0.95, detail=0.18)
     ph.texture('oak', 'oak_veneer_01', tile=0.9, tint=srgb(230, 206, 170), tint_amount=0.88, rough=0.85, normal=0.6)
@@ -347,7 +347,7 @@ def kit_looks():
     ph.texture('mattress', 'cotton_jersey', tile=0.2, tint=srgb(246, 246, 244), tint_amount=0.9, detail=0.4)
     ph.image('duvet', textures.make_print('stripes', 5, [(244, 244, 240), (128, 154, 182), (230, 232, 236)]), tile=(0.7, 0.7), rough=0.95,
              normal_from='rough_linen')
-    ph.image('rug', textures.make_print('stripes', 9, [(240, 236, 228), (134, 166, 144), (226, 214, 190)]), tile=(0.8, 0.8), rough=0.95)
+    ph.image('rug', textures.make_print('stripes', 9, [(240, 238, 232), (196, 214, 200), (230, 226, 216)]), tile=(0.8, 0.8), rough=0.95)
     ph.texture('basket', 'hessian_230', tile=0.12, tint=srgb(206, 174, 126), tint_amount=0.9, detail=0.9, normal=1.3)
     for nm in ('c_sage', 'c_blue', 'c_butter', 'c_coral', 'c_white', 'c_teal', 'c_grey', 'c_navy', 'c_oat', 'c_mint'):
         ph.texture(nm, 'knitted_fleece', tile=0.15, tint=rk.MATS[rk.MATIDX[nm]][1:4], tint_amount=0.9, detail=0.5)
@@ -525,7 +525,7 @@ def build_box():
                 ('fr_we', [box(x0o, YB0 + L, zr0, x0o + L, y1o - L, zr1), box(x1o - L, YB0 + L, zr0, x1o, y1o - L, zr1)])]
     for nm, g in members:
         for b in (g if isinstance(g, list) else [g]):
-            add(nm, b, 'boxframe')
+            add(nm, b, 'frame' if nm.startswith('fr_') else 'boxframe')
     FRAME.extend(nm for nm, _ in members)
     # the floor deck (with the hatch hole)
     box_hole('deck', x0o + L, x1o - L, YB0 + L, y1o - L, zf1, FZ - PLK, HATCH, 'deckm')
@@ -546,6 +546,7 @@ def build_box():
         for k, (a, b) in enumerate(((YB0 + L, ym), (ym, y1o - L))):
             add(f'ins_{side}{k}', box(x + 0.001, a + 0.003, zf1 + 0.003, x + L - 0.001, b - 0.003, zr0 - 0.003), 'insul')
     add('ins_f', holed_face(x0o + L, x1o - L, zf1, zr0, SUN[0], SUN[1], SUN[2], YB0 + L, (0, 1, 0)), 'insul')
+    add('ins_f', ring_y(SUN[0], SUN[1], SUN[2], PY1, YB0 + L, True), 'white')
     box_hole('ins_r', x0o + L, x1o - L, YB0 + L, y1o - L, zr0 + 0.003, zr1 - 0.003, SKY, 'insul')
     # planks: back wall rows (slide in), ends, front (round hole + the reveal), ceiling, floor boards
     nrow = 10
@@ -588,9 +589,14 @@ def build_box():
         P, N = box(sx0 + 0.05, -0.028, -0.0025, sx1 - 0.05, 0.028, 0.0025)
         add('skyl', xform((P, N), T(0, y, CZ + 0.05) @ R('x', math.radians(-38))), 'blind')
     # the roof cutaway outline (shown with the roof off)
-    zo = zr0 - 0.002
+    zc = zr1 + 0.004                               # the roof-off cut face: white wall tops in place of the roof beams
+    add('xo_roof', box(x0o, y1o - L, zr0, x1o, y1o, zc), 'white')
+    add('xo_roof', box(x0o, YB0, zr0, x1o, YB0 + L, zc), 'white')
+    add('xo_roof', box(x0o, YB0 + L + 0.002, zr0, x0o + L, y1o - L - 0.002, zc), 'white')
+    add('xo_roof', box(x1o - L, YB0 + L + 0.002, zr0, x1o, y1o - L - 0.002, zc), 'white')
+    zo = zc + 0.02
     for P in ([(XB0, YB0, zo), (XB1, YB0, zo)], [(XB1, YB0, zo), (XB1, YB1, zo)], [(XB1, YB1, zo), (XB0, YB1, zo)], [(XB0, YB1, zo), (XB0, YB0, zo)]):
-        add('xo_roof', tube(P, 0.022, n=8), 'xline')
+        add('xo_roof_l', tube(P, 0.022, n=8), 'xline')
     # the picture's x-ray outline and the column's cut outline
     yo = PY0 - 0.03
     for P in ([(PX0, yo, PZ0), (PX1, yo, PZ0)], [(PX1, yo, PZ0), (PX1, yo, PZ1)], [(PX1, yo, PZ1), (PX0, yo, PZ1)], [(PX0, yo, PZ1), (PX0, yo, PZ0)]):
@@ -681,7 +687,7 @@ def build_interior():
     add('rug', box(-2.30, 0.66, FZ, 0.20, 1.40, FZ + 0.010), 'rug')
 
 
-BED = dict(x0=-3.30, x1=-1.42, yw=YI1, d=0.40, h=0.98, w=0.92)   # the wall bed: cabinet along the north wall (side-tilt)
+BED = dict(x0=-3.26, x1=-1.42, yw=YI1, d=0.40, h=0.98, w=0.92)   # the wall bed: cabinet along the north wall (side-tilt)
 
 
 def build_bedwall():
@@ -709,8 +715,11 @@ def build_bedwall():
     add('bedwall', box(x0 - 0.03, yw - 0.36, 0.5 * (cz0 + cz1) - 0.012, bx0, yw, 0.5 * (cz0 + cz1) + 0.012), 'oak')
     add('bedwall', box(x0 - 0.03, yw - 0.36, cz1 - 0.02, bx0, yw, cz1), 'oak')
     xs = np.linspace(x0 - 0.03, bx0, 5)
-    for x in xs:
-        add('bedwall', box(x - 0.012 if x > xs[0] else x, yw - 0.36, cz0, x + 0.012 if x < xs[-1] else x + 0.0, yw, cz1 - 0.02), 'white')
+    zm = 0.5 * (cz0 + cz1)
+    for x in xs:                                   # dividers butt the middle shelf (no overlap: no black seams)
+        xa, xb = (x - 0.012 if x > xs[0] else x), (x + 0.012 if x < xs[-1] else x + 0.0)
+        add('bedwall', box(xa, yw - 0.36, cz0, xb, yw - 0.001, zm - 0.012), 'white')
+        add('bedwall', box(xa, yw - 0.36, zm + 0.012, xb, yw - 0.001, cz1 - 0.02), 'white')
     add('bedwall', box(x0 - 0.03, yw - 0.02, cz0, bx0, yw - 0.001, cz1), 'white')
     # a peg rail on the north wall over the hatch
     add('pegs', box(-0.90, yw - 0.025, 6.62, 0.95, yw - 0.001, 6.72), 'oak')
@@ -990,7 +999,7 @@ BEDWALL_T = 28.26
 BED_FOLD = (28.95, 29.72)
 BEDDING_T = 29.76
 BOOK_T0 = 28.40
-CUBBY_T0 = 29.98
+CUBBY_T0 = 29.93
 BDR_T = (31.02, 31.28)
 KBASE_T, KTOP_T, SINK_T, TAP_T, HOB_T = 32.52, 32.62, 33.20, 33.30, 33.40
 KSH_T = [32.68, 32.73, 32.78]
@@ -1087,7 +1096,7 @@ ST = [
     (33.60, 34.90, (look(0.90, 0.50, 6.90, 2.4, 2.43, 6.6, 62), look(1.00, 0.60, 6.95, 2.4, 2.43, 6.6, 62))),   # 25 jars and mugs
     (34.90, 36.49, (look(3.10, 1.80, 7.40, -2.5, 1.0, 5.8, 74), look(2.90, 1.70, 7.35, -2.5, 1.0, 5.8, 74))),   # 26 the whole room; a drawer; the pegs
     (36.49, 38.05, (look(-5.6, 0.2, 9.4, 0.3, 1.3, 6.0, 54), look(-5.1, 1.2, 9.3, 0.3, 1.3, 6.0, 54))),   # 27 payoff: the cabin from above
-    (38.05, 39.75, (look(1.05, 0.95, 6.55, -0.7, 0.0, 6.30, 56), look(0.95, 0.85, 6.50, -0.7, 0.0, 6.30, 56))),   # 28 her with a mug by the stove
+    (38.05, 39.75, (look(1.35, 1.25, 6.65, -0.7, 0.0, 6.30, 56), look(1.25, 1.15, 6.60, -0.7, 0.0, 6.30, 56))),   # 28 her with a mug by the stove
     (39.75, DUR, (look(-6.0, -11.5, 5.0, 0.3, 0.4, 6.8, 50), look(-3.0, -13.0, 5.6, 0.3, 0.4, 6.8, 50))),   # 29 final wide: smoke from the chimney
 ]
 CUT_SHOTS = (10, 11, 27)
@@ -1225,7 +1234,7 @@ def lights(mats4, vis):
     Ls.append(facing((STOVE[0], STOVE[1] + 0.50, FZ + 0.45), (0.0, 1.0, 0.15), 0.18, 0.2, kk((5.0, 3.9, 2.8), fire(t) * (1.0 if ins or REST else 0.0))))  # 6 the fire
     cc = 1.0 if col_cut(t) else 0.0
     Ls.append(facing((0.0, CY - 0.30, 2.6), (0, 1, 0.05), 0.7, 4.6, kk(LFILL, 1.5 * cc)))                          # 7 inside the column
-    Ls.append(facing((0.0, 1.30, 7.4), (0, 0, -1), 6.0, 2.2, kk(LFILL, 1.3 * cut)))                                # 8 the roof-off box from above
+    Ls.append(facing((0.0, 1.00, 8.7), (0, 0.35, -1), 6.4, 2.6, kk(LFILL, 1.6 * cut)))                                # 8 the roof-off box from above
     Ls.append(facing((0.0, 1.30, CZ - 0.10), (0, 0, -1), 4.0, 1.4, kk((3.0, 2.7, 2.3), 1.0 if shot_of(t) == 9 else 0.0)))  # 9 the empty box (hatch shot)
     return Ls
 
@@ -1400,7 +1409,7 @@ def crouch_light(t):
     """Crouched at the stove door; the right hand reaches to the door (strike at FIRE), then draws back a little."""
     q = dict(fg.POSES['crouch'])
     g = ramp(t, FIRE - 0.45, FIRE - 0.05) * (1 - 0.35 * ramp(t, FIRE + 0.35, FIRE + 0.8))
-    q.update(sh_l=40 + 36 * g, sh_l_out=4, elbow_l=30 - 18 * g, sh_r=30, sh_r_out=14, elbow_r=60, spine=26, neck=14 + 6 * g,
+    q.update(sh_l=40 + 24 * g, sh_l_out=6, elbow_l=34 - 14 * g, sh_r=30, sh_r_out=14, elbow_r=60, spine=26, neck=14 + 6 * g,
              neck_turn=8)
     return q
 
@@ -1414,7 +1423,7 @@ def sit_side(t, mugpose=False):
     if mugpose:
         q.update(sh_r=40, sh_r_out=2, elbow_r=46, sh_l=38, sh_l_out=2, elbow_l=48, neck=10, neck_turn=30 + 3 * w)
     else:
-        q.update(sh_r=48, sh_r_out=10, elbow_r=40, sh_l=46, sh_l_out=10, elbow_l=42)
+        q.update(sh_r=36, sh_r_out=8, elbow_r=62, sh_l=34, sh_l_out=8, elbow_l=64)
     return q
 
 
@@ -1543,7 +1552,12 @@ def timeline():
     # ================= the box frame (line 3), skins, deck
     for k, nm in enumerate(FRAME):
         t1 = FRAME_T0 + FRAME_DT * k
-        tl.custom(nm, dropper(t1, 0.18, 1.3, 0.03))
+        if os.environ.get('BB_DBG') and nm.startswith(os.environ['BB_DBG']):
+            tl.custom(nm, lambda t: (I4, False))
+        elif nm.startswith('fr_'):
+            tl.custom(nm, lambda t, f=dropper(t1, 0.18, 1.3, 0.03): (f(t)[0], f(t)[1] and not cutaway(t)))
+        else:
+            tl.custom(nm, dropper(t1, 0.18, 1.3, 0.03))
         evd(t1, f'{nm}_clunk', 0.55, 'clunk', f0=44 + 5 * k)
     tl.custom('deck', dropper(FRAME_T0 + FRAME_DT * 6 - 0.02, 0.18, 1.0))
     for nm, t1 in SKIN_T.items():
@@ -1599,7 +1613,8 @@ def timeline():
             evd(t1, f'{nm}_swish', 0.5, 'swish')
     tl.custom('skyl', lambda t: (I4, (done(t) or t >= SKIN_T['sk_roof']) and not cutaway(t)))
     tl.custom('skyglass', lambda t: (I4, (done(t) or t >= SKIN_T['sk_roof']) and not cutaway(t)))
-    tl.custom('xo_roof', lambda t: (I4, cutaway(t)))
+    tl.custom('xo_roof', lambda t: (I4, cutaway(t) and (REST or t > 20.0)))
+    tl.custom('xo_roof_l', lambda t: (I4, cutaway(t)))
     # ================= the bench, the stove, the chimney, the fire
     tl.custom('bench', dropper(BENCH_T, 0.24, 1.2))
     evd(BENCH_T, 'bench', 0.7, 'thud', f0=70)
@@ -1689,7 +1704,7 @@ def timeline():
         if kind in ('bdrawer', 'kdrawer'):
             continue
         cb = base_c(nm)
-        t1 = dict(bedding=BEDDING_T + 0.03 * i, books=BOOK_T0 + 0.09 * i, cubby=CUBBY_T0 + 0.08 * i, pegs=PEG_T + 0.10 * i,
+        t1 = dict(bedding=BEDDING_T + 0.03 * i, books=BOOK_T0 + 0.09 * i, cubby=CUBBY_T0 + 0.045 * i, pegs=PEG_T + 0.10 * i,
                   jar=JAR_T0 + 0.03 * i, mug=MUG_T0 + 0.03 * i, pack=PACK_T0 + 0.035 * i, kitem=PACK_T0 + 0.30, logs=LOGS_T + 0.08)[kind]
         if kind == 'logs':
             continue
@@ -1984,7 +1999,7 @@ def _picture_shader(m, img, nfr, fps, sun=False):
         outside = ad.outputs['Shader']
         # inside: a dot screen, mostly see-through
         tc = N.new('ShaderNodeTexCoord')
-        sc_ = N.new('ShaderNodeMapping'); sc_.inputs['Scale'].default_value = (1 / 0.010, 1 / 0.010, 1 / 0.010)
+        sc_ = N.new('ShaderNodeMapping'); sc_.inputs['Scale'].default_value = (1 / 0.006, 1 / 0.006, 1 / 0.006)
         L.new(tc.outputs['Object'], sc_.inputs['Vector'])
         sep = N.new('ShaderNodeSeparateXYZ'); L.new(sc_.outputs['Vector'], sep.inputs['Vector'])
         fx = N.new('ShaderNodeMath'); fx.operation = 'FRACT'; L.new(sep.outputs['X'], fx.inputs[0])
@@ -1996,7 +2011,7 @@ def _picture_shader(m, img, nfr, fps, sun=False):
         dot = N.new('ShaderNodeMath'); dot.operation = 'LESS_THAN'; dot.inputs[1].default_value = 0.30; L.new(ln.outputs['Value'], dot.inputs[0])
         dk = N.new('ShaderNodeBsdfDiffuse'); dk.inputs['Color'].default_value = (0.10, 0.11, 0.12, 1)
         trn = N.new('ShaderNodeBsdfTransparent')
-        mk = N.new('ShaderNodeMath'); mk.operation = 'MULTIPLY_ADD'; mk.inputs[1].default_value = 0.75; mk.inputs[2].default_value = 0.10
+        mk = N.new('ShaderNodeMath'); mk.operation = 'MULTIPLY_ADD'; mk.inputs[1].default_value = 0.50; mk.inputs[2].default_value = 0.08
         L.new(dot.outputs[0], mk.inputs[0])                  # 0.10 grey veil between the dots, 0.85 on a dot
         screen = N.new('ShaderNodeMixShader'); L.new(mk.outputs[0], screen.inputs['Fac']); L.new(trn.outputs['BSDF'], screen.inputs[1]); L.new(dk.outputs['BSDF'], screen.inputs[2])
         geo = N.new('ShaderNodeNewGeometry'); lp = N.new('ShaderNodeLightPath')
@@ -2076,7 +2091,9 @@ def world_hook(bpy, sc, world):
         cam = nt.nodes.new('ShaderNodeMix'); cam.data_type = 'RGBA'
         nt.links.new(lp.outputs['Is Camera Ray'], cam.inputs['Factor'])
         nt.links.new(env.outputs['Color'], cam.inputs[6]); nt.links.new(sky.outputs[2], cam.inputs[7])
-        nt.links.new(cam.outputs[2], bg.inputs['Color'])
+        pale = nt.nodes.new('ShaderNodeMix'); pale.data_type = 'RGBA'; pale.inputs['Factor'].default_value = 0.0
+        pale.inputs[7].default_value = (1.35, 1.42, 1.50, 1.0); nt.links.new(cam.outputs[2], pale.inputs[6])
+        nt.links.new(pale.outputs[2], bg.inputs['Color'])
         bg.inputs['Strength'].default_value = float(os.environ.get('BB_HDRI', '1.2'))
         print(f'world_hook: {HDRI}', flush=True)
     for nm in ('glass', 'car_glass'):
@@ -2102,7 +2119,7 @@ def world_hook(bpy, sc, world):
         _stove_glass(m, nfr, fps)
     m = bpy.data.materials.get('puff')
     if m is not None:
-        _card_shader(m, (0.97, 0.98, 1.0), 0.45, 0.85, noise=3.0)
+        _card_shader(m, (0.97, 0.98, 1.0), 0.40, 0.62, noise=5.0)
     m = bpy.data.materials.get('cold')
     if m is not None:
         _dot_shader(m, (0.72, 0.92, 1.0), 2.2)
