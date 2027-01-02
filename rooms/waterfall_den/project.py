@@ -297,7 +297,7 @@ def materials():
     mat('topsoil', tex=3, col=srgb(176, 156, 130), p=(0.06,))
     mat('clay', tex=3, col=srgb(218, 204, 180), p=(0.05,))
     mat('sand', tex=3, col=srgb(228, 218, 196), p=(0.05,))
-    mat('base', col=srgb(150, 182, 118), rough=0.9)
+    mat('base', col=srgb(206, 208, 202), rough=0.9)
     mat('rock', tex=3, col=srgb(218, 214, 206), p=(0.10,), rough=0.85)
     mat('rock_cut', tex=3, col=srgb(224, 224, 220), p=(0.07,), rough=0.85)
     mat('rock_top', tex=3, col=srgb(208, 210, 204), p=(0.10,), rough=0.9)
@@ -1159,6 +1159,9 @@ def build_fx():
         add(f'deno{k}', tube([(X_CUT + 0.02, ya, za), (X_CUT + 0.02, yb, zb)], 0.026, n=8), 'outline')
     # ripple light on the den ceiling and the north wall (additive bands, Blender only)
     add('caus', quad((-1.9, 9.75, DZ1 - 0.004), (0.35, 9.75, DZ1 - 0.004), (0.35, 12.2, DZ1 - 0.004), (-1.9, 12.2, DZ1 - 0.004), (0, 0, -1)), 'caustic')
+    add('caus2', quad((-0.12, DY1 - 0.42, 1.92), (1.9, DY1 - 0.42, 1.92), (1.9, DY1 - 0.42, 2.55), (-0.12, DY1 - 0.42, 2.55), (0, -1, 0)), 'caustic')
+    add('caus2', quad((-1.9, 10.25, DZ0 + 0.018), (0.3, 10.25, DZ0 + 0.018), (0.3, 11.9, DZ0 + 0.018), (-1.9, 11.9, DZ0 + 0.018), (0, 0, 1)), 'caustic')
+    add('caus2', quad((-2.08, DY0 + 0.59, DZ0 + 0.08), (0.23, DY0 + 0.59, DZ0 + 0.08), (0.23, DY0 + 0.59, DZ0 + 0.66), (-2.08, DY0 + 0.59, DZ0 + 0.66), (0, 1, 0)), 'caustic')
 
 
 GAP_PTS = []
@@ -1358,7 +1361,8 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 F = DZ0
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 1.55, (look(6.6, 6.1, 3.7, 0.9, 9.4, 1.35, 50), look(4.2, 7.4, 2.3, 0.9, 9.3, 1.25, 50)), False),           # 0 hook: along the gap, in at the door
+    (0.00, 0.75, (look(0.90, 6.35, 1.30, 0.90, 9.4, 1.30, 60), look(0.90, 9.95, 1.28, 0.75, 13.0, 1.10, 62)), False),
+    (0.75, 1.55, (look(6.6, 6.1, 3.7, 0.9, 9.4, 1.35, 50), look(4.2, 7.4, 2.3, 0.9, 9.3, 1.25, 50)), True),           # 0 hook: along the gap, in at the door
     (1.55, 2.35, (look(1.25, 9.85, 1.65, -1.8, 12.2, 1.25, 60), look(0.95, 10.35, 1.55, -1.9, 12.3, 1.20, 60)), True),
     (2.35, 3.24, (look(-1.15, 11.75, 2.15, -0.55, 9.85, 0.90, 58), look(-1.45, 11.45, 2.00, -0.55, 9.85, 0.95, 58)), True),        # 1 hook: the den, her reading
     (3.24, 4.30, (look(7.6, 1.2, 3.5, -0.9, 8.2, 1.2, 50), look(7.0, 1.7, 3.2, -0.9, 8.2, 1.1, 50)), True),                   # 2 the plain rock wall (wide)
@@ -1399,7 +1403,7 @@ def _pose(a, b, s):
 
 
 def pan_of(i):
-    if i in (0, 13, 14, 15, 27, len(ST) - 1):
+    if i in (0, 1, 15, 16, 28, len(ST) - 1):
         return 0.0
     return PAN * (1 if i % 2 else -1)
 
@@ -1418,22 +1422,22 @@ def camera(t):
         if t < t1 or i == len(ST) - 1:
             u = c01((t - t0) / (t1 - t0))
             if i == 0:
-                s = 1 - (1 - u) ** 2.0
+                return hook_cam(t)
             elif i == len(ST) - 1:
                 s = 0.6 * u + 0.4 * math.sin(math.pi * u / 2)
             else:
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
             c['yaw'] += pan_of(i) * (s - 0.5)
-            if i == 14:
+            if i == 15:
                 c = track_pt(c, (wm_x(t) + 0.55, 8.68, 1.05))
             return c
     return _pose(*ST[-1][2], 1.0)
 
 
-HOOK_KEYS = [(0.0, (0.75, 3.60, 1.40)), (0.55, (0.82, 7.00, 1.25)), (0.85, (0.88, 8.50, 1.25)), (1.15, (0.90, 9.30, 1.27)),
-             (1.55, (0.90, 9.95, 1.25))]
-HOOK_LOOK = [(0.0, (0.85, 9.0, 1.75)), (0.55, (0.90, 9.3, 1.30)), (0.90, (0.90, 9.60, 1.20)), (1.20, (0.80, 11.5, 1.10)), (1.55, (0.60, 13.0, 1.0))]
+HOOK_KEYS = [(0.0, (0.90, 6.80, 1.30)), (0.18, (0.90, 7.28, 1.30)), (0.36, (0.90, 7.64, 1.30)), (0.56, (0.90, 8.95, 1.29)),
+             (0.75, (0.90, 9.95, 1.28))]
+HOOK_LOOK = [(0.0, (0.90, 9.40, 1.30)), (0.50, (0.90, 10.5, 1.25)), (0.75, (0.75, 13.0, 1.10))]
 
 
 def _catmull(keys, t):
@@ -1456,7 +1460,7 @@ def _lin(keys, t):
 
 def hook_cam(t):
     p = _catmull(HOOK_KEYS, t)
-    c = dict(pos=tuple(p), yaw=0.0, pitch=0.0, vfov=56.0 + 6.0 * c01(t / 1.55))
+    c = dict(pos=tuple(p), yaw=0.0, pitch=0.0, vfov=60.0 + 2.0 * c01(t / 0.75))
     return track_pt(c, _lin(HOOK_LOOK, t))
 
 
@@ -1472,7 +1476,7 @@ def track_pt(c, p):
 LSKY = (2.4, 2.6, 3.0)
 LSUN = (26000.0, 24300.0, 21200.0)
 LFILL = (1.9, 1.88, 1.85)
-LDEN = (2.05, 1.84, 1.56)
+LDEN = (1.92, 1.92, 1.90)
 LWIN = (3.2, 3.5, 3.8)
 LBULB = (9.0, 8.2, 7.0)
 
@@ -1537,9 +1541,9 @@ BLENDER = dict(
     geo_bevel_skip=('ground', 'base', 'pond', 'lily', 'step', 'coping', 'rfront', 'rtop', 'trough', 'lip', 'rside', 'scut', 'wcut', 'rcut',
                     'pcov', 'plug', 'drim', 'wsheet', 'fall2', 'pocket', 'pko', 'pump', 'pglow', 'pipe', 'sheet', 'twater', 'ghost', 'dpl', 'dmem', 'dfloor',
                     'reveal', 'win', 'clamp', 'drain', 'dglow', 'dpipe', 'plank', 'fence', 'moss', 'hills', 'house', 'spr', 'hspr', 'bead', 'drip',
-                    'flow', 'dch', 'drc', 'gapo', 'gapf', 'chev', 'lipo', 'deno', 'caus', 'wm', 'book', 'tree', 'fern', 'shrub', 'lamp', 'dplant',
+                    'flow', 'dch', 'drc', 'gapo', 'gapf', 'chev', 'lipo', 'deno', 'caus', 'caus2', 'wm', 'book', 'tree', 'fern', 'shrub', 'lamp', 'dplant',
                     'ledge', 'tree2', 'tree3', 'tree4', 'skybox', '_t', 'cush', 'pil', 'rug', 'mug', 'dsb', 'dbk', 'sshb', 'wc', 'nc'),
-    transparent_bounces=24,
+    transparent_bounces=16,
     mp_cuts=None,
 )
 
@@ -1908,6 +1912,7 @@ def timeline():
     for nm in ('rfront_o', 'reveal', 'win', 'dpl', 'dmem', 'dfloor', 'clamp', 'drain', 'dpipe', 'caus'):
         if nm == 'caus':
             tl.custom(nm, lambda t: (I4, (t < HOOK_END or t >= 34.10) and sheet_on(t)))
+            tl.custom('caus2', lambda t: (I4, (t < HOOK_END or t >= 35.70) and sheet_on(t)))
         else:
             tl.custom(nm, after(DOOR_CARVE))
     for k in range(2 * 3):
@@ -2285,7 +2290,7 @@ def _caustic_shader(m):
     r = _math(N, L, 'POWER', _math(N, L, 'SUBTRACT', 1.0, r), 4.0)
     sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sp.inputs[0])
     gy = _math(N, L, 'MINIMUM', _math(N, L, 'MAXIMUM', _math(N, L, 'SUBTRACT', 1.5, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', sp.outputs[1], 9.7), 0.55)), 0.0), 1.0)
-    st = _math(N, L, 'MULTIPLY', _math(N, L, 'MULTIPLY', r, 0.6), gy)
+    st = _math(N, L, 'MULTIPLY', _math(N, L, 'MULTIPLY', r, 0.9), gy)
     em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.86, 0.95, 1.0, 1.0)
     L.new(st, em.inputs['Strength'])
     tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (1, 1, 1, 1)
@@ -2376,7 +2381,7 @@ def world_hook(bpy, sc, world):
         _water_sheet_shader(bpy.data.materials['fall'], (0.58, 0.84, 0.92), (0.97, 0.99, 1.0), 0.40, 0.24)
         _water_sheet_shader(bpy.data.materials['fall_cut'], (0.30, 0.66, 0.82), (0.90, 0.97, 1.0), 0.95, 0.45)
         _water_sheet_shader(bpy.data.materials['ghost'], (0.96, 0.58, 0.48), (1.0, 0.78, 0.70), 0.75, 0.35, ghost=True)
-        _water_sheet_shader(bpy.data.materials['fall2'], (0.50, 0.80, 0.90), (0.97, 0.99, 1.0), 0.62, 0.30)
+        _water_sheet_shader(bpy.data.materials['fall2'], (0.42, 0.78, 0.88), (1.0, 1.0, 1.0), 0.82, 0.55)
     _pond_shader(bpy.data.materials['pond'])
     _water_cut_shader(bpy.data.materials['water_cut'])
     _caustic_shader(bpy.data.materials['caustic'])
@@ -2404,7 +2409,7 @@ def world_hook(bpy, sc, world):
     gfs = [round(ghost_front(f / fps), 4) for f in range(nfr)]
     for o in bpy.data.objects:
         base = o.name.split('__')[0]
-        if base in ('sheet', 'pond', 'caus', 'twater', 'wsheet'):
+        if base in ('sheet', 'pond', 'caus', 'caus2', 'twater', 'wsheet'):
             _key(o, 'wt', wts)
         if base in ('sheet', 'wsheet'):
             _key(o, 'cf', cfs)
