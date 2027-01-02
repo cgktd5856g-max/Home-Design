@@ -1,0 +1,205 @@
+== hh_metrics (long)
+out/pool_hatch_room_long.mp4
+  ok  dmed    10.1  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.51  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.6  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   6.69  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.2  target -0.4       first clear movement in seconds
+  ok  lum      172  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat     0.28  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  ok  warm    35.3  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     43.0  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+== brightness / stills / black patches
+per-second brightness: 0:179 1:180 2:153 3:161 4:159 5:167 6:175 7:174 8:169 9:168 10:167 11:157 12:160 13:169 14:166 15:179 16:186 17:191 18:197 19:189 20:188 21:181 22:181 23:187 24:190 25:183 26:148 27:161 28:189 29:152 30:144 31:146 32:163 33:158 34:150 35:149 36:164 37:174 38:183 39:174 40:171 41:172 42:171
+min second: 143 at 30 s
+near-still stretches (>= 0.8 s): none
+frames with luma<12 over 0.5%: 6 (worst 0.81%)
+== qa
+video 1080x1920 h264 25/1 fps, yuv420p
+audio aac 44100 Hz 2 ch
+duration 43.000000 s
+wrote qa_sequence.jpg and qa_events.jpg in .render/pool_hatch_room/work
+landing        time   nearest sound   offset
+hook_hit       0.05    0.045       -5 ms
+hook_whoosh    0.30    0.045     -255 ms
+bub0           0.35    0.045     -305 ms
+bub1           0.46    0.045     -415 ms
+bub2           0.57    0.893     +323 ms
+bub3           0.68    0.893     +213 ms
+bub4           0.79    0.893     +103 ms
+bub5           0.90    0.893       -7 ms
+bub6           1.01    0.893     -117 ms
+reveal_riser   3.18    2.270     -910 ms
+rewind1        3.18    2.270     -910 ms
+cut3.18        3.18    2.270     -910 ms
+garden         3.45    4.465    +1015 ms
+cutaway        4.72    4.485     -235 ms
+cut_land       5.05    5.044       -6 ms
+rewind2        5.92    5.932      +12 ms
+cut5.92        5.92    5.932      +12 ms
+ghost0         6.07    6.146      +76 ms
+dig0           6.15    6.146       -4 ms
+dig1           6.61    6.605       -5 ms
+dig2           7.07    7.064       -6 ms
+dig3           7.53    7.528       -2 ms
+cut7.55        7.55    7.528      -22 ms
+dig4           8.03    8.022       -8 ms
+dig5           8.53    8.526       -4 ms
+pit_done       8.80    8.795       -5 ms
+ghost1         8.97    8.925      -45 ms
+twice          9.07    9.069       -1 ms
+cut9.44        9.44    9.773     +333 ms
+floor          9.78    9.773       -7 ms
+floor_hit      9.79    9.773      -17 ms
+bcage0        10.18    9.992     -188 ms
+bcage1        10.25    9.992     -258 ms
+bcage2        10.32    9.992     -328 ms
+bcage3        10.39    9.992     -398 ms
+bcage4        10.46    9.992     -468 ms
+bcage5        10.53   11.045     +515 ms
+cut11.0       11.00   11.045      +45 ms
+bw0           11.05   11.045       -5 ms
+bw1           11.48   11.474       -6 ms
+bw2           11.91   11.903       -7 ms
+cut12.4       12.40   12.287     -113 ms
+roof          12.62   12.611       -9 ms
+roof_hit      12.63   12.611      -19 ms
+glow          13.10   12.866     -234 ms
+glow_ding     13.15   12.866     -284 ms
+cut13.85      13.85   13.913      +63 ms
+bfill         13.92   13.913       -7 ms
+pcage0        14.02   13.913     -107 ms
+pcage1        14.09   13.913     -172 ms
+pcage2        14.15   13.913     -237 ms
+pcage3        14.21   13.913     -302 ms
+pcage4        14.28   13.913     -367 ms
+pcage5        14.35   14.652     +307 ms
+pw0           14.66   14.652       -8 ms
+pw1           15.02   15.016       -4 ms
+cut15.3       15.30   15.220      -80 ms
+tile0         15.45   15.445       -5 ms
+tile1         15.55   15.545       -3 ms
+tile2         15.65   15.639       -7 ms
+tile3         15.74   15.739       -4 ms
+tile4         15.84   15.834       -7 ms
+tile5         15.94   16.029      +90 ms
+tile6         16.04   16.029       -8 ms
+tile7         16.13   16.128       -6 ms
+tile8         16.23   16.228       -4 ms
+tile9         16.33   16.328       -2 ms
+cut16.4       16.40   16.328      -72 ms
+coping        16.52   16.512       -8 ms
+cut17.56      17.56   17.655      +95 ms
+ring          17.66   17.655       -5 ms
+dome_in       17.83   17.655     -175 ms
+dome          18.56   18.553       -7 ms
+dome_hit      18.57   18.553      -17 ms
+cut18.95      18.95   19.047      +97 ms
+xray          18.97   19.047      +77 ms
+xray_pop      19.05   19.047       -3 ms
+cut20.15      20.15   20.344     +194 ms
+hand_in       20.24   20.344     +104 ms
+fill_gush     20.35   20.344       -6 ms
+hand_ding     20.82   20.813       -7 ms
+cut21.45      21.45   20.813     -637 ms
+fill_riser    22.70   23.931    +1231 ms
+cut23.05      23.05   23.931     +881 ms
+press         23.17   23.931     +761 ms
+cut24.1       24.10   23.961     -139 ms
+seat          24.40   24.395       -5 ms
+seat_ding     24.42   24.395      -25 ms
+cut25.13      25.13   25.213      +83 ms
+shed          25.22   25.213       -7 ms
+step18        25.46   25.457       -4 ms
+step15        25.55   25.547       -5 ms
+step12        25.64   25.642       -2 ms
+step9         25.73   25.732       -3 ms
+step6         25.83   25.821       -6 ms
+step3         25.92   25.911       -7 ms
+step0         26.01   26.006       -4 ms
+cut26.25      26.25   26.355     +105 ms
+door_click    26.36   26.355       -5 ms
+door_creak    26.41   26.355      -55 ms
+wstep0        26.55   26.355     -195 ms
+wstep1        26.80   27.044     +244 ms
+wstep2        27.05   27.044       -6 ms
+wstep3        27.30   27.293       -7 ms
+cut27.4       27.40   27.293     -107 ms
+sstep0        27.55   27.542       -8 ms
+sstep1        27.83   27.827       -3 ms
+sstep2        28.11   28.106       -4 ms
+sstep3        28.39   28.385       -5 ms
+sstep4        28.67   28.665       -5 ms
+cut28.93      28.93   28.994      +64 ms
+shelf         29.00   28.994       -6 ms
+shelf_hit     29.01   28.994      -16 ms
+bp0           29.19   29.189       -1 ms
+bp2           29.27   29.214      -56 ms
+bp4           29.35   29.348       -2 ms
+bp6           29.43   29.348      -82 ms
+bp8           29.51   29.348     -162 ms
+bp10          29.59   29.747     +157 ms
+bp12          29.67   29.747      +77 ms
+bp14          29.75   29.747       -3 ms
+bp16          29.83   29.827       -3 ms
+bp18          29.91   29.827      -83 ms
+bp20          29.99   30.117     +127 ms
+cut30.0       30.00   30.117     +117 ms
+bas0          30.12   30.117       -3 ms
+bas1          30.21   30.206       -4 ms
+bas2          30.30   30.296       -4 ms
+bas3          30.39   30.386       -4 ms
+bp22          30.44   30.486      +43 ms
+bp24          30.49   30.486       -3 ms
+bp26          30.54   30.486      -49 ms
+bp28          30.58   30.585       +4 ms
+bp30          30.63   30.585      -42 ms
+cut31.0       31.00   31.089      +89 ms
+fold32        31.08   31.089       +9 ms
+foldp32       31.09   31.089       -1 ms
+fold33        31.32   31.329       +9 ms
+foldp33       31.33   31.329       -1 ms
+fold34        31.56   31.329     -231 ms
+foldp34       31.57   31.808     +238 ms
+fold35        31.80   31.808       +8 ms
+foldp35       31.81   31.808       -2 ms
+cut32.0       32.00   32.072      +72 ms
+bed           32.08   32.072       -8 ms
+duvet         32.34   32.207     -133 ms
+pillows       32.49   32.486       -4 ms
+rug           32.58   32.606      +26 ms
+fplant        32.78   32.776       -4 ms
+cab           32.80   32.776      -24 ms
+bdr           32.88   32.925      +45 ms
+cabp0         32.93   32.925       -5 ms
+cabp2         33.05   33.045       -5 ms
+bdr_c         33.14   33.135       -5 ms
+cabp4         33.17   33.135      -35 ms
+cut33.27      33.27   33.294      +24 ms
+cabp6         33.29   33.294       +4 ms
+sofa          33.30   33.294       -6 ms
+dr0           33.72   33.489     -231 ms
+drc0          34.05   34.043       -7 ms
+dr1           34.37   34.691     +321 ms
+cut34.6       34.60   34.691      +91 ms
+drc1          34.70   34.691       -9 ms
+cut35.75      35.75   35.564     -186 ms
+cdoor         35.88   36.173     +293 ms
+cdoor_clack   36.18   36.173       -7 ms
+lamp          36.40   36.392       -8 ms
+lamp_ding     36.44   36.437       -3 ms
+payoff        37.20   37.195       -5 ms
+cut37.2       37.20   37.195       -5 ms
+pay_whoosh    37.40   37.195     -205 ms
+pbub0         37.55   37.195     -355 ms
+pbub1         37.68   37.939     +259 ms
+pbub2         37.81   37.939     +129 ms
+cut37.85      37.85   37.939      +89 ms
+pbub3         37.94   37.939       -1 ms
+pbub4         38.07   37.939     -131 ms
+cut38.45      38.45   38.557     +107 ms
+cut40.09      40.09   39.979     -111 ms
+cut41.55      41.55   41.436     -114 ms
+-rw-r--r-- 1 root root 41614447 Jan  2 13:58 out/pool_hatch_room_long.mp4
+-rw-r--r-- 1 root root 41579731 Jan  2 14:04 out/pool_hatch_room_long_voice_sfx.mp4
+-rw-r--r-- 1 root root   181888 Jan  2 14:04 out/pool_hatch_room_still.jpg
