@@ -1,0 +1,41 @@
+{
+ "voice": "am_michael",
+ "speed": 1.1,
+ "gap": 0.22,
+ "start": 0.06,
+ "chain": "pro",
+ "lines": [
+  {
+   "text": "Why is this painting... hiding a staircase?",
+   "gain": 1.5
+  },
+  {
+   "text": "It looks like an ordinary picture, on an ordinary landing."
+  },
+  {
+   "text": "But the frame is really a door, on hinges hidden inside the wall."
+  },
+  {
+   "text": "Press one corner, and a magnetic latch lets it swing open."
+  },
+  {
+   "text": "The thick frame covers the gap, so you never see an edge."
+  },
+  {
+   "text": "Behind it, a narrow staircase climbs up into the roof."
+  },
+  {
+   "text": "The empty attic gets a floor, warm insulation, and a window in the roof."
+  },
+  {
+   "text": "The low walls under the roof become deep drawers and cubbies."
+  },
+  {
+   "text": "Then a window seat, a desk, and soft lights along the ridge."
+  },
+  {
+   "text": "A whole secret room... behind one painting. Would you want one?",
+   "t": 33.88
+  }
+ ]
+}
