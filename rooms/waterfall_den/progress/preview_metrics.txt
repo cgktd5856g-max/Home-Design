@@ -1,0 +1,14 @@
+.render/waterfall_den/wf_preview_p3.mp4
+  ok  dmed    10.5  target 7.5-       motion: median change per 0.2 s (hits 8.4, flops 5.1)
+  ok  s10     0.53  target 0.39-      share of 0.2 s steps with a clear change (hits 0.43, flops 0.35)
+  ok  calm     0.8  target -1.8       longest near-still stretch in seconds (hits 1.4, flops 2.6)
+  ok  camera   8.46  target 1.8-       camera movement: change in the quietest tiles per 0.4 s (hits 2.9, flops 1.0)
+  ok  fb       0.4  target -0.4       first clear movement in seconds
+  ok  lum      168  target 138-178    mean brightness 0-255 (hits 10th-90th percentile)
+  ok  sat      0.2  target 0.17-0.38  mean saturation (hits 10th-90th percentile; flops run warmer and more saturated)
+  OFF warm    12.4  target 22-57      mean red minus blue (hits 10th-90th percentile; above 60: cream or orange cast)
+  ok  len     42.4  target 34-46      seconds, for the long cut (hits 25th-75th percentile; the 15 s cut is a separate test)
+per-second brightness: 0:164 1:182 2:176 3:157 4:148 5:146 6:149 7:165 8:165 9:162 10:165 11:161 12:151 13:155 14:161 15:168 16:165 17:165 18:155 19:145 20:150 21:155 22:175 23:188 24:190 25:193 26:190 27:180 28:176 29:174 30:174 31:155 32:164 33:170 34:176 35:181 36:174 37:175 38:181 39:160 40:161 41:161 42:159
+min second: 144 at 19 s
+near-still stretches (>= 0.8 s): 24.3-25.3
+frames with luma<12 over 0.5%: 1 (worst 1.53%)

@@ -71,9 +71,9 @@ DOOR = (0.50, 1.30, DZ0, 2.35)
 WIN = (-1.55, -0.35, 1.05, 1.95)
 # the pump pocket, the inlet slot and the riser slot (open on the section face)
 PK = (1.20, 7.00, -1.40, 9.55, -0.80)            # x back, y0, z0, y1, z1
-SLOT = (1.62, 9.13, 9.47)                        # x back, y0, y1 (from the pocket top to the trough floor)
+SLOT = (1.58, 9.10, 9.50)                        # x back, y0, y1 (from the pocket top to the trough floor)
 INL = (1.62, 7.20, 7.40)                         # the inlet slot (pocket top up to the basin)
-PIPE_X, PIPE_Y, PIPE_R = 1.82, 9.30, 0.065
+PIPE_X, PIPE_Y, PIPE_R = 1.80, 9.30, 0.085
 INL_Y = 7.30
 HDRI = 'kloofendal_48d_partly_cloudy_puresky'
 SUN_AZ, SUN_EL = 150.0, 52.0
@@ -297,8 +297,8 @@ def materials():
     mat('topsoil', tex=3, col=srgb(176, 156, 130), p=(0.06,))
     mat('clay', tex=3, col=srgb(218, 204, 180), p=(0.05,))
     mat('sand', tex=3, col=srgb(228, 218, 196), p=(0.05,))
-    mat('base', col=srgb(210, 222, 198), rough=0.9)
-    mat('rock', tex=3, col=srgb(214, 214, 210), p=(0.10,), rough=0.85)
+    mat('base', col=srgb(150, 182, 118), rough=0.9)
+    mat('rock', tex=3, col=srgb(218, 214, 206), p=(0.10,), rough=0.85)
     mat('rock_cut', tex=3, col=srgb(224, 224, 220), p=(0.07,), rough=0.85)
     mat('rock_top', tex=3, col=srgb(208, 210, 204), p=(0.10,), rough=0.9)
     mat('lipstone', tex=11, col=srgb(236, 236, 234), col2=srgb(196, 198, 204), p=(0.6, 0.02, 3.0, 0.4), rough=0.35, f0=0.04, glossy=True)
@@ -325,7 +325,7 @@ def materials():
     mat('plaster', tex=3, col=srgb(246, 246, 244), p=(0.03,), rough=0.8)
     mat('membrane', col=srgb(150, 198, 236), rough=0.35, f0=0.05, glossy=True, emis=(0.10, 0.22, 0.42))
     mat('drain', col=srgb(170, 176, 182), rough=0.4, f0=0.2, glossy=True)
-    mat('drain_glow', col=srgb(120, 190, 255), rough=0.2, emis=(0.3, 0.9, 2.2))
+    mat('drain_glow', col=srgb(120, 190, 255), rough=0.2, emis=(0.5, 1.5, 3.6))
     rk.wood_mats('oak', srgb(222, 196, 160))
     mat('oakfloor', tex=1, col=srgb(222, 196, 160), col2=srgb(206, 178, 140), p=(0.16, 1.4), rough=0.6)
     mat('door', col=srgb(*DUSTY), rough=0.5)
@@ -348,7 +348,7 @@ def materials():
     mat('trim', col=srgb(70, 74, 80), rough=0.5)
     mat('hill', col=srgb(150, 178, 138), rough=0.95)
     mat('hill2', col=srgb(170, 194, 160), rough=0.95)
-    mat('treeblob', col=srgb(96, 140, 84), rough=0.9)
+    mat('treeblob', col=srgb(82, 128, 70), rough=0.9)
     mat('chev', col=srgb(200, 235, 255), rough=0.4, emis=(1.0, 1.5, 2.0))
     mat('gapglow', col=srgb(200, 232, 255), rough=1.0)
     mat('sky', col=(0, 0, 0), emis=(0.78, 0.86, 0.98))
@@ -363,9 +363,9 @@ def kit_looks():
     ph.texture('sand', 'excavated_soil_wall', tile=1.8, tint=srgb(234, 222, 196), tint_amount=0.92, detail=0.2, rough=0.95)
     ph.texture('gravel', 'sandy_gravel', tile=1.1, tint=srgb(226, 222, 212), tint_amount=0.88, detail=0.6)
     ph.texture('basin', 'river_small_rocks', tile=1.2, tint=srgb(206, 214, 208), tint_amount=0.85, detail=0.5)
-    ph.texture('rock', 'rock_face', tile=2.4, tint=srgb(216, 216, 212), tint_amount=0.86, detail=0.55, rough=0.9, normal=1.0)
-    ph.texture('rock_top', 'rock_face', tile=2.4, tint=srgb(212, 214, 206), tint_amount=0.86, detail=0.5, rough=0.92)
-    ph.texture('rock_cut', 'rock_face', tile=3.0, tint=srgb(228, 228, 224), tint_amount=0.9, detail=0.30, rough=0.9, normal=0.6)
+    ph.texture('rock', 'rock_face', tile=2.4, tint=srgb(222, 217, 208), tint_amount=0.86, detail=0.55, rough=0.9, normal=1.0)
+    ph.texture('rock_top', 'rock_face', tile=2.4, tint=srgb(216, 214, 204), tint_amount=0.86, detail=0.5, rough=0.92)
+    ph.texture('rock_cut', 'rock_face', tile=3.0, tint=srgb(232, 228, 220), tint_amount=0.9, detail=0.30, rough=0.9, normal=0.6)
     ph.texture('stone', 'rock_boulder_dry', tile=0.9, tint=srgb(228, 226, 220), tint_amount=0.85, detail=0.5, rough=0.85)
     ph.texture('lipstone', 'marble_01', tile=0.9, tint=srgb(236, 236, 234), tint_amount=0.6, rough=0.4, detail=0.6)
     ph.texture('moss', 'forest_ground_04', tile=0.8, tint=srgb(96, 146, 72), tint_amount=0.8, detail=0.6)
@@ -839,7 +839,10 @@ def build_den():
     build_shell('dpl', 0.0, 'plaster')
     build_shell('dmem', MEM, 'membrane')
     # the floor: light oak (and the membrane under it)
-    add('dfloor', box(DX0 + 0.002, DY0 + 0.002, DZ0 - 0.03, X_CUT, DY1 - 0.002, DZ0), 'oakfloor')
+    ys = np.linspace(DY0 + 0.002, DY1 - 0.002, 11)
+    for k in range(10):
+        add(f'plank{k}', box(DX0 + 0.002, ys[k] + 0.002, DZ0 - 0.03, X_CUT, ys[k + 1] - 0.002, DZ0), 'oakfloor')
+    add('dmem', quad((DX0 - MEM, DY0 - MEM, DZ0 - MEM), (X_CUT, DY0 - MEM, DZ0 - MEM), (X_CUT, DY1 + MEM, DZ0 - MEM), (DX0 - MEM, DY1 + MEM, DZ0 - MEM), (0, 0, 1)), 'membrane')
     add('dfloor', box(DOOR[0], RF + 0.02, DZ0 - 0.03, DOOR[1], DY0 + 0.002, DZ0), 'oakfloor')    # the threshold
     # the door and window reveals through the rock (front face to the plaster)
     for (x0, x1, z0, z1) in ((DOOR[0], DOOR[1], DZ0, DOOR[3]), (WIN[0], WIN[1], WIN[2], WIN[3])):
@@ -858,11 +861,11 @@ def build_den():
     add('win', quad((x0 + 0.05, yw, z0 + 0.05), (x1 - 0.05, yw, z0 + 0.05), (x1 - 0.05, yw, z1 - 0.05), (x0 + 0.05, yw, z1 - 0.05), (0, 1, 0)), 'glass')
     add('win', box(x0 - 0.04, DY0 - 0.02, z0 - 0.035, x1 + 0.04, DY0 + 0.07, z0), 'oak_x')
     # the door: dusty blue, hinged at the east jamb, with a brass knob; a ceiling light
-    add('door', box(DOOR[0] + 0.01, RF + 0.02, DZ0 + 0.005, DOOR[1] - 0.03, RF + 0.065, DOOR[3] - 0.01), 'door')
+    add('door', box(DOOR[0] + 0.03, RF + 0.02, DZ0 + 0.005, DOOR[1] - 0.01, RF + 0.065, DOOR[3] - 0.01), 'door')
     for zz in (DZ0 + 0.35, DOOR[3] - 0.35):
         add('door', box(DOOR[0] + 0.08, RF + 0.012, zz - 0.25, DOOR[1] - 0.10, RF + 0.02, zz + 0.25), 'door')
-    add('door', ellipsoid((DOOR[0] + 0.09, RF + 0.08, DZ0 + 1.0), (0.03, 0.03, 0.03), 10), 'brass')
-    add('door', ellipsoid((DOOR[0] + 0.09, RF + 0.005, DZ0 + 1.0), (0.03, 0.03, 0.03), 10), 'brass')
+    add('door', ellipsoid((DOOR[1] - 0.12, RF + 0.08, DZ0 + 1.0), (0.03, 0.03, 0.03), 10), 'brass')
+    add('door', ellipsoid((DOOR[1] - 0.12, RF + 0.005, DZ0 + 1.0), (0.03, 0.03, 0.03), 10), 'brass')
     add('clamp', lathe([(0.0, DZ1 - 0.035), (0.26, DZ1 - 0.035), (0.28, DZ1 - 0.01), (0.28, DZ1 - 0.001), (0.0, DZ1 - 0.001)], n=28, c=(-0.2, 11.35)), 'ceil_light')
     # the drain channel (behind the plaster, along the foot of the north and west walls) and its outlet pipe to the pond
     yd = DY1 + MEM * 0.5
@@ -1073,12 +1076,15 @@ def build_hills(rng):
         rr = rng.uniform(55, 70)
         cx, cy = -2.0 + rr * math.sin(a), 7.0 + rr * math.cos(a)
         add('hills', ellipsoid((cx, cy, BZ - 2.0), (rng.uniform(16, 26), rng.uniform(12, 18), rng.uniform(8, 14)), 14), 'hill' if k % 2 else 'hill2')
-    for k in range(40):
+    for k in range(34):
         a = rng.uniform(0, 2 * math.pi)
         rr = rng.uniform(32, 48)
         cx, cy = -2.0 + rr * math.sin(a), 7.0 + rr * math.cos(a)
         h = rng.uniform(4, 7)
-        add('hills', ellipsoid((cx, cy, BZ + h * 0.55), (h * 0.42, h * 0.42, h * 0.62), 10), 'treeblob')
+        for j in range(3):
+            ox, oy = rng.uniform(-0.45, 0.45, 2) * h
+            hh = h * rng.uniform(0.7, 1.0)
+            add('hills', ellipsoid((cx + ox, cy + oy, BZ + hh * 0.5), (hh * 0.48, hh * 0.48, hh * 0.45), 10), 'treeblob')
 
 
 def build_house():
@@ -1093,7 +1099,7 @@ def build_house():
 
 N_SPRAY = 14
 N_BEAD = 30
-N_DRIP = 10
+N_DRIP = 16
 N_CHUNK = 12
 N_DCH = 6
 N_CHEV = 3
@@ -1108,7 +1114,7 @@ def build_fx():
     for k in range(N_BEAD):
         add(f'bead{k}', ellipsoid((0, 0, 0), (0.05, 0.05, 0.05), 10), 'bead')
     for k in range(N_DRIP):
-        add(f'drip{k}', ellipsoid((0, 0, 0), (0.03, 0.03, 0.045), 10), 'bead')
+        add(f'drip{k}', ellipsoid((0, 0, 0), (0.05, 0.05, 0.07), 10), 'bead')
     # the flow inside the riser: a bright water column (scaled up as it climbs)
     add('flow', tube([(PIPE_X, PIPE_Y, PK[4] + 0.0), (PIPE_X, PIPE_Y, TR_Z)], PIPE_R * 0.72, n=14), 'flow')
     add('flow_in', tube([(PIPE_X, INL_Y, float(z_basin(PIPE_X, INL_Y))), (PIPE_X, INL_Y, -1.05)], PIPE_R * 0.72, n=14), 'flow')
@@ -1216,7 +1222,7 @@ def build():
         kit_looks()
         ph.model('tree0', 'island_tree_02', at=(-4.3, 12.6, float(z_top(-4.3, 12.6)) - 0.05), height=4.6, yaw=30, proxy_mat='leaf')
         ph.model('tree1', 'tree_small_02', at=(-0.6, 13.3, float(z_top(-0.6, 13.3)) - 0.05), height=3.4, yaw=200, proxy_mat='leaf')
-        for k, (x, y, h, a) in enumerate(((-3.0, 8.0, 0.55, 20), (1.55, 5.55, 0.5, 200))):
+        for k, (x, y, h, a) in enumerate(((-2.55, 5.30, 0.55, 20), (1.15, 5.30, 0.5, 200))):
             ph.model(f'fern{k}', 'fern_02', at=(x, y, 0.0), height=h, yaw=a, proxy_mat='leaf')
         ph.model('shrub0', 'shrub_04', at=(-4.9, 9.9, float(z_top(-4.9, 9.9)) - 0.03), height=0.7, yaw=60, proxy_mat='leaf')
         ph.model('lamp', 'desk_lamp_arm_01', at=(1.45, 12.85, DZ0 + 0.74), height=0.45, yaw=200, proxy_mat='lamp_w')
@@ -1247,8 +1253,8 @@ VO = [(0.08, 3.02), (3.24, 6.64), (6.86, 10.78), (11.00, 14.31), (14.53, 17.96),
 HOOK_END = 3.24                                  # the teaser ends: rewind cut to the plain rock wall
 T_FIN = 41.0                                     # the teaser shows the build state at this time
 STEP_T0, STEP_DT = 3.52, 0.12                    # stepping stones pop in
-LILY_T0 = 5.15
-FERN_T = (5.75, 5.95, 6.15)
+LILY_T0 = 4.45
+FERN_T = (5.55, 5.75, 5.95)
 XR_PK = (6.95, 7.35)                             # the pocket cover fades (x-ray)
 PKO_T0 = 7.02
 PUMP_ON = 7.78
@@ -1264,14 +1270,15 @@ CHEV_T = (16.30, 17.90)
 LEDGE_T0, LEDGE_DT = 18.24, 0.10
 DOOR_CARVE = 19.28
 DOOR_LAND = 19.58
-WALK1 = (19.30, 21.05, -1.60, 0.40)              # she walks along the ledge (t0, t1, x0, x1)
+WALK1 = (19.30, 21.10, -1.60, 0.72)              # she walks along the ledge (t0, t1, x0, x1)
 DOOR_OPEN = (21.25, 21.80)
 DEN_CARVE = 22.34
 DENO_T0 = 22.98
 XD = (23.50, 23.92, 25.32, 25.74)                # the plaster fades (x-ray of the membrane) and comes back
 DRIP_T = (24.05, 25.20)
 DGLOW = (24.00, 25.35)
-CEIL_ON = 26.20
+CEIL_ON = 26.52
+PLANK_T0 = 25.80
 WSH_IN = (26.74, 27.04)
 WC_T0, WC_DT = 27.14, 0.045                      # rows 0-3 of the west wall fill (line 8)
 SEAT_T = 28.30
@@ -1353,31 +1360,36 @@ def look(x, y, z, tx, ty, tz, vf=60.0):
 F = DZ0
 # (t0, t1, (start, end), hard cut into this station)
 ST = [
-    (0.00, 1.55, (look(0.90, 4.60, 0.95, 0.90, 9.0, 1.55, 64), look(0.90, 9.95, 1.25, 0.70, 13.0, 1.05, 62)), False),          # 0 hook: through the falls and the door
-    (1.55, 3.24, (look(1.55, 12.55, 1.78, -0.70, 9.95, 0.95, 58), look(1.25, 12.35, 1.62, -0.70, 9.95, 0.95, 58)), True),       # 1 hook: the den, her reading
-    (3.24, 5.10, (look(7.6, 1.2, 3.5, -0.9, 8.2, 1.2, 50), look(6.7, 2.0, 3.0, -0.9, 8.2, 1.1, 50)), True),                  # 2 the plain rock wall (wide)
-    (5.10, 6.86, (look(4.1, 4.4, 1.25, -0.6, 7.6, 0.35, 54), look(3.4, 4.8, 1.05, -0.6, 7.6, 0.30, 54)), True),              # 3 lilies, ferns
-    (6.86, 8.55, (look(4.9, 8.1, -0.30, 2.0, 8.55, -0.95, 55), look(4.0, 8.3, -0.45, 2.0, 8.55, -0.95, 55)), True),           # 4 the pocket: the pump
-    (8.55, 10.90, (look(3.9, 7.9, -0.20, 2.0, 9.3, 0.40, 56), look(4.6, 7.7, 3.40, 2.0, 9.3, 3.15, 56)), True),               # 5 the crane up the pipe
-    (10.90, 12.48, (look(5.6, 5.9, 4.5, 0.8, 8.9, 2.1, 55), look(5.0, 6.3, 4.2, 0.8, 8.9, 2.2, 55)), True),                   # 6 the ghost, the lip
-    (12.48, 14.45, (look(7.9, 7.95, 1.95, 2.0, 8.20, 1.75, 48), look(7.0, 7.95, 1.85, 2.0, 8.20, 1.70, 48)), True),           # 7 money shot: the arc in section
-    (14.45, 16.20, (look(5.7, 8.05, 1.45, 2.0, 8.35, 1.30, 52), look(4.9, 8.15, 1.35, 2.0, 8.40, 1.25, 52)), True),           # 8 the dry gap outline
-    (16.20, 17.96, (look(-2.75, 8.32, 1.40, 1.6, 7.85, 0.70, 60), look(-2.15, 8.36, 1.34, 1.6, 7.90, 0.70, 60)), True),       # 9 behind the curtain: chevrons
-    (17.96, 19.60, (look(-3.35, 8.30, 1.62, 0.9, 9.0, 0.85, 60), look(-3.00, 8.34, 1.55, 0.9, 9.0, 0.90, 60)), True),        # 10 the ledge builds, the doorway
-    (19.60, 22.05, (look(-2.95, 8.48, 1.60, -1.2, 8.70, 1.10, 58), look(-1.35, 8.50, 1.52, 0.6, 8.90, 1.10, 58)), True),      # 11 she walks behind the falls
-    (22.05, 24.20, (look(7.3, 11.35, 1.80, 2.0, 11.35, 1.55, 55), look(6.5, 11.30, 1.68, 2.0, 11.35, 1.55, 55)), True),       # 12 the den carved in section
-    (24.20, 26.74, (look(5.1, 9.25, 1.20, 0.0, 12.2, 0.70, 56), look(4.4, 9.55, 1.05, 0.0, 12.2, 0.75, 56)), True),           # 13 membrane, drain, plaster
-    (26.74, 28.15, (look(4.7, 10.1, 1.95, -2.2, 11.4, 1.30, 56), look(4.0, 10.6, 1.80, -2.2, 11.4, 1.30, 56)), True),         # 14 the west wall fills
-    (28.15, 29.62, (look(1.45, 12.25, 1.55, -0.9, 9.9, 0.60, 58), look(1.05, 11.95, 1.40, -0.9, 9.9, 0.60, 58)), True),       # 15 the window seat, drawers
-    (29.62, 31.06, (look(0.65, 10.15, 1.50, -0.6, 13.0, 1.00, 58), look(1.10, 10.40, 1.45, -0.2, 13.0, 1.00, 58)), True),     # 16 the north wall, the lamp
-    (31.06, 32.62, (look(0.85, 10.35, 0.95, -2.3, 11.3, 1.20, 58), look(0.70, 10.55, 2.15, -2.3, 11.3, 2.25, 58)), True),     # 17 the crane up the west wall
-    (32.62, 34.10, (look(3.6, 11.3, 1.65, 0.6, 9.9, 1.05, 56), look(3.3, 11.0, 1.60, 0.3, 9.9, 1.05, 56)), True),             # 18 she comes in
-    (34.10, 35.80, (look(1.55, 12.35, 1.55, -0.6, 10.0, 0.95, 58), look(1.30, 12.15, 1.50, -0.6, 10.0, 0.95, 58)), True),     # 19 she sits
-    (35.80, 37.45, (look(1.30, 12.20, 1.70, -0.75, 9.95, 1.00, 56), look(0.95, 11.85, 1.60, -0.75, 9.95, 1.00, 56)), True),   # 20 payoff: reading, ripple light
-    (37.45, 39.00, (look(1.10, 11.20, 1.80, -1.00, 9.35, 1.30, 60), look(0.90, 11.00, 1.72, -1.00, 9.35, 1.32, 60)), True),   # 21 over her shoulder: the window
-    (39.00, 42.40, (look(10.0, 6.0, 5.0, -0.3, 9.6, 1.1, 48), look(10.4, 7.6, 5.3, -0.4, 9.8, 1.0, 48)), True),                 # 22 final wide
+    (0.00, 1.55, (look(-0.30, 6.20, 1.00, 0.90, 9.10, 1.35, 60), look(0.90, 9.95, 1.25, 0.70, 13.0, 1.05, 62)), False),           # 0 hook: along the gap, in at the door
+    (1.55, 3.24, (look(1.55, 12.55, 1.78, -0.70, 9.95, 0.95, 58), look(1.25, 12.35, 1.62, -0.70, 9.95, 0.95, 58)), True),        # 1 hook: the den, her reading
+    (3.24, 4.30, (look(7.6, 1.2, 3.5, -0.9, 8.2, 1.2, 50), look(7.0, 1.7, 3.2, -0.9, 8.2, 1.1, 50)), True),                   # 2 the plain rock wall (wide)
+    (4.30, 5.40, (look(3.4, 4.3, 1.5, -0.5, 7.2, -0.1, 54), look(2.6, 4.7, 1.2, -0.5, 7.2, -0.1, 54)), True),                 # 3 the still pond: lilies
+    (5.40, 6.86, (look(0.2, 3.3, 0.75, -0.5, 9.0, 1.6, 58), look(-0.2, 3.9, 0.95, -0.8, 9.0, 2.6, 58)), True),                 # 4 ferns, tilt up the rock
+    (6.86, 8.60, (look(3.7, 7.15, -0.35, 1.60, 8.75, -1.05, 52), look(3.1, 7.55, -0.55, 1.60, 8.85, -1.05, 52)), True),         # 5 the pocket: the pump
+    (8.60, 9.70, (look(3.4, 8.2, -0.60, 1.9, 9.3, -0.2, 54), look(3.3, 8.2, 1.20, 1.9, 9.3, 1.5, 54)), True),                 # 6 the crane up the pipe
+    (9.70, 10.90, (look(3.5, 8.0, 1.60, 1.9, 9.3, 2.1, 54), look(4.0, 7.6, 3.90, 1.9, 9.25, 3.3, 54)), True),                 # 7 up to the trough
+    (10.90, 12.48, (look(5.6, 5.9, 4.5, 0.8, 8.9, 2.1, 55), look(4.9, 6.4, 4.2, 0.8, 8.9, 2.2, 55)), True),                   # 8 the ghost, the lip
+    (12.48, 14.45, (look(7.9, 7.95, 1.95, 2.0, 8.20, 1.75, 48), look(7.0, 7.95, 1.85, 2.0, 8.20, 1.70, 48)), True),           # 9 money shot: the arc in section
+    (14.45, 16.20, (look(5.7, 8.05, 1.45, 2.0, 8.35, 1.30, 52), look(4.9, 8.15, 1.35, 2.0, 8.40, 1.25, 52)), True),           # 10 the dry gap outline
+    (16.20, 17.96, (look(-2.75, 8.32, 1.40, 1.6, 7.85, 0.70, 60), look(-2.15, 8.36, 1.34, 1.6, 7.90, 0.70, 60)), True),       # 11 behind the curtain: chevrons
+    (17.96, 19.60, (look(-3.35, 8.30, 1.75, 0.2, 8.62, 0.15, 60), look(-2.95, 8.36, 1.65, 0.5, 8.75, 0.35, 60)), True),       # 12 the ledge builds, the doorway
+    (19.60, 20.85, (look(-2.95, 8.48, 1.60, -1.2, 8.70, 1.10, 58), look(-2.00, 8.50, 1.55, 0.0, 8.90, 1.10, 58)), True),      # 13 she walks behind the falls
+    (20.85, 22.05, (look(3.4, 8.22, 1.55, 0.45, 8.85, 1.15, 56), look(3.05, 8.32, 1.50, 0.50, 8.95, 1.15, 56)), True),       # 14 she opens the door
+    (22.05, 23.15, (look(7.3, 11.35, 1.80, 2.0, 11.35, 1.55, 55), look(6.6, 11.30, 1.70, 2.0, 11.35, 1.55, 55)), True),       # 15 the den carved in section
+    (23.15, 24.25, (look(5.6, 10.2, 2.30, 0.0, 11.6, 1.2, 55), look(4.9, 10.5, 2.10, 0.0, 11.6, 1.2, 55)), True),             # 16 the outline, the membrane
+    (24.25, 25.35, (look(1.5, 10.5, 1.05, -1.8, 13.0, 0.6, 58), look(0.5, 11.2, 0.70, -2.0, 12.9, 0.5, 58)), True),           # 17 drips into the drain
+    (25.35, 26.74, (look(4.4, 9.55, 1.60, -1.0, 12.0, 0.6, 56), look(3.8, 10.2, 1.40, -1.0, 12.0, 0.6, 56)), True),           # 18 plaster back, the floor lands
+    (26.74, 28.15, (look(4.7, 10.1, 1.95, -2.2, 11.4, 1.30, 56), look(4.0, 10.6, 1.80, -2.2, 11.4, 1.30, 56)), True),         # 19 the west wall fills
+    (28.15, 29.62, (look(1.45, 12.25, 1.55, -0.9, 9.9, 0.60, 58), look(1.05, 11.95, 1.40, -0.9, 9.9, 0.60, 58)), True),       # 20 the window seat, drawers
+    (29.62, 31.06, (look(0.65, 10.15, 1.50, -0.6, 13.0, 1.00, 58), look(1.10, 10.40, 1.45, -0.2, 13.0, 1.00, 58)), True),     # 21 the north wall, the lamp
+    (31.06, 32.62, (look(0.85, 10.35, 0.95, -2.3, 11.3, 1.20, 58), look(0.70, 10.55, 2.15, -2.3, 11.3, 2.25, 58)), True),     # 22 the crane up the west wall
+    (32.62, 34.10, (look(3.6, 11.3, 1.65, 0.6, 9.9, 1.05, 56), look(3.3, 11.0, 1.60, 0.3, 9.9, 1.05, 56)), True),             # 23 she comes in
+    (34.10, 35.80, (look(1.55, 12.35, 1.55, -0.6, 10.0, 0.95, 58), look(1.30, 12.15, 1.50, -0.6, 10.0, 0.95, 58)), True),     # 24 she sits
+    (35.80, 37.45, (look(1.30, 12.20, 1.70, -0.75, 9.95, 1.00, 56), look(0.95, 11.85, 1.60, -0.75, 9.95, 1.00, 56)), True),   # 25 payoff: reading, ripple light
+    (37.45, 39.00, (look(1.35, 11.35, 1.90, -1.00, 9.35, 1.30, 60), look(0.55, 10.85, 1.62, -1.10, 9.35, 1.38, 60)), True),   # 26 over her shoulder: the window
+    (39.00, 42.40, (look(10.6, 8.6, 5.6, -0.4, 9.8, 1.0, 48), look(8.2, 2.2, 4.4, -0.6, 9.4, 1.1, 48)), True),               # 27 final wide
 ]
-PAN = 5.0
+PAN = 11.0
 CUTS = [st[0] for st in ST if st[3]]
 
 
@@ -1388,12 +1400,16 @@ def _pose(a, b, s):
 
 
 def pan_of(i):
-    if i in (0, 11, len(ST) - 1):
+    if i in (0, 13, 14, 26, len(ST) - 1):
         return 0.0
     return PAN * (1 if i % 2 else -1)
 
 
 def camera(t):
+    if os.environ.get('HOOKCAM') and t < 0.05:
+        v = [float(q) for q in os.environ['HOOKCAM'].split(',')]
+        c = look(*v); c['vfov'] = c.pop('vf')
+        return c
     if REST:
         st = ST[min(len(ST) - 1, int(t))][2]
         c = dict(st[1] if REST_END else st[0])
@@ -1410,15 +1426,15 @@ def camera(t):
                 s = 0.55 * u + 0.45 * (1 - (1 - u) ** 3)
             c = _pose(a, b, s)
             c['yaw'] += pan_of(i) * (s - 0.5)
-            if i == 11:
+            if i == 13:
                 c = track_pt(c, (wm_x(t) + 0.55, 8.68, 1.05))
             return c
     return _pose(*ST[-1][2], 1.0)
 
 
-HOOK_KEYS = [(0.0, (-2.55, 6.75, 1.30)), (0.40, (-1.75, 7.75, 1.38)), (0.80, (-0.45, 8.45, 1.38)), (1.15, (0.80, 8.72, 1.32)),
+HOOK_KEYS = [(0.0, (-0.30, 6.20, 1.00)), (0.45, (0.20, 7.55, 1.15)), (0.90, (0.75, 8.60, 1.25)), (1.20, (0.90, 9.30, 1.28)),
              (1.55, (0.90, 9.95, 1.25))]
-HOOK_LOOK = [(0.0, (0.90, 9.25, 1.12)), (0.80, (0.90, 9.45, 1.10)), (1.15, (0.80, 11.5, 1.10)), (1.55, (0.60, 13.0, 1.0))]
+HOOK_LOOK = [(0.0, (0.90, 9.10, 1.35)), (0.90, (0.90, 9.60, 1.20)), (1.20, (0.80, 11.5, 1.10)), (1.55, (0.60, 13.0, 1.0))]
 
 
 def _catmull(keys, t):
@@ -1441,7 +1457,7 @@ def _lin(keys, t):
 
 def hook_cam(t):
     p = _catmull(HOOK_KEYS, t)
-    c = dict(pos=tuple(p), yaw=0.0, pitch=0.0, vfov=64.0 - 2.0 * c01(t / 1.55))
+    c = dict(pos=tuple(p), yaw=0.0, pitch=0.0, vfov=60.0 + 2.0 * c01(t / 1.55))
     return track_pt(c, _lin(HOOK_LOOK, t))
 
 
@@ -1455,8 +1471,9 @@ def track_pt(c, p):
 
 # ------------------------------------------------------------------------------------------- lights (fixed slots)
 LSKY = (2.4, 2.6, 3.0)
-LSUN = (26000.0, 25000.0, 23000.0)
+LSUN = (26000.0, 24300.0, 21200.0)
 LFILL = (1.9, 1.88, 1.85)
+LDEN = (2.0, 1.86, 1.64)
 LWIN = (3.2, 3.5, 3.8)
 LBULB = (9.0, 8.2, 7.0)
 
@@ -1495,14 +1512,14 @@ def lights(mats4, vis):
     sc = np.array([0.0, 6.0, 0.0]) - SUN_DIR * 60.0
     Ls.append(spot_rect(tuple(sc), tuple(SUN_DIR), 1.2, kk(LSUN, pv), 0.0))                                  # 1 sun
     Ls.append(facing((9.5, 9.0, 0.6), (-1, 0, 0.06), 12.0, 6.0, kk(LFILL, 0.50)))                          # 2 section fill (east)
-    Ls.append(facing((-0.25, 11.35, DZ1 - 0.06), (0, 0, -1), 3.6, 2.6, kk(LFILL, 1.05 * den)))               # 3 den ceiling fill
+    Ls.append(facing((-0.25, 11.35, DZ1 - 0.06), (0, 0, -1), 3.6, 2.6, kk(LDEN, 1.05 * den)))               # 3 den ceiling fill
     Ls.append(facing((-0.95, DY0 + 0.05, 1.50), (0, 1, 0.05), 1.15, 0.85, kk(LWIN, 1.6 * den)))             # 4 the window light
-    Ls.append(facing((1.90, 11.35, 1.65), (-1, 0, -0.1), 3.0, 2.0, kk(LFILL, 0.75 * den)))                  # 5 den fill from the section side
+    Ls.append(facing((1.90, 11.35, 1.65), (-1, 0, -0.1), 3.0, 2.0, kk(LDEN, 0.75 * den)))                  # 5 den fill from the section side
     lamp = 1.0 if tt >= LAMP_ON else 0.0
     Ls.append(sphere_light((1.33, 12.74, DZ0 + 1.13), 0.03, kk(LBULB, lamp)))                              # 6 desk lamp
     pk = c01((tt - XR_PK[0]) / 0.3)
     Ls.append(facing((2.7, 8.4, -1.0), (-1, 0, 0.1), 2.0, 0.8, kk(LFILL, 0.9 * pk)))                       # 7 pocket fill
-    Ls.append(facing((0.0, 8.62, LZ0 - 0.10), (0, -0.15, -1), 4.2, 0.6, kk(LFILL, 0.7)))                  # 8 the gap behind the curtain
+    Ls.append(facing((0.0, 8.62, LZ0 - 0.10), (0, -0.15, -1), 4.2, 0.6, kk(LFILL, 1.6)))                  # 8 the gap behind the curtain
     Ls.append(facing((0.90, 9.75, 2.0), (0, -1, -0.5), 0.7, 0.5, kk(LFILL, 0.9 * den)))                   # 9 the doorway spill
     return Ls
 
@@ -1520,7 +1537,7 @@ BLENDER = dict(
     geo_bevel=0.004,
     geo_bevel_skip=('ground', 'base', 'pond', 'lily', 'step', 'coping', 'rfront', 'rtop', 'trough', 'lip', 'rside', 'scut', 'wcut', 'rcut',
                     'pcov', 'plug', 'drim', 'pocket', 'pko', 'pump', 'pglow', 'pipe', 'sheet', 'twater', 'ghost', 'dpl', 'dmem', 'dfloor',
-                    'reveal', 'win', 'clamp', 'drain', 'dglow', 'dpipe', 'fence', 'moss', 'hills', 'house', 'spr', 'hspr', 'bead', 'drip',
+                    'reveal', 'win', 'clamp', 'drain', 'dglow', 'dpipe', 'plank', 'fence', 'moss', 'hills', 'house', 'spr', 'hspr', 'bead', 'drip',
                     'flow', 'dch', 'drc', 'gapo', 'gapf', 'chev', 'lipo', 'deno', 'caus', 'wm', 'book', 'tree', 'fern', 'shrub', 'lamp', 'dplant',
                     'ledge', 'skybox', '_t', 'cush', 'pil', 'rug', 'mug', 'dsb', 'dbk', 'sshb', 'wc', 'nc'),
     transparent_bounces=24,
@@ -1632,9 +1649,9 @@ def wm_state(t):
             return q, WM.root(q, (x, 8.62, 90.0), floor=LEDGE_TOP), True
         # she turns to the door and reaches for the knob
         u = smooth(c01((t - b) / 0.35))
-        yaw = 90.0 - 55.0 * u
+        yaw = 90.0 - 60.0 * u
         r = smooth(c01((t - (b + 0.10)) / 0.30)) * (1 - smooth(c01((t - (DOOR_OPEN[1] + 0.05)) / 0.3)))
-        q = fg.lerp_pose('stand', dict(sh_r=72, elbow_r=18, sh_r_out=6, neck=6, spine=4), r)
+        q = fg.lerp_pose('stand', dict(sh_r=74, elbow_r=16, sh_r_out=4, neck=6, spine=5), r)
         return q, WM.root(q, (x1, 8.62, yaw), floor=LEDGE_TOP), True
     if t < SIT_T[0]:
         pts = [(0.90, 9.05), (0.85, 10.35), (0.05, 10.42), (SIT_AT[0] + 0.05, 10.30)]
@@ -1730,7 +1747,7 @@ def timeline():
         evd(t0 + 0.04, f'lily{k}', 0.35, 'pop', f0=420 + 25 * k)
     for k, t0 in enumerate(FERN_T[:2]):
         if has(f'fern{k}'):
-            tl.custom(f'fern{k}', popf(t0, (0, 0, 0) if False else ((-3.0, 8.0, 0.0), (1.55, 5.55, 0.0))[k], 0.24))
+            tl.custom(f'fern{k}', popf(t0, ((-2.55, 5.30, 0.0), (1.15, 5.30, 0.0))[k], 0.24))
             evd(t0 + 0.05, f'fern{k}', 0.45, 'pop', f0=300)
     if has('shrub0'):
         tl.custom('shrub0', popf(FERN_T[2], (-4.9, 9.9, float(z_top(-4.9, 9.9))), 0.24))
@@ -1887,7 +1904,7 @@ def timeline():
     tl.custom('rfront_s', lambda t: (I4, remap(t) < DOOR_CARVE))
     for nm in ('rfront_o', 'reveal', 'win', 'dpl', 'dmem', 'dfloor', 'clamp', 'drain', 'dpipe', 'caus'):
         if nm == 'caus':
-            tl.custom(nm, lambda t: (I4, remap(t) >= CEIL_ON and sheet_on(t)))
+            tl.custom(nm, lambda t: (I4, (t < HOOK_END or t >= 34.10) and sheet_on(t)))
         else:
             tl.custom(nm, after(DOOR_CARVE))
     for k in range(2 * 3):
@@ -1910,7 +1927,7 @@ def timeline():
     evd(DOOR_CARVE + 0.02, 'door_carve', 0.6, 'hit')
     for k in range(3):
         evd(DOOR_CARVE + 0.04 + 0.06 * k, f'dcp{k}', 0.45, 'pop', f0=260 + 60 * k)
-    hinge = (DOOR[1] - 0.03, RF + 0.065, 0.0)
+    hinge = (DOOR[0] + 0.03, RF + 0.065, 0.0)
 
     def door_f(t):
         tt = remap(t)
@@ -1998,6 +2015,10 @@ def timeline():
         if k % 2 == 0:
             ev(t0 + 0.76, f'dript{k}', 0.3, 'tink')
     evd(XD[3], 'plaster_ding', 0.6, 'ding', note=86)
+    for k in range(10):
+        t1 = PLANK_T0 + 0.075 * k
+        tl.custom(f'plank{k}', dropf(t1, 0.18, 0.7, 0.03))
+        ev(t1, f'plank{k}', 0.45 + 0.02 * k, 'clack')
     evd(CEIL_ON, 'ceil_on', 0.5, 'bip')
     tl.custom('clamp', after(DOOR_CARVE))
 
@@ -2255,13 +2276,13 @@ def _caustic_shader(m):
     o = N.new('ShaderNodeOutputMaterial')
     tc = N.new('ShaderNodeTexCoord')
     wt = _attr(N, 'wt')
-    nz = N.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'; nz.inputs['Scale'].default_value = 3.2; nz.inputs['Detail'].default_value = 2.0
-    L.new(tc.outputs['Object'], nz.inputs['Vector']); L.new(_math(N, L, 'MULTIPLY', wt, 0.45), nz.inputs['W'])
+    nz = N.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'; nz.inputs['Scale'].default_value = 1.8; nz.inputs['Detail'].default_value = 1.0
+    L.new(tc.outputs['Object'], nz.inputs['Vector']); L.new(_math(N, L, 'MULTIPLY', wt, 0.55), nz.inputs['W'])
     r = _math(N, L, 'ABSOLUTE', _math(N, L, 'SUBTRACT', _math(N, L, 'MULTIPLY', nz.outputs['Fac'], 2.0), 1.0))
-    r = _math(N, L, 'POWER', _math(N, L, 'SUBTRACT', 1.0, r), 14.0)
+    r = _math(N, L, 'POWER', _math(N, L, 'SUBTRACT', 1.0, r), 4.0)
     sp = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sp.inputs[0])
     gy = _math(N, L, 'MINIMUM', _math(N, L, 'MAXIMUM', _math(N, L, 'SUBTRACT', 1.5, _math(N, L, 'MULTIPLY', _math(N, L, 'SUBTRACT', sp.outputs[1], 9.7), 0.55)), 0.0), 1.0)
-    st = _math(N, L, 'MULTIPLY', _math(N, L, 'MULTIPLY', r, 0.75), gy)
+    st = _math(N, L, 'MULTIPLY', _math(N, L, 'MULTIPLY', r, 0.42), gy)
     em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (0.86, 0.95, 1.0, 1.0)
     L.new(st, em.inputs['Strength'])
     tr = N.new('ShaderNodeBsdfTransparent'); tr.inputs['Color'].default_value = (1, 1, 1, 1)
@@ -2324,7 +2345,7 @@ def world_hook(bpy, sc, world):
         mp.inputs['Rotation'].default_value = (0.0, 0.0, rot)
         nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
         nt.links.new(mp.outputs['Vector'], env.inputs['Vector'])
-        wt = float(os.environ.get('BP_WARM', '0.6'))
+        wt = float(os.environ.get('BP_WARM', '1.0'))
         lp = nt.nodes.new('ShaderNodeLightPath'); mulc = nt.nodes.new('ShaderNodeMix'); mulc.data_type = 'RGBA'
         mulc.blend_type = 'MULTIPLY'; mulc.inputs['Factor'].default_value = 1.0
         mulc.inputs[7].default_value = (1.0 + 0.14 * wt, 1.0 + 0.01 * wt, 1.0 - 0.16 * wt, 1.0)
@@ -2404,7 +2425,8 @@ def world_hook(bpy, sc, world):
             sc.keyframe_insert(data_path='view_settings.exposure', frame=f + 1)
 
 
-EXPO = [(0.0, 0.0)]                               # (t, extra exposure) keys, tuned on look tests
+EXPO = [(0.0, 0.0), (5.30, 0.0), (5.45, 0.15), (6.80, 0.15), (6.86, 0.0), (17.90, 0.0), (17.96, 0.25), (22.00, 0.25), (22.05, 0.0), (23.10, 0.0),
+        (23.15, -0.25), (25.30, -0.25), (25.35, 0.0)]                               # (t, extra exposure) keys, tuned on look tests
 
 
 def exposure_extra(t):
